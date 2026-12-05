@@ -1,0 +1,143 @@
+DSC - ABI AX
+============
+
+Ce document decrit la convention d'appel et la disposition memoire utilisees
+par le compilateur DSC pour la cible AX (AltairX), telle qu'executee par
+AX_VM.
+
+1. Registres
+------------
+
+  Registre   Alias    Role
+  --------   -----    -----------------------------------------------------
+  r0         zero     zero logique (jamais ecrit par le code genere)
+  r1..r11    s0..s10  callee-saved ; pool principal d'allocation
+  r12..r19   a0..a7   arguments ; valeur de retour dans a0
+  r20..r28   t0..t8   caller-saved / temporaires
+  r29        lr       adresse de retour des appels
+  r30        fp       reserve (non utilise par le code genere)
+  r31        sp       pointeur de pile
+
+Les registres t0..t3 sont en plus utilises en interne par le backend comme
+scratch (t4..t5 pour materialiser les constantes 32 bits).
+
+2. Valeurs et tailles
+---------------------
+
+- Entiers uniquement : i1, i8, i16, i32 et pointeurs 32 bits.
+- Un `int` C (i32) occupe 32 bits ; les calculs 32 bits tronquent a 32 bits.
+- `char`/`short` sont stockes en `.b`/`.w` et charges zero-etendus (`ldu`) ;
+  l'interpretation signee/non signee est faite par l'operation consommatrice
+  (comparaison, division, multiplication, etc.).
+- Un pointeur est une adresse d'octet sur 32 bits.
+- Un booleen (i1) vaut 0 ou 1 dans un registre 32 bits.
+- Pas de `float`/`double`.
+
+Tailles et alignements :
+
+  type          taille   alignement
+  ----------    ------   ----------
+  i8            1        1
+  i16           2        2
+  i32 / ptr     4        4
+  tableau       n*elt    alignement de l'elt
+  struct        layout C alignement max des champs
+
+3. Passage des arguments et retour
+----------------------------------
+
+- Les arguments entiers/pointeurs sont passes dans a0, a1, ..., a7, dans
+  l'ordre de la declaration.
+- Maximum 8 arguments. Pas de passage sur la pile, pas de varargs.
+- Les structures ne sont ni passees ni retournees par valeur.
+- La valeur de retour est dans a0 (void : a0 non significatif).
+- Un appel direct s'ecrit `call lr, symbole` ; le retour se fait par
+  `jump lr`.
+- L'appele peut ecraser a0..a7 et t0..t8. Il doit preserver s0..s10 et sp.
+- `fp` est reserve : le compilateur ne s'en sert pas et les frames sont
+  adressees relativement a `sp`.
+
+4. Pile et frame
+----------------
+
+- Sommet initial : STACK_TOP = 0x00080000 (512 Kio).
+- La pile croit vers les adresses basses (`sp` diminue).
+- Toute frame a une taille multiple de 8 octets.
+
+Disposition d'une frame, a partir de `sp` :
+
+  [sp + 0]                 sauvegarde de lr (si la fonction a au moins un
+                           appel non-tail)
+  [sp + 4] ...             sauvegardes des sX reellement utilises
+  puis                     slots de variables non allouees en registre,
+                           stockage des alloca, staging des phi
+
+L'ordre exact des slots est interne au backend ; seul le principe
+« lr d'abord, puis les callee-saved » fait partie de l'ABI.
+
+- Prologue : `sp -= frameSize`, puis sauvegarde de lr/sX.
+- Epilogue : restauration de sX/lr, `sp += frameSize`, `jump lr`.
+- Une fonction feuille (aucun appel) ne sauvegarde pas lr.
+- Si tous les appels sont des tail calls, lr n'est pas sauvegarde.
+- Tail call : restauration de la frame puis `jump` vers la cible, sans
+  empiler de nouvelle frame.
+
+5. Disposition memoire
+----------------------
+
+  0x00000000 .. 0x000000FF   zone de test (256 octets, resultats de test)
+  0x00000100                 debut du code (_start)
+  ...                        code
+  aligne sur 8               donnees globales
+  ...                        fin des donnees
+  0x00080000                 sommet initial de la pile
+
+La ROM brute contient l'image de 0 a max(codeBase, dataEnd). Les globales
+sont placees apres le code, alignees sur min(alignement du type, 8).
+
+6. Point d'entree et runtime
+----------------------------
+
+Le point d'entree est `_start`, place a 0x100 :
+
+1. met zero dans r0 ;
+2. initialise sp a STACK_TOP et fp = sp ;
+3. met a0..a7 a zero ;
+4. appelle `main` ;
+5. stocke la valeur de retour (a0) a l'adresse 0 ;
+6. execute `break 0` (halt).
+
+Fonctions runtime fournies par le compilateur :
+
+  void __dsc_write(int slot, int value)   MEM[slot * 4] = value
+  int  __dsc_read(int slot)               return MEM[slot * 4]
+
+`slot` doit rester dans la zone 0x00000000..0x000000FF (slots 0..63).
+
+7. Encodage et branchements
+---------------------------
+
+- Chaque instruction AX occupe 8 octets (2 mots de 32 bits).
+- Les tailles d'operation sont `.b` (8 bits), `.w` (16 bits), `.l` (32 bits),
+  `.q` (64 bits).
+- Le code genere utilise `.l` pour les operations entieres, sauf les acces
+  memoire `.b`/`.w`/`.l` selon le type.
+- Les acces memoire sont de la forme `ldu rA, disp[rC]` / `st rB, disp[rC]`,
+  avec un deplacement signe. L'ISA permet aussi `base + index << imm3`.
+- Les branches conditionnelles comparent directement deux registres :
+  `beq/bne/blt/bge/bltu/bgeu rC, rB, label`.
+- La comparaison se fait dans la largeur de l'instruction (`.l` = 32 bits) :
+  signee pour `blt/bge`, non signee pour `beq/bne/bltu/bgeu`.
+- Pas de flags implicites : `setfr` est reserve aux interruptions et n'est
+  pas emis par le code normal.
+
+8. Limites actuelles
+--------------------
+
+- Pas de `float`/`double`.
+- Pas de varargs, pas de plus de 8 arguments.
+- Pas de structures passees/retournees par valeur.
+- Pas d'allocation dynamique (`malloc`) ni de libc complete.
+- Pas de gestion des exceptions C++.
+- Operations entieres > 32 bits non supportees : le driver bascule alors
+  automatiquement de -O2 a -O1.
