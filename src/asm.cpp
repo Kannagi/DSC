@@ -375,13 +375,16 @@ LinkResult link(Program &prog, uint32_t codeBase, uint32_t stackTop)
     {
         uint32_t a = std::max<uint32_t>(1, std::min<uint32_t>(g.align, 8));
         data = alignUp(data, a);
-        g.addr = data;
-        res.symbols[g.name] = data;
+        g.addr = data;                            // offset physique dans la ROM
+        res.symbols[g.name] = WRAM_BASE + data;   // adresse virtuelle (RAM AX)
         data += (uint32_t)g.bytes.size();
     }
     res.dataEnd = data;
 
-    if (res.dataEnd >= stackTop)
+    uint32_t stackPhys = stackTop;
+    if (stackPhys >= WRAM_BASE)
+        stackPhys -= WRAM_BASE;
+    if (res.dataEnd >= stackPhys)
         throw std::runtime_error("dsc: code + donnees depassent la pile "
                                  "(augmenter --stack-top ou reduire le programme)");
 

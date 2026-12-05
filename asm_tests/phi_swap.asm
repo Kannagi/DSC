@@ -3,7 +3,7 @@
 
 _start:
     movei zero, 0
-    movei sp, 8
+    movei sp, 32776
     movei t4, 16
     lsl sp, sp, t4
     movei t5, 0

@@ -74,7 +74,7 @@ void usage()
                  "  --keep            conserve les fichiers temporaires\n"
                  "  --keep-ir         ecrit l'IR LLVM optimise a cote de la sortie\n"
                  "  --emit-asm FILE   ecrit un listing assembleur AX\n"
-                 "  --stack-top=ADDR  sommet de pile (defaut: 0x80000)\n"
+                 "  --stack-top=ADDR  sommet de pile (defaut: 0x80080000)\n"
                  "  --clang=PATH      compilateur clang a utiliser\n"
                  "  -v                affiche les commandes executees\n");
 }
@@ -321,6 +321,11 @@ int main(int argc, char **argv)
         usage();
         return 2;
     }
+
+    // --stack-top accepte une adresse physique (ex. 0x80000) ou virtuelle
+    // (deja prefixee par WRAM_BASE).
+    if (stackTop < dsc::WRAM_BASE)
+        stackTop += dsc::WRAM_BASE;
 
     if (output.empty())
         output = stemOf(inputs[0]) + ".bin";

@@ -41,6 +41,7 @@ typedef struct
     uint32_t opcode1,opcode2;
 
     int model,cpu;
+
 } AX;
 
 
@@ -79,3 +80,4 @@ void execute(AX_CPU_OPCODE &axc,AX_CPU_REGISTER &axr,uint32_t opcode, uint32_t i
 void ax_debug(AX &ax, int draw);
 int command(char *path, int argc, char **argv);
 void* loadFile(const char* filename,int &sz);
+void ax_io(int rw, uint32_t addr,uint32_t data);

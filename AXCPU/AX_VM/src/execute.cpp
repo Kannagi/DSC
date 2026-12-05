@@ -59,14 +59,54 @@ void ax_set_memory(void *base)
     ax_mem_base = (uint8_t *)base;
 }
 
+#define ROM_BOOT_BASE   0x00000000UL
+#define SPM_L1_BASE     0x10000000UL
+#define SPM_L2_BASE     0x20000000UL
+#define IO_BASE         0x40000000UL
+#define WRAM_BASE       0x80000000UL
+#define WRAM_EXT_BASE   0x8000000000ULL
+
+/* Les adresses AX de la WRAM sont prefixees par WRAM_BASE (ou
+ * WRAM_EXT_BASE). La memoire hote allouee par ax_init() reste une image
+ * contigue a l'offset 0 : on retire donc le prefixe avant d'ajouter la base. */
 static uint8_t *mem_ptr(uint64_t addr)
 {
-    return ax_mem_base + addr;
+    if (addr & WRAM_EXT_BASE)
+        addr &= ~WRAM_EXT_BASE;
+    else
+        addr &= ~(uint64_t)WRAM_BASE;
+    return ax_mem_base + (size_t)addr;
 }
+
+static uint8_t spm_l1[0x4000];
+static uint8_t spm_l2[0x100000];
+
+
 
 static void mem_read(uint64_t addr, void *data, int size)
 {
-    uint8_t *p = mem_ptr(addr);
+    uint8_t *p;
+	if( (addr & WRAM_BASE) || (addr & WRAM_EXT_BASE) )
+	{
+		p = mem_ptr(addr);
+	}
+	else if(addr & IO_BASE)
+	{
+		ax_io(1,addr,*(const uint32_t *)data);
+		return;
+	}
+	else if(addr & SPM_L1_BASE)
+	{
+		p = spm_l1 + addr;
+	}
+	else if(addr & SPM_L2_BASE)
+	{
+		p = spm_l2 + addr;
+	}
+	else
+	{
+		return;
+	}
 
     switch (size)
 	{
@@ -87,30 +127,55 @@ static void mem_read(uint64_t addr, void *data, int size)
             break;
 
     }
+
+	
 }
+
+
 
 static void mem_write(uint64_t addr, const void *data, int size)
 {
-    uint8_t *p = mem_ptr(addr);
-
-    switch (size)
+	uint8_t *p;
+	if( (addr & WRAM_BASE) || (addr & WRAM_EXT_BASE) )
 	{
-        case 0: // 8 bits (1 octet)
-            *(volatile uint8_t *)p = *(const uint8_t *)data;
-            break;
-            
-        case 1: // 16 bits (2 octets)
-            *(volatile uint16_t *)p = *(const uint16_t *)data;
-            break;
-            
-        case 2: // 32 bits (4 octets)
-            *(volatile uint32_t *)p = *(const uint32_t *)data;
-            break;
-            
-        case 3: // 64 bits (8 octets)
-            *(volatile uint64_t *)p = *(const uint64_t *)data;
-            break;
-    }
+		p = mem_ptr(addr);
+	}
+	else if(addr & IO_BASE)
+	{
+		ax_io(2,addr,*(const uint32_t *)data);
+		return;
+	}
+	else if(addr & SPM_L1_BASE)
+	{
+		p = spm_l1 + addr;
+	}
+	else if(addr & SPM_L2_BASE)
+	{
+		p = spm_l2 + addr;
+	}
+	else
+	{
+		return;
+	}
+
+	switch (size)
+	{
+		case 0: // 8 bits (1 octet)
+			*(volatile uint8_t *)p = *(const uint8_t *)data;
+			break;
+			
+		case 1: // 16 bits (2 octets)
+			*(volatile uint16_t *)p = *(const uint16_t *)data;
+			break;
+			
+		case 2: // 32 bits (4 octets)
+			*(volatile uint32_t *)p = *(const uint32_t *)data;
+			break;
+			
+		case 3: // 64 bits (8 octets)
+			*(volatile uint64_t *)p = *(const uint64_t *)data;
+			break;
+	}
 }
 
 

@@ -1,7 +1,7 @@
 # DSC — compilateur C vers AX
 
 DSC compile du C (et un peu de C++) vers l'ISA de la machine virtuelle **AX**
-(`../AXCPU/AX_VM`) et produit une **ROM brute** directement exécutable.
+(`AXCPU/AX_VM`) et produit une **ROM brute** directement exécutable.
 
 La chaîne est volontairement simple :
 
@@ -50,7 +50,7 @@ Options principales :
 | `--keep` | conserve les fichiers temporaires |
 | `--keep-ir` | écrit l'IR LLVM optimisé à côté de la sortie |
 | `--emit-asm FILE` | écrit un listing assembleur AX du programme |
-| `--stack-top=ADDR` | sommet de pile (défaut `0x80000`) |
+| `--stack-top=ADDR` | sommet de pile (défaut `0x80080000`) |
 | `--clang=PATH` | compilateur clang à utiliser |
 | `-v` | affiche les commandes exécutées |
 | `-h`, `--help` | aide |
@@ -65,11 +65,13 @@ Options principales :
 | --- | --- |
 | `0x0000..0x00FF` | ancienne zone de test (retour de `main` en `0`) |
 | `0x0100..` | code |
-| après le code | données globales |
-| `SP` initial | `0x00080000` |
+| après le code | données globales (offsets physiques) |
+| `SP` initial | `0x80080000` (WRAM) |
 | `0x400F0000` | **console de test** (IO, sortie `printf` de la VM) |
 
-La valeur retournée par `main` est écrite à l'adresse `0` (case `[00]`).
+Les données (pile, globales) sont adressées dans la WRAM, préfixées par
+`0x80000000` ; la VM retire ce préfixe pour accéder à la mémoire hôte. La
+valeur retournée par `main` est écrite à l'adresse `0` (case `[00]`).
 Les tests écrivent leurs résultats via `__dsc_write(slot, valeur)` (voir
 `include/dsc_test.h`) : chaque écriture va sur la console `0x400F0000` et la
 VM l'affiche sous la forme `slot valeur`. `__dsc_read(slot)` lit toujours

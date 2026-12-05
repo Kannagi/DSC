@@ -60,7 +60,10 @@ Tailles et alignements :
 4. Pile et frame
 ----------------
 
-- Sommet initial : STACK_TOP = 0x00080000 (512 Kio).
+- Sommet initial : STACK_TOP = 0x80080000 (512 Kio dans la WRAM).
+- Toutes les adresses de donnees (pile, globales) sont prefixees par
+  WRAM_BASE = 0x80000000 ; la VM retire ce prefixe pour acceder a la memoire
+  hote. Les adresses de code restent basses (0x100...).
 - La pile croit vers les adresses basses (`sp` diminue).
 - Toute frame a une taille multiple de 8 octets.
 
@@ -88,13 +91,17 @@ L'ordre exact des slots est interne au backend ; seul le principe
   0x00000000 .. 0x000000FF   ancienne zone de test (retour de main en 0)
   0x00000100                 debut du code (_start)
   ...                        code
-  aligne sur 8               donnees globales
+  aligne sur 8               donnees globales (offset physique)
   ...                        fin des donnees
-  0x00080000                 sommet initial de la pile
+
+Les globales sont adressees virtuellement a WRAM_BASE + offset
+(0x80000000 + offset) ; l'image ROM les stocke a l'offset physique. La pile
+commence a 0x80080000 et descend. La VM retire le prefixe WRAM_BASE.
+
   0x400F0000                 console de test (IO, sortie printf)
 
-La ROM brute contient l'image de 0 a max(codeBase, dataEnd). Les globales
-sont placees apres le code, alignees sur min(alignement du type, 8).
+La ROM brute contient l'image physique de 0 a max(codeBase, dataEnd). Les
+globales sont placees apres le code, alignees sur min(alignement du type, 8).
 
 6. Point d'entree et runtime
 ----------------------------

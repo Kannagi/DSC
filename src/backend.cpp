@@ -200,6 +200,7 @@ private:
 
     LLVMModuleRef mod_;
     Program &prog_;
+    uint32_t stackTop_ = STACK_TOP;
 
     std::unordered_map<LLVMValueRef, Slot> slots_;
     // Registre physique alloue a une valeur SSA (absent = valeur en pile).
@@ -2963,7 +2964,7 @@ private:
             mi.imm = 0;
             prog_.emit(mi);
 
-            prog_.emitLi32(REG_SP, STACK_TOP);
+            prog_.emitLi32(REG_SP, stackTop_);
             Insn mv;
             mv.op = Op::Adds;
             mv.size = 2;
@@ -3069,7 +3070,7 @@ private:
 
 void Lowerer::run(uint32_t stackTop)
 {
-    (void)stackTop;
+    stackTop_ = stackTop;
 
     // Verifie la presence de main.
     bool hasMain = false;

@@ -6,7 +6,7 @@
 // Le backend consomme de l'IR LLVM deja optimise et produit un programme AX
 // sous forme d'une liste d'items (etiquettes + instructions) plus des donnees
 // globales. L'assembleur/linker integre encode le tout en une ROM brute
-// chargee par la VM AX (code a 0x100, zone de test reservee 0x0000..0x00FF).
+// chargee par la VM AX (code a 0x100, donnees en WRAM, console IO a 0x400F0000).
 // =============================================================================
 
 #include <cstdint>
@@ -27,7 +27,12 @@ namespace dsc
 constexpr uint32_t CODE_BASE = 0x100;   // premiere instruction executee
 constexpr uint32_t TEST_BASE = 0x000;   // zone reservee aux tests (256 octets)
 constexpr uint32_t TEST_SIZE = 0x100;
-constexpr uint32_t STACK_TOP = 0x00080000; // 512 Kio, compatible -memory 1
+
+// RAM de la VM AX : les adresses donnees (pile, globales) sont prefixees par
+// WRAM_BASE. L'image ROM reste physique (offsets bas), le prefixe est retire
+// par la VM avant d'acceder a la memoire hote.
+constexpr uint32_t WRAM_BASE = 0x80000000;
+constexpr uint32_t STACK_TOP = WRAM_BASE + 0x00080000; // 512 Kio, -memory 1
 
 // Console de test (IO de la VM AX) : IO_BASE + offset IO_CONSOLE.
 // AX_VM definit IO_BASE = 0x40000000 et IO_CONSOLE = 0x000F0000.

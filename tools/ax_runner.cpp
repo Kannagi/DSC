@@ -3,10 +3,10 @@
 // affiche la zone memoire reservee aux tests (adresses 0..255) ainsi que r1.
 //
 // compilation :
-//   g++ -O2 -std=c++17 -I../AXCPU/AX_VM/include \
-//       tools/ax_runner.cpp ../AXCPU/AX_VM/src/execute.cpp \
-//       ../AXCPU/AX_VM/src/core_exe.cpp ../AXCPU/AX_VM/src/init.cpp \
-//       -o bin/ax_runner
+//   g++ -O2 -std=c++17 -IAXCPU/AX_VM/include \
+//       tools/ax_runner.cpp AXCPU/AX_VM/src/execute.cpp \
+//       AXCPU/AX_VM/src/core_exe.cpp AXCPU/AX_VM/src/init.cpp \
+//       AXCPU/AX_VM/src/io_memory.cpp -o bin/ax_runner
 
 #include <cstdint>
 #include "AX.h"

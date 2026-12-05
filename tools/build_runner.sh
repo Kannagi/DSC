@@ -4,7 +4,7 @@ set -e
 cd "$(dirname "$0")/.."
 
 CXX=${CXX:-g++}
-VM=../AXCPU/AX_VM
+VM=AXCPU/AX_VM
 
 $CXX -O2 -std=c++17 -I"$VM/include" \
     tools/ax_runner.cpp \
