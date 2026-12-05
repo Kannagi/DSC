@@ -1,0 +1,297 @@
+DSC - OPTIMISATIONS RESTANTES
+=============================
+
+Etat courant (deja fait)
+------------------------
+- allocation de registres : s0..s10 (callee-saved) pour les valeurs qui
+  traversent un appel, t6..t8 (caller-saved) pour les temporaires ;
+- sauvegarde/restauration uniquement des sX reellement utilises ;
+- peephole : propagation de copies, store->load sur la frame, CSE des
+  adresses/constantes, suppression des moves morts, des stores de staging phi,
+  des calculs d'adresse morts et des branches vers l'instruction suivante ;
+- branches : une seule branche conditionnelle par `br` (bne vers l'arete
+  false), threading des labels vides, suppression des labels non references ;
+- frame pointer supprime : slots adresses en SP-relatif ;
+- fonctions feuilles : pas de sauvegarde LR/prologue si inutile ;
+- deplacement memoire : `ldu a0, disp[sp]` / `st s0, disp[sp]` ;
+- immediats add/sub : `add.l t6, s0, -1` (VM sign-etend r47) ;
+- immediats and/or/xor : `and.l d, src, 255` (eimm 10 bits) ;
+- simplifications algebriques dans le peephole (x+0, x|0, x^0, and x,0,
+  x^x, decalage par 0) ;
+- tail calls : appel `tail` avec retour direct -> restauration de frame puis
+  `jump` ; reconnaissance aussi du motif `ret call` et du retour via l'alloca
+  `retval` a -O0 ; pas de sauvegarde LR/prologue si la fonction n'a que des
+  tail calls ;
+- icmp -> branche directe : les 10 predicats sont mappes sur `beq/bne/blt/bge/
+  bltu/bgeu rC, rB, label`, sans `se` + `setfr` ; les branches comparent dans
+  la largeur de `axc.size` (`.l` = 32 bits signed/unsigned) ;
+- min/max intrinsics : `llvm.smax/smin/umax/umin` en `slts`/`sltu` + `cmove`
+  (ordre des operandes corrige pour les variantes signees) ;
+- optimisation inter-modules : `opt <niveau>` est relance apres `llvm-link` ;
+- copies de phi directes quand il n'y a pas de cycle ;
+- alias de registres dans le listing (a0, s0, t0, lr, fp, sp) ;
+- alias de copie dans le listing : `smove` (= `adds rA, rB, zero`, signe)
+  et `move` (= `or rA, rB, zero`, copie brute) ; acceptes par asm_ax.py ;
+- liveness SSA sur le CFG : live-in/live-out par bloc, intervalles etendus
+  aux aretes arriere des boucles (corrige -O0 avec alloca/GEP) ;
+- switch : layout C API corrige (0=valeur, 1=defaut, puis couples a partir
+  de 2) ; expressions constantes `bitcast`/GEP de global acceptees ;
+- tail calls markerless -O0 : `ret call` et retour via alloca `retval` ;
+- sauvegarde LR omise quand tous les appels sont des tail calls ; les
+  pointeurs passes via un spill a -O0 sont reconnus surs s'ils ne peuvent
+  pas designer notre frame (`allocaHoldsSafePointers`).
+
+NON FAIT VOLONTAIREMENT
+-----------------------
+[EXCLU] Appairage VLIW des bundles : le slot 2 de chaque bundle reste NOP.
+        Gain potentiel : jusqu'a 2x moins de ROM et de pas d'execution.
+
+
+PRIORITE 1 - GROS GAINS
+=======================
+
+1. Modes d'adressage indexes et fusion add/shift
+   [A FAIRE] Pour un acces tableau `p[i]`, utiliser directement
+             `ldu rA, idx<<2[base]` au lieu de :
+                add.l addr, base, idx<<2
+                ldu.l rA, 0[addr]
+   [A FAIRE] Fusionner `a + (b << n)` dans le champ imm3 de add/sub.
+   [A FAIRE] Utiliser le deplacement de store pour les GEP a offset constant
+             (pas seulement pour les slots de frame).
+   Impact : gros gain sur tableaux, structs, pointeurs.
+
+2. Immediats ALU complets
+   [FAIT] add/sub avec petit immediat.
+   [FAIT] and/or/xor avec immediat (eimm 10 bits) : `and.l d, src, 255`.
+   [A FAIRE] utiliser immediat pour les comparaisons quand l'ISA le permet
+             (sinon garder r0 pour zero).
+   [A FAIRE] utiliser le champ imm3 de add/sub pour les petits shifts.
+   Impact : moins de movei, moins de registres temporaires.
+
+3. Coalescing de registres
+   [PARTIEL] propagation de copies et suppression des moves morts.
+   [FAIT] coalescing retour : valeur/phi utilise uniquement par `ret` ->
+          a0, avec fusion du producteur a usage unique
+          (supprime `adds t7, t6, 0` / `adds a0, t7, 0`).
+   [FAIT] coalescing argument : temporaire a usage unique -> a0..a7
+          (`add a0, s0, -1` directement).
+   [FAIT] branche d'entree : un parametre est teste directement dans
+          a0..a7 (ex. `bne a0, zero, .L6`) quand le bloc d'entree ne contient
+          avant elle que phi/icmp.
+   [FAIT] parametre vivant a travers un appel -> callee-saved (intervalle
+          demarrant a -1 pour inclure un appel en position 0).
+   [A FAIRE] fusion des copies de phi avec la destination hors retour.
+   [A FAIRE] preferer a0..a7 pour les valeurs definies par un appel et
+             utilisees juste apres.
+   Impact : supprime les `adds t6, a0, 0` / `adds a0, t7, 0`.
+
+4. DCE/DSE globaux
+   [PARTIEL] suppression des moves morts locaux et du staging phi.
+   [A FAIRE] liveness de registres par CFG (pas seulement par bloc) :
+             - supprimer les moves dont la destination n'est pas vivante en
+               sortie de bloc (ex. `adds t6, a0, 0` avant l'epilogue) ;
+             - DCE de toutes les instructions pures dont le resultat est
+               inutilise (add/sub/and/or/xor/shift/load...).
+   [A FAIRE] DSE sur tous les slots temporaires (pas uniquement les phi).
+   [A FAIRE] supprimer les blocs/instructions inaccessibles.
+   Impact : encore beaucoup de moves en fin de bloc et de stores inutiles.
+
+5. CSE inter-blocs et pool de constantes
+   [A FAIRE] CSE des sequences Li32Sym : une adresse de globale est
+             rematerialisee en 6 instructions a chaque usage.
+   [A FAIRE] garder l'adresse d'une globale dans un registre callee-saved
+             quand elle est utilisee plusieurs fois.
+   [A FAIRE] pool de constantes / rematerialisation intelligente des grosses
+             constantes (eviter de recreer 0x12345678 a chaque usage).
+   [A FAIRE] CSE des calculs d'adresse (_GEP_) entre blocs.
+   Impact : gros gain sur les globales et les tableaux.
+
+6. memcpy / memset / copies d'agregats
+   [A FAIRE] remplacer la boucle octet par octet par des copies .l/.q,
+             derouler les tailles constantes, utiliser l'alignement connu.
+   [A FAIRE] fusionner les petits memcpy/memset en loads/stores directs.
+   Impact : structs, initialisations de tableaux, copies.
+
+7. Table de saut pour switch
+   [A FAIRE] switch dense : table de cibles en .data + `jump` indirect,
+             au lieu d'une chaine de comparaisons (emitSwitch lineaire).
+   [A FAIRE] cas par plages / binary search pour les switch creux.
+   Impact : gros gain sur les switch a nombreux cas.
+
+8. Tail calls
+   [FAIT] `tail call` restaure la frame puis `jump` vers la cible ; le `ret`
+           direct (ou `ret phi` propageant la valeur d'appel) est reconnu.
+           Les fonctions sans appel non-terminal n'ont ni frame ni sauvegarde LR.
+   [A FAIRE] tail call vers un intrinsics transformable (memcpy/memset).
+   [A FAIRE] supprimer les slots de staging phi inutiles dans ces fonctions.
+   Impact : recursion terminale, dispatch.
+
+9. Selection d'instructions specifique AX
+   [A FAIRE] min/max/abs : utiliser les opcodes dedies au lieu de
+             `slts` + `cmove`.
+   [A FAIRE] cntp/cntzr/cntzl, rev, rtl/rtr, ext/ins, sand, andn, sbit.
+   [A FAIRE] bswap : implementation actuelle incomplete/incorrecte.
+   [FAIT] min/max intrinsics (`llvm.smax/smin/umax/umin`) -> `slts`/`sltu`
+          + `cmove`; select -> `cmove.ne`/`cmove`.
+   [A FAIRE] utiliser les opcodes AX dedies a min/max/abs.
+   [FAIT] pas de `setfr` : les branches comparent directement leurs registres.
+          Un `icmp` dont tous les usages sont des `br` n'est pas emis.
+   Impact : moins d'instructions sur les motifs courants.
+
+10. Layout de CFG / fallthrough
+   [PARTIEL] branche conditionnelle unique + threading des labels vides.
+   [A FAIRE] reordonner les blocs pour maximiser le fallthrough
+             (eviter `bra` apres chaque arete).
+   [A FAIRE] fusion de blocs, suppression complete des trampolines,
+             tail merging / cross-jumping des epilogues.
+   [A FAIRE] layout base sur les probabilites de branche.
+   Impact : moins de sauts, meilleure densite de code.
+
+11. Optimisation inter-modules
+   [FAIT] le driver relance `opt <niveau>` apres `llvm-link` (si `opt`
+           echoue, le module lie est conserve).
+   [A FAIRE] eliminer les fonctions/globales non utilisees.
+   Impact : multi-fichiers, code mort inter-TU.
+
+
+PRIORITE 2 - GAINS MOYENS
+=========================
+
+12. Live-range splitting et rematerialisation
+   [A FAIRE] ne pas spiller une valeur sur toute sa duree de vie : la
+             decouper autour des appels ou des zones de pression.
+   [A FAIRE] rematerialiser les constantes/pointeurs de frame au lieu de
+             les garder en registre ou en pile.
+
+13. Agrandir/optimiser le pool caller-saved
+   [PARTIEL] t6..t8 seulement (3 registres).
+   [A FAIRE] reduire les scratch internes ou les rendre dynamiques pour
+             disposer de plus de registres caller-saved, reduisant les
+             sauvegardes de sX.
+
+14. Coloration/reutilisation des slots de spill
+   [A FAIRE] reutiliser une meme case de frame pour des valeurs dont les
+             durees de vie sont disjointes.
+   [A FAIRE] packer les slots par taille/alignement, reduire frameSize.
+   [A FAIRE] reutiliser le stockage des alloca dont les durees de vie ne se
+             chevauchent pas.
+
+15. Shrink-wrapping / prologue encore plus fin
+   [PARTIEL] feuilles sans prologue, pas de frame pointer.
+   [A FAIRE] sauvegarder LR/sX seulement sur les chemins qui en ont besoin.
+   [FAIT] pas de sauvegarde LR si tous les appels sont des tail calls
+          (`hasCalls_` ne compte que les appels non-tail) ; reconnaissance
+          etendue aux pointeurs passes/recharges depuis un spill a -O0
+          (`allocaHoldsSafePointers`), sans accepter un pointeur vers notre
+          propre frame.
+   [A FAIRE] alignement/red zone de pile.
+
+16. Fusion load/store et combine
+   [A FAIRE] fusionner un `add` d'adresse avec le load/store suivant
+             (base + deplacement).
+   [A FAIRE] combiner des loads/stores adjacents en .q ou .l.
+   [A FAIRE] exploiter l'alignement pour choisir .w/.l/.q.
+   [A FAIRE] eviter les masques de troncature redondants (zExt/sext/trunc).
+
+17. Peephole arithmetique
+   [PARTIEL] simplification algebrique : x+0, x|0, x^0, and x,0, x^x,
+              x-x, decalage par 0, and x,-1.
+   [A FAIRE] x*1 / x*0 (sequence mulu + getmd).
+   [A FAIRE] reassociation et factorisation de constantes.
+   [A FAIRE] supprimer les `adds d, d, 0` residuels apres les shifts.
+   [A FAIRE] propagation de constantes inter-instructions.
+   [A FAIRE] CSE local des calculs (pas seulement movei/addi).
+
+18. Copies de phi : aller plus loin
+   [PARTIEL] copies directes si pas de cycle, staging sinon.
+   [FAIT] coalescing phi <-> valeur entrante pour les phi utilises seulement
+          par `ret` (valeur et producteur a usage unique affectes a a0).
+   [A FAIRE] etendre le coalescing phi <-> valeur entrante aux autres cas
+             quand les intervalles le permettent.
+   [A FAIRE] staging uniquement pour les cycles/recouvrements reels.
+
+19. Appels : arguments et retour
+   [FAIT] coalescing retour (valeur/phi renvoyee -> a0).
+   [FAIT] coalescing des arguments temporaires a usage unique -> a0..a7.
+   [A FAIRE] coalescing du resultat d'appel a0 -> registre du pool quand il
+             est utilise juste apres.
+   [A FAIRE] plus de 8 arguments : passage sur pile.
+   [A FAIRE] varargs.
+   [A FAIRE] structs passee/retournee par valeur.
+
+20. Volatile et alias
+   [A FAIRE] marquer les loads/stores volatile et interdire le forwarding
+             store->load du peephole sur ces acces (correction semantique).
+   [A FAIRE] analyse d'alias plus fine pour elargir le forwarding/DSE aux
+             acces non-frame.
+
+21. Intrinsics restants
+   [A FAIRE] bswap correct.
+   [A FAIRE] min/max/abs signes/non signes via opcodes AX.
+   [A FAIRE] memcpy/memset optimises (voir 6).
+   [A FAIRE] autres intrinsics LLVM utiles (overflow, ctlz/cttz, etc.).
+
+22. Switch et branches avances
+   [A FAIRE] table de saut (voir 7).
+   [A FAIRE] branchement sur comparaison immediate si l'ISA l'expose.
+   [FAIT] branches conditionnelles a registres (`rC` vs `rB`), sans flags ni
+          `setfr`, largeur `.l` = 32 bits signee/non signee.
+
+23. Eliminer les fonctions/globales mortes
+   [A FAIRE] ne pas emettre les fonctions jamais appelees et les globales
+             jamais referencees.
+   [A FAIRE] ne pas emettre les declarations/intrinsics inutilises.
+
+24. Support 64 bits / types larges
+   [LIMITE] les operations > 32 bits (i33, i64) forcent un repli en -O1.
+   [A FAIRE] supporter i64 (add/sub/and/or/xor/shift/mul/div/compare, ABI)
+             pour eviter la perte d'optimisation et elargir le C supporte.
+
+
+PRIORITE 3 - SECONDAIRE
+=======================
+
+25. Scheduling d'instructions
+   [A FAIRE] ordonnancer pour reduire les dependances, sans appairage VLIW.
+   [A FAIRE] planifier les loads tot et les stores tard.
+
+26. Optimisations de taille (-Os)
+   [A FAIRE] choisir les sequences courtes (li32, prologue, branches).
+   [A FAIRE] partager les constantes/sequences identiques.
+
+27. PGO / probabilites
+   [A FAIRE] utiliser les metadonnees de branche de LLVM pour le layout.
+
+28. Predication
+   [A FAIRE] transformer les petits `if` en cmove/select quand rentable.
+
+29. Data layout
+   [A FAIRE] aligner/packer les globales, fusionner les constantes
+             identiques, placer les donnees chaudes pres du code.
+
+30. Runtime
+   [A FAIRE] micro-optimiser `_start`, `__dsc_write`, `__dsc_read`
+             (peu d'impact, mais code plus petit).
+
+31. Verification/limites
+   [A FAIRE] tests de non-regression pour chaque optimisation.
+   [LIMITE] pas de float/double, pas de libc, pas de malloc.
+   [LIMITE] pas de gestion des exceptions C++.
+   [LIMITE] pas de vectorisation.
+
+
+ORDRE CONSEILLE (hors VLIW)
+===========================
+DEJA FAIT : #2 (and/or/xor imm), #8 (tail calls), #11 (opt inter-modules),
+            #17 partiel (simplifications algebriques).
+
+1. Modes d'adressage indexes.
+2. Coalescing reel (appels, retours, phi).
+3. DCE/DSE globaux par liveness CFG.
+4. CSE/globales + pool de constantes.
+5. memcpy/memset optimises.
+6. Table de saut pour switch.
+7. Selection d'instructions AX (min/max/abs/cnt*, bswap).
+8. Layout de CFG/fallthrough.
+9. Immediats restants (#2) et peephole arithmetique (#17).
+10. Support i64 et elargissement du pool caller-saved.

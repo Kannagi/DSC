@@ -1,0 +1,10 @@
+bin/
+obj/
+rmake
+git.sh
+__pycache__/
+*.pyc
+*.bin
+*.bc
+*.ll
+*.o
