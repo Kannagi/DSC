@@ -29,6 +29,12 @@ constexpr uint32_t TEST_BASE = 0x000;   // zone reservee aux tests (256 octets)
 constexpr uint32_t TEST_SIZE = 0x100;
 constexpr uint32_t STACK_TOP = 0x00080000; // 512 Kio, compatible -memory 1
 
+// Console de test (IO de la VM AX) : IO_BASE + offset IO_CONSOLE.
+// AX_VM definit IO_BASE = 0x40000000 et IO_CONSOLE = 0x000F0000.
+constexpr uint32_t IO_BASE = 0x40000000;
+constexpr uint32_t IO_CONSOLE = 0x000F0000;
+constexpr uint32_t CONSOLE_BASE = IO_BASE + IO_CONSOLE; // 0x400F0000
+
 // Convention d'appel AX :
 //   r0        zero (accumulateur reserve pour plus tard)
 //   r1..r11   s0..s10   callee-saved, pool d'allocation

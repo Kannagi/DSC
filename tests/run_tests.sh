@@ -3,9 +3,10 @@
 #
 # Chaque cas est un fichier tests/cases/NAME.c accompagne de
 # tests/cases/NAME.expected :
-#   - la premiere ligne est la valeur de retour attendue (r1 / case 0) ;
+#   - la premiere ligne est la valeur de retour attendue (a0) ;
 #   - les lignes suivantes, optionnelles, sont de la forme "slot valeur"
-#     et verifient la case memoire slot*4 (zone reservee 0x0000..0x00FF).
+#     et verifient les sorties console produites par __dsc_write
+#     (IO 0x400F0000, affichees par la VM).
 #
 # Usage : ./tests/run_tests.sh [options dsc...]
 #   ex. ./tests/run_tests.sh -O0  (teste le backend sans optimisations LLVM)
@@ -51,7 +52,7 @@ for expected in tests/cases/*.expected; do
     fi
 
     out=$(./bin/ax_runner -rom "$bin" 2>&1)
-    if [[ "$out" != halt=1* ]]; then
+    if ! printf '%s\n' "$out" | grep -q '^halt=1 '; then
         echo "FAIL $name : la VM n'a pas termine normalement"
         printf '%s\n' "$out" | sed 's/^/  /'
         fail=$((fail + 1))
@@ -65,15 +66,12 @@ for expected in tests/cases/*.expected; do
         issues+=" retour attendu=$expected_ret obtenu=$actual_ret;"
     fi
 
+    # Les lignes suivantes de .expected sont des sorties console "slot valeur"
+    # produites par __dsc_write (IO 0x400F0000) et affichees par la VM.
     while read -r slot value; do
         [[ -z "${slot:-}" ]] && continue
-        disp=$(printf '%02d' "$slot")
-        line=$(printf '%s\n' "$out" | grep -E "^\[$disp\] = ")
-        actual=$(printf '%s\n' "$line" | sed -n 's/^\[[0-9]*\] = \([-0-9]*\) .*/\1/p')
-        if [[ -z "$actual" ]]; then
-            issues+=" slot $slot absent;"
-        elif [[ "$actual" != "$value" ]]; then
-            issues+=" slot $slot attendu=$value obtenu=$actual;"
+        if ! printf '%s\n' "$out" | grep -qx "${slot} ${value}"; then
+            issues+=" sortie console '${slot} ${value}' absente;"
         fi
     done < <(tail -n +2 "$expected")
 

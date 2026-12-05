@@ -63,15 +63,17 @@ Options principales :
 
 | plage | usage |
 | --- | --- |
-| `0x0000..0x00FF` | **zone de test réservée** (64 cases de 32 bits) |
+| `0x0000..0x00FF` | ancienne zone de test (retour de `main` en `0`) |
 | `0x0100..` | code |
 | après le code | données globales |
 | `SP` initial | `0x00080000` |
+| `0x400F0000` | **console de test** (IO, sortie `printf` de la VM) |
 
 La valeur retournée par `main` est écrite à l'adresse `0` (case `[00]`).
-Les tests doivent écrire **uniquement** dans la zone réservée, via
-`__dsc_write(slot, valeur)` / `__dsc_read(slot)` (voir
-`include/dsc_test.h`).
+Les tests écrivent leurs résultats via `__dsc_write(slot, valeur)` (voir
+`include/dsc_test.h`) : chaque écriture va sur la console `0x400F0000` et la
+VM l'affiche sous la forme `slot valeur`. `__dsc_read(slot)` lit toujours
+l'ancienne zone `0x0000..0x00FF`.
 
 ## Convention d'appel
 

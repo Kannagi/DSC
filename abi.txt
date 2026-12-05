@@ -85,12 +85,13 @@ L'ordre exact des slots est interne au backend ; seul le principe
 5. Disposition memoire
 ----------------------
 
-  0x00000000 .. 0x000000FF   zone de test (256 octets, resultats de test)
+  0x00000000 .. 0x000000FF   ancienne zone de test (retour de main en 0)
   0x00000100                 debut du code (_start)
   ...                        code
   aligne sur 8               donnees globales
   ...                        fin des donnees
   0x00080000                 sommet initial de la pile
+  0x400F0000                 console de test (IO, sortie printf)
 
 La ROM brute contient l'image de 0 a max(codeBase, dataEnd). Les globales
 sont placees apres le code, alignees sur min(alignement du type, 8).
@@ -109,10 +110,13 @@ Le point d'entree est `_start`, place a 0x100 :
 
 Fonctions runtime fournies par le compilateur :
 
-  void __dsc_write(int slot, int value)   MEM[slot * 4] = value
+  void __dsc_write(int slot, int value)   CONSOLE[slot * 4] = value
   int  __dsc_read(int slot)               return MEM[slot * 4]
 
-`slot` doit rester dans la zone 0x00000000..0x000000FF (slots 0..63).
+CONSOLE = 0x40000000 + 0x000F0000 = 0x400F0000. Chaque ecriture console est
+imprimee par la VM AX sous la forme « slot valeur » ; `slot` doit rester dans
+la plage 0..16383 (64 Kio de console). Les ecritures de `__dsc_write` ne
+touchent plus la zone 0x00000000..0x000000FF.
 
 7. Encodage et branchements
 ---------------------------

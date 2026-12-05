@@ -1,8 +1,10 @@
 #ifndef DSC_TEST_H
 #define DSC_TEST_H
 
-// Zone de test reservee par la ROM AX : 64 mots de 32 bits a l'adresse 0.
-// L'adresse 0 recoit aussi la valeur retournee par main().
+// Console de test exposee par la VM AX : chaque appel a __dsc_write ecrit un
+// mot de 32 bits a CONSOLE_BASE + slot*4 (0x400F0000) et la VM l'affiche sous
+// la forme "slot valeur". Slot 0..16383 (64 Kio). __dsc_read lit l'ancienne
+// zone 0x0000..0x00FF.
 
 #ifdef __cplusplus
 extern "C" {

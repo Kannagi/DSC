@@ -2996,7 +2996,8 @@ private:
             prog_.emit(h);
         }
 
-        // void __dsc_write(int slot, int value) : MEM[slot*4] = value
+        // void __dsc_write(int slot, int value) :
+        //   CONSOLE[slot*4] = value   (IO 0x400F0000, sortie printf de la VM)
         prog_.markNamed("__dsc_write");
         {
             Insn mi;
@@ -3007,16 +3008,29 @@ private:
             Insn l;
             l.op = Op::Lsl;
             l.size = 2;
-            l.ra = REG_TMP1;
+            l.ra = REG_TMP1;      // TMP1 = slot * 4
             l.rb = REG_ARG0;
             l.rc = REG_TMP0;
             prog_.emit(l);
-            Insn st;
-            st.op = Op::St;
-            st.size = 2;
-            st.rb = REG_ARG0 + 1;
-            st.rc = REG_TMP1;
-            prog_.emit(st);
+
+            // TMP2 = CONSOLE_BASE, puis TMP1 = CONSOLE_BASE + slot*4.
+            prog_.emitLi32(REG_TMP2, CONSOLE_BASE);
+            Insn add;
+            add.op = Op::Add;
+            add.size = 2;
+            add.ra = REG_TMP1;
+            add.rb = REG_TMP2;
+            add.rc = REG_TMP1;
+            add.imm = 0;
+            prog_.emit(add);
+
+            Insn stc;
+            stc.op = Op::St;
+            stc.size = 2;
+            stc.rb = REG_ARG0 + 1;
+            stc.rc = REG_TMP1;
+            prog_.emit(stc);
+
             Insn r;
             r.op = Op::JumpR;
             r.rb = REG_LR;
