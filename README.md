@@ -131,7 +131,11 @@ Exemple :
 
 La suite couvre : retour simple, appels, boucles, `if`, récursion, tableaux
 globaux, pointeurs, `switch`, opérations binaires, `char`/`short`, structures,
-division/modulo, comparaisons signées et écriture mémoire.
+division/modulo, comparaisons signées et écriture mémoire. Elle inclut aussi
+des cas dédiés aux optimisations du backend : accès à offset constant
+(fusion `add` + load/store, offsets négatifs), CSE des adresses de globales,
+élimination de code mort, structures imbriquées, parcours de pointeurs et une
+charge mixte combinant appels, récursion, `switch`, globales et console.
 
 Les options supplémentaires sont transmises à `dsc`. La même suite est
 notamment vérifiée sans optimisations LLVM, ce qui exerce les `alloca`, les
