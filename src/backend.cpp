@@ -57,6 +57,7 @@ bool isPtr(LLVMTypeRef t) { return LLVMGetTypeKind(t) == LLVMPointerTypeKind; }
 bool isVoid(LLVMTypeRef t) { return LLVMGetTypeKind(t) == LLVMVoidTypeKind; }
 
 unsigned intBits(LLVMTypeRef t) { return LLVMGetIntTypeWidth(t); }
+bool isWide(LLVMTypeRef t) { return isInt(t) && intBits(t) > 32; }
 
 uint32_t alignUp(uint32_t v, uint32_t a)
 {
@@ -169,7 +170,9 @@ int memSizeCode(LLVMTypeRef t)
         return 1; // .w
     if (bits <= 32)
         return 2; // .l
-    fail("acces memoire 64 bits non supporte");
+    if (bits <= 64)
+        return 3; // .q
+    fail("acces memoire > 64 bits non supporte");
 }
 
 std::string globalName(LLVMValueRef v)
@@ -209,6 +212,7 @@ private:
     std::vector<int> calleeUsed_;
     bool hasCalls_ = false;
     uint32_t frameSize_ = 0;
+    uint32_t constTmpOff_ = 0;
     std::unordered_map<LLVMValueRef, Slot> phiTmp_;
     std::unordered_map<LLVMValueRef, uint32_t> allocaOff_;
     std::map<LLVMBasicBlockRef, int> bbLabel_;
@@ -219,11 +223,12 @@ private:
 
     // -- utilitaires de frame -------------------------------------------------
 
-    uint32_t allocSlot(uint32_t size = 4)
+    uint32_t allocSlot(uint32_t size = 4, uint32_t align = 4)
     {
-        frameEnd_ = alignUp(frameEnd_, 4);
+        uint32_t a = std::max<uint32_t>(align, 4);
+        frameEnd_ = alignUp(frameEnd_, a);
         uint32_t off = frameEnd_;
-        frameEnd_ += size;
+        frameEnd_ += alignUp(size, 4);
         return off;
     }
 
@@ -253,11 +258,11 @@ private:
         }
     }
 
-    void storeRegToSlot(int reg, uint32_t off, bool local = false)
+    void storeRegToSlot(int reg, uint32_t off, uint32_t size = 4, bool local = false)
     {
         Insn i;
         i.op = Op::St;
-        i.size = 2;
+        i.size = (size >= 8) ? 3 : 2;
         i.rb = reg;
         i.rc = REG_SP;
         i.imm = (int64_t)off;
@@ -266,11 +271,11 @@ private:
         prog_.emit(i);
     }
 
-    void loadSlotToReg(int reg, uint32_t off, bool local = false)
+    void loadSlotToReg(int reg, uint32_t off, uint32_t size = 4, bool local = false)
     {
         Insn i;
         i.op = Op::Ldu;
-        i.size = 2;
+        i.size = (size >= 8) ? 3 : 2;
         i.ra = reg;
         i.rb = REG_ZERO;
         i.rc = REG_SP;
@@ -280,13 +285,13 @@ private:
         prog_.emit(i);
     }
 
-    void emitMove(int dst, int src)
+    void emitMove(int dst, int src, bool wide = false)
     {
         if (dst == src)
             return;
         Insn m;
-        m.op = Op::Adds;
-        m.size = 2;
+        m.op = wide ? Op::Add : Op::Adds;
+        m.size = wide ? 3 : 2;
         m.ra = dst;
         m.rb = src;
         m.rc = REG_ZERO;
@@ -347,6 +352,35 @@ private:
                 ++pos;
             }
             bbEnd[bb] = pos;
+        }
+
+        // Les operandes d'un icmp utilise uniquement comme condition de `br`
+        // sont lus par emitCondBr au niveau du branchement, pas au niveau de
+        // l'icmp. Etendre leur derniere utilisation jusqu'au terminateur pour
+        // que l'allocateur ne reutilise pas leur registre entre-temps.
+        for (LLVMBasicBlockRef bb = LLVMGetFirstBasicBlock(fn); bb;
+             bb = LLVMGetNextBasicBlock(bb))
+        {
+            for (LLVMValueRef inst = LLVMGetFirstInstruction(bb); inst;
+                 inst = LLVMGetNextInstruction(inst))
+            {
+                if (LLVMGetInstructionOpcode(inst) != LLVMICmp)
+                    continue;
+                if (!icmpOnlyFeedsBranches(inst))
+                    continue;
+                int u = bbEnd[bb] - 1;
+                int n = LLVMGetNumOperands(inst);
+                for (int i = 0; i < n; ++i)
+                {
+                    LLVMValueRef o = LLVMGetOperand(inst, i);
+                    if (!defPos.count(o) &&
+                        LLVMGetValueKind(o) != LLVMArgumentValueKind)
+                        continue;
+                    auto it = lastUse.find(o);
+                    if (it == lastUse.end() || it->second < u)
+                        lastUse[o] = u;
+                }
+            }
         }
 
         // -- liveness SSA sur le CFG --------------------------------------
@@ -753,13 +787,13 @@ private:
         auto rit = regOf_.find(inst);
         if (rit != regOf_.end())
         {
-            emitMove(rit->second, reg);
+            emitMove(rit->second, reg, isWide(LLVMTypeOf(inst)));
             return;
         }
         auto it = slots_.find(inst);
         if (it == slots_.end())
             fail("valeur sans emplacement (store): " + valueDesc(inst));
-        storeRegToSlot(reg, it->second.off);
+        storeRegToSlot(reg, it->second.off, it->second.size);
     }
 
     int regFor(LLVMValueRef v) const
@@ -841,14 +875,96 @@ private:
 
     // -- chargement de valeurs ------------------------------------------------
 
+    void emitLi64(int dst, uint64_t v)
+    {
+        if (v <= 0xFFFFFFFFULL)
+        {
+            prog_.emitLi32(dst, (uint32_t)v);
+            return;
+        }
+
+        // Utilise uniquement t4/t5 pour ne pas ecraser t0..t3, qui peuvent
+        // contenir des operandes vivants au moment du chargement.
+        int t = REG_ASM_TMP;
+        int s = REG_ASM_TMP + 1;
+        auto raw = [&](uint32_t x) {
+            int32_t sx = (int32_t)x;
+            if (sx >= -(1 << 18) && sx < (1 << 18))
+            {
+                Insn m;
+                m.op = Op::Movei;
+                m.ra = t;
+                m.imm = sx;
+                prog_.emit(m);
+                return;
+            }
+            Insn m;
+            m.op = Op::Movei;
+            m.ra = t;
+            m.imm = (x >> 16) & 0xFFFF;
+            prog_.emit(m);
+            m.ra = s;
+            m.imm = 16;
+            prog_.emit(m);
+            Insn l;
+            l.op = Op::Lsl;
+            l.ra = t;
+            l.rb = t;
+            l.rc = s;
+            prog_.emit(l);
+            m.ra = s;
+            m.imm = x & 0xFFFF;
+            prog_.emit(m);
+            Insn a;
+            a.op = Op::Adds;
+            a.size = 2;
+            a.ra = t;
+            a.rb = t;
+            a.rc = s;
+            prog_.emit(a);
+        };
+
+        raw((uint32_t)v);
+        Insn st;
+        st.op = Op::St;
+        st.size = 2;
+        st.rb = t;
+        st.rc = REG_SP;
+        st.imm = (int64_t)constTmpOff_;
+        st.frameOff = (int)constTmpOff_;
+        prog_.emit(st);
+
+        raw((uint32_t)(v >> 32));
+        Insn st2;
+        st2.op = Op::St;
+        st2.size = 2;
+        st2.rb = t;
+        st2.rc = REG_SP;
+        st2.imm = (int64_t)constTmpOff_ + 4;
+        st2.frameOff = (int)constTmpOff_ + 4;
+        prog_.emit(st2);
+
+        Insn ld;
+        ld.op = Op::Ldu;
+        ld.size = 3;
+        ld.ra = dst;
+        ld.rb = REG_ZERO;
+        ld.rc = REG_SP;
+        ld.imm = (int64_t)constTmpOff_;
+        ld.frameOff = (int)constTmpOff_;
+        prog_.emit(ld);
+    }
+
     void emitConstInt(int dst, LLVMValueRef c)
     {
         LLVMTypeRef t = LLVMTypeOf(c);
         if (!isInt(t))
             fail("constante non entiere non supportee");
         if (intBits(t) > 32)
-            fail("constante entiere 64 bits non supportee (i" +
-                 std::to_string(intBits(t)) + ")");
+        {
+            emitLi64(dst, LLVMConstIntGetZExtValue(c));
+            return;
+        }
         prog_.emitLi32(dst, (uint32_t)LLVMConstIntGetZExtValue(c));
     }
 
@@ -949,6 +1065,20 @@ private:
         }
         if (k == LLVMConstantExprValueKind)
         {
+            LLVMOpcode cop = LLVMGetConstOpcode(v);
+            LLVMValueRef op0 = LLVMGetOperand(v, 0);
+            if ((cop == LLVMIntToPtr || cop == LLVMPtrToInt ||
+                 cop == LLVMBitCast) &&
+                LLVMGetValueKind(op0) == LLVMConstantIntValueKind)
+            {
+                LLVMTypeRef ot = LLVMTypeOf(op0);
+                if (isInt(ot) && intBits(ot) > 32)
+                    emitLi64(reg, LLVMConstIntGetZExtValue(op0));
+                else
+                    prog_.emitLi32(reg, (uint32_t)LLVMConstIntGetZExtValue(op0));
+                return;
+            }
+
             std::string sym;
             int64_t off = 0;
             if (tryConstGEP(v, sym, off))
@@ -962,14 +1092,14 @@ private:
         auto rit = regOf_.find(v);
         if (rit != regOf_.end())
         {
-            emitMove(reg, rit->second);
+            emitMove(reg, rit->second, isWide(LLVMTypeOf(v)));
             return;
         }
 
         auto it = slots_.find(v);
         if (it == slots_.end())
             fail("valeur sans emplacement (load): " + valueDesc(v));
-        loadSlotToReg(reg, it->second.off);
+        loadSlotToReg(reg, it->second.off, it->second.size);
     }
 
     // -- GEP ------------------------------------------------------------------
@@ -1179,6 +1309,18 @@ private:
 
     // -- operations -----------------------------------------------------------
 
+    // Decalage 64 bits natif : la VM masque le compteur a 63 bits.
+    void emitShift64(int dst, int a, int b, bool left)
+    {
+        Insn i;
+        i.op = left ? Op::Lsl : Op::Lsr;
+        i.size = 3;
+        i.ra = dst;
+        i.rb = a;
+        i.rc = b;
+        prog_.emit(i);
+    }
+
     void emitAShr(int dst, int src, int amount)
     {
         Insn l;
@@ -1252,6 +1394,94 @@ private:
         prog_.emit(o);
     }
 
+    // Sign-extend un i32 (bits 31..0) vers i64. La VM n'a pas de
+    // sign-extend 64 bits direct : on construit le masque haut et on
+    // l'OR conditionnellement si le bit 31 est set.
+    void emitSExt32To64(int d, int src)
+    {
+        int regs[4] = {REG_TMP2, REG_TMP3, REG_ASM_TMP, REG_ASM_TMP + 1};
+        int m = -1, t = -1;
+        for (int r : regs)
+        {
+            if (r == d || r == src)
+                continue;
+            if (m < 0)
+                m = r;
+            else if (t < 0)
+                t = r;
+        }
+        if (m < 0 || t < 0)
+            fail("plus de registre scratch pour sext i64");
+
+        if (d != src)
+            emitMove(d, src, true);
+
+        Insn one;
+        one.op = Op::Movei;
+        one.ra = m;
+        one.imm = 1;
+        prog_.emit(one);
+
+        Insn neg;
+        neg.op = Op::Sub;
+        neg.size = 3;
+        neg.ra = m;
+        neg.rb = REG_ZERO;
+        neg.rc = m;
+        prog_.emit(neg);
+
+        Insn s16;
+        s16.op = Op::Movei;
+        s16.ra = t;
+        s16.imm = 16;
+        prog_.emit(s16);
+
+        Insn l1;
+        l1.op = Op::Lsr;
+        l1.size = 3;
+        l1.ra = m;
+        l1.rb = m;
+        l1.rc = t;
+        prog_.emit(l1);
+        prog_.emit(l1);
+
+        Insn sh1;
+        sh1.op = Op::Lsl;
+        sh1.size = 3;
+        sh1.ra = m;
+        sh1.rb = m;
+        sh1.rc = t;
+        prog_.emit(sh1);
+        prog_.emit(sh1);
+
+        Insn sl;
+        sl.op = Op::Slts;
+        sl.size = 2;
+        sl.ra = t;
+        sl.rb = src;
+        sl.rc = REG_ZERO;
+        prog_.emit(sl);
+
+        int skip = prog_.newLabel();
+        Insn br;
+        br.op = Op::Beq;
+        br.size = 2;
+        br.rb = t;
+        br.rc = REG_ZERO;
+        br.label = skip;
+        prog_.emit(br);
+
+        Insn o;
+        o.op = Op::Or;
+        o.size = 3;
+        o.ra = d;
+        o.rb = d;
+        o.rc = m;
+        prog_.emit(o);
+
+        prog_.mark(skip);
+    }
+
     void emitMask(int dst, int src, unsigned bits)
     {
         if (bits >= 32)
@@ -1282,17 +1512,88 @@ private:
         prog_.emit(a);
     }
 
-    void emitICmp(LLVMIntPredicate pred, int dst, int a, int b)
+    void emitICmp(LLVMIntPredicate pred, int dst, int a, int b, bool wide)
     {
         auto emitNot = [&](int src, int out) {
             Insn n;
-            n.op = Op::Sen;
+            n.op = Op::Se;
             n.size = 2;
             n.ra = out;
             n.rb = src;
             n.rc = REG_ZERO;
             prog_.emit(n);
         };
+
+        if (wide)
+        {
+            if (pred == LLVMIntEQ || pred == LLVMIntNE)
+            {
+                Insn i;
+                i.size = 3;
+                i.ra = dst;
+                i.rb = a;
+                i.rc = b;
+                i.op = (pred == LLVMIntEQ) ? Op::Se : Op::Sen;
+                prog_.emit(i);
+                return;
+            }
+
+            Op bop = Op::Bge;
+            int left = a;
+            int right = b;
+            switch (pred)
+            {
+            case LLVMIntSLT: bop = Op::Bge;  left = a; right = b; break;
+            case LLVMIntSLE: bop = Op::Blt;  left = b; right = a; break;
+            case LLVMIntSGT: bop = Op::Bge;  left = b; right = a; break;
+            case LLVMIntSGE: bop = Op::Blt;  left = a; right = b; break;
+            case LLVMIntULT: bop = Op::Bgeu; left = a; right = b; break;
+            case LLVMIntULE: bop = Op::Bltu; left = b; right = a; break;
+            case LLVMIntUGT: bop = Op::Bgeu; left = b; right = a; break;
+            case LLVMIntUGE: bop = Op::Bltu; left = a; right = b; break;
+            default: fail("predicat icmp non supporte"); break;
+            }
+
+            int res = dst;
+            if (res == a || res == b)
+            {
+                int cand[4] = {REG_TMP2, REG_TMP3, REG_ASM_TMP,
+                               REG_ASM_TMP + 1};
+                for (int r : cand)
+                    if (r != a && r != b && r != dst)
+                    {
+                        res = r;
+                        break;
+                    }
+            }
+
+            Insn z;
+            z.op = Op::Movei;
+            z.ra = res;
+            z.imm = 0;
+            prog_.emit(z);
+
+            int skip = prog_.newLabel();
+            Insn j;
+            j.op = bop;
+            j.size = 3;
+            j.rb = left;
+            j.rc = right;
+            j.label = skip;
+            prog_.emit(j);
+
+            Insn o;
+            o.op = Op::Movei;
+            o.ra = res;
+            o.imm = 1;
+            prog_.emit(o);
+
+            prog_.mark(skip);
+            if (res != dst)
+                emitMove(dst, res, false);
+            return;
+        }
+
         Insn i;
         i.size = 2;
         i.ra = dst;
@@ -1392,17 +1693,36 @@ private:
         // Un hazard existe si une destination ecrase un registre qui est
         // source d'un autre phi. Dans ce cas seulement, on passe par la
         // memoire pour realiser les copies paralleles.
+        // Copie parallele de phi : une destination (registre ou slot) qui
+        // est aussi la source d'un autre phi doit passer par le staging
+        // memoire, sinon la copie sequentielle ecrase la source.
+        struct Loc
+        {
+            bool valid = false;
+            bool isReg = false;
+            int val = 0;
+        };
+        auto locOf = [&](LLVMValueRef v) -> Loc {
+            int r = regFor(v);
+            if (r >= 0)
+                return Loc{true, true, r};
+            auto it = slots_.find(v);
+            if (it != slots_.end())
+                return Loc{true, false, (int)it->second.off};
+            return Loc{};
+        };
         bool hazard = false;
         for (size_t i = 0; i < phis.size(); ++i)
         {
-            int d = regFor(phis[i]);
-            if (d < 0)
+            Loc d = locOf(phis[i]);
+            if (!d.valid)
                 continue;
             for (size_t j = 0; j < phis.size(); ++j)
             {
                 if (i == j)
                     continue;
-                if (regFor(incoming[j]) == d)
+                Loc src = locOf(incoming[j]);
+                if (src.valid && src.isReg == d.isReg && src.val == d.val)
                 {
                     hazard = true;
                     break;
@@ -1548,6 +1868,7 @@ private:
 
         bool isCmp = LLVMGetValueKind(cond) == LLVMInstructionValueKind &&
                      LLVMGetInstructionOpcode(cond) == LLVMICmp;
+        bool wideCmp = false;
         if (isCmp)
         {
             LLVMIntPredicate pred = LLVMGetICmpPredicate(cond);
@@ -1576,6 +1897,7 @@ private:
             }
             if (isCmp)
             {
+                wideCmp = isWide(LLVMTypeOf(LLVMGetOperand(cond, 0)));
                 a = branchOperand(swap ? o1 : o0, REG_SCRATCH0);
                 b = branchOperand(swap ? o0 : o1, REG_SCRATCH0 + 1);
             }
@@ -1597,7 +1919,7 @@ private:
         int lf = prog_.newLabel();
         Insn jf;
         jf.op = branchOp;
-        jf.size = 2;
+        jf.size = wideCmp ? 3 : 2;
         jf.rb = a;
         jf.rc = b;
         jf.label = lf;
@@ -1982,16 +2304,17 @@ private:
             prog_.emit(ld);
             saveOff = 4;
         }
+        saveOff = alignUp(saveOff, 8);
 
         for (size_t i = 0; i < calleeUsed_.size(); ++i)
         {
             Insn lc;
             lc.op = Op::Ldu;
-            lc.size = 2;
+            lc.size = 3;
             lc.ra = calleeUsed_[i];
             lc.rb = REG_ZERO;
             lc.rc = REG_SP;
-            lc.imm = (int64_t)(saveOff + 4 * i);
+            lc.imm = (int64_t)(saveOff + 8 * i);
             prog_.emit(lc);
         }
 
@@ -2324,10 +2647,10 @@ private:
             int a = loadOperand(LLVMGetOperand(inst, 1), REG_SCRATCH0 + 1);
             int b = loadOperand(LLVMGetOperand(inst, 2), REG_SCRATCH0 + 2);
             int d = resultReg(inst, REG_SCRATCH0 + 3);
-            emitMove(d, b);
+            emitMove(d, b, isWide(LLVMTypeOf(inst)));
             Insn cm;
             cm.op = Op::CmoveNe;
-            cm.size = 2;
+            cm.size = isWide(LLVMTypeOf(inst)) ? 3 : 2;
             cm.ra = d;
             cm.rb = c;
             cm.rc = a;
@@ -2345,7 +2668,8 @@ private:
             int a = loadOperand(LLVMGetOperand(inst, 0), REG_SCRATCH0);
             int b = loadOperand(LLVMGetOperand(inst, 1), REG_SCRATCH0 + 1);
             int d = resultReg(inst, REG_SCRATCH0 + 2);
-            emitICmp(LLVMGetICmpPredicate(inst), d, a, b);
+            emitICmp(LLVMGetICmpPredicate(inst), d, a, b,
+                     isWide(LLVMTypeOf(LLVMGetOperand(inst, 0))));
             storeResult(inst, d);
             return;
         }
@@ -2364,9 +2688,7 @@ private:
         case LLVMSRem:
         {
             LLVMTypeRef rt = LLVMTypeOf(inst);
-            if (isInt(rt) && intBits(rt) > 32)
-                fail("operation entiere 64 bits non supportee: " +
-                     valueName(inst));
+            bool wide = isWide(rt);
 
             // add/sub avec un petit immediat : add.l d, src, imm
             if ((op == LLVMAdd || op == LLVMSub) && isInt(rt) &&
@@ -2471,8 +2793,8 @@ private:
             case LLVMAdd:
             {
                 Insn i;
-                i.op = Op::Adds;
-                i.size = 2;
+                i.op = wide ? Op::Add : Op::Adds;
+                i.size = wide ? 3 : 2;
                 i.ra = d;
                 i.rb = a;
                 i.rc = b;
@@ -2482,8 +2804,8 @@ private:
             case LLVMSub:
             {
                 Insn i;
-                i.op = Op::Subs;
-                i.size = 2;
+                i.op = wide ? Op::Sub : Op::Subs;
+                i.size = wide ? 3 : 2;
                 i.ra = d;
                 i.rb = a;
                 i.rc = b;
@@ -2497,7 +2819,7 @@ private:
                 Insn i;
                 i.op = (op == LLVMAnd) ? Op::And
                                        : (op == LLVMOr ? Op::Or : Op::Xor);
-                i.size = 2;
+                i.size = wide ? 3 : 2;
                 i.ra = d;
                 i.rb = a;
                 i.rc = b;
@@ -2506,6 +2828,11 @@ private:
             }
             case LLVMShl:
             {
+                if (wide)
+                {
+                    emitShift64(d, a, b, true);
+                    break;
+                }
                 Insn i;
                 i.op = Op::Lsl;
                 i.size = 2;
@@ -2524,6 +2851,11 @@ private:
             }
             case LLVMLShr:
             {
+                if (wide)
+                {
+                    emitShift64(d, a, b, false);
+                    break;
+                }
                 Insn i;
                 i.op = Op::Lsr;
                 i.size = 2;
@@ -2534,13 +2866,24 @@ private:
                 break;
             }
             case LLVMAShr:
+                if (wide)
+                {
+                    Insn i;
+                    i.op = Op::Asr;
+                    i.size = 3;
+                    i.ra = d;
+                    i.rb = a;
+                    i.rc = b;
+                    prog_.emit(i);
+                    break;
+                }
                 emitAShr(d, a, b);
                 break;
             case LLVMMul:
             {
                 Insn i;
                 i.op = Op::Mul;
-                i.size = 2;
+                i.size = wide ? 3 : 2;
                 i.rb = a;
                 i.rc = b;
                 prog_.emit(i);
@@ -2551,11 +2894,24 @@ private:
                 break;
             }
             case LLVMUDiv:
+            {
+                Insn i;
+                i.op = Op::Divu;
+                i.size = wide ? 3 : 2;
+                i.rb = a;
+                i.rc = b;
+                prog_.emit(i);
+                Insn g;
+                g.op = Op::GetmdQ;
+                g.ra = d;
+                prog_.emit(g);
+                break;
+            }
             case LLVMSDiv:
             {
                 Insn i;
-                i.op = (op == LLVMUDiv) ? Op::Divu : Op::Div;
-                i.size = 2;
+                i.op = Op::Div;
+                i.size = wide ? 3 : 2;
                 i.rb = a;
                 i.rc = b;
                 prog_.emit(i);
@@ -2570,7 +2926,7 @@ private:
             {
                 Insn i;
                 i.op = (op == LLVMURem) ? Op::Divu : Op::Div;
-                i.size = 2;
+                i.size = wide ? 3 : 2;
                 i.rb = a;
                 i.rc = b;
                 prog_.emit(i);
@@ -2584,7 +2940,7 @@ private:
 
                 Insn m;
                 m.op = Op::Mul;
-                m.size = 2;
+                m.size = wide ? 3 : 2;
                 m.rb = q;
                 m.rc = b;
                 prog_.emit(m);
@@ -2593,8 +2949,8 @@ private:
                 gp.ra = q;
                 prog_.emit(gp);
                 Insn s;
-                s.op = Op::Subs;
-                s.size = 2;
+                s.op = wide ? Op::Sub : Op::Subs;
+                s.size = wide ? 3 : 2;
                 s.ra = d;
                 s.rb = a;
                 s.rc = q;
@@ -2626,7 +2982,7 @@ private:
             int a = loadOperand(LLVMGetOperand(inst, 0), REG_SCRATCH0);
             int d = resultReg(inst, REG_SCRATCH0 + 2);
             if (d != a)
-                emitMove(d, a);
+                emitMove(d, a, isWide(rt));
             if (isInt(st) && intBits(st) < 32)
                 emitMask(d, d, intBits(st));
             if (isInt(rt) && intBits(rt) < 32)
@@ -2669,6 +3025,8 @@ private:
                     fail("sext depuis une largeur non supportee");
                 }
             }
+            if (isWide(LLVMTypeOf(inst)))
+                emitSExt32To64(d, d);
             storeResult(inst, d);
             return;
         }
@@ -2681,7 +3039,7 @@ private:
             int a = loadOperand(LLVMGetOperand(inst, 0), REG_SCRATCH0);
             int d = resultReg(inst, REG_SCRATCH0 + 2);
             if (d != a)
-                emitMove(d, a);
+                emitMove(d, a, isWide(LLVMTypeOf(inst)));
             storeResult(inst, d);
             return;
         }
@@ -2705,14 +3063,23 @@ private:
         slots_.clear();
         phiTmp_.clear();
         allocaOff_.clear();
-        // [0]=lr (si la fonction appelle), puis les callee-saved sauvegardes.
-        frameEnd_ = (hasCalls_ ? 4u : 0u) +
-                    4u * (uint32_t)calleeUsed_.size();
+        // [0]=lr (si la fonction appelle), puis les callee-saved sauvegardes
+        // (8 octets par registre pour supporter les valeurs i64).
+        uint32_t saveOff = hasCalls_ ? 4u : 0u;
+        saveOff = alignUp(saveOff, 8);
+        frameEnd_ = saveOff + 8u * (uint32_t)calleeUsed_.size();
+        constTmpOff_ = allocSlot(8, 8);
+
+        auto makeSlot = [&](LLVMTypeRef t) {
+            uint32_t sz = typeSize(t);
+            uint32_t al = typeAlign(t);
+            return Slot{allocSlot(sz, al), sz};
+        };
 
         for (LLVMValueRef p : params_)
         {
             if (!regOf_.count(p))
-                slots_[p] = Slot{allocSlot(4), 4};
+                slots_[p] = makeSlot(LLVMTypeOf(p));
         }
 
         // Le staging memoire des phi n'est necessaire que si un bloc a plus de
@@ -2747,18 +3114,18 @@ private:
                     frameEnd_ += std::max<uint32_t>(sz, 1);
                     allocaOff_[inst] = obj;
                     if (!regOf_.count(inst))
-                        slots_[inst] = Slot{allocSlot(4), 4};
+                        slots_[inst] = makeSlot(LLVMTypeOf(inst));
                 }
                 else if (op == LLVMPHI)
                 {
                     if (needPhiTmp)
-                        phiTmp_[inst] = Slot{allocSlot(4), 4};
+                        phiTmp_[inst] = makeSlot(LLVMTypeOf(inst));
                     if (!regOf_.count(inst))
-                        slots_[inst] = Slot{allocSlot(4), 4};
+                        slots_[inst] = makeSlot(LLVMTypeOf(inst));
                 }
                 else if (!isVoid(LLVMTypeOf(inst)) && !regOf_.count(inst))
                 {
-                    slots_[inst] = Slot{allocSlot(4), 4};
+                    slots_[inst] = makeSlot(LLVMTypeOf(inst));
                 }
             }
         }
@@ -2823,15 +3190,16 @@ private:
             prog_.emit(st);
             saveOff = 4;
         }
+        saveOff = alignUp(saveOff, 8);
 
         for (size_t i = 0; i < calleeUsed_.size(); ++i)
         {
             Insn sc;
             sc.op = Op::St;
-            sc.size = 2;
+            sc.size = 3;
             sc.rb = calleeUsed_[i];
             sc.rc = REG_SP;
-            sc.imm = (int64_t)(saveOff + 4 * i);
+            sc.imm = (int64_t)(saveOff + 8 * i);
             prog_.emit(sc);
         }
 

@@ -40,15 +40,16 @@ constexpr uint32_t IO_BASE = 0x40000000;
 constexpr uint32_t IO_CONSOLE = 0x000F0000;
 constexpr uint32_t CONSOLE_BASE = IO_BASE + IO_CONSOLE; // 0x400F0000
 
-// Convention d'appel AX :
-//   r0        zero (accumulateur reserve pour plus tard)
+// Convention d'appel AX (etat actuel : 32 registres + zero r63) :
+//   r0        inutilise
 //   r1..r11   s0..s10   callee-saved, pool d'allocation
 //   r12..r19  a0..a7    arguments, retour en a0
 //   r20..r28  t0..t8    caller-saved / scratch
 //   r29       lr
 //   r30       fp
 //   r31       sp
-constexpr int REG_ZERO = 0;
+//   r63       zero (zero cable par la VM)
+constexpr int REG_ZERO = 63;
 constexpr int REG_RET  = 12;  // a0 : valeur de retour
 constexpr int REG_ARG0 = 12;  // a0..a7 : arguments
 constexpr int REG_ARG7 = 19;

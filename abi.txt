@@ -5,18 +5,57 @@ Ce document decrit la convention d'appel et la disposition memoire utilisees
 par le compilateur DSC pour la cible AX (AltairX), telle qu'executee par
 AX_VM.
 
-1. Registres
-------------
+0. ABI CIBLE 48 REGISTRES (NON IMPLEMENTEE)
+-------------------------------------------
 
   Registre   Alias    Role
   --------   -----    -----------------------------------------------------
-  r0         zero     zero logique (jamais ecrit par le code genere)
+  r0..r7     a0..a7   arguments ; valeur de retour dans a0
+  r8..r19    s0..s11  callee-saved (12)
+  r20..r45   t0..t25  caller-saved (26)
+  r46        lr       adresse de retour des appels
+  r47        sp       pointeur de pile
+  r48..r62   ---      reserves a la VM ; interdits au compilateur
+  r63        zero     zero cable
+
+- 38 registres nommes dans l'ABI : s0..s11 (12 callee) + t0..t25 (26 caller).
+  Le backend peut utiliser temporairement certains tX comme scratch interne
+  (staging d'operandes, sequences de code) ; ce n'est pas une categorie
+  d'ABI.
+- Arguments : les 8 premiers dans a0..a7, les suivants sur la pile.
+- Retour : a0.
+- Structures par valeur : pointeur uniquement en v1.
+- Pas de varargs en v1.
+- `fp` n'existe plus ; les frames sont relatives a sp.
+- Pas de registre "scratch constantes 32 bits" : les constantes passent par
+  eimm, dont le scratch est interne a la VM.
+- Un developpeur asm doit considerer t0..t25 comme caller-saved : aucun tX
+  ne survit a un appel. Le backend peut utiliser t0..t3 (ou d'autres tX)
+  comme scratch interne ; ce n'est pas une garantie d'ABI et cela peut
+  changer d'une version du compilateur a l'autre.
+
+Regle absolue : le compilateur ne doit jamais encoder ni allouer r48..r62.
+Ces registres sont reserves a la VM (par exemple r49/r50 pour le scratch
+eimm). Toute utilisation de r48..r62 dans du code genere est une erreur
+d'ABI. Le desassembleur ne doit les afficher que pour du code VM interne,
+jamais pour du code compile.
+
+Les sections 1 a 8 ci-dessous decrivent l'ABI actuelle, encore en 32
+registres.
+
+1. Registres (ABI actuelle, 32 registres)
+-----------------------------------------
+
+  Registre   Alias    Role
+  --------   -----    -----------------------------------------------------
+  r0         ---      inutilise
   r1..r11    s0..s10  callee-saved ; pool principal d'allocation
   r12..r19   a0..a7   arguments ; valeur de retour dans a0
   r20..r28   t0..t8   caller-saved / temporaires
   r29        lr       adresse de retour des appels
   r30        fp       reserve (non utilise par le code genere)
   r31        sp       pointeur de pile
+  r63        zero     zero logique cable par la VM
 
 Les registres t0..t3 sont en plus utilises en interne par le backend comme
 scratch (t4..t5 pour materialiser les constantes 32 bits).

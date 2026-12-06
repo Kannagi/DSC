@@ -75,6 +75,7 @@ void usage()
                  "  --keep-ir         ecrit l'IR LLVM optimise a cote de la sortie\n"
                  "  --emit-asm FILE   ecrit un listing assembleur AX\n"
                  "  --stack-top=ADDR  sommet de pile (defaut: 0x80080000)\n"
+                 "  --stdlib          lie stdlib/stdlib.c et stdlib/string.c\n"
                  "  --clang=PATH      compilateur clang a utiliser\n"
                  "  -v                affiche les commandes executees\n");
 }
@@ -85,7 +86,8 @@ void usage()
 int buildRom(const std::vector<std::string> &inputs, const std::string &clang,
              const std::string &optLevel, const std::string &output,
              const std::string &edir, uint32_t stackTop, bool keep,
-             bool keepIr, const std::string &asmOut, bool verbose)
+             bool keepIr, const std::string &asmOut, bool useStdlib,
+             bool verbose)
 {
     // Repertoire temporaire.
     char tmpl[] = "/tmp/dsc-XXXXXX";
@@ -99,11 +101,19 @@ int buildRom(const std::vector<std::string> &inputs, const std::string &clang,
 
     std::string inc1 = edir + "/../include";
     std::string inc2 = "include";
+    std::string stdInc = edir + "/../std_include";
+
+    std::vector<std::string> srcs = inputs;
+    if (useStdlib)
+    {
+        srcs.push_back(edir + "/../stdlib/stdlib.c");
+        srcs.push_back(edir + "/../stdlib/string.c");
+    }
 
     std::vector<std::string> bcs;
-    for (size_t i = 0; i < inputs.size(); ++i)
+    for (size_t i = 0; i < srcs.size(); ++i)
     {
-        const std::string &src = inputs[i];
+        const std::string &src = srcs[i];
         bool cpp = endsWith(src, ".cpp") || endsWith(src, ".cc") ||
                    endsWith(src, ".cxx");
         std::string cc = cpp ? (clang + "++") : clang;
@@ -117,7 +127,8 @@ int buildRom(const std::vector<std::string> &inputs, const std::string &clang,
                           " -fno-exceptions -fno-rtti -Wno-unused-command-line-argument"
                           " " + optLevel + " -emit-llvm -c " +
                           shellQuote(src) + " -o " + shellQuote(bc) +
-                          " -I" + shellQuote(inc1) + " -I" + shellQuote(inc2);
+                          " -I" + shellQuote(inc1) + " -I" + shellQuote(inc2) +
+                          " -I" + shellQuote(stdInc);
         if (verbose)
             std::fprintf(stderr, "%s\n", cmd.c_str());
         if (run(cmd) != 0)
@@ -261,6 +272,7 @@ int main(int argc, char **argv)
     bool keep = false;
     bool keepIr = false;
     std::string asmOut;
+    bool useStdlib = false;
     bool verbose = false;
 
     for (int i = 1; i < argc; ++i)
@@ -300,6 +312,8 @@ int main(int argc, char **argv)
         }
         else if (a.rfind("--emit-asm=", 0) == 0)
             asmOut = a.substr(12);
+        else if (a == "--stdlib")
+            useStdlib = true;
         else if (a == "-v")
             verbose = true;
         else if (a.rfind("--stack-top=", 0) == 0)
@@ -338,7 +352,7 @@ int main(int argc, char **argv)
     std::string edir = exeDir(argv[0]);
 
     int rc = buildRom(inputs, clang, optLevel, output, edir, stackTop, keep,
-                      keepIr, asmOut, verbose);
+                      keepIr, asmOut, useStdlib, verbose);
     // Certaines optimisations agressives de -O2/-O3 introduisent des types
     // entiers > 32 bits (ex. i33) que le backend ne gere pas encore. On
     // retente alors en -O1, qui reste optimise mais evite cette legalisation.
@@ -348,7 +362,7 @@ int main(int argc, char **argv)
                      "dsc: entiers > 32 bits produits par %s, repli sur -O1\n",
                      optLevel.c_str());
         rc = buildRom(inputs, clang, "-O1", output, edir, stackTop, keep,
-                      keepIr, asmOut, verbose);
+                      keepIr, asmOut, useStdlib, verbose);
     }
     return rc == 0 ? 0 : 1;
 }

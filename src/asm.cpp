@@ -548,7 +548,7 @@ void peephole(Program &prog)
     std::string symVal[32];
     int64_t symAdd[32] = {0};
     int ver[32] = {0};
-    struct StoreInfo { int src; int v; bool valid; };
+    struct StoreInfo { int src; int v; bool valid; int size; };
     std::map<std::pair<int, int64_t>, StoreInfo> lastStore;
 
     auto reset = [&]() {
@@ -931,6 +931,7 @@ void peephole(Program &prog)
             {
                 auto it = lastStore.find(key);
                 if (it != lastStore.end() && it->second.valid &&
+                    it->second.size == in.size &&
                     it->second.v == ver[it->second.src])
                 {
                     int src = it->second.src;
@@ -979,7 +980,7 @@ void peephole(Program &prog)
                 haveKey = true;
             }
             if (haveKey && peepTrackable(in.rb))
-                lastStore[key] = StoreInfo{in.rb, ver[in.rb], true};
+                lastStore[key] = StoreInfo{in.rb, ver[in.rb], true, in.size};
             else if (haveKey)
                 lastStore.erase(key); // valeur non suivie
             else
@@ -1498,7 +1499,7 @@ const char *sizeSuffix(int size)
 
 std::string regName(int r)
 {
-    if (r == 0)
+    if (r == REG_ZERO)
         return "zero";
     if (r >= 1 && r <= 11)
         return "s" + std::to_string(r - 1);
