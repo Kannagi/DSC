@@ -114,18 +114,17 @@ void Program::emitLi32(int dst, int64_t value, int scratch1, int scratch2)
     sh.rc = s1;
     emit(sh);
 
-    Insn tr;
-    tr.op = Op::Adds;
-    tr.size = 2;
-    tr.ra = dst;
-    tr.rb = dst;
-    tr.rc = REG_ZERO;
-    emit(tr);
+    // Le resultat de (hi << 16) tient deja sur 32 bits (hi est sur 16 bits) :
+    // pas besoin de l'`adds dst, dst, zero` de troncature.
 
     mi.ra = s2;
     mi.imm = lo;
     emit(mi);
 
+    Insn tr;
+    tr.op = Op::Adds;
+    tr.size = 2;
+    tr.ra = dst;
     tr.rb = dst;
     tr.rc = s2;
     emit(tr);
@@ -430,20 +429,17 @@ LinkResult link(Program &prog, uint32_t codeBase, uint32_t stackTop)
             put64(res.rom, pc, encodeInsn(sh, pc, labels, res.symbols));
             pc += 8;
 
-            Insn tr;
-            tr.op = Op::Adds;
-            tr.size = 2;
-            tr.ra = dst;
-            tr.rb = dst;
-            tr.rc = REG_ZERO;
-            put64(res.rom, pc, encodeInsn(tr, pc, labels, res.symbols));
-            pc += 8;
+            // (hi << 16) tient deja sur 32 bits : plus d'`adds` de troncature.
 
             mi.ra = s2;
             mi.imm = value & 0xFFFF;
             put64(res.rom, pc, encodeInsn(mi, pc, labels, res.symbols));
             pc += 8;
 
+            Insn tr;
+            tr.op = Op::Adds;
+            tr.size = 2;
+            tr.ra = dst;
             tr.rb = dst;
             tr.rc = s2;
             put64(res.rom, pc, encodeInsn(tr, pc, labels, res.symbols));
@@ -516,6 +512,26 @@ int peepDest(const Insn &i)
     }
 }
 
+// Instructions sans effet de bord (hors lecture memoire) dont le resultat
+// peut disparaitre si le registre destination n'est jamais relu dans le bloc.
+bool peepPure(Op op)
+{
+    switch (op)
+    {
+    case Op::Add: case Op::Sub: case Op::Adds: case Op::Subs:
+    case Op::And: case Op::Or: case Op::Xor:
+    case Op::Lsl: case Op::Lsr: case Op::Asr:
+    case Op::Se: case Op::Sen: case Op::Slts: case Op::Sltu:
+    case Op::Cmove: case Op::CmoveNe:
+    case Op::AddI: case Op::Movei:
+    case Op::GetmdP: case Op::GetmdQ:
+    case Op::Li32Sym:
+        return true;
+    default:
+        return false;
+    }
+}
+
 } // namespace
 
 void peephole(Program &prog)
@@ -570,8 +586,9 @@ void peephole(Program &prog)
     std::vector<Item> out;
     out.reserve(prog.items.size());
 
-    for (const Item &item : prog.items)
+    for (size_t idx = 0; idx < prog.items.size(); ++idx)
     {
+        const Item &item = prog.items[idx];
         if (item.isLabel)
         {
             reset();
@@ -646,7 +663,6 @@ void peephole(Program &prog)
                 in.rb = src;
                 in.rc = REG_ZERO;
                 in.imm = 0;
-                in.rc = REG_ZERO;
             };
             auto toZero = [&]() {
                 in.op = Op::Movei;
@@ -655,6 +671,74 @@ void peephole(Program &prog)
                 in.imm = 0;
             };
 
+            // -- MDU : Mul/Div suivis de GetmdP/GetmdQ --------------------
+            // x*0 -> 0, x*1 -> x, x/1 -> x (le motif reste correct pour les
+            // restes, qui reutilisent la sequence Div + GetmdQ).
+            if (in.op == Op::Mul || in.op == Op::Div || in.op == Op::Divu)
+            {
+                if (idx + 1 < prog.items.size() &&
+                    !prog.items[idx + 1].isLabel)
+                {
+                    const Insn &g = prog.items[idx + 1].insn;
+                    bool isMul = (in.op == Op::Mul);
+                    bool match = isMul ? (g.op == Op::GetmdP)
+                                       : (g.op == Op::GetmdQ);
+                    if (match)
+                    {
+                        int64_t ca = 0, cb = 0;
+                        bool haveA = constOf(in.rb, ca);
+                        bool haveB = constOf(in.rc, cb);
+                        bool zeroA = (in.rb == REG_ZERO) ||
+                                     (haveA && ca == 0);
+                        bool zeroB = (in.rc == REG_ZERO) ||
+                                     (haveB && cb == 0);
+                        bool oneA = haveA && ca == 1;
+                        bool oneB = haveB && cb == 1;
+                        int repl = g.ra;
+
+                        if (isMul && (zeroA || zeroB))
+                        {
+                            in.op = Op::Movei;
+                            in.ra = repl;
+                            in.rb = -1;
+                            in.rc = -1;
+                            in.imm = 0;
+                            ++idx;
+                        }
+                        else if (isMul && oneB)
+                        {
+                            int src = in.rb;
+                            in.op = Op::Adds;
+                            in.ra = repl;
+                            in.rb = src;
+                            in.rc = REG_ZERO;
+                            in.imm = 0;
+                            ++idx;
+                        }
+                        else if (isMul && oneA)
+                        {
+                            int src = in.rc;
+                            in.op = Op::Adds;
+                            in.ra = repl;
+                            in.rb = src;
+                            in.rc = REG_ZERO;
+                            in.imm = 0;
+                            ++idx;
+                        }
+                        else if (!isMul && oneB)
+                        {
+                            int src = in.rb; // dividende
+                            in.op = Op::Adds;
+                            in.ra = repl;
+                            in.rb = src;
+                            in.rc = REG_ZERO;
+                            in.imm = 0;
+                            ++idx;
+                        }
+                    }
+                }
+            }
+
             if (in.op == Op::And || in.op == Op::Or || in.op == Op::Xor ||
                 in.op == Op::Lsl || in.op == Op::Lsr || in.op == Op::Asr)
             {
@@ -662,30 +746,42 @@ void peephole(Program &prog)
                 bool haveC = (in.rc < 0) || constOf(in.rc, c);
                 if (in.rc < 0)
                     c = in.imm;
-                if (haveC)
+                if (in.op != Op::Lsl && in.op != Op::Lsr &&
+                    in.op != Op::Asr && in.rb >= 0 && in.rb == in.rc)
                 {
-                    if ((in.op == Op::Lsl || in.op == Op::Lsr ||
-                         in.op == Op::Asr) && c == 0)
-                        toMove(in.rb);
-                    else if (in.op == Op::And &&
-                             (c == -1 || c == 0xFFFFFFFFLL))
-                        toMove(in.rb);
-                    else if (in.op == Op::Or && c == 0)
-                        toMove(in.rb);
-                    else if (in.op == Op::Xor && c == 0)
-                        toMove(in.rb);
-                    else if (in.op == Op::And && c == 0)
+                    if (in.op == Op::Xor)
                         toZero();
+                    else
+                        toMove(in.rb); // x & x, x | x
                 }
+                else if (haveC && (in.op == Op::Lsl || in.op == Op::Lsr ||
+                                   in.op == Op::Asr) && c == 0)
+                    toMove(in.rb);
+                else if (haveC && in.op == Op::And &&
+                         (c == -1 || c == 0xFFFFFFFFLL))
+                    toMove(in.rb);
+                else if (haveC && in.op == Op::Or && c == 0)
+                    toMove(in.rb);
+                else if (haveC && in.op == Op::Xor && c == 0)
+                    toMove(in.rb);
+                else if (haveC && in.op == Op::And && c == 0)
+                    toZero();
             }
-            else if ((in.op == Op::Sub || in.op == Op::Subs) &&
-                     in.rb >= 0 && in.rb == in.rc)
+            else if (in.op == Op::Sub || in.op == Op::Subs)
             {
-                toZero();
+                int64_t c = 0;
+                if (in.rb >= 0 && in.rb == in.rc)
+                    toZero();
+                else if (in.rb >= 0 &&
+                         (in.rc == REG_ZERO ||
+                          (constOf(in.rc, c) && c == 0)))
+                    toMove(in.rb);
             }
-            else if (in.op == Op::Xor && in.rb >= 0 && in.rb == in.rc)
+            else if (in.op == Op::Adds && in.rb >= 0)
             {
-                toZero();
+                int64_t c = 0;
+                if (constOf(in.rc, c) && c == 0)
+                    toMove(in.rb);
             }
         }
 
@@ -943,6 +1039,13 @@ void peephole(Program &prog)
             !used[dst] && dst != in.rb)
         {
             keepItem[k] = false; // resultat jamais relu dans le bloc
+            continue;
+        }
+        // DCE local des operations pures : si la destination n'est jamais
+        // relue dans le bloc, l'instruction n'a aucun effet observable.
+        if (peepPure(in.op) && peepTrackable(dst) && !used[dst])
+        {
+            keepItem[k] = false;
             continue;
         }
         if (dst >= 0 && dst < 32)
@@ -1396,7 +1499,7 @@ std::string emitAsm(const Program &prog, uint32_t codeBase)
             break;
         case Op::Li32Sym:
         {
-            // Pseudo-instruction : on reproduit son expansion (6 instructions).
+            // Pseudo-instruction : on reproduit son expansion (5 instructions).
             int dst = in.ra;
             int s1 = pickScratch(dst, -1, REG_ASM_TMP);
             int s2 = pickScratch(dst, s1, REG_ASM_TMP);
@@ -1406,8 +1509,6 @@ std::string emitAsm(const Program &prog, uint32_t codeBase)
             os << "    movei " << regName(s1) << ", 16\n";
             os << "    lsl " << regName(dst) << ", " << regName(dst)
                << ", " << regName(s1) << "\n";
-            os << "    adds.l " << regName(dst) << ", " << regName(dst)
-               << ", zero\n";
             os << "    movei " << regName(s2) << ", (" << e << ") & 0xFFFF\n";
             os << "    adds.l " << regName(dst) << ", " << regName(dst)
                << ", " << regName(s2);

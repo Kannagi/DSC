@@ -1,5 +1,5 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x3f0, fin des donnees 0x3f4
+# Disposition : code a 0x100, fin du code 0x380, fin des donnees 0x384
 
 _start:
     movei zero, 0
@@ -7,7 +7,6 @@ _start:
     movei t4, 16
     lsl sp, sp, t4
     movei t5, 0
-    adds.l sp, sp, t5
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -27,7 +26,6 @@ __dsc_write:
     movei t4, 16
     lsl t2, t2, t4
     movei t5, 0
-    adds.l t2, t2, t5
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
@@ -37,7 +35,7 @@ __dsc_read:
     ldu.l a0, 0[t1]
     jump lr
 main:
-    add.l sp, sp, -48
+    add.l sp, sp, -40
     st.l lr, 0[sp]
     st.l s0, 4[sp]
     st.l s1, 8[sp]
@@ -47,7 +45,6 @@ main:
     movei t0, (N) >> 16
     movei t4, 16
     lsl t0, t0, t4
-    adds.l t0, t0, zero
     movei t5, (N) & 0xFFFF
     adds.l t0, t0, t5
     ldu.l a0, 0[t0]
@@ -57,46 +54,31 @@ main:
     smove t3, a0
     cmove.ne t3, t2, t1
     cmove t3, t2, a0
-    smove t7, t3
     add.l t6, t3, 1
-    and t8, t6, 7
-    movei t1, 7
-    bgeu t3, t1, .L6
-    bra .L8
-.L6:
-    and t7, t6, -8
-    movei t6, 0
-.L7:
-    add.l s0, t6, 8
-    bne s0, t7, .L12
-    bra .L8
-.L12:
-    smove t6, s0
-    bra .L7
-.L8:
-    bne t8, zero, .L13
+    and t7, t6, 7
+    bne t7, zero, .L8
     movei s3, 1
     movei s2, 2
-    bra .L10
-.L13:
+    bra .L7
+.L8:
     movei t6, 2
     movei s0, 1
-    movei t7, 0
-.L9:
-    add.l s1, t7, 1
-    bne s1, t8, .L14
+    movei t8, 0
+.L6:
+    add.l s1, t8, 1
+    bne s1, t7, .L9
     smove s3, t6
     smove s2, s0
-    bra .L10
-.L14:
-    st.l t6, 28[sp]
+    bra .L7
+.L9:
+    st.l t6, 24[sp]
     smove t6, s0
-    ldu.l t0, 28[sp]
+    ldu.l t0, 24[sp]
     smove s0, t0
     smove t0, s1
-    smove t7, s1
-    bra .L9
-.L10:
+    smove t8, s1
+    bra .L6
+.L7:
     movei t1, 10
     mulu s2, t1
     getmd P, a0
@@ -106,11 +88,11 @@ main:
     ldu.l s1, 8[sp]
     ldu.l s2, 12[sp]
     ldu.l s3, 16[sp]
-    add.l sp, sp, 48
+    add.l sp, sp, 40
     jump lr
 
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-N:    # 0x3f0
+N:    # 0x380
     .data.b 0x03, 0x00, 0x00, 0x00

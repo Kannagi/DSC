@@ -1,5 +1,5 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x2e0, fin des donnees 0x2e8
+# Disposition : code a 0x100, fin du code 0x2c0, fin des donnees 0x2c8
 
 _start:
     movei zero, 0
@@ -7,7 +7,6 @@ _start:
     movei t4, 16
     lsl sp, sp, t4
     movei t5, 0
-    adds.l sp, sp, t5
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -27,7 +26,6 @@ __dsc_write:
     movei t4, 16
     lsl t2, t2, t4
     movei t5, 0
-    adds.l t2, t2, t5
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
@@ -44,7 +42,6 @@ main:
     movei t0, (VX) >> 16
     movei t4, 16
     lsl t0, t0, t4
-    adds.l t0, t0, zero
     movei t5, (VX) & 0xFFFF
     adds.l t0, t0, t5
     ldu.l t6, 0[t0]
@@ -52,7 +49,6 @@ main:
     movei t0, (VY) >> 16
     movei t4, 16
     lsl t0, t0, t4
-    adds.l t0, t0, zero
     movei t5, (VY) & 0xFFFF
     adds.l t0, t0, t5
     ldu.l t7, 0[t0]
@@ -71,7 +67,7 @@ main:
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-VX:    # 0x2e0
+VX:    # 0x2c0
     .data.b 0x34, 0x12, 0x00, 0x00
-VY:    # 0x2e4
+VY:    # 0x2c4
     .data.b 0x0f, 0x0f, 0x00, 0x00

@@ -139,7 +139,7 @@ struct Insn
     uint32_t bytes() const
     {
         if (op == Op::Li32Sym)
-            return 6 * 8;
+            return 5 * 8;
         return 8;
     }
 };

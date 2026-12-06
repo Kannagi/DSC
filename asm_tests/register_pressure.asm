@@ -1,5 +1,5 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x5b0, fin des donnees 0x5e0
+# Disposition : code a 0x100, fin du code 0x540, fin des donnees 0x570
 
 _start:
     movei zero, 0
@@ -7,7 +7,6 @@ _start:
     movei t4, 16
     lsl sp, sp, t4
     movei t5, 0
-    adds.l sp, sp, t5
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -27,7 +26,6 @@ __dsc_write:
     movei t4, 16
     lsl t2, t2, t4
     movei t5, 0
-    adds.l t2, t2, t5
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
@@ -52,7 +50,6 @@ main:
     movei t0, (vals) >> 16
     movei t4, 16
     lsl t0, t0, t4
-    adds.l t0, t0, zero
     movei t5, (vals) & 0xFFFF
     adds.l t0, t0, t5
     ldu.l t6, 0[t0]
@@ -60,7 +57,6 @@ main:
     movei t0, (vals + 4) >> 16
     movei t4, 16
     lsl t0, t0, t4
-    adds.l t0, t0, zero
     movei t5, (vals + 4) & 0xFFFF
     adds.l t0, t0, t5
     ldu.l t7, 0[t0]
@@ -68,7 +64,6 @@ main:
     movei t0, (vals + 8) >> 16
     movei t4, 16
     lsl t0, t0, t4
-    adds.l t0, t0, zero
     movei t5, (vals + 8) & 0xFFFF
     adds.l t0, t0, t5
     ldu.l t8, 0[t0]
@@ -76,7 +71,6 @@ main:
     movei t0, (vals + 12) >> 16
     movei t4, 16
     lsl t0, t0, t4
-    adds.l t0, t0, zero
     movei t5, (vals + 12) & 0xFFFF
     adds.l t0, t0, t5
     ldu.l s0, 0[t0]
@@ -84,7 +78,6 @@ main:
     movei t0, (vals + 16) >> 16
     movei t4, 16
     lsl t0, t0, t4
-    adds.l t0, t0, zero
     movei t5, (vals + 16) & 0xFFFF
     adds.l t0, t0, t5
     ldu.l s1, 0[t0]
@@ -92,7 +85,6 @@ main:
     movei t0, (vals + 20) >> 16
     movei t4, 16
     lsl t0, t0, t4
-    adds.l t0, t0, zero
     movei t5, (vals + 20) & 0xFFFF
     adds.l t0, t0, t5
     ldu.l s2, 0[t0]
@@ -100,7 +92,6 @@ main:
     movei t0, (vals + 24) >> 16
     movei t4, 16
     lsl t0, t0, t4
-    adds.l t0, t0, zero
     movei t5, (vals + 24) & 0xFFFF
     adds.l t0, t0, t5
     ldu.l s3, 0[t0]
@@ -108,7 +99,6 @@ main:
     movei t0, (vals + 28) >> 16
     movei t4, 16
     lsl t0, t0, t4
-    adds.l t0, t0, zero
     movei t5, (vals + 28) & 0xFFFF
     adds.l t0, t0, t5
     ldu.l s4, 0[t0]
@@ -116,7 +106,6 @@ main:
     movei t0, (vals + 32) >> 16
     movei t4, 16
     lsl t0, t0, t4
-    adds.l t0, t0, zero
     movei t5, (vals + 32) & 0xFFFF
     adds.l t0, t0, t5
     ldu.l s5, 0[t0]
@@ -124,7 +113,6 @@ main:
     movei t0, (vals + 36) >> 16
     movei t4, 16
     lsl t0, t0, t4
-    adds.l t0, t0, zero
     movei t5, (vals + 36) & 0xFFFF
     adds.l t0, t0, t5
     ldu.l s6, 0[t0]
@@ -132,7 +120,6 @@ main:
     movei t0, (vals + 40) >> 16
     movei t4, 16
     lsl t0, t0, t4
-    adds.l t0, t0, zero
     movei t5, (vals + 40) & 0xFFFF
     adds.l t0, t0, t5
     ldu.l s7, 0[t0]
@@ -140,7 +127,6 @@ main:
     movei t0, (vals + 44) >> 16
     movei t4, 16
     lsl t0, t0, t4
-    adds.l t0, t0, zero
     movei t5, (vals + 44) & 0xFFFF
     adds.l t0, t0, t5
     ldu.l s8, 0[t0]
@@ -171,7 +157,7 @@ main:
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-vals:    # 0x5b0
+vals:    # 0x540
     .data.b 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00
     .data.b 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00
     .data.b 0x09, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00

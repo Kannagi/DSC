@@ -146,18 +146,23 @@ int buildRom(const std::vector<std::string> &inputs, const std::string &clang,
                 fs::remove_all(tmp);
             return 1;
         }
+    }
 
-        // Optimisation inter-modules : clang a optimise chaque unite, mais
-        // l'inlining/DCE global n'est possible qu'apres la fusion.
+    // Optimisation (inter-modules) puis internalisation + globaldce : sans
+    // internalisation, les fonctions/globales a visibilite externe ne sont
+    // jamais supprimees par LLVM. Seul `main` doit rester visible.
+    {
         std::string bcOpt = tmp + "/opt.bc";
-        std::string optCmd = "opt " + optLevel + " " + shellQuote(bcAll) +
-                             " -o " + shellQuote(bcOpt);
+        std::string optCmd = "opt " + optLevel +
+                             " -internalize -globaldce"
+                             " -internalize-public-api-list=main " +
+                             shellQuote(bcAll) + " -o " + shellQuote(bcOpt);
         if (verbose)
             std::fprintf(stderr, "%s\n", optCmd.c_str());
         if (run(optCmd) == 0)
             bcAll = bcOpt;
         else if (verbose)
-            std::fprintf(stderr, "dsc: opt indisponible, module lie conserve\n");
+            std::fprintf(stderr, "dsc: opt indisponible, module conserve\n");
     }
 
     if (keepIr)

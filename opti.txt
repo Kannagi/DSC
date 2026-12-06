@@ -9,6 +9,8 @@ Etat courant (deja fait)
 - peephole : propagation de copies, store->load sur la frame, CSE des
   adresses/constantes, suppression des moves morts, des stores de staging phi,
   des calculs d'adresse morts et des branches vers l'instruction suivante ;
+- DCE local des instructions pures (add/sub/and/or/xor/shift, movei,
+  getmd, Li32Sym) dont la destination n'est pas relue dans le bloc ;
 - branches : une seule branche conditionnelle par `br` (bne vers l'arete
   false), threading des labels vides, suppression des labels non references ;
 - frame pointer supprime : slots adresses en SP-relatif ;
@@ -17,7 +19,11 @@ Etat courant (deja fait)
 - immediats add/sub : `add.l t6, s0, -1` (VM sign-etend r47) ;
 - immediats and/or/xor : `and.l d, src, 255` (eimm 10 bits) ;
 - simplifications algebriques dans le peephole (x+0, x|0, x^0, and x,0,
-  x^x, decalage par 0) ;
+  x^x, x&x, x|x, x-x, x-0, decalage par 0) ;
+- MDU : x*0 -> 0, x*1 -> move, x/1 -> move (sequences mulu/getmd et
+  div/getmd reduites) ;
+- constantes 32 bits : `adds` de troncature redondant supprime dans
+  emitLi32, l'expansion Li32Sym et emitAsm ;
 - tail calls : appel `tail` avec retour direct -> restauration de frame puis
   `jump` ; reconnaissance aussi du motif `ret call` et du retour via l'alloca
   `retval` a -O0 ; pas de sauvegarde LR/prologue si la fonction n'a que des
@@ -27,7 +33,9 @@ Etat courant (deja fait)
   la largeur de `axc.size` (`.l` = 32 bits signed/unsigned) ;
 - min/max intrinsics : `llvm.smax/smin/umax/umin` en `slts`/`sltu` + `cmove`
   (ordre des operandes corrige pour les variantes signees) ;
-- optimisation inter-modules : `opt <niveau>` est relance apres `llvm-link` ;
+- optimisation inter-modules : `opt <niveau> -internalize -globaldce
+  -internalize-public-api-list=main` est relance apres `llvm-link` (et aussi
+  en mono-fichier) ; les fonctions/globales mortes sont supprimees ;
 - copies de phi directes quand il n'y a pas de cycle ;
 - alias de registres dans le listing (a0, s0, t0, lr, fp, sp) ;
 - alias de copie dans le listing : `smove` (= `adds rA, rB, zero`, signe)
@@ -87,11 +95,13 @@ PRIORITE 1 - GROS GAINS
 
 4. DCE/DSE globaux
    [PARTIEL] suppression des moves morts locaux et du staging phi.
+   [FAIT] DCE local des instructions pures (add/sub/and/or/xor/shift,
+          movei, Li32Sym, getmd) dont la destination n'est pas relue dans
+          le bloc.
    [A FAIRE] liveness de registres par CFG (pas seulement par bloc) :
              - supprimer les moves dont la destination n'est pas vivante en
                sortie de bloc (ex. `adds t6, a0, 0` avant l'epilogue) ;
-             - DCE de toutes les instructions pures dont le resultat est
-               inutilise (add/sub/and/or/xor/shift/load...).
+             - DCE inter-blocs de toutes les instructions pures.
    [A FAIRE] DSE sur tous les slots temporaires (pas uniquement les phi).
    [A FAIRE] supprimer les blocs/instructions inaccessibles.
    Impact : encore beaucoup de moves en fin de bloc et de stores inutiles.
@@ -150,7 +160,10 @@ PRIORITE 1 - GROS GAINS
 11. Optimisation inter-modules
    [FAIT] le driver relance `opt <niveau>` apres `llvm-link` (si `opt`
            echoue, le module lie est conserve).
-   [A FAIRE] eliminer les fonctions/globales non utilisees.
+   [FAIT] eliminer les fonctions/globales non utilisees : le pipeline est
+           `opt <niveau> -internalize -globaldce
+           -internalize-public-api-list=main`, applique aussi aux
+           compilations mono-fichier. Seul `main` reste visible.
    Impact : multi-fichiers, code mort inter-TU.
 
 
@@ -194,11 +207,13 @@ PRIORITE 2 - GAINS MOYENS
    [A FAIRE] eviter les masques de troncature redondants (zExt/sext/trunc).
 
 17. Peephole arithmetique
-   [PARTIEL] simplification algebrique : x+0, x|0, x^0, and x,0, x^x,
-              x-x, decalage par 0, and x,-1.
-   [A FAIRE] x*1 / x*0 (sequence mulu + getmd).
+   [FAIT] simplification algebrique : x+0, x|0, x^0, and x,0, x^x,
+          x-x, decalage par 0, and x,-1, x&x, x|x, x-0.
+   [FAIT] x*1 / x*0 (sequence mulu + getmd reduite a move/zero) et
+          x/1 -> x.
+   [FAIT] suppression des `adds d, d, 0` residuels dans emitLi32,
+          l'expansion Li32Sym et emitAsm.
    [A FAIRE] reassociation et factorisation de constantes.
-   [A FAIRE] supprimer les `adds d, d, 0` residuels apres les shifts.
    [A FAIRE] propagation de constantes inter-instructions.
    [A FAIRE] CSE local des calculs (pas seulement movei/addi).
 
@@ -238,9 +253,10 @@ PRIORITE 2 - GAINS MOYENS
           `setfr`, largeur `.l` = 32 bits signee/non signee.
 
 23. Eliminer les fonctions/globales mortes
-   [A FAIRE] ne pas emettre les fonctions jamais appelees et les globales
-             jamais referencees.
-   [A FAIRE] ne pas emettre les declarations/intrinsics inutilises.
+   [FAIT] ne pas emettre les fonctions jamais appelees et les globales
+           jamais referencees : `-internalize -globaldce` dans le driver
+           (voir point 11). Les declarations/intrinsics inutilises
+           disparaissent aussi avec le code mort.
 
 24. Support 64 bits / types larges
    [LIMITE] les operations > 32 bits (i33, i64) forcent un repli en -O1.

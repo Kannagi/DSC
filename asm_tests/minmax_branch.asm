@@ -1,5 +1,5 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x410, fin des donnees 0x410
+# Disposition : code a 0x100, fin du code 0x400, fin des donnees 0x400
 
 _start:
     movei zero, 0
@@ -7,7 +7,6 @@ _start:
     movei t4, 16
     lsl sp, sp, t4
     movei t5, 0
-    adds.l sp, sp, t5
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -27,7 +26,6 @@ __dsc_write:
     movei t4, 16
     lsl t2, t2, t4
     movei t5, 0
-    adds.l t2, t2, t5
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
@@ -58,45 +56,45 @@ main:
     bge s4, t1, .L8
     bra .L6
 .L8:
-    movei s1, 0
+    movei t7, 0
     smove t6, s4
     bra .L7
 .L6:
-    smove t0, s4
     movei t1, 1
     slts t2, s4, t1
     smove t3, s4
     cmove.ne t3, t2, t1
     cmove t3, t2, s4
-    add.l t7, t3, 1
-    subs.l t6, t7, s4
-    lsr t7, t6, t1
-    and t8, t6, -2
-    adds.l t6, s4, t8
-    add.l t8, t7, 1
-    add.l t7, t6, 2
-    smove s1, t8
-    smove t6, t7
+    movei t0, 1
+    subs.l t7, t0, s4
+    adds.l t8, t7, t3
+    lsr t6, t8, t1
+    and t7, t8, -2
+    add.l t8, t6, 1
+    add.l t6, s4, 2
+    adds.l s1, t6, t7
+    smove t7, t8
+    smove t6, s1
 .L7:
     movei t1, 7
-    sltu t7, t1, t6
+    sltu t8, t1, t6
     movei t2, 7
-    smove t8, t2
-    cmove.ne t8, t7, t6
+    smove s1, t2
+    cmove.ne s1, t8, t6
     movei t1, 12
     sltu t6, t1, s0
     movei t2, 12
-    smove t7, t2
-    cmove.ne t7, t6, s0
+    smove t8, t2
+    cmove.ne t8, t6, s0
     movei t1, 4
     sltu t6, s0, t1
     movei t2, 4
     smove s4, t2
     cmove.ne s4, t6, s0
-    add.l t6, t7, 2
-    adds.l t7, t6, s4
-    adds.l t6, t7, s1
-    adds.l s0, t6, t8
+    add.l t6, t8, 2
+    adds.l t8, t6, s4
+    adds.l t6, t8, t7
+    adds.l s0, t6, s1
     smove a0, s0
     ldu.l lr, 0[sp]
     ldu.l s0, 4[sp]
