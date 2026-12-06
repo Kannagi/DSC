@@ -41,7 +41,7 @@ main:
     add.l s0, sp, 16
     smove s1, s0
     movei t0, 7
-    st.l t0, 0[s0]
+    st.l t0, 16[sp]
     smove a0, s0
     call lr, sum_ptr
     smove s2, a0

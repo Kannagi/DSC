@@ -67,8 +67,8 @@ PRIORITE 1 - GROS GAINS
                 add.l addr, base, idx<<2
                 ldu.l rA, 0[addr]
    [A FAIRE] Fusionner `a + (b << n)` dans le champ imm3 de add/sub.
-   [A FAIRE] Utiliser le deplacement de store pour les GEP a offset constant
-             (pas seulement pour les slots de frame).
+   [FAIT] Utiliser le deplacement de store pour les GEP a offset constant
+          (fusion `add d, base, k` + `ldu/st ..., 0[d]`, cf. #16).
    Impact : gros gain sur tableaux, structs, pointeurs.
 
 2. Immediats ALU complets
@@ -209,8 +209,10 @@ PRIORITE 2 - GAINS MOYENS
    [A FAIRE] alignement/red zone de pile.
 
 16. Fusion load/store et combine
-   [A FAIRE] fusionner un `add` d'adresse avec le load/store suivant
-             (base + deplacement).
+   [FAIT] fusionner un `add` d'adresse avec le load/store suivant
+          (base + deplacement) : `add d, base, k` + `ldu/st ..., 0[d]`
+          devient `ldu/st ..., k[base]` (peephole local, add conserve puis
+          supprime par le DCE s'il est mort).
    [A FAIRE] combiner des loads/stores adjacents en .q ou .l.
    [A FAIRE] exploiter l'alignement pour choisir .w/.l/.q.
    [A FAIRE] eviter les masques de troncature redondants (zExt/sext/trunc).
@@ -295,7 +297,7 @@ PRIORITE 3 - SECONDAIRE
              identiques, placer les donnees chaudes pres du code.
 
 30. Runtime
-   [A FAIRE] micro-optimiser `_start`, `__dsc_write`, `__dsc_read`
+   [NE PAS FAIRE] micro-optimiser `_start`, `__dsc_write`, `__dsc_read`
              (peu d'impact, mais code plus petit).
 
 31. Verification/limites

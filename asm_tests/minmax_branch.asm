@@ -44,11 +44,11 @@ main:
     add.l s1, sp, 28
     smove s2, s0
     movei t0, -5
-    st.l t0, 0[s0]
+    st.l t0, 24[sp]
     smove s3, s1
     movei t0, 10
-    st.l t0, 0[s1]
-    ldu.l s4, 0[s0]
+    st.l t0, 28[sp]
+    ldu.l s4, 24[sp]
     smove s0, t0
     movei t1, 3
     bge s4, t1, .L8

@@ -67,7 +67,7 @@ main:
     add.l s0, sp, 16
     smove s1, s0
     movei t0, 3
-    st.l t0, 0[s0]
+    st.l t0, 16[sp]
     smove s2, t0
     smove a0, t0
     call lr, h

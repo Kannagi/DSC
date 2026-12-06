@@ -1277,7 +1277,89 @@ void peephole(Program &prog)
         return cleaned;
     };
 
+    // -- fusion adresse constante + load/store ---------------------------
+    // `add d, base, k` suivi de `ldu/st ..., 0[d]` devient
+    // `ldu/st ..., k[base]`. Le add est conserve s'il est encore utilise ;
+    // le DCE qui suit supprime les adds devenus morts.
+    auto fuseDisp = [&](std::vector<Item> &items) {
+        bool vd[32] = {false};
+        int vbase[32] = {0};
+        int64_t voff[32] = {0};
+        auto clearAll = [&]() {
+            for (int r = 0; r < 32; ++r)
+                vd[r] = false;
+        };
+        auto invalidate = [&](int r) {
+            if (r < 0 || r >= 32)
+                return;
+            for (int x = 0; x < 32; ++x)
+                if (vd[x] && (x == r || vbase[x] == r))
+                    vd[x] = false;
+        };
+
+        for (Item &it : items)
+        {
+            if (it.isLabel)
+            {
+                clearAll();
+                continue;
+            }
+            Insn &in = it.insn;
+            Op op = in.op;
+            if (peepBarrier(op))
+            {
+                clearAll();
+                continue;
+            }
+            if (op == Op::AddI)
+            {
+                int d = in.ra;
+                int b = in.rb;
+                int64_t o = in.imm;
+                if (b >= 0 && b < 32 && vd[b])
+                {
+                    o += voff[b];
+                    b = vbase[b];
+                }
+                invalidate(d);
+                if (d >= 0 && d < 32 && b != d && b >= 0 && b < 32 &&
+                    o >= -(1 << 24) && o < (1 << 24))
+                {
+                    vd[d] = true;
+                    vbase[d] = b;
+                    voff[d] = o;
+                }
+                continue;
+            }
+            // Ldu a un eventuel registre d'index en rb ; St stocke rb.
+            bool noIndex = (op != Op::Ldu) || in.rb == REG_ZERO;
+            if ((op == Op::Ldu || op == Op::St) && in.frameOff < 0 &&
+                noIndex && in.imm == 0 && in.rc >= 0 && in.rc < 32 &&
+                vd[in.rc])
+            {
+                int b = vbase[in.rc];
+                int64_t o = voff[in.rc];
+                in.rc = b;
+                in.imm = o;
+            }
+            int d = peepDest(in);
+            if (d >= 0 && d < 32)
+                invalidate(d);
+        }
+    };
+
     std::vector<Item> cleaned = final;
+    for (;;)
+    {
+        std::vector<Item> next = deadPasses(cleaned);
+        if (next.size() == cleaned.size())
+            break;
+        cleaned.swap(next);
+    }
+
+    fuseDisp(cleaned);
+
+    // Le pliage peut rendre certains adds morts : on relance le DCE.
     for (;;)
     {
         std::vector<Item> next = deadPasses(cleaned);
