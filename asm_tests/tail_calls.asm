@@ -1,12 +1,11 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x348, fin des donnees 0x350
+# Disposition : code a 0x100, fin du code 0x338, fin des donnees 0x340
 
 _start:
     movei zero, 0
     movei sp, 32776
     movei t4, 16
     lsl sp, sp, t4
-    movei t5, 0
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -25,7 +24,6 @@ __dsc_write:
     movei t2, 16399
     movei t4, 16
     lsl t2, t2, t4
-    movei t5, 0
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
@@ -91,7 +89,7 @@ odd:
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-VN:    # 0x348
+VN:    # 0x338
     .data.b 0xa0, 0x86, 0x01, 0x00
-VSINK:    # 0x34c
+VSINK:    # 0x33c
     .data.b 0x00, 0x00, 0x00, 0x00

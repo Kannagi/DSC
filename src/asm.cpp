@@ -543,6 +543,10 @@ void peephole(Program &prog)
     bool hasAddr[32] = {false};
     int addrBase[32] = {0};
     int64_t addrOff[32] = {0};
+    // Adresse de globale deja materialisee : symbole + addend (CSE Li32Sym).
+    bool hasSym[32] = {false};
+    std::string symVal[32];
+    int64_t symAdd[32] = {0};
     int ver[32] = {0};
     struct StoreInfo { int src; int v; bool valid; };
     std::map<std::pair<int, int64_t>, StoreInfo> lastStore;
@@ -553,6 +557,7 @@ void peephole(Program &prog)
             copyValid[r] = false;
             hasConst[r] = false;
             hasAddr[r] = false;
+            hasSym[r] = false;
             ver[r] = 0;
         }
         lastStore.clear();
@@ -571,6 +576,7 @@ void peephole(Program &prog)
         copyValid[r] = false;
         hasConst[r] = false;
         hasAddr[r] = false;
+        hasSym[r] = false;
         ++ver[r];
         // Les alias dont r est la source ne sont plus valides.
         for (int x = 1; x <= 28; ++x)
@@ -785,6 +791,35 @@ void peephole(Program &prog)
             }
         }
 
+        // -- CSE local des adresses de globales (Li32Sym) -----------------
+        // Si un registre porte deja exactement le meme symbole + addend,
+        // on remplace la rematerialisation de 5 instructions par un move.
+        if (in.op == Op::Li32Sym)
+        {
+            int d0 = in.ra;
+            if (peepTrackable(d0) && hasSym[d0] &&
+                symVal[d0] == in.sym && symAdd[d0] == in.addend)
+            {
+                continue; // adresse deja dans la destination
+            }
+            if (peepTrackable(d0))
+            {
+                for (int r = 1; r <= 28; ++r)
+                {
+                    if (r == d0 || !hasSym[r])
+                        continue;
+                    if (symVal[r] == in.sym && symAdd[r] == in.addend)
+                    {
+                        in.op = Op::Adds;
+                        in.rb = r;
+                        in.rc = REG_ZERO;
+                        in.imm = 0;
+                        break;
+                    }
+                }
+            }
+        }
+
         int dst = peepDest(in);
         bool keep = true;
 
@@ -808,6 +843,9 @@ void peephole(Program &prog)
                     hasAddr[dst] = hasAddr[rs];
                     addrBase[dst] = addrBase[rs];
                     addrOff[dst] = addrOff[rs];
+                    hasSym[dst] = hasSym[rs];
+                    symVal[dst] = symVal[rs];
+                    symAdd[dst] = symAdd[rs];
                 }
                 else if (peepTrackable(dst) && src == REG_ZERO)
                 {
@@ -914,6 +952,9 @@ void peephole(Program &prog)
                             hasAddr[dst] = hasAddr[rs];
                             addrBase[dst] = addrBase[rs];
                             addrOff[dst] = addrOff[rs];
+                            hasSym[dst] = hasSym[rs];
+                            symVal[dst] = symVal[rs];
+                            symAdd[dst] = symAdd[rs];
                         }
                     }
                     forwarded = true;
@@ -943,6 +984,17 @@ void peephole(Program &prog)
                 lastStore.erase(key); // valeur non suivie
             else
                 lastStore.clear(); // ecriture potentiellement aliasee
+        }
+        // -- Li32Sym : adresse de globale materialisee ---------------------
+        else if (in.op == Op::Li32Sym)
+        {
+            clobber(dst);
+            if (peepTrackable(dst))
+            {
+                hasSym[dst] = true;
+                symVal[dst] = in.sym;
+                symAdd[dst] = in.addend;
+            }
         }
         else if (dst >= 0)
         {
@@ -976,179 +1028,263 @@ void peephole(Program &prog)
         final.push_back(out[i]);
     }
 
-    // -- elimination des moves morts dans chaque bloc -------------------
-    // Analyse de vivacite locale, conservative aux frontieres de blocs.
-    std::vector<bool> keepItem(final.size(), true);
-    bool used[32] = {false};
-    auto markAll = [&]() {
-        for (int r = 1; r <= 28; ++r)
-            used[r] = true;
-    };
-    auto markSources = [&](const Insn &i) {
-        auto use = [&](int r) {
-            if (r >= 0 && r < 32)
+    // -- DCE/DSE local, itere jusqu'au point fixe ------------------------
+    // Ces passes ne font que supprimer des items ; on les repete tant que
+    // la taille diminue, pour nettoyer les residus crees par les passes
+    // precedentes (ex. constante devenue morte apres simplification).
+    auto deadPasses = [&](const std::vector<Item> &src) {
+        // Analyse de vivacite locale, conservative aux frontieres de blocs.
+        std::vector<bool> keepItem(src.size(), true);
+        bool used[32] = {false};
+        auto markAll = [&]() {
+            for (int r = 1; r <= 28; ++r)
                 used[r] = true;
         };
-        switch (i.op)
-        {
-        case Op::Add: case Op::Sub: case Op::Adds: case Op::Subs:
-        case Op::And: case Op::Or: case Op::Xor:
-        case Op::Lsl: case Op::Lsr: case Op::Asr:
-        case Op::Se: case Op::Sen: case Op::Slts: case Op::Sltu:
-        case Op::Mul: case Op::Div: case Op::Divu:
-            use(i.rb); use(i.rc);
-            break;
-        case Op::Cmove: case Op::CmoveNe:
-            // cmove lit aussi sa destination (valeur conservee si faux).
-            use(i.rb); use(i.rc); use(i.ra);
-            break;
-        case Op::AddI:
-        case Op::Ldu:
-            use(i.rb); use(i.rc);
-            break;
-        case Op::St:
-            use(i.rb); use(i.rc);
-            break;
-        case Op::Beq: case Op::Bne:
-        case Op::Blt: case Op::Bge: case Op::Bltu: case Op::Bgeu:
-            use(i.rb); use(i.rc);
-            break;
-        case Op::Setfr:
-            use(i.ra);
-            break;
-        case Op::CallR:
-        case Op::JumpR:
-            use(i.rb);
-            break;
-        default:
-            break;
-        }
-    };
-
-    for (size_t k = final.size(); k-- > 0;)
-    {
-        if (final[k].isLabel || peepBarrier(final[k].insn.op))
-        {
-            markAll();
-            continue;
-        }
-        Insn &in = final[k].insn;
-        int dst = peepDest(in);
-        bool isMove = (in.op == Op::Adds && in.rc == REG_ZERO);
-        if (isMove && peepTrackable(dst) &&
-            !used[dst] && dst != in.rb)
-        {
-            keepItem[k] = false; // resultat jamais relu dans le bloc
-            continue;
-        }
-        // DCE local des operations pures : si la destination n'est jamais
-        // relue dans le bloc, l'instruction n'a aucun effet observable.
-        if (peepPure(in.op) && peepTrackable(dst) && !used[dst])
-        {
-            keepItem[k] = false;
-            continue;
-        }
-        if (dst >= 0 && dst < 32)
-            used[dst] = false;
-        markSources(in);
-    }
-
-    std::vector<Item> dced;
-    dced.reserve(final.size());
-    for (size_t k = 0; k < final.size(); ++k)
-        if (keepItem[k])
-            dced.push_back(final[k]);
-
-    // -- elimination des stores de frame morts --------------------------
-    // Les emplacements "locaux" (staging de phi) ne vivent que dans le bloc.
-    std::vector<bool> dropStore(dced.size(), false);
-    std::set<int> liveSlots;
-    for (size_t k = dced.size(); k-- > 0;)
-    {
-        if (dced[k].isLabel || peepBarrier(dced[k].insn.op))
-        {
-            liveSlots.clear();
-            continue;
-        }
-        Insn &in = dced[k].insn;
-        if (in.op == Op::Ldu && in.frameOff >= 0)
-        {
-            liveSlots.insert(in.frameOff);
-        }
-        else if (in.op == Op::St && in.frameOff >= 0)
-        {
-            auto it = liveSlots.find(in.frameOff);
-            if (in.frameLocal && it == liveSlots.end())
+        // Un appel lit ses arguments a0..a7 ; les caller-saved t0..t8 sont
+        // morts apres l'appel, inutile de les garder vivants (sinon les
+        // definitions mortes avant un appel ne partent jamais).
+        auto markArgs = [&]() {
+            for (int r = REG_ARG0; r <= REG_ARG7; ++r)
+                used[r] = true;
+        };
+        // Retour / saut terminal : arguments + callee-saved (restaures par
+        // l'epilogue et attendus par l'appelant), t0..t8 morts.
+        auto markArgsAndCallee = [&]() {
+            for (int r = REG_CALLEE_FIRST; r <= REG_ARG7; ++r)
+                used[r] = true;
+        };
+        auto markSources = [&](const Insn &i) {
+            auto use = [&](int r) {
+                if (r >= 0 && r < 32)
+                    used[r] = true;
+            };
+            switch (i.op)
             {
-                dropStore[k] = true; // staging jamais relu
+            case Op::Add: case Op::Sub: case Op::Adds: case Op::Subs:
+            case Op::And: case Op::Or: case Op::Xor:
+            case Op::Lsl: case Op::Lsr: case Op::Asr:
+            case Op::Se: case Op::Sen: case Op::Slts: case Op::Sltu:
+            case Op::Mul: case Op::Div: case Op::Divu:
+                use(i.rb); use(i.rc);
+                break;
+            case Op::Cmove: case Op::CmoveNe:
+                // cmove lit aussi sa destination (valeur conservee si faux).
+                use(i.rb); use(i.rc); use(i.ra);
+                break;
+            case Op::AddI:
+            case Op::Ldu:
+                use(i.rb); use(i.rc);
+                break;
+            case Op::St:
+                use(i.rb); use(i.rc);
+                break;
+            case Op::Beq: case Op::Bne:
+            case Op::Blt: case Op::Bge: case Op::Bltu: case Op::Bgeu:
+                use(i.rb); use(i.rc);
+                break;
+            case Op::Setfr:
+                use(i.ra);
+                break;
+            case Op::CallR:
+            case Op::JumpR:
+                use(i.rb);
+                break;
+            default:
+                break;
+            }
+        };
+
+        // Traitement bloc par bloc (entre etiquettes). La vivacite en
+        // sortie d'un bloc terminal est connue par l'ABI, ce qui permet de
+        // supprimer les definitions caller-saved mortes en fin de fonction
+        // sans etre pollue par les blocs suivants.
+        size_t blockEnd = src.size();
+        while (blockEnd > 0)
+        {
+            if (src[blockEnd - 1].isLabel)
+            {
+                --blockEnd;
                 continue;
             }
-            if (it != liveSlots.end())
-                liveSlots.erase(it);
-        }
-    }
-    std::vector<Item> stored;
-    stored.reserve(dced.size());
-    for (size_t k = 0; k < dced.size(); ++k)
-        if (!dropStore[k])
-            stored.push_back(dced[k]);
+            size_t blockStart = blockEnd;
+            while (blockStart > 0 && !src[blockStart - 1].isLabel)
+                --blockStart;
+            if (blockStart == blockEnd)
+                break;
 
-    // -- elimination des calculs d'adresse morts -------------------------
-    auto readsReg = [](const Insn &i, int r) {
-        switch (i.op)
-        {
-        case Op::Add: case Op::Sub: case Op::Adds: case Op::Subs:
-        case Op::And: case Op::Or: case Op::Xor:
-        case Op::Lsl: case Op::Lsr: case Op::Asr:
-        case Op::Se: case Op::Sen: case Op::Slts: case Op::Sltu:
-        case Op::Cmove: case Op::CmoveNe:
-        case Op::Mul: case Op::Div: case Op::Divu:
-        case Op::AddI: case Op::Ldu: case Op::St:
-            return i.rb == r || i.rc == r;
-        case Op::Beq: case Op::Bne:
-        case Op::Blt: case Op::Bge: case Op::Bltu: case Op::Bgeu:
-            return i.rb == r || i.rc == r;
-        case Op::Setfr:
-            return i.ra == r;
-        case Op::CallR:
-        case Op::JumpR:
-            return i.rb == r;
-        default:
-            return false;
+            for (int r = 0; r < 32; ++r)
+                used[r] = false;
+
+            // Vivacite en sortie de bloc.
+            Op term = src[blockEnd - 1].insn.op;
+            if (term == Op::Jump || term == Op::JumpR)
+                markArgsAndCallee();
+            else if (term != Op::Halt)
+                markAll(); // branche / continuation : conservateur
+
+            for (size_t k = blockEnd; k-- > blockStart;)
+            {
+                const Insn &in = src[k].insn;
+                Op op = in.op;
+                if (op == Op::Call)
+                {
+                    markArgs();
+                    continue;
+                }
+                if (op == Op::CallR)
+                {
+                    markArgs();
+                    int r = in.rb;
+                    if (r >= 0 && r < 32)
+                        used[r] = true;
+                    continue;
+                }
+                if (op == Op::Jump || op == Op::JumpR)
+                {
+                    markArgsAndCallee();
+                    int r = in.rb;
+                    if (r >= 0 && r < 32)
+                        used[r] = true;
+                    continue;
+                }
+                if (op == Op::Halt)
+                    continue; // rien n'est vivant apres l'arret
+                if (peepBarrier(op))
+                {
+                    markAll();
+                    continue;
+                }
+                int dst = peepDest(in);
+                bool isMove = (in.op == Op::Adds && in.rc == REG_ZERO);
+                if (isMove && peepTrackable(dst) &&
+                    !used[dst] && dst != in.rb)
+                {
+                    keepItem[k] = false; // resultat jamais relu dans le bloc
+                    continue;
+                }
+                // DCE local des operations pures : si la destination n'est
+                // jamais relue dans le bloc, l'instruction n'a aucun effet.
+                if (peepPure(in.op) && peepTrackable(dst) && !used[dst])
+                {
+                    keepItem[k] = false;
+                    continue;
+                }
+                if (dst >= 0 && dst < 32)
+                    used[dst] = false;
+                markSources(in);
+            }
+            blockEnd = blockStart; // l'etiquette sera sautee au tour suivant
         }
+
+        std::vector<Item> dced;
+        dced.reserve(src.size());
+        for (size_t k = 0; k < src.size(); ++k)
+            if (keepItem[k])
+                dced.push_back(src[k]);
+
+        // -- elimination des stores de frame morts ----------------------
+        // Les emplacements "locaux" (staging de phi) ne vivent que dans le
+        // bloc.
+        std::vector<bool> dropStore(dced.size(), false);
+        std::set<int> liveSlots;
+        for (size_t k = dced.size(); k-- > 0;)
+        {
+            if (dced[k].isLabel || peepBarrier(dced[k].insn.op))
+            {
+                liveSlots.clear();
+                continue;
+            }
+            const Insn &in = dced[k].insn;
+            if (in.op == Op::Ldu && in.frameOff >= 0)
+            {
+                liveSlots.insert(in.frameOff);
+            }
+            else if (in.op == Op::St && in.frameOff >= 0)
+            {
+                auto it = liveSlots.find(in.frameOff);
+                if (in.frameLocal && it == liveSlots.end())
+                {
+                    dropStore[k] = true; // staging jamais relu
+                    continue;
+                }
+                if (it != liveSlots.end())
+                    liveSlots.erase(it);
+            }
+        }
+        std::vector<Item> stored;
+        stored.reserve(dced.size());
+        for (size_t k = 0; k < dced.size(); ++k)
+            if (!dropStore[k])
+                stored.push_back(dced[k]);
+
+        // -- elimination des calculs d'adresse morts ---------------------
+        auto readsReg = [](const Insn &i, int r) {
+            switch (i.op)
+            {
+            case Op::Add: case Op::Sub: case Op::Adds: case Op::Subs:
+            case Op::And: case Op::Or: case Op::Xor:
+            case Op::Lsl: case Op::Lsr: case Op::Asr:
+            case Op::Se: case Op::Sen: case Op::Slts: case Op::Sltu:
+            case Op::Cmove: case Op::CmoveNe:
+            case Op::Mul: case Op::Div: case Op::Divu:
+            case Op::AddI: case Op::Ldu: case Op::St:
+                return i.rb == r || i.rc == r;
+            case Op::Beq: case Op::Bne:
+            case Op::Blt: case Op::Bge: case Op::Bltu: case Op::Bgeu:
+                return i.rb == r || i.rc == r;
+            case Op::Setfr:
+                return i.ra == r;
+            case Op::CallR:
+            case Op::JumpR:
+                return i.rb == r;
+            default:
+                return false;
+            }
+        };
+
+        std::vector<bool> dropAddr(stored.size(), false);
+        for (size_t k = 0; k < stored.size(); ++k)
+        {
+            if (stored[k].isLabel)
+                continue;
+            const Insn &in = stored[k].insn;
+            if (in.op != Op::AddI ||
+                (in.ra != REG_TMP2 && in.ra != REG_TMP3) ||
+                (in.rb != REG_FP && in.rb != REG_SP))
+                continue;
+            bool isUsed = false;
+            for (size_t j = k + 1; j < stored.size(); ++j)
+            {
+                if (stored[j].isLabel || peepBarrier(stored[j].insn.op))
+                    break;
+                const Insn &x = stored[j].insn;
+                if (readsReg(x, in.ra))
+                {
+                    isUsed = true;
+                    break;
+                }
+                if (peepDest(x) == in.ra)
+                    break; // redefini avant lecture
+            }
+            if (!isUsed)
+                dropAddr[k] = true;
+        }
+        std::vector<Item> cleaned;
+        cleaned.reserve(stored.size());
+        for (size_t k = 0; k < stored.size(); ++k)
+            if (!dropAddr[k])
+                cleaned.push_back(stored[k]);
+        return cleaned;
     };
 
-    std::vector<bool> dropAddr(stored.size(), false);
-    for (size_t k = 0; k < stored.size(); ++k)
+    std::vector<Item> cleaned = final;
+    for (;;)
     {
-        if (stored[k].isLabel)
-            continue;
-        Insn &in = stored[k].insn;
-        if (in.op != Op::AddI || (in.ra != REG_TMP2 && in.ra != REG_TMP3) ||
-            (in.rb != REG_FP && in.rb != REG_SP))
-            continue;
-        bool used = false;
-        for (size_t j = k + 1; j < stored.size(); ++j)
-        {
-            if (stored[j].isLabel || peepBarrier(stored[j].insn.op))
-                break;
-            const Insn &x = stored[j].insn;
-            if (readsReg(x, in.ra))
-            {
-                used = true;
-                break;
-            }
-            if (peepDest(x) == in.ra)
-                break; // redefini avant lecture
-        }
-        if (!used)
-            dropAddr[k] = true;
+        std::vector<Item> next = deadPasses(cleaned);
+        if (next.size() == cleaned.size())
+            break;
+        cleaned.swap(next);
     }
-    std::vector<Item> cleaned;
-    cleaned.reserve(stored.size());
-    for (size_t k = 0; k < stored.size(); ++k)
-        if (!dropAddr[k])
-            cleaned.push_back(stored[k]);
 
     // -- nettoyage CFG sur : labels vides et branches vers le suivant ------
     std::map<int, size_t> labelIdx;

@@ -1,12 +1,11 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x320, fin des donnees 0x320
+# Disposition : code a 0x100, fin du code 0x310, fin des donnees 0x310
 
 _start:
     movei zero, 0
     movei sp, 32776
     movei t4, 16
     lsl sp, sp, t4
-    movei t5, 0
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -25,7 +24,6 @@ __dsc_write:
     movei t2, 16399
     movei t4, 16
     lsl t2, t2, t4
-    movei t5, 0
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr

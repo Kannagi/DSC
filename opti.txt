@@ -11,6 +11,9 @@ Etat courant (deja fait)
   des calculs d'adresse morts et des branches vers l'instruction suivante ;
 - DCE local des instructions pures (add/sub/and/or/xor/shift, movei,
   getmd, Li32Sym) dont la destination n'est pas relue dans le bloc ;
+- DCE/DSE itere jusqu'au point fixe, avec vivacite de sortie exacte des
+  blocs terminaux (retour/tail jump/halt) ;
+- CSE local des adresses de globales (Li32Sym) dans un meme bloc ;
 - branches : une seule branche conditionnelle par `br` (bne vers l'arete
   false), threading des labels vides, suppression des labels non references ;
 - frame pointer supprime : slots adresses en SP-relatif ;
@@ -98,19 +101,25 @@ PRIORITE 1 - GROS GAINS
    [FAIT] DCE local des instructions pures (add/sub/and/or/xor/shift,
           movei, Li32Sym, getmd) dont la destination n'est pas relue dans
           le bloc.
+   [FAIT] passes DCE/DSE iterees jusqu'au point fixe (nettoyage des
+          constantes devenues mortes apres simplification).
+   [FAIT] liveness par bloc avec vivacite de sortie connue pour les blocs
+          terminaux (retour/tail jump : a0..a7 + s0..s10 ; halt : rien),
+          ce qui supprime les definitions caller-saved mortes en fin de
+          fonction (ex. `movei t5, 0` residuel).
    [A FAIRE] liveness de registres par CFG (pas seulement par bloc) :
-             - supprimer les moves dont la destination n'est pas vivante en
-               sortie de bloc (ex. `adds t6, a0, 0` avant l'epilogue) ;
-             - DCE inter-blocs de toutes les instructions pures.
+             - DCE inter-blocs sur tous les chemins ;
+             - propager la vivacite entre blocs successeurs.
    [A FAIRE] DSE sur tous les slots temporaires (pas uniquement les phi).
    [A FAIRE] supprimer les blocs/instructions inaccessibles.
-   Impact : encore beaucoup de moves en fin de bloc et de stores inutiles.
+   Impact : moins de moves/definitions mortes en fin de bloc.
 
 5. CSE inter-blocs et pool de constantes
-   [A FAIRE] CSE des sequences Li32Sym : une adresse de globale est
-             rematerialisee en 6 instructions a chaque usage.
+   [FAIT] CSE local dans un bloc des sequences Li32Sym : une adresse de
+          globale (symbole + addend) deja materialisee est reutilisee via
+          un simple move au lieu de 5 instructions.
    [A FAIRE] garder l'adresse d'une globale dans un registre callee-saved
-             quand elle est utilisee plusieurs fois.
+             quand elle est utilisee plusieurs fois (hors d'un meme bloc).
    [A FAIRE] pool de constantes / rematerialisation intelligente des grosses
              constantes (eviter de recreer 0x12345678 a chaque usage).
    [A FAIRE] CSE des calculs d'adresse (_GEP_) entre blocs.
