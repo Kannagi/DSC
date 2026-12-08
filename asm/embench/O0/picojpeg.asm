@@ -1,11 +1,10 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x15ba0, fin des donnees 0x16880
+# Disposition : code a 0x100, fin du code 0x14a40, fin des donnees 0x15720
 
 _start:
     movei zero, 0
     movei sp, 32776
-    movei t4, 16
-    lsl sp, sp, t4
+    lsl sp, sp, 16
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -19,17 +18,14 @@ _start:
     st.l a0, 0[zero]
     break 0
 __dsc_write:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     movei t2, 16399
-    movei t4, 16
-    lsl t2, t2, t4
+    lsl t2, t2, 16
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
 __dsc_read:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     ldu.l a0, 0[t1]
     jump lr
 main:
@@ -211,10 +207,9 @@ pjpeg_decode_mcu:
     add.l s1, sp, 36
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -225,10 +220,9 @@ pjpeg_decode_mcu:
 .L29:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -237,10 +231,9 @@ pjpeg_decode_mcu:
 .L30:
     # gNumMCUSRemaining -> t0
     movei t0, (gNumMCUSRemaining) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gNumMCUSRemaining) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gNumMCUSRemaining) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -262,10 +255,9 @@ pjpeg_decode_mcu:
 .L33:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -277,10 +269,9 @@ pjpeg_decode_mcu:
 .L34:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -292,10 +283,9 @@ pjpeg_decode_mcu:
 .L35:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -316,10 +306,9 @@ pjpeg_decode_mcu:
 .L38:
     # gNumMCUSRemaining -> t0
     movei t0, (gNumMCUSRemaining) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gNumMCUSRemaining) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gNumMCUSRemaining) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -328,10 +317,9 @@ pjpeg_decode_mcu:
     and t7, t7, t0
     # gNumMCUSRemaining -> t1
     movei t1, (gNumMCUSRemaining) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gNumMCUSRemaining) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gNumMCUSRemaining) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t7, 0[t1]
     st.b zero, 0[s0]
 .L39:
@@ -378,10 +366,9 @@ decodeNextMCU:
     st.l t0, 176[sp]
     # gRestartInterval -> t0
     movei t0, (gRestartInterval) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gRestartInterval) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gRestartInterval) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -392,10 +379,9 @@ decodeNextMCU:
 .L48:
     # gRestartsLeft -> t0
     movei t0, (gRestartsLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gRestartsLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gRestartsLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -423,10 +409,9 @@ decodeNextMCU:
 .L52:
     # gRestartsLeft -> t0
     movei t0, (gRestartsLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gRestartsLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gRestartsLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -435,10 +420,9 @@ decodeNextMCU:
     and t7, t7, t0
     # gRestartsLeft -> t1
     movei t1, (gRestartsLeft) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gRestartsLeft) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gRestartsLeft) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t7, 0[t1]
 .L53:
     st.b zero, 0[s2]
@@ -449,10 +433,9 @@ decodeNextMCU:
     and t7, t6, t0
     # gMaxBlocksPerMCU -> t0
     movei t0, (gMaxBlocksPerMCU) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMaxBlocksPerMCU) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMaxBlocksPerMCU) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -468,10 +451,9 @@ decodeNextMCU:
     and t7, t6, t0
     # gMCUOrg -> t6
     movei t6, (gMCUOrg) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUOrg) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUOrg) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t7
     ldu.b t7, 0[t6]
     and t7, t7, t0
@@ -481,10 +463,9 @@ decodeNextMCU:
     and t7, t6, t0
     # gCompQuant -> t6
     movei t6, (gCompQuant) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCompQuant) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gCompQuant) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t7
     ldu.b t7, 0[t6]
     and t7, t7, t0
@@ -494,10 +475,9 @@ decodeNextMCU:
     and t7, t6, t0
     # gCompDCTab -> t6
     movei t6, (gCompDCTab) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCompDCTab) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gCompDCTab) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t7
     ldu.b t7, 0[t6]
     and t7, t7, t0
@@ -512,16 +492,14 @@ decodeNextMCU:
     st.q t2, 184[sp]
     # gQuant1 -> t1
     movei t1, (gQuant1) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gQuant1) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gQuant1) & 0xFFFF
+    adds.l t1, t1, t4
     # gQuant0 -> t2
     movei t2, (gQuant0) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (gQuant0) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (gQuant0) & 0xFFFF
+    adds.l t2, t2, t4
     smove t7, t2
     cmove.ne t7, t6, t1
     st.l t7, 0[s9]
@@ -536,16 +514,14 @@ decodeNextMCU:
     st.q t2, 192[sp]
     # gHuffTab1 -> t1
     movei t1, (gHuffTab1) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gHuffTab1) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gHuffTab1) & 0xFFFF
+    adds.l t1, t1, t4
     # gHuffTab0 -> t2
     movei t2, (gHuffTab0) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (gHuffTab0) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (gHuffTab0) & 0xFFFF
+    adds.l t2, t2, t4
     smove a0, t2
     cmove.ne a0, t6, t1
     ldu.b t6, 0[s5]
@@ -559,16 +535,14 @@ decodeNextMCU:
     st.q t2, 200[sp]
     # gHuffVal1 -> t1
     movei t1, (gHuffVal1) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gHuffVal1) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gHuffVal1) & 0xFFFF
+    adds.l t1, t1, t4
     # gHuffVal0 -> t2
     movei t2, (gHuffVal0) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (gHuffVal0) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (gHuffVal0) & 0xFFFF
+    adds.l t2, t2, t4
     smove a1, t2
     cmove.ne a1, t6, t1
     call lr, huffDecode
@@ -618,12 +592,10 @@ decodeNextMCU:
     and t8, t6, t0
     # gLastDC -> t6
     movei t6, (gLastDC) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gLastDC) & 0xFFFF
-    adds.l t6, t6, t5
-    movei t0, 1
-    lsl t1, t8, t0
+    lsl t6, t6, 16
+    movei t4, (gLastDC) & 0xFFFF
+    adds.l t6, t6, t4
+    lsl t1, t8, 1
     adds.l t6, t6, t1
     ldu.w t8, 0[t6]
     movei t0, 65535
@@ -642,12 +614,10 @@ decodeNextMCU:
     and t8, t7, t0
     # gLastDC -> t7
     movei t7, (gLastDC) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (gLastDC) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 1
-    lsl t1, t8, t0
+    lsl t7, t7, 16
+    movei t4, (gLastDC) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t8, 1
     adds.l t7, t7, t1
     st.w t6, 0[t7]
     ldu.l t0, 152[sp]
@@ -664,10 +634,9 @@ decodeNextMCU:
     and t7, t6, t0
     # gCoeffBuf -> t1
     movei t1, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t7, 0[t1]
     ldu.b t6, 0[s3]
     movei t0, 255
@@ -675,10 +644,9 @@ decodeNextMCU:
     and t7, t6, t0
     # gCompACTab -> t6
     movei t6, (gCompACTab) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCompACTab) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gCompACTab) & 0xFFFF
+    adds.l t6, t6, t4
     smove t1, t7
     adds.l t6, t6, t7
     ldu.b t7, 0[t6]
@@ -686,10 +654,9 @@ decodeNextMCU:
     st.b t7, 0[s7]
     # gReduce -> t0
     movei t0, (gReduce) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gReduce) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gReduce) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -722,16 +689,14 @@ decodeNextMCU:
     st.q t2, 208[sp]
     # gHuffTab3 -> t1
     movei t1, (gHuffTab3) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gHuffTab3) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gHuffTab3) & 0xFFFF
+    adds.l t1, t1, t4
     # gHuffTab2 -> t2
     movei t2, (gHuffTab2) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (gHuffTab2) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (gHuffTab2) & 0xFFFF
+    adds.l t2, t2, t4
     smove a0, t2
     cmove.ne a0, t6, t1
     ldu.b t6, 0[s7]
@@ -745,16 +710,14 @@ decodeNextMCU:
     st.q t2, 216[sp]
     # gHuffVal3 -> t1
     movei t1, (gHuffVal3) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gHuffVal3) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gHuffVal3) & 0xFFFF
+    adds.l t1, t1, t4
     # gHuffVal2 -> t2
     movei t2, (gHuffVal2) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (gHuffVal2) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (gHuffVal2) & 0xFFFF
+    adds.l t2, t2, t4
     smove a1, t2
     cmove.ne a1, t6, t1
     call lr, huffDecode
@@ -786,14 +749,10 @@ decodeNextMCU:
     movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 4
-    lsr t6, t7, t1
     slts t3, t7, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t6, t7, 4
+    lsl t3, t3, 28
     or t6, t6, t3
     movei t0, 65535
     and t7, t6, t0
@@ -931,16 +890,14 @@ decodeNextMCU:
     st.q t2, 232[sp]
     # gHuffTab3 -> t1
     movei t1, (gHuffTab3) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gHuffTab3) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gHuffTab3) & 0xFFFF
+    adds.l t1, t1, t4
     # gHuffTab2 -> t2
     movei t2, (gHuffTab2) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (gHuffTab2) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (gHuffTab2) & 0xFFFF
+    adds.l t2, t2, t4
     smove a0, t2
     cmove.ne a0, t6, t1
     ldu.b t6, 0[s7]
@@ -954,16 +911,14 @@ decodeNextMCU:
     st.q t2, 240[sp]
     # gHuffVal3 -> t1
     movei t1, (gHuffVal3) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gHuffVal3) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gHuffVal3) & 0xFFFF
+    adds.l t1, t1, t4
     # gHuffVal2 -> t2
     movei t2, (gHuffVal2) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (gHuffVal2) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (gHuffVal2) & 0xFFFF
+    adds.l t2, t2, t4
     smove a1, t2
     cmove.ne a1, t6, t1
     call lr, huffDecode
@@ -999,14 +954,10 @@ decodeNextMCU:
     movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 4
-    lsr t6, t7, t1
     slts t3, t7, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t6, t7, 4
+    lsl t3, t3, 28
     or t6, t6, t3
     movei t0, 65535
     and t7, t6, t0
@@ -1074,22 +1025,19 @@ decodeNextMCU:
     and t7, t6, t0
     # ZAG -> t6
     movei t6, (ZAG) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (ZAG) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (ZAG) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t7
     ldu.b t7, 0[t6]
     and t7, t7, t0
     smove t6, t7
     # gCoeffBuf -> t7
     movei t7, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 1
-    lsl t1, t6, t0
+    lsl t7, t7, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t6, 1
     adds.l t7, t7, t1
     st.w zero, 0[t7]
     ldu.w t6, 0[s10]
@@ -1122,8 +1070,7 @@ decodeNextMCU:
     movei t0, 255
     and t8, t8, t0
     and s1, t8, t0
-    movei t0, 1
-    lsl t1, s1, t0
+    lsl t1, s1, 1
     adds.l t8, t6, t1
     ldu.w t6, 0[t8]
     movei t0, 65535
@@ -1137,22 +1084,19 @@ decodeNextMCU:
     and t8, t6, t0
     # ZAG -> t6
     movei t6, (ZAG) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (ZAG) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (ZAG) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t8
     ldu.b t8, 0[t6]
     and t8, t8, t0
     smove t6, t8
     # gCoeffBuf -> t8
     movei t8, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t8, t8, t5
-    movei t0, 1
-    lsl t1, t6, t0
+    lsl t8, t8, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t8, t8, t4
+    lsl t1, t6, 1
     adds.l t8, t8, t1
     st.w t7, 0[t8]
     bra .L101
@@ -1204,22 +1148,19 @@ decodeNextMCU:
     and t7, t6, t0
     # ZAG -> t6
     movei t6, (ZAG) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (ZAG) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (ZAG) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t7
     ldu.b t7, 0[t6]
     and t7, t7, t0
     smove t6, t7
     # gCoeffBuf -> t7
     movei t7, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 1
-    lsl t1, t6, t0
+    lsl t7, t7, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t6, 1
     adds.l t7, t7, t1
     st.w zero, 0[t7]
     ldu.w t6, 0[s10]
@@ -1270,22 +1211,19 @@ decodeNextMCU:
     and t7, t6, t0
     # ZAG -> t6
     movei t6, (ZAG) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (ZAG) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (ZAG) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t7
     ldu.b t7, 0[t6]
     and t7, t7, t0
     smove t6, t7
     # gCoeffBuf -> t7
     movei t7, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 1
-    lsl t1, t6, t0
+    lsl t7, t7, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t6, 1
     adds.l t7, t7, t1
     st.w zero, 0[t7]
     bra .L103
@@ -1427,10 +1365,9 @@ processRestart:
     and t7, t6, t0
     # gNextRestartNum -> t0
     movei t0, (gNextRestartNum) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gNextRestartNum) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gNextRestartNum) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -1447,47 +1384,41 @@ processRestart:
 .L153:
     # gLastDC -> t1
     movei t1, (gLastDC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gLastDC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gLastDC) & 0xFFFF
+    adds.l t1, t1, t4
     st.w zero, 0[t1]
     # gLastDC + 2 -> t1
     movei t1, (gLastDC + 2) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gLastDC + 2) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gLastDC + 2) & 0xFFFF
+    adds.l t1, t1, t4
     st.w zero, 0[t1]
     # gLastDC + 4 -> t1
     movei t1, (gLastDC + 4) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gLastDC + 4) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gLastDC + 4) & 0xFFFF
+    adds.l t1, t1, t4
     st.w zero, 0[t1]
     # gRestartInterval -> t0
     movei t0, (gRestartInterval) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gRestartInterval) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gRestartInterval) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
     # gRestartsLeft -> t1
     movei t1, (gRestartsLeft) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gRestartsLeft) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gRestartsLeft) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t6, 0[t1]
     # gNextRestartNum -> t0
     movei t0, (gNextRestartNum) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gNextRestartNum) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gNextRestartNum) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -1497,18 +1428,16 @@ processRestart:
     and t6, t7, t0
     # gNextRestartNum -> t1
     movei t1, (gNextRestartNum) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gNextRestartNum) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gNextRestartNum) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t6, 0[t1]
     movei t0, 8
     # gBitsLeft -> t1
     movei t1, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei a0, 8
     call lr, getBits2
@@ -1576,8 +1505,7 @@ huffDecode:
     movei t0, 255
     and t6, t6, t0
     and t8, t6, t0
-    movei t0, 1
-    lsl t1, t8, t0
+    lsl t1, t8, 1
     adds.l t6, t7, t1
     ldu.w t7, 0[t6]
     movei t0, 65535
@@ -1616,7 +1544,7 @@ huffDecode:
     movei t0, 65535
     and t6, t6, t0
     and t7, t6, t0
-    lsl t6, t7, t1
+    lsl t6, t7, 1
     and t7, t6, t0
     st.w t7, 0[s5]
     call lr, getBit
@@ -1654,8 +1582,7 @@ huffDecode:
     movei t0, 255
     and t6, t6, t0
     and s3, t6, t0
-    movei t0, 1
-    lsl t1, s3, t0
+    lsl t1, s3, 1
     adds.l t6, s1, t1
     ldu.w s1, 0[t6]
     movei t0, 65535
@@ -1771,26 +1698,23 @@ transformBlockReduce:
     st.b t6, 64[sp]
     # gCoeffBuf -> t0
     movei t0, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
     add.l t6, t6, 64
-    movei t1, 7
-    lsr t7, t6, t1
+    lsr t7, t6, 7
     add.l t6, t7, 128
     and a0, t6, t0
     call lr, clamp
     st.b a0, 0[s1]
     # gScanType -> t0
     movei t0, (gScanType) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gScanType) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gScanType) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     beq t6, zero, .L217
     bra .L216
@@ -1827,10 +1751,9 @@ transformBlockReduce:
     and t6, t6, t0
     # gMCUBufR -> t1
     movei t1, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     bra .L187
 .L190:
@@ -1861,28 +1784,25 @@ transformBlockReduce:
     and t6, t6, t0
     # gMCUBufR -> t1
     movei t1, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufG -> t1
     movei t1, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufB -> t1
     movei t1, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     bra .L187
 .L192:
@@ -1893,18 +1813,16 @@ transformBlockReduce:
     movei t1, 88
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -44
     movei t0, 65535
     and t7, t6, t0
     st.w t7, 0[s2]
     # gMCUBufG -> t0
     movei t0, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -1914,10 +1832,9 @@ transformBlockReduce:
     call lr, subAndClamp
     # gMCUBufG -> t1
     movei t1, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     ldu.b t6, 0[s1]
     movei t0, 255
@@ -1929,8 +1846,7 @@ transformBlockReduce:
     movei t1, 198
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -227
     movei t0, 65535
@@ -1938,10 +1854,9 @@ transformBlockReduce:
     st.w t6, 0[s3]
     # gMCUBufB -> t0
     movei t0, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -1952,10 +1867,9 @@ transformBlockReduce:
     smove t8, a0
     # gMCUBufB -> t1
     movei t1, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     bra .L187
 .L193:
@@ -1969,8 +1883,7 @@ transformBlockReduce:
     movei t1, 103
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -179
     movei t0, 65535
@@ -1978,10 +1891,9 @@ transformBlockReduce:
     st.w t6, 0[s4]
     # gMCUBufR -> t0
     movei t0, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -1991,10 +1903,9 @@ transformBlockReduce:
     call lr, addAndClamp
     # gMCUBufR -> t1
     movei t1, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     ldu.b t6, 0[s1]
     movei t0, 255
@@ -2003,18 +1914,16 @@ transformBlockReduce:
     movei t1, 183
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -91
     movei t0, 65535
     and t7, t6, t0
     st.w t7, 0[s5]
     # gMCUBufG -> t0
     movei t0, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2025,10 +1934,9 @@ transformBlockReduce:
     smove t8, a0
     # gMCUBufG -> t1
     movei t1, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     bra .L187
 .L195:
@@ -2065,28 +1973,25 @@ transformBlockReduce:
     and t6, t6, t0
     # gMCUBufR -> t1
     movei t1, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufG -> t1
     movei t1, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufB -> t1
     movei t1, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     bra .L187
 .L197:
@@ -2095,28 +2000,25 @@ transformBlockReduce:
     and t6, t6, t0
     # gMCUBufR + 128 -> t1
     movei t1, (gMCUBufR + 128) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR + 128) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR + 128) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufG + 128 -> t1
     movei t1, (gMCUBufG + 128) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG + 128) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG + 128) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufB + 128 -> t1
     movei t1, (gMCUBufB + 128) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB + 128) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB + 128) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     bra .L187
 .L198:
@@ -2127,18 +2029,16 @@ transformBlockReduce:
     movei t1, 88
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -44
     movei t0, 65535
     and t7, t6, t0
     st.w t7, 0[s2]
     # gMCUBufG -> t0
     movei t0, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2148,17 +2048,15 @@ transformBlockReduce:
     call lr, subAndClamp
     # gMCUBufG -> t1
     movei t1, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufG + 128 -> t0
     movei t0, (gMCUBufG + 128) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG + 128) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG + 128) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2168,10 +2066,9 @@ transformBlockReduce:
     call lr, subAndClamp
     # gMCUBufG + 128 -> t1
     movei t1, (gMCUBufG + 128) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG + 128) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG + 128) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     ldu.b t6, 0[s1]
     movei t0, 255
@@ -2183,8 +2080,7 @@ transformBlockReduce:
     movei t1, 198
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -227
     movei t0, 65535
@@ -2192,10 +2088,9 @@ transformBlockReduce:
     st.w t6, 0[s3]
     # gMCUBufB -> t0
     movei t0, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2205,17 +2100,15 @@ transformBlockReduce:
     call lr, addAndClamp
     # gMCUBufB -> t1
     movei t1, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufB + 128 -> t0
     movei t0, (gMCUBufB + 128) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufB + 128) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufB + 128) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2226,10 +2119,9 @@ transformBlockReduce:
     smove t8, a0
     # gMCUBufB + 128 -> t1
     movei t1, (gMCUBufB + 128) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB + 128) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB + 128) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     bra .L187
 .L199:
@@ -2243,8 +2135,7 @@ transformBlockReduce:
     movei t1, 103
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -179
     movei t0, 65535
@@ -2252,10 +2143,9 @@ transformBlockReduce:
     st.w t6, 0[s4]
     # gMCUBufR -> t0
     movei t0, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2265,17 +2155,15 @@ transformBlockReduce:
     call lr, addAndClamp
     # gMCUBufR -> t1
     movei t1, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufR + 128 -> t0
     movei t0, (gMCUBufR + 128) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufR + 128) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufR + 128) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2285,10 +2173,9 @@ transformBlockReduce:
     call lr, addAndClamp
     # gMCUBufR + 128 -> t1
     movei t1, (gMCUBufR + 128) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR + 128) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR + 128) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     ldu.b t6, 0[s1]
     movei t0, 255
@@ -2297,18 +2184,16 @@ transformBlockReduce:
     movei t1, 183
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -91
     movei t0, 65535
     and t7, t6, t0
     st.w t7, 0[s5]
     # gMCUBufG -> t0
     movei t0, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2318,17 +2203,15 @@ transformBlockReduce:
     call lr, subAndClamp
     # gMCUBufG -> t1
     movei t1, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufG + 128 -> t0
     movei t0, (gMCUBufG + 128) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG + 128) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG + 128) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2339,10 +2222,9 @@ transformBlockReduce:
     smove t8, a0
     # gMCUBufG + 128 -> t1
     movei t1, (gMCUBufG + 128) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG + 128) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG + 128) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     bra .L187
 .L201:
@@ -2379,28 +2261,25 @@ transformBlockReduce:
     and t6, t6, t0
     # gMCUBufR -> t1
     movei t1, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufG -> t1
     movei t1, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufB -> t1
     movei t1, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     bra .L187
 .L203:
@@ -2409,28 +2288,25 @@ transformBlockReduce:
     and t6, t6, t0
     # gMCUBufR + 64 -> t1
     movei t1, (gMCUBufR + 64) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR + 64) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR + 64) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufG + 64 -> t1
     movei t1, (gMCUBufG + 64) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG + 64) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG + 64) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufB + 64 -> t1
     movei t1, (gMCUBufB + 64) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB + 64) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB + 64) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     bra .L187
 .L204:
@@ -2441,18 +2317,16 @@ transformBlockReduce:
     movei t1, 88
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -44
     movei t0, 65535
     and t7, t6, t0
     st.w t7, 0[s2]
     # gMCUBufG -> t0
     movei t0, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2462,17 +2336,15 @@ transformBlockReduce:
     call lr, subAndClamp
     # gMCUBufG -> t1
     movei t1, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufG + 64 -> t0
     movei t0, (gMCUBufG + 64) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG + 64) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG + 64) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2482,10 +2354,9 @@ transformBlockReduce:
     call lr, subAndClamp
     # gMCUBufG + 64 -> t1
     movei t1, (gMCUBufG + 64) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG + 64) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG + 64) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     ldu.b t6, 0[s1]
     movei t0, 255
@@ -2497,8 +2368,7 @@ transformBlockReduce:
     movei t1, 198
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -227
     movei t0, 65535
@@ -2506,10 +2376,9 @@ transformBlockReduce:
     st.w t6, 0[s3]
     # gMCUBufB -> t0
     movei t0, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2519,17 +2388,15 @@ transformBlockReduce:
     call lr, addAndClamp
     # gMCUBufB -> t1
     movei t1, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufB + 64 -> t0
     movei t0, (gMCUBufB + 64) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufB + 64) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufB + 64) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2540,10 +2407,9 @@ transformBlockReduce:
     smove t8, a0
     # gMCUBufB + 64 -> t1
     movei t1, (gMCUBufB + 64) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB + 64) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB + 64) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     bra .L187
 .L205:
@@ -2557,8 +2423,7 @@ transformBlockReduce:
     movei t1, 103
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -179
     movei t0, 65535
@@ -2566,10 +2431,9 @@ transformBlockReduce:
     st.w t6, 0[s4]
     # gMCUBufR -> t0
     movei t0, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2579,17 +2443,15 @@ transformBlockReduce:
     call lr, addAndClamp
     # gMCUBufR -> t1
     movei t1, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufR + 64 -> t0
     movei t0, (gMCUBufR + 64) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufR + 64) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufR + 64) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2599,10 +2461,9 @@ transformBlockReduce:
     call lr, addAndClamp
     # gMCUBufR + 64 -> t1
     movei t1, (gMCUBufR + 64) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR + 64) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR + 64) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     ldu.b t6, 0[s1]
     movei t0, 255
@@ -2611,18 +2472,16 @@ transformBlockReduce:
     movei t1, 183
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -91
     movei t0, 65535
     and t7, t6, t0
     st.w t7, 0[s5]
     # gMCUBufG -> t0
     movei t0, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2632,17 +2491,15 @@ transformBlockReduce:
     call lr, subAndClamp
     # gMCUBufG -> t1
     movei t1, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufG + 64 -> t0
     movei t0, (gMCUBufG + 64) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG + 64) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG + 64) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2653,10 +2510,9 @@ transformBlockReduce:
     smove t8, a0
     # gMCUBufG + 64 -> t1
     movei t1, (gMCUBufG + 64) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG + 64) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG + 64) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     bra .L187
 .L207:
@@ -2705,28 +2561,25 @@ transformBlockReduce:
     and t6, t6, t0
     # gMCUBufR -> t1
     movei t1, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufG -> t1
     movei t1, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufB -> t1
     movei t1, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     bra .L187
 .L209:
@@ -2735,28 +2588,25 @@ transformBlockReduce:
     and t6, t6, t0
     # gMCUBufR + 64 -> t1
     movei t1, (gMCUBufR + 64) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR + 64) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR + 64) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufG + 64 -> t1
     movei t1, (gMCUBufG + 64) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG + 64) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG + 64) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufB + 64 -> t1
     movei t1, (gMCUBufB + 64) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB + 64) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB + 64) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     bra .L187
 .L210:
@@ -2765,28 +2615,25 @@ transformBlockReduce:
     and t6, t6, t0
     # gMCUBufR + 128 -> t1
     movei t1, (gMCUBufR + 128) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR + 128) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR + 128) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufG + 128 -> t1
     movei t1, (gMCUBufG + 128) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG + 128) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG + 128) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufB + 128 -> t1
     movei t1, (gMCUBufB + 128) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB + 128) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB + 128) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     bra .L187
 .L211:
@@ -2795,28 +2642,25 @@ transformBlockReduce:
     and t6, t6, t0
     # gMCUBufR + 192 -> t1
     movei t1, (gMCUBufR + 192) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR + 192) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR + 192) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufG + 192 -> t1
     movei t1, (gMCUBufG + 192) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG + 192) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG + 192) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[s1]
     and t6, t6, t0
     # gMCUBufB + 192 -> t1
     movei t1, (gMCUBufB + 192) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB + 192) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB + 192) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     bra .L187
 .L212:
@@ -2827,18 +2671,16 @@ transformBlockReduce:
     movei t1, 88
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -44
     movei t0, 65535
     and t7, t6, t0
     st.w t7, 0[s2]
     # gMCUBufG -> t0
     movei t0, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2848,17 +2690,15 @@ transformBlockReduce:
     call lr, subAndClamp
     # gMCUBufG -> t1
     movei t1, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufG + 64 -> t0
     movei t0, (gMCUBufG + 64) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG + 64) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG + 64) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2868,17 +2708,15 @@ transformBlockReduce:
     call lr, subAndClamp
     # gMCUBufG + 64 -> t1
     movei t1, (gMCUBufG + 64) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG + 64) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG + 64) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufG + 128 -> t0
     movei t0, (gMCUBufG + 128) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG + 128) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG + 128) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2888,17 +2726,15 @@ transformBlockReduce:
     call lr, subAndClamp
     # gMCUBufG + 128 -> t1
     movei t1, (gMCUBufG + 128) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG + 128) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG + 128) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufG + 192 -> t0
     movei t0, (gMCUBufG + 192) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG + 192) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG + 192) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2908,10 +2744,9 @@ transformBlockReduce:
     call lr, subAndClamp
     # gMCUBufG + 192 -> t1
     movei t1, (gMCUBufG + 192) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG + 192) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG + 192) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     ldu.b t6, 0[s1]
     movei t0, 255
@@ -2923,8 +2758,7 @@ transformBlockReduce:
     movei t1, 198
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -227
     movei t0, 65535
@@ -2932,10 +2766,9 @@ transformBlockReduce:
     st.w t6, 0[s3]
     # gMCUBufB -> t0
     movei t0, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2945,17 +2778,15 @@ transformBlockReduce:
     call lr, addAndClamp
     # gMCUBufB -> t1
     movei t1, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufB + 64 -> t0
     movei t0, (gMCUBufB + 64) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufB + 64) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufB + 64) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2965,17 +2796,15 @@ transformBlockReduce:
     call lr, addAndClamp
     # gMCUBufB + 64 -> t1
     movei t1, (gMCUBufB + 64) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB + 64) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB + 64) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufB + 128 -> t0
     movei t0, (gMCUBufB + 128) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufB + 128) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufB + 128) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -2985,17 +2814,15 @@ transformBlockReduce:
     call lr, addAndClamp
     # gMCUBufB + 128 -> t1
     movei t1, (gMCUBufB + 128) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB + 128) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB + 128) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufB + 192 -> t0
     movei t0, (gMCUBufB + 192) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufB + 192) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufB + 192) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -3006,10 +2833,9 @@ transformBlockReduce:
     smove t8, a0
     # gMCUBufB + 192 -> t1
     movei t1, (gMCUBufB + 192) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufB + 192) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufB + 192) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     bra .L187
 .L213:
@@ -3023,8 +2849,7 @@ transformBlockReduce:
     movei t1, 103
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -179
     movei t0, 65535
@@ -3032,10 +2857,9 @@ transformBlockReduce:
     st.w t6, 0[s4]
     # gMCUBufR -> t0
     movei t0, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -3045,17 +2869,15 @@ transformBlockReduce:
     call lr, addAndClamp
     # gMCUBufR -> t1
     movei t1, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufR + 64 -> t0
     movei t0, (gMCUBufR + 64) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufR + 64) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufR + 64) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -3065,17 +2887,15 @@ transformBlockReduce:
     call lr, addAndClamp
     # gMCUBufR + 64 -> t1
     movei t1, (gMCUBufR + 64) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR + 64) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR + 64) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufR + 128 -> t0
     movei t0, (gMCUBufR + 128) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufR + 128) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufR + 128) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -3085,17 +2905,15 @@ transformBlockReduce:
     call lr, addAndClamp
     # gMCUBufR + 128 -> t1
     movei t1, (gMCUBufR + 128) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR + 128) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR + 128) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufR + 192 -> t0
     movei t0, (gMCUBufR + 192) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufR + 192) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufR + 192) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -3105,10 +2923,9 @@ transformBlockReduce:
     call lr, addAndClamp
     # gMCUBufR + 192 -> t1
     movei t1, (gMCUBufR + 192) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufR + 192) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufR + 192) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     ldu.b t6, 0[s1]
     movei t0, 255
@@ -3117,18 +2934,16 @@ transformBlockReduce:
     movei t1, 183
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -91
     movei t0, 65535
     and t7, t6, t0
     st.w t7, 0[s5]
     # gMCUBufG -> t0
     movei t0, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -3138,17 +2953,15 @@ transformBlockReduce:
     call lr, subAndClamp
     # gMCUBufG -> t1
     movei t1, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufG + 64 -> t0
     movei t0, (gMCUBufG + 64) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG + 64) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG + 64) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -3158,17 +2971,15 @@ transformBlockReduce:
     call lr, subAndClamp
     # gMCUBufG + 64 -> t1
     movei t1, (gMCUBufG + 64) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG + 64) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG + 64) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufG + 128 -> t0
     movei t0, (gMCUBufG + 128) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG + 128) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG + 128) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -3178,17 +2989,15 @@ transformBlockReduce:
     call lr, subAndClamp
     # gMCUBufG + 128 -> t1
     movei t1, (gMCUBufG + 128) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG + 128) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG + 128) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
     # gMCUBufG + 192 -> t0
     movei t0, (gMCUBufG + 192) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG + 192) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG + 192) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b a0, 0[t0]
     movei t0, 255
     and a0, a0, t0
@@ -3199,10 +3008,9 @@ transformBlockReduce:
     smove t8, a0
     # gMCUBufG + 192 -> t1
     movei t1, (gMCUBufG + 192) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUBufG + 192) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUBufG + 192) & 0xFFFF
+    adds.l t1, t1, t4
     st.b a0, 0[t1]
 .L187:
     ldu.l lr, 0[sp]
@@ -3225,10 +3033,9 @@ transformBlock:
     call lr, idctCols
     # gScanType -> t0
     movei t0, (gScanType) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gScanType) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gScanType) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     beq t6, zero, .L291
     bra .L290
@@ -3612,10 +3419,9 @@ idctRows:
     st.l t0, 312[sp]
     # gCoeffBuf -> t0
     movei t0, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 108[sp]
     st.b zero, 104[sp]
 .L337:
@@ -4181,10 +3987,9 @@ idctCols:
     st.l t0, 312[sp]
     # gCoeffBuf -> t0
     movei t0, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 108[sp]
     st.b zero, 104[sp]
 .L349:
@@ -4238,8 +4043,7 @@ idctCols:
     movei t0, 65535
     and t7, t7, t0
     add.l t7, t7, 64
-    movei t1, 7
-    lsr t6, t7, t1
+    lsr t6, t7, 7
     add.l t7, t6, 128
     and a0, t7, t0
     call lr, clamp
@@ -4602,8 +4406,7 @@ idctCols:
     and t6, t6, t0
     adds.l t6, t7, t6
     add.l t7, t6, 64
-    movei t1, 7
-    lsr t6, t7, t1
+    lsr t6, t7, 7
     add.l t7, t6, 128
     and a0, t7, t0
     call lr, clamp
@@ -4624,8 +4427,7 @@ idctCols:
     and t6, t6, t0
     adds.l t6, t7, t6
     add.l t7, t6, 64
-    movei t1, 7
-    lsr t6, t7, t1
+    lsr t6, t7, 7
     add.l t7, t6, 128
     and a0, t7, t0
     call lr, clamp
@@ -4646,8 +4448,7 @@ idctCols:
     and t6, t6, t0
     adds.l t6, t7, t6
     add.l t7, t6, 64
-    movei t1, 7
-    lsr t6, t7, t1
+    lsr t6, t7, 7
     add.l t7, t6, 128
     and a0, t7, t0
     call lr, clamp
@@ -4668,8 +4469,7 @@ idctCols:
     and t6, t6, t0
     subs.l t6, t7, t6
     add.l t7, t6, 64
-    movei t1, 7
-    lsr t6, t7, t1
+    lsr t6, t7, 7
     add.l t7, t6, 128
     and a0, t7, t0
     call lr, clamp
@@ -4690,8 +4490,7 @@ idctCols:
     and t6, t6, t0
     adds.l t6, t7, t6
     add.l t7, t6, 64
-    movei t1, 7
-    lsr t6, t7, t1
+    lsr t6, t7, 7
     add.l t7, t6, 128
     and a0, t7, t0
     call lr, clamp
@@ -4712,8 +4511,7 @@ idctCols:
     and t6, t6, t0
     subs.l t6, t7, t6
     add.l t7, t6, 64
-    movei t1, 7
-    lsr t6, t7, t1
+    lsr t6, t7, 7
     add.l t7, t6, 128
     and a0, t7, t0
     call lr, clamp
@@ -4734,8 +4532,7 @@ idctCols:
     and t6, t6, t0
     subs.l t6, t7, t6
     add.l t7, t6, 64
-    movei t1, 7
-    lsr t6, t7, t1
+    lsr t6, t7, 7
     add.l t7, t6, 128
     and a0, t7, t0
     call lr, clamp
@@ -4756,8 +4553,7 @@ idctCols:
     and t6, t6, t0
     subs.l t6, t7, t6
     add.l t7, t6, 64
-    movei t1, 7
-    lsr t6, t7, t1
+    lsr t6, t7, 7
     add.l t7, t6, 128
     and a0, t7, t0
     call lr, clamp
@@ -4816,10 +4612,9 @@ copyY:
     and s5, t6, t0
     # gMCUBufR -> t6
     movei t6, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, s5
     st.l t6, 64[sp]
     ldu.b t6, 56[sp]
@@ -4827,10 +4622,9 @@ copyY:
     and s5, t6, t0
     # gMCUBufG -> t6
     movei t6, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, s5
     st.l t6, 68[sp]
     ldu.b t6, 56[sp]
@@ -4838,19 +4632,17 @@ copyY:
     and t7, t6, t0
     # gMCUBufB -> t6
     movei t6, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t6, t6, t4
     smove t1, t7
     adds.l t6, t6, t7
     st.l t6, 72[sp]
     # gCoeffBuf -> t0
     movei t0, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 76[sp]
     movei t0, 64
     st.b t0, 60[sp]
@@ -4932,10 +4724,9 @@ convertCb:
     and t8, t6, t0
     # gMCUBufG -> t6
     movei t6, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t8
     st.l t6, 80[sp]
     ldu.b t6, 72[sp]
@@ -4943,19 +4734,17 @@ convertCb:
     and t7, t6, t0
     # gMCUBufB -> t6
     movei t6, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t6, t6, t4
     smove t1, t7
     adds.l t6, t6, t7
     st.l t6, 84[sp]
     # gCoeffBuf -> t0
     movei t0, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 88[sp]
     movei t0, 64
     st.b t0, 76[sp]
@@ -4984,8 +4773,7 @@ convertCb:
     movei t1, 88
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -44
     movei t0, 65535
     and t7, t6, t0
@@ -5013,8 +4801,7 @@ convertCb:
     movei t1, 198
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -227
     movei t0, 65535
@@ -5077,10 +4864,9 @@ convertCr:
     and t8, t6, t0
     # gMCUBufR -> t6
     movei t6, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t8
     st.l t6, 80[sp]
     ldu.b t6, 72[sp]
@@ -5088,19 +4874,17 @@ convertCr:
     and t7, t6, t0
     # gMCUBufG -> t6
     movei t6, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t6, t6, t4
     smove t1, t7
     adds.l t6, t6, t7
     st.l t6, 84[sp]
     # gCoeffBuf -> t0
     movei t0, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 88[sp]
     movei t0, 64
     st.b t0, 76[sp]
@@ -5132,8 +4916,7 @@ convertCr:
     movei t1, 103
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -179
     movei t0, 65535
@@ -5159,8 +4942,7 @@ convertCr:
     movei t1, 183
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -91
     movei t0, 65535
     and t7, t6, t0
@@ -5229,24 +5011,20 @@ upsampleCbV:
     and t7, t6, t0
     # gCoeffBuf -> t6
     movei t6, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t6, t6, t5
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t6, t6, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t6, t6, t4
+    lsl t1, t7, 1
     adds.l t6, t6, t1
     st.l t6, 104[sp]
     ldu.b t6, 92[sp]
-    movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
     # gMCUBufG -> t6
     movei t6, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t7
     st.l t6, 108[sp]
     ldu.b t6, 92[sp]
@@ -5254,10 +5032,9 @@ upsampleCbV:
     and t7, t6, t0
     # gMCUBufB -> t6
     movei t6, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t6, t6, t4
     smove t1, t7
     adds.l t6, t6, t7
     st.l t6, 112[sp]
@@ -5300,8 +5077,7 @@ upsampleCbV:
     movei t1, 88
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -44
     movei t0, 65535
     and t7, t6, t0
@@ -5336,8 +5112,7 @@ upsampleCbV:
     movei t1, 198
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -227
     movei t0, 65535
@@ -5439,24 +5214,20 @@ upsampleCrV:
     and t7, t6, t0
     # gCoeffBuf -> t6
     movei t6, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t6, t6, t5
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t6, t6, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t6, t6, t4
+    lsl t1, t7, 1
     adds.l t6, t6, t1
     st.l t6, 104[sp]
     ldu.b t6, 92[sp]
-    movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
     # gMCUBufR -> t6
     movei t6, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t7
     st.l t6, 108[sp]
     ldu.b t6, 92[sp]
@@ -5464,10 +5235,9 @@ upsampleCrV:
     and t7, t6, t0
     # gMCUBufG -> t6
     movei t6, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t6, t6, t4
     smove t1, t7
     adds.l t6, t6, t7
     st.l t6, 112[sp]
@@ -5513,8 +5283,7 @@ upsampleCrV:
     movei t1, 103
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -179
     movei t0, 65535
@@ -5547,8 +5316,7 @@ upsampleCrV:
     movei t1, 183
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -91
     movei t0, 65535
     and t7, t6, t0
@@ -5649,24 +5417,20 @@ upsampleCbH:
     and t7, t6, t0
     # gCoeffBuf -> t6
     movei t6, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t6, t6, t5
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t6, t6, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t6, t6, t4
+    lsl t1, t7, 1
     adds.l t6, t6, t1
     st.l t6, 104[sp]
     ldu.b t6, 92[sp]
-    movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
     # gMCUBufG -> t6
     movei t6, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t7
     st.l t6, 108[sp]
     ldu.b t6, 92[sp]
@@ -5674,10 +5438,9 @@ upsampleCbH:
     and t7, t6, t0
     # gMCUBufB -> t6
     movei t6, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t6, t6, t4
     smove t1, t7
     adds.l t6, t6, t7
     st.l t6, 112[sp]
@@ -5720,8 +5483,7 @@ upsampleCbH:
     movei t1, 88
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -44
     movei t0, 65535
     and t7, t6, t0
@@ -5756,8 +5518,7 @@ upsampleCbH:
     movei t1, 198
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -227
     movei t0, 65535
@@ -5855,24 +5616,20 @@ upsampleCrH:
     and t7, t6, t0
     # gCoeffBuf -> t6
     movei t6, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t6, t6, t5
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t6, t6, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t6, t6, t4
+    lsl t1, t7, 1
     adds.l t6, t6, t1
     st.l t6, 104[sp]
     ldu.b t6, 92[sp]
-    movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
     # gMCUBufR -> t6
     movei t6, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t7
     st.l t6, 108[sp]
     ldu.b t6, 92[sp]
@@ -5880,10 +5637,9 @@ upsampleCrH:
     and t7, t6, t0
     # gMCUBufG -> t6
     movei t6, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t6, t6, t4
     smove t1, t7
     adds.l t6, t6, t7
     st.l t6, 112[sp]
@@ -5929,8 +5685,7 @@ upsampleCrH:
     movei t1, 103
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -179
     movei t0, 65535
@@ -5963,8 +5718,7 @@ upsampleCrH:
     movei t1, 183
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -91
     movei t0, 65535
     and t7, t6, t0
@@ -6061,24 +5815,20 @@ upsampleCb:
     and t7, t6, t0
     # gCoeffBuf -> t6
     movei t6, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t6, t6, t5
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t6, t6, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t6, t6, t4
+    lsl t1, t7, 1
     adds.l t6, t6, t1
     st.l t6, 104[sp]
     ldu.b t6, 92[sp]
-    movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
     # gMCUBufG -> t6
     movei t6, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t7
     st.l t6, 108[sp]
     ldu.b t6, 92[sp]
@@ -6086,10 +5836,9 @@ upsampleCb:
     and t7, t6, t0
     # gMCUBufB -> t6
     movei t6, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t6, t6, t4
     smove t1, t7
     adds.l t6, t6, t7
     st.l t6, 112[sp]
@@ -6132,8 +5881,7 @@ upsampleCb:
     movei t1, 88
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -44
     movei t0, 65535
     and t7, t6, t0
@@ -6188,8 +5936,7 @@ upsampleCb:
     movei t1, 198
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -227
     movei t0, 65535
@@ -6315,24 +6062,20 @@ upsampleCr:
     and t7, t6, t0
     # gCoeffBuf -> t6
     movei t6, (gCoeffBuf) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCoeffBuf) & 0xFFFF
-    adds.l t6, t6, t5
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t6, t6, 16
+    movei t4, (gCoeffBuf) & 0xFFFF
+    adds.l t6, t6, t4
+    lsl t1, t7, 1
     adds.l t6, t6, t1
     st.l t6, 104[sp]
     ldu.b t6, 92[sp]
-    movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
     # gMCUBufR -> t6
     movei t6, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t7
     st.l t6, 108[sp]
     ldu.b t6, 92[sp]
@@ -6340,10 +6083,9 @@ upsampleCr:
     and t7, t6, t0
     # gMCUBufG -> t6
     movei t6, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t6, t6, t4
     smove t1, t7
     adds.l t6, t6, t7
     st.l t6, 112[sp]
@@ -6389,8 +6131,7 @@ upsampleCr:
     movei t1, 103
     mulu t8, t1
     getmd P, t6
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     adds.l t6, t7, t8
     add.l t7, t6, -179
     movei t0, 65535
@@ -6443,8 +6184,7 @@ upsampleCr:
     movei t1, 183
     mulu t7, t1
     getmd P, t6
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     add.l t6, t7, -91
     movei t0, 65535
     and t7, t6, t0
@@ -6743,14 +6483,10 @@ imul_b5:
     add.l t7, t6, 128
     st.l t7, 12[sp]
     smove t6, t7
-    movei t1, 8
-    lsr a0, t7, t1
     slts t3, t7, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr a0, t7, 8
+    lsl t3, t3, 24
     or a0, a0, t3
     and a0, a0, t0
     add.l sp, sp, 16
@@ -6769,14 +6505,10 @@ imul_b4:
     add.l t7, t6, 128
     st.l t7, 12[sp]
     smove t6, t7
-    movei t1, 8
-    lsr a0, t7, t1
     slts t3, t7, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr a0, t7, 8
+    lsl t3, t3, 24
     or a0, a0, t3
     and a0, a0, t0
     add.l sp, sp, 16
@@ -6795,14 +6527,10 @@ imul_b2:
     add.l t7, t6, 128
     st.l t7, 12[sp]
     smove t6, t7
-    movei t1, 8
-    lsr a0, t7, t1
     slts t3, t7, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr a0, t7, 8
+    lsl t3, t3, 24
     or a0, a0, t3
     and a0, a0, t0
     add.l sp, sp, 16
@@ -6821,14 +6549,10 @@ imul_b1_b3:
     add.l t7, t6, 128
     st.l t7, 12[sp]
     smove t6, t7
-    movei t1, 8
-    lsr a0, t7, t1
     slts t3, t7, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr a0, t7, 8
+    lsl t3, t3, 24
     or a0, a0, t3
     and a0, a0, t0
     add.l sp, sp, 16
@@ -7201,10 +6925,9 @@ getBits:
     st.b t6, 56[sp]
     # gBitBuf -> t0
     movei t0, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -7228,20 +6951,18 @@ getBits:
     st.b t7, 0[s0]
     # gBitsLeft -> t0
     movei t0, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
     # gBitBuf -> t0
     movei t0, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -7250,10 +6971,9 @@ getBits:
     and t7, t6, t0
     # gBitBuf -> t1
     movei t1, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t7, 0[t1]
     ldu.b a0, 0[s1]
     movei t0, 255
@@ -7263,10 +6983,9 @@ getBits:
     and t6, a0, t0
     # gBitBuf -> t0
     movei t0, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t7, 0[t0]
     movei t0, 65535
     and t7, t7, t0
@@ -7275,17 +6994,15 @@ getBits:
     and t6, t7, t0
     # gBitBuf -> t1
     movei t1, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t6, 0[t1]
     # gBitsLeft -> t0
     movei t0, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7306,22 +7023,17 @@ getBits:
     and t6, t7, t1
     # gBitBuf -> t0
     movei t0, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t7, 0[t0]
     movei t0, 65535
     and t7, t7, t0
     and t8, t7, t0
-    movei t1, 8
-    lsr t7, t8, t1
     slts t3, t8, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t7, t8, 8
+    lsl t3, t3, 24
     or t7, t7, t3
     or t8, t6, t7
     and t6, t8, t0
@@ -7329,10 +7041,9 @@ getBits:
 .L624:
     # gBitsLeft -> t0
     movei t0, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7347,20 +7058,18 @@ getBits:
 .L625:
     # gBitsLeft -> t0
     movei t0, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
     # gBitBuf -> t0
     movei t0, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -7369,10 +7078,9 @@ getBits:
     and t7, t6, t0
     # gBitBuf -> t1
     movei t1, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t7, 0[t1]
     ldu.b a0, 0[s1]
     movei t0, 255
@@ -7382,10 +7090,9 @@ getBits:
     and t6, a0, t0
     # gBitBuf -> t0
     movei t0, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t7, 0[t0]
     movei t0, 65535
     and t7, t7, t0
@@ -7394,10 +7101,9 @@ getBits:
     and t6, t7, t0
     # gBitBuf -> t1
     movei t1, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t6, 0[t1]
     ldu.b t6, 0[s0]
     movei t0, 255
@@ -7405,10 +7111,9 @@ getBits:
     and t7, t6, t0
     # gBitsLeft -> t0
     movei t0, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7427,10 +7132,9 @@ getBits:
     and t7, t6, t0
     # gBitsLeft -> t0
     movei t0, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7442,19 +7146,17 @@ getBits:
     and t6, t7, t0
     # gBitsLeft -> t1
     movei t1, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     bra .L627
 .L626:
     # gBitsLeft -> t0
     movei t0, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7466,20 +7168,18 @@ getBits:
     and t7, t6, t0
     # gBitsLeft -> t1
     movei t1, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t7, 0[t1]
     ldu.b t6, 0[s0]
     and t6, t6, t0
     and t7, t6, t0
     # gBitBuf -> t0
     movei t0, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -7488,10 +7188,9 @@ getBits:
     and t7, t6, t0
     # gBitBuf -> t1
     movei t1, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t7, 0[t1]
 .L627:
     ldu.w t6, 0[s3]
@@ -7504,9 +7203,9 @@ getBits:
     and t8, t6, t0
     movei t0, 16
     subs.l t6, t0, t8
-    lsr a0, t7, t6
     slts t3, t7, zero
     subs.l t3, zero, t3
+    lsr a0, t7, t6
     movei t4, 32
     subs.l t4, t4, t6
     lsl t3, t3, t4
@@ -7586,10 +7285,9 @@ getChar:
     add.l s0, sp, 24
     # gInBufLeft -> t0
     movei t0, (gInBufLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gInBufLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gInBufLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7599,10 +7297,9 @@ getChar:
     call lr, fillInBuf
     # gInBufLeft -> t0
     movei t0, (gInBufLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gInBufLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gInBufLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7611,10 +7308,9 @@ getChar:
 .L645:
     # gTemFlag -> t0
     movei t0, (gTemFlag) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gTemFlag) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gTemFlag) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7624,10 +7320,9 @@ getChar:
     and t7, t6, t0
     # gTemFlag -> t1
     movei t1, (gTemFlag) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gTemFlag) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gTemFlag) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t7, 0[t1]
     ldu.b t6, 0[t1]
     movei t0, 255
@@ -7649,10 +7344,9 @@ getChar:
 .L647:
     # gInBufLeft -> t0
     movei t0, (gInBufLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gInBufLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gInBufLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7661,17 +7355,15 @@ getChar:
     and t7, t7, t0
     # gInBufLeft -> t1
     movei t1, (gInBufLeft) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gInBufLeft) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gInBufLeft) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t7, 0[t1]
     # gInBufOfs -> t0
     movei t0, (gInBufOfs) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gInBufOfs) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gInBufOfs) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7680,18 +7372,16 @@ getChar:
     and t7, t7, t0
     # gInBufOfs -> t1
     movei t1, (gInBufOfs) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gInBufOfs) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gInBufOfs) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t7, 0[t1]
     and t7, t6, t0
     # gInBuf -> t6
     movei t6, (gInBuf) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gInBuf) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gInBuf) & 0xFFFF
+    adds.l t6, t6, t4
     smove t1, t7
     adds.l t6, t6, t7
     ldu.b t7, 0[t6]
@@ -7711,10 +7401,9 @@ stuffChar:
     st.b t6, 8[sp]
     # gInBufOfs -> t0
     movei t0, (gInBufOfs) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gInBufOfs) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gInBufOfs) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7723,10 +7412,9 @@ stuffChar:
     and t8, t8, t0
     # gInBufOfs -> t1
     movei t1, (gInBufOfs) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gInBufOfs) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gInBufOfs) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t8, 0[t1]
     ldu.b t6, 8[sp]
     and t6, t6, t0
@@ -7736,18 +7424,16 @@ stuffChar:
     and t8, t7, t0
     # gInBuf -> t7
     movei t7, (gInBuf) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (gInBuf) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (gInBuf) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t8
     st.b t6, 0[t7]
     # gInBufLeft -> t0
     movei t0, (gInBufLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gInBufLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gInBufLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7756,10 +7442,9 @@ stuffChar:
     and t7, t7, t0
     # gInBufLeft -> t1
     movei t1, (gInBufLeft) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gInBufLeft) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gInBufLeft) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t7, 0[t1]
     add.l sp, sp, 16
     jump lr
@@ -7773,49 +7458,43 @@ fillInBuf:
     movei t0, 4
     # gInBufOfs -> t1
     movei t1, (gInBufOfs) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gInBufOfs) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gInBufOfs) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # gInBufLeft -> t1
     movei t1, (gInBufLeft) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gInBufLeft) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gInBufLeft) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # g_pNeedBytesCallback -> t0
     movei t0, (g_pNeedBytesCallback) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (g_pNeedBytesCallback) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (g_pNeedBytesCallback) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # gInBufOfs -> t0
     movei t0, (gInBufOfs) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gInBufOfs) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gInBufOfs) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
     and t8, t7, t0
     # gInBuf -> a0
     movei a0, (gInBuf) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (gInBuf) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (gInBuf) & 0xFFFF
+    adds.l a0, a0, t4
     smove t1, t8
     adds.l a0, a0, t8
     # gInBufOfs -> t0
     movei t0, (gInBufOfs) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gInBufOfs) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gInBufOfs) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t8, 0[t0]
     movei t0, 255
     and t8, t8, t0
@@ -7826,17 +7505,15 @@ fillInBuf:
     and a1, t8, t0
     # g_pCallback_data -> t0
     movei t0, (g_pCallback_data) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (g_pCallback_data) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (g_pCallback_data) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l a3, 0[t0]
     # gInBufLeft -> a2
     movei a2, (gInBufLeft) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (gInBufLeft) & 0xFFFF
-    adds.l a2, a2, t5
+    lsl a2, a2, 16
+    movei t4, (gInBufLeft) & 0xFFFF
+    adds.l a2, a2, t4
     callr lr, t6
     smove s2, a0
     st.b a0, 0[s0]
@@ -7853,10 +7530,9 @@ fillInBuf:
     and t6, t6, t0
     # gCallbackStatus -> t1
     movei t1, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
 .L655:
     ldu.l lr, 0[sp]
@@ -7873,10 +7549,9 @@ getBit:
     st.b zero, 24[sp]
     # gBitBuf -> t0
     movei t0, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -7893,10 +7568,9 @@ getBit:
 .L664:
     # gBitsLeft -> t0
     movei t0, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7909,10 +7583,9 @@ getBit:
     and t7, a0, t0
     # gBitBuf -> t0
     movei t0, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -7921,17 +7594,15 @@ getBit:
     and t7, t6, t0
     # gBitBuf -> t1
     movei t1, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t7, 0[t1]
     # gBitsLeft -> t0
     movei t0, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7940,18 +7611,16 @@ getBit:
     and t7, t6, t0
     # gBitsLeft -> t1
     movei t1, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t7, 0[t1]
 .L666:
     # gBitsLeft -> t0
     movei t0, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7960,30 +7629,26 @@ getBit:
     and t7, t7, t0
     # gBitsLeft -> t1
     movei t1, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t7, 0[t1]
     # gBitBuf -> t0
     movei t0, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 1
-    lsl t6, t7, t1
+    lsl t6, t7, 1
     and t7, t6, t0
     # gBitBuf -> t1
     movei t1, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t7, 0[t1]
     ldu.b a0, 0[s0]
     movei t0, 255
@@ -8040,35 +7705,31 @@ pjpeg_decode_init:
     ldu.l t6, 80[sp]
     # g_pNeedBytesCallback -> t1
     movei t1, (g_pNeedBytesCallback) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (g_pNeedBytesCallback) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (g_pNeedBytesCallback) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     ldu.l t6, 84[sp]
     # g_pCallback_data -> t1
     movei t1, (g_pCallback_data) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (g_pCallback_data) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (g_pCallback_data) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # gCallbackStatus -> t1
     movei t1, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     ldu.b t6, 88[sp]
     movei t0, 255
     and t6, t6, t0
     # gReduce -> t1
     movei t1, (gReduce) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gReduce) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gReduce) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     call lr, init
     st.b a0, 0[s6]
@@ -8081,10 +7742,9 @@ pjpeg_decode_init:
 .L672:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -8096,10 +7756,9 @@ pjpeg_decode_init:
 .L673:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -8111,10 +7770,9 @@ pjpeg_decode_init:
 .L674:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -8144,10 +7802,9 @@ pjpeg_decode_init:
 .L678:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -8159,10 +7816,9 @@ pjpeg_decode_init:
 .L679:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -8174,10 +7830,9 @@ pjpeg_decode_init:
 .L680:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -8207,10 +7862,9 @@ pjpeg_decode_init:
 .L684:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -8222,10 +7876,9 @@ pjpeg_decode_init:
 .L685:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -8237,10 +7890,9 @@ pjpeg_decode_init:
 .L686:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -8270,10 +7922,9 @@ pjpeg_decode_init:
 .L690:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -8285,10 +7936,9 @@ pjpeg_decode_init:
 .L691:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -8300,10 +7950,9 @@ pjpeg_decode_init:
 .L692:
     # gCallbackStatus -> t0
     movei t0, (gCallbackStatus) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCallbackStatus) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCallbackStatus) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -8324,10 +7973,9 @@ pjpeg_decode_init:
 .L695:
     # gImageXSize -> t0
     movei t0, (gImageXSize) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gImageXSize) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gImageXSize) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -8336,10 +7984,9 @@ pjpeg_decode_init:
     st.l t7, 0[t6]
     # gImageYSize -> t0
     movei t0, (gImageYSize) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gImageYSize) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gImageYSize) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -8348,10 +7995,9 @@ pjpeg_decode_init:
     st.l t7, 4[t6]
     # gCompsInFrame -> t0
     movei t0, (gCompsInFrame) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompsInFrame) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompsInFrame) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -8360,19 +8006,17 @@ pjpeg_decode_init:
     st.l t7, 8[t6]
     # gScanType -> t0
     movei t0, (gScanType) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gScanType) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gScanType) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t7, 0[s2]
     st.l t6, 20[t7]
     # gMaxMCUSPerRow -> t0
     movei t0, (gMaxMCUSPerRow) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMaxMCUSPerRow) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMaxMCUSPerRow) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -8381,10 +8025,9 @@ pjpeg_decode_init:
     st.l t7, 12[t6]
     # gMaxMCUSPerCol -> t0
     movei t0, (gMaxMCUSPerCol) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMaxMCUSPerCol) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMaxMCUSPerCol) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -8393,10 +8036,9 @@ pjpeg_decode_init:
     st.l t7, 16[t6]
     # gMaxMCUXSize -> t0
     movei t0, (gMaxMCUXSize) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMaxMCUXSize) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMaxMCUXSize) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -8405,10 +8047,9 @@ pjpeg_decode_init:
     st.l t7, 24[t6]
     # gMaxMCUYSize -> t0
     movei t0, (gMaxMCUYSize) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMaxMCUYSize) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMaxMCUYSize) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -8419,27 +8060,24 @@ pjpeg_decode_init:
     ldu.l t6, 0[s2]
     # gMCUBufR -> t0
     movei t0, (gMCUBufR) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufR) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufR) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 32[t6]
     ldu.l t6, 0[s2]
     # gMCUBufG -> t0
     movei t0, (gMCUBufG) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufG) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufG) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 36[t6]
     ldu.l t6, 0[s2]
     add.l t7, t6, 40
     # gMCUBufB -> t0
     movei t0, (gMCUBufB) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMCUBufB) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMCUBufB) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 40[t6]
     st.b zero, 0[s1]
 .L696:
@@ -8461,88 +8099,76 @@ init:
     st.l lr, 0[sp]
     # gImageXSize -> t1
     movei t1, (gImageXSize) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gImageXSize) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gImageXSize) & 0xFFFF
+    adds.l t1, t1, t4
     st.w zero, 0[t1]
     # gImageYSize -> t1
     movei t1, (gImageYSize) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gImageYSize) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gImageYSize) & 0xFFFF
+    adds.l t1, t1, t4
     st.w zero, 0[t1]
     # gCompsInFrame -> t1
     movei t1, (gCompsInFrame) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gCompsInFrame) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gCompsInFrame) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # gRestartInterval -> t1
     movei t1, (gRestartInterval) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gRestartInterval) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gRestartInterval) & 0xFFFF
+    adds.l t1, t1, t4
     st.w zero, 0[t1]
     # gCompsInScan -> t1
     movei t1, (gCompsInScan) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gCompsInScan) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gCompsInScan) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # gValidHuffTables -> t1
     movei t1, (gValidHuffTables) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gValidHuffTables) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gValidHuffTables) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # gValidQuantTables -> t1
     movei t1, (gValidQuantTables) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gValidQuantTables) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gValidQuantTables) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # gTemFlag -> t1
     movei t1, (gTemFlag) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gTemFlag) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gTemFlag) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # gInBufOfs -> t1
     movei t1, (gInBufOfs) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gInBufOfs) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gInBufOfs) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # gInBufLeft -> t1
     movei t1, (gInBufLeft) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gInBufLeft) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gInBufLeft) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # gBitBuf -> t1
     movei t1, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t1, t1, t4
     st.w zero, 0[t1]
     movei t0, 8
     # gBitsLeft -> t1
     movei t1, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei a0, 8
     call lr, getBits1
@@ -8671,10 +8297,9 @@ initFrame:
     add.l t6, sp, 16
     # gCompsInFrame -> t0
     movei t0, (gCompsInFrame) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompsInFrame) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompsInFrame) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -8687,10 +8312,9 @@ initFrame:
 .L742:
     # gCompHSamp -> t0
     movei t0, (gCompHSamp) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompHSamp) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompHSamp) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -8701,10 +8325,9 @@ initFrame:
 .L743:
     # gCompVSamp -> t0
     movei t0, (gCompVSamp) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompVSamp) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompVSamp) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -8721,49 +8344,43 @@ initFrame:
 .L745:
     # gScanType -> t1
     movei t1, (gScanType) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gScanType) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gScanType) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     movei t0, 1
     # gMaxBlocksPerMCU -> t1
     movei t1, (gMaxBlocksPerMCU) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxBlocksPerMCU) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxBlocksPerMCU) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # gMCUOrg -> t1
     movei t1, (gMCUOrg) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 8
     # gMaxMCUXSize -> t1
     movei t1, (gMaxMCUXSize) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxMCUXSize) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxMCUXSize) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # gMaxMCUYSize -> t1
     movei t1, (gMaxMCUYSize) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxMCUYSize) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxMCUYSize) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L771
 .L746:
     # gCompsInFrame -> t0
     movei t0, (gCompsInFrame) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompsInFrame) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompsInFrame) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -8776,10 +8393,9 @@ initFrame:
 .L747:
     # gCompHSamp + 1 -> t0
     movei t0, (gCompHSamp + 1) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompHSamp + 1) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompHSamp + 1) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -8790,10 +8406,9 @@ initFrame:
 .L748:
     # gCompVSamp + 1 -> t0
     movei t0, (gCompVSamp + 1) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompVSamp + 1) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompVSamp + 1) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -8804,10 +8419,9 @@ initFrame:
 .L749:
     # gCompHSamp + 2 -> t0
     movei t0, (gCompHSamp + 2) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompHSamp + 2) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompHSamp + 2) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -8818,10 +8432,9 @@ initFrame:
 .L750:
     # gCompVSamp + 2 -> t0
     movei t0, (gCompVSamp + 2) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompVSamp + 2) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompVSamp + 2) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -8838,10 +8451,9 @@ initFrame:
 .L752:
     # gCompHSamp -> t0
     movei t0, (gCompHSamp) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompHSamp) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompHSamp) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -8854,10 +8466,9 @@ initFrame:
 .L753:
     # gCompVSamp -> t0
     movei t0, (gCompVSamp) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompVSamp) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompVSamp) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -8871,65 +8482,57 @@ initFrame:
     movei t0, 1
     # gScanType -> t1
     movei t1, (gScanType) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gScanType) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gScanType) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     movei t0, 3
     # gMaxBlocksPerMCU -> t1
     movei t1, (gMaxBlocksPerMCU) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxBlocksPerMCU) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxBlocksPerMCU) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # gMCUOrg -> t1
     movei t1, (gMCUOrg) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # gMCUOrg + 1 -> t1
     movei t1, (gMCUOrg + 1) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg + 1) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg + 1) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 2
     # gMCUOrg + 2 -> t1
     movei t1, (gMCUOrg + 2) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg + 2) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg + 2) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 8
     # gMaxMCUXSize -> t1
     movei t1, (gMaxMCUXSize) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxMCUXSize) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxMCUXSize) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # gMaxMCUYSize -> t1
     movei t1, (gMaxMCUYSize) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxMCUYSize) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxMCUYSize) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L771
 .L755:
     # gCompHSamp -> t0
     movei t0, (gCompHSamp) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompHSamp) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompHSamp) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -8942,10 +8545,9 @@ initFrame:
 .L756:
     # gCompVSamp -> t0
     movei t0, (gCompVSamp) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompVSamp) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompVSamp) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -8959,73 +8561,64 @@ initFrame:
     movei t0, 3
     # gScanType -> t1
     movei t1, (gScanType) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gScanType) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gScanType) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     movei t0, 4
     # gMaxBlocksPerMCU -> t1
     movei t1, (gMaxBlocksPerMCU) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxBlocksPerMCU) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxBlocksPerMCU) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # gMCUOrg -> t1
     movei t1, (gMCUOrg) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # gMCUOrg + 1 -> t1
     movei t1, (gMCUOrg + 1) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg + 1) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg + 1) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # gMCUOrg + 2 -> t1
     movei t1, (gMCUOrg + 2) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg + 2) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg + 2) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 2
     # gMCUOrg + 3 -> t1
     movei t1, (gMCUOrg + 3) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg + 3) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg + 3) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 8
     # gMaxMCUXSize -> t1
     movei t1, (gMaxMCUXSize) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxMCUXSize) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxMCUXSize) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 16
     # gMaxMCUYSize -> t1
     movei t1, (gMaxMCUYSize) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxMCUYSize) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxMCUYSize) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L771
 .L758:
     # gCompHSamp -> t0
     movei t0, (gCompHSamp) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompHSamp) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompHSamp) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -9038,10 +8631,9 @@ initFrame:
 .L759:
     # gCompVSamp -> t0
     movei t0, (gCompVSamp) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompVSamp) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompVSamp) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -9055,73 +8647,64 @@ initFrame:
     movei t0, 2
     # gScanType -> t1
     movei t1, (gScanType) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gScanType) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gScanType) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     movei t0, 4
     # gMaxBlocksPerMCU -> t1
     movei t1, (gMaxBlocksPerMCU) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxBlocksPerMCU) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxBlocksPerMCU) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # gMCUOrg -> t1
     movei t1, (gMCUOrg) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # gMCUOrg + 1 -> t1
     movei t1, (gMCUOrg + 1) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg + 1) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg + 1) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # gMCUOrg + 2 -> t1
     movei t1, (gMCUOrg + 2) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg + 2) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg + 2) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 2
     # gMCUOrg + 3 -> t1
     movei t1, (gMCUOrg + 3) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg + 3) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg + 3) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 16
     # gMaxMCUXSize -> t1
     movei t1, (gMaxMCUXSize) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxMCUXSize) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxMCUXSize) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 8
     # gMaxMCUYSize -> t1
     movei t1, (gMaxMCUYSize) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxMCUYSize) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxMCUYSize) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L771
 .L761:
     # gCompHSamp -> t0
     movei t0, (gCompHSamp) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompHSamp) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompHSamp) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -9134,10 +8717,9 @@ initFrame:
 .L762:
     # gCompVSamp -> t0
     movei t0, (gCompVSamp) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompVSamp) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompVSamp) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -9151,77 +8733,67 @@ initFrame:
     movei t0, 4
     # gScanType -> t1
     movei t1, (gScanType) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gScanType) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gScanType) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     movei t0, 6
     # gMaxBlocksPerMCU -> t1
     movei t1, (gMaxBlocksPerMCU) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxBlocksPerMCU) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxBlocksPerMCU) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # gMCUOrg -> t1
     movei t1, (gMCUOrg) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # gMCUOrg + 1 -> t1
     movei t1, (gMCUOrg + 1) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg + 1) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg + 1) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # gMCUOrg + 2 -> t1
     movei t1, (gMCUOrg + 2) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg + 2) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg + 2) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # gMCUOrg + 3 -> t1
     movei t1, (gMCUOrg + 3) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg + 3) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg + 3) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # gMCUOrg + 4 -> t1
     movei t1, (gMCUOrg + 4) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg + 4) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg + 4) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 2
     # gMCUOrg + 5 -> t1
     movei t1, (gMCUOrg + 5) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMCUOrg + 5) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMCUOrg + 5) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 16
     # gMaxMCUXSize -> t1
     movei t1, (gMaxMCUXSize) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxMCUXSize) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxMCUXSize) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # gMaxMCUYSize -> t1
     movei t1, (gMaxMCUYSize) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxMCUYSize) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxMCUYSize) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L771
 .L764:
@@ -9236,20 +8808,18 @@ initFrame:
 .L771:
     # gImageXSize -> t0
     movei t0, (gImageXSize) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gImageXSize) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gImageXSize) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t7, 0[t0]
     movei t0, 65535
     and t7, t7, t0
     and t8, t7, t0
     # gMaxMCUXSize -> t0
     movei t0, (gMaxMCUXSize) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMaxMCUXSize) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMaxMCUXSize) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -9258,10 +8828,9 @@ initFrame:
     adds.l s0, t8, t7
     # gMaxMCUXSize -> t0
     movei t0, (gMaxMCUXSize) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMaxMCUXSize) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMaxMCUXSize) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -9276,9 +8845,9 @@ initFrame:
     movei t2, 4
     smove t8, t2
     cmove.ne t8, t7, t1
-    lsr t7, s0, t8
     slts t3, s0, zero
     subs.l t3, zero, t3
+    lsr t7, s0, t8
     movei t4, 32
     subs.l t4, t4, t8
     lsl t3, t3, t4
@@ -9288,27 +8857,24 @@ initFrame:
     and t8, t7, t0
     # gMaxMCUSPerRow -> t1
     movei t1, (gMaxMCUSPerRow) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxMCUSPerRow) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxMCUSPerRow) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t8, 0[t1]
     # gImageYSize -> t0
     movei t0, (gImageYSize) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gImageYSize) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gImageYSize) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t7, 0[t0]
     movei t0, 65535
     and t7, t7, t0
     and t8, t7, t0
     # gMaxMCUYSize -> t0
     movei t0, (gMaxMCUYSize) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMaxMCUYSize) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMaxMCUYSize) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -9317,10 +8883,9 @@ initFrame:
     adds.l s0, t8, t7
     # gMaxMCUYSize -> t0
     movei t0, (gMaxMCUYSize) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMaxMCUYSize) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMaxMCUYSize) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -9335,9 +8900,9 @@ initFrame:
     movei t2, 4
     smove t8, t2
     cmove.ne t8, t7, t1
-    lsr t7, s0, t8
     slts t3, s0, zero
     subs.l t3, zero, t3
+    lsr t7, s0, t8
     movei t4, 32
     subs.l t4, t4, t8
     lsl t3, t3, t4
@@ -9347,17 +8912,15 @@ initFrame:
     and t8, t7, t0
     # gMaxMCUSPerCol -> t1
     movei t1, (gMaxMCUSPerCol) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gMaxMCUSPerCol) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gMaxMCUSPerCol) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t8, 0[t1]
     # gMaxMCUSPerRow -> t0
     movei t0, (gMaxMCUSPerRow) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gMaxMCUSPerRow) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gMaxMCUSPerRow) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t7, 0[t0]
     movei t0, 65535
     and t7, t7, t0
@@ -9371,10 +8934,9 @@ initFrame:
     and t8, t7, t0
     # gNumMCUSRemaining -> t1
     movei t1, (gNumMCUSRemaining) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gNumMCUSRemaining) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gNumMCUSRemaining) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t8, 0[t1]
     st.b zero, 0[t6]
 .L772:
@@ -9456,31 +9018,27 @@ initScan:
 .L799:
     # gLastDC -> t1
     movei t1, (gLastDC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gLastDC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gLastDC) & 0xFFFF
+    adds.l t1, t1, t4
     st.w zero, 0[t1]
     # gLastDC + 2 -> t1
     movei t1, (gLastDC + 2) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gLastDC + 2) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gLastDC + 2) & 0xFFFF
+    adds.l t1, t1, t4
     st.w zero, 0[t1]
     # gLastDC + 4 -> t1
     movei t1, (gLastDC + 4) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gLastDC + 4) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gLastDC + 4) & 0xFFFF
+    adds.l t1, t1, t4
     st.w zero, 0[t1]
     # gRestartInterval -> t0
     movei t0, (gRestartInterval) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gRestartInterval) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gRestartInterval) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -9491,26 +9049,23 @@ initScan:
 .L800:
     # gRestartInterval -> t0
     movei t0, (gRestartInterval) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gRestartInterval) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gRestartInterval) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
     # gRestartsLeft -> t1
     movei t1, (gRestartsLeft) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gRestartsLeft) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gRestartsLeft) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t6, 0[t1]
     # gNextRestartNum -> t1
     movei t1, (gNextRestartNum) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gNextRestartNum) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gNextRestartNum) & 0xFFFF
+    adds.l t1, t1, t4
     st.w zero, 0[t1]
 .L801:
     call lr, fixInBuffer
@@ -9623,10 +9178,9 @@ checkHuffTables:
     and s2, s1, t0
     # gCompsInScan -> t0
     movei t0, (gCompsInScan) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompsInScan) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompsInScan) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b s1, 0[t0]
     movei t0, 255
     and s1, s1, t0
@@ -9642,20 +9196,18 @@ checkHuffTables:
     and s2, s1, t0
     # gCompList -> s1
     movei s1, (gCompList) >> 16
-    movei t4, 16
-    lsl s1, s1, t4
-    movei t5, (gCompList) & 0xFFFF
-    adds.l s1, s1, t5
+    lsl s1, s1, 16
+    movei t4, (gCompList) & 0xFFFF
+    adds.l s1, s1, t4
     adds.l s1, s1, s2
     ldu.b s2, 0[s1]
     and s2, s2, t0
     and s1, s2, t0
     # gCompDCTab -> s2
     movei s2, (gCompDCTab) >> 16
-    movei t4, 16
-    lsl s2, s2, t4
-    movei t5, (gCompDCTab) & 0xFFFF
-    adds.l s2, s2, t5
+    lsl s2, s2, 16
+    movei t4, (gCompDCTab) & 0xFFFF
+    adds.l s2, s2, t4
     adds.l s2, s2, s1
     ldu.b s1, 0[s2]
     and s1, s1, t0
@@ -9665,20 +9217,18 @@ checkHuffTables:
     and s2, s1, t0
     # gCompList -> s1
     movei s1, (gCompList) >> 16
-    movei t4, 16
-    lsl s1, s1, t4
-    movei t5, (gCompList) & 0xFFFF
-    adds.l s1, s1, t5
+    lsl s1, s1, 16
+    movei t4, (gCompList) & 0xFFFF
+    adds.l s1, s1, t4
     adds.l s1, s1, s2
     ldu.b s2, 0[s1]
     and s2, s2, t0
     and s1, s2, t0
     # gCompACTab -> s2
     movei s2, (gCompACTab) >> 16
-    movei t4, 16
-    lsl s2, s2, t4
-    movei t5, (gCompACTab) & 0xFFFF
-    adds.l s2, s2, t5
+    lsl s2, s2, 16
+    movei t4, (gCompACTab) & 0xFFFF
+    adds.l s2, s2, t4
     smove t1, s1
     adds.l s2, s2, s1
     ldu.b s1, 0[s2]
@@ -9689,10 +9239,9 @@ checkHuffTables:
     st.b s2, 0[s0]
     # gValidHuffTables -> t0
     movei t0, (gValidHuffTables) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gValidHuffTables) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gValidHuffTables) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b s1, 0[t0]
     movei t0, 255
     and s1, s1, t0
@@ -9708,10 +9257,9 @@ checkHuffTables:
 .L827:
     # gValidHuffTables -> t0
     movei t0, (gValidHuffTables) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gValidHuffTables) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gValidHuffTables) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b s1, 0[t0]
     movei t0, 255
     and s1, s1, t0
@@ -9767,10 +9315,9 @@ checkQuantTables:
     and s1, s0, t0
     # gCompsInScan -> t0
     movei t0, (gCompsInScan) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompsInScan) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompsInScan) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b s0, 0[t0]
     movei t0, 255
     and s0, s0, t0
@@ -9786,20 +9333,18 @@ checkQuantTables:
     and s1, s0, t0
     # gCompList -> s0
     movei s0, (gCompList) >> 16
-    movei t4, 16
-    lsl s0, s0, t4
-    movei t5, (gCompList) & 0xFFFF
-    adds.l s0, s0, t5
+    lsl s0, s0, 16
+    movei t4, (gCompList) & 0xFFFF
+    adds.l s0, s0, t4
     adds.l s0, s0, s1
     ldu.b s1, 0[s0]
     and s1, s1, t0
     and s0, s1, t0
     # gCompQuant -> s1
     movei s1, (gCompQuant) >> 16
-    movei t4, 16
-    lsl s1, s1, t4
-    movei t5, (gCompQuant) & 0xFFFF
-    adds.l s1, s1, t5
+    lsl s1, s1, 16
+    movei t4, (gCompQuant) & 0xFFFF
+    adds.l s1, s1, t4
     adds.l s1, s1, s0
     ldu.b s0, 0[s1]
     and s0, s0, t0
@@ -9818,10 +9363,9 @@ checkQuantTables:
     st.b s0, 0[t8]
     # gValidQuantTables -> t0
     movei t0, (gValidQuantTables) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gValidQuantTables) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gValidQuantTables) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b s0, 0[t0]
     movei t0, 255
     and s0, s0, t0
@@ -9863,10 +9407,9 @@ fixInBuffer:
     st.l lr, 0[sp]
     # gBitsLeft -> t0
     movei t0, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -9878,10 +9421,9 @@ fixInBuffer:
 .L851:
     # gBitBuf -> t0
     movei t0, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -9891,22 +9433,17 @@ fixInBuffer:
 .L852:
     # gBitBuf -> t0
     movei t0, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 8
-    lsr t6, t7, t1
     slts t3, t7, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t6, t7, 8
+    lsl t3, t3, 24
     or t6, t6, t3
     movei t0, 255
     and a0, t6, t0
@@ -9914,10 +9451,9 @@ fixInBuffer:
     movei t0, 8
     # gBitsLeft -> t1
     movei t1, (gBitsLeft) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gBitsLeft) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gBitsLeft) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei a0, 8
     call lr, getBits2
@@ -10194,10 +9730,9 @@ readSOSMarker:
     and t7, a0, t0
     # gCompsInScan -> t1
     movei t1, (gCompsInScan) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gCompsInScan) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gCompsInScan) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t7, 0[t1]
     ldu.w t6, 0[s2]
     movei t0, 65535
@@ -10224,10 +9759,9 @@ readSOSMarker:
 .L930:
     # gCompsInScan -> t0
     movei t0, (gCompsInScan) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompsInScan) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompsInScan) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -10238,10 +9772,9 @@ readSOSMarker:
 .L931:
     # gCompsInScan -> t0
     movei t0, (gCompsInScan) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompsInScan) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompsInScan) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -10264,10 +9797,9 @@ readSOSMarker:
     and t7, t6, t0
     # gCompsInScan -> t0
     movei t0, (gCompsInScan) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompsInScan) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompsInScan) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -10302,10 +9834,9 @@ readSOSMarker:
     and t7, t6, t0
     # gCompsInFrame -> t0
     movei t0, (gCompsInFrame) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompsInFrame) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompsInFrame) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -10324,10 +9855,9 @@ readSOSMarker:
     and t8, t6, t0
     # gCompIdent -> t6
     movei t6, (gCompIdent) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCompIdent) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gCompIdent) & 0xFFFF
+    adds.l t6, t6, t4
     smove t1, t8
     adds.l t6, t6, t8
     ldu.b t8, 0[t6]
@@ -10354,10 +9884,9 @@ readSOSMarker:
     and t7, t6, t0
     # gCompsInFrame -> t0
     movei t0, (gCompsInFrame) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompsInFrame) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompsInFrame) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -10379,23 +9908,18 @@ readSOSMarker:
     and t8, t7, t0
     # gCompList -> t7
     movei t7, (gCompList) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (gCompList) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (gCompList) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t8
     st.b t6, 0[t7]
     ldu.b t6, 0[s4]
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 4
-    lsr t6, t7, t1
     slts t3, t7, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t6, t7, 4
+    lsl t3, t3, 28
     or t6, t6, t3
     and t7, t6, 15
     and t6, t7, t0
@@ -10404,10 +9928,9 @@ readSOSMarker:
     and t8, t7, t0
     # gCompDCTab -> t7
     movei t7, (gCompDCTab) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (gCompDCTab) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (gCompDCTab) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t8
     st.b t6, 0[t7]
     ldu.b t6, 0[s4]
@@ -10420,10 +9943,9 @@ readSOSMarker:
     and t8, t6, t0
     # gCompACTab -> t6
     movei t6, (gCompACTab) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCompACTab) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gCompACTab) & 0xFFFF
+    adds.l t6, t6, t4
     smove t1, t8
     adds.l t6, t6, t8
     st.b t7, 0[t6]
@@ -10442,10 +9964,9 @@ readSOSMarker:
     and t7, a0, t0
     # spectral_start -> t1
     movei t1, (spectral_start) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (spectral_start) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (spectral_start) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t7, 0[t1]
     movei a0, 8
     call lr, getBits1
@@ -10453,10 +9974,9 @@ readSOSMarker:
     and t7, a0, t0
     # spectral_end -> t1
     movei t1, (spectral_end) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (spectral_end) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (spectral_end) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t7, 0[t1]
     movei a0, 4
     call lr, getBits1
@@ -10464,10 +9984,9 @@ readSOSMarker:
     and t7, a0, t0
     # successive_high -> t1
     movei t1, (successive_high) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (successive_high) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (successive_high) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t7, 0[t1]
     movei a0, 4
     call lr, getBits1
@@ -10475,10 +9994,9 @@ readSOSMarker:
     and t7, a0, t0
     # successive_low -> t1
     movei t1, (successive_low) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (successive_low) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (successive_low) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t7, 0[t1]
     ldu.w t6, 0[s2]
     movei t0, 65535
@@ -10684,14 +10202,10 @@ readDHTMarker:
     movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 3
-    lsr t6, t7, t1
     slts t3, t7, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t6, t7, 3
+    lsl t3, t3, 29
     or t6, t6, t3
     and t7, t6, 2
     ldu.b t6, 0[s5]
@@ -10718,10 +10232,9 @@ readDHTMarker:
     lsl t6, t0, t7
     # gValidHuffTables -> t0
     movei t0, (gValidHuffTables) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gValidHuffTables) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gValidHuffTables) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t7, 0[t0]
     movei t0, 255
     and t7, t7, t0
@@ -10730,10 +10243,9 @@ readDHTMarker:
     and t6, t7, t0
     # gValidHuffTables -> t1
     movei t1, (gValidHuffTables) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gValidHuffTables) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gValidHuffTables) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     st.w zero, 0[s8]
     st.b zero, 0[s3]
@@ -10955,14 +10467,10 @@ readDQTMarker:
     ldu.b t6, 0[s3]
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 4
-    lsr t6, t7, t1
     slts t3, t7, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t6, t7, 4
+    lsl t3, t3, 28
     or t6, t6, t3
     and t7, t6, t0
     st.b t7, 0[s4]
@@ -11000,10 +10508,9 @@ readDQTMarker:
     cmove.ne t7, t6, t1
     # gValidQuantTables -> t0
     movei t0, (gValidQuantTables) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gValidQuantTables) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gValidQuantTables) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -11012,10 +10519,9 @@ readDQTMarker:
     and t7, t6, t0
     # gValidQuantTables -> t1
     movei t1, (gValidQuantTables) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gValidQuantTables) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gValidQuantTables) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t7, 0[t1]
     st.b zero, 0[s2]
 .L1017:
@@ -11044,8 +10550,7 @@ readDQTMarker:
     movei t0, 65535
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 8
-    lsl s7, t7, t1
+    lsl s7, t7, 8
     movei a0, 8
     call lr, getBits1
     movei t0, 65535
@@ -11071,12 +10576,10 @@ readDQTMarker:
     and t8, t7, t0
     # gQuant1 -> t7
     movei t7, (gQuant1) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (gQuant1) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 1
-    lsl t1, t8, t0
+    lsl t7, t7, 16
+    movei t4, (gQuant1) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t8, 1
     adds.l t7, t7, t1
     st.w t6, 0[t7]
     bra .L1024
@@ -11090,12 +10593,10 @@ readDQTMarker:
     and t8, t7, t0
     # gQuant0 -> t7
     movei t7, (gQuant0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (gQuant0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 1
-    lsl t1, t8, t0
+    lsl t7, t7, 16
+    movei t4, (gQuant0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t8, 1
     adds.l t7, t7, t1
     st.w t6, 0[t7]
 .L1024:
@@ -11119,16 +10620,14 @@ readDQTMarker:
     st.q t2, 120[sp]
     # gQuant1 -> t1
     movei t1, (gQuant1) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gQuant1) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gQuant1) & 0xFFFF
+    adds.l t1, t1, t4
     # gQuant0 -> t2
     movei t2, (gQuant0) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (gQuant0) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (gQuant0) & 0xFFFF
+    adds.l t2, t2, t4
     smove a0, t2
     cmove.ne a0, t6, t1
     call lr, createWinogradQuant
@@ -11219,10 +10718,9 @@ readDRIMarker:
     smove t6, a0
     # gRestartInterval -> t1
     movei t1, (gRestartInterval) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gRestartInterval) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gRestartInterval) & 0xFFFF
+    adds.l t1, t1, t4
     st.w a0, 0[t1]
     st.b zero, 0[s0]
 .L1045:
@@ -11323,8 +10821,7 @@ createWinogradQuant:
     movei t0, 255
     and s1, s1, t0
     and s2, s1, t0
-    movei t0, 1
-    lsl t1, s2, t0
+    lsl t1, s2, 1
     adds.l s1, t6, t1
     ldu.w t6, 0[s1]
     movei t0, 65535
@@ -11336,10 +10833,9 @@ createWinogradQuant:
     and s1, t6, t0
     # gWinogradQuant -> t6
     movei t6, (gWinogradQuant) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gWinogradQuant) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gWinogradQuant) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, s1
     ldu.b s1, 0[t6]
     and s1, s1, t0
@@ -11350,14 +10846,10 @@ createWinogradQuant:
     st.l s2, 0[s0]
     ldu.l t6, 0[s0]
     add.l s1, t6, 4
-    movei t1, 3
-    lsr t6, s1, t1
     slts t3, s1, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t6, s1, 3
+    lsl t3, t3, 29
     or t6, t6, t3
     movei t0, 65535
     and s1, t6, t0
@@ -11366,8 +10858,7 @@ createWinogradQuant:
     movei t0, 255
     and s2, s2, t0
     and s3, s2, t0
-    movei t0, 1
-    lsl t1, s3, t0
+    lsl t1, s3, 1
     adds.l s2, t6, t1
     st.w s1, 0[s2]
     ldu.b t6, 0[t8]
@@ -11419,37 +10910,33 @@ getHuffTable:
 .L1069:
     # gHuffTab0 -> t0
     movei t0, (gHuffTab0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gHuffTab0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gHuffTab0) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 0[t7]
     bra .L1074
 .L1070:
     # gHuffTab1 -> t0
     movei t0, (gHuffTab1) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gHuffTab1) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gHuffTab1) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 0[t7]
     bra .L1074
 .L1071:
     # gHuffTab2 -> t0
     movei t0, (gHuffTab2) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gHuffTab2) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gHuffTab2) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 0[t7]
     bra .L1074
 .L1072:
     # gHuffTab3 -> t0
     movei t0, (gHuffTab3) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gHuffTab3) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gHuffTab3) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 0[t7]
     bra .L1074
 .L1073:
@@ -11492,37 +10979,33 @@ getHuffVal:
 .L1086:
     # gHuffVal0 -> t0
     movei t0, (gHuffVal0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gHuffVal0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gHuffVal0) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 0[t7]
     bra .L1091
 .L1087:
     # gHuffVal1 -> t0
     movei t0, (gHuffVal1) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gHuffVal1) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gHuffVal1) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 0[t7]
     bra .L1091
 .L1088:
     # gHuffVal2 -> t0
     movei t0, (gHuffVal2) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gHuffVal2) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gHuffVal2) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 0[t7]
     bra .L1091
 .L1089:
     # gHuffVal3 -> t0
     movei t0, (gHuffVal3) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gHuffVal3) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gHuffVal3) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 0[t7]
     bra .L1091
 .L1090:
@@ -11596,18 +11079,15 @@ huffCreate:
     movei t0, 255
     and t6, t6, t0
     and s5, t6, t0
-    movei t0, 1
-    lsl t1, s5, t0
+    lsl t1, s5, 1
     adds.l t6, t7, t1
     st.w zero, 0[t6]
     ldu.l t6, 0[s0]
     add.l t7, t6, 32
     ldu.b t6, 0[s1]
-    movei t0, 255
     and t6, t6, t0
     and s5, t6, t0
-    movei t0, 1
-    lsl t1, s5, t0
+    lsl t1, s5, 1
     adds.l t6, t7, t1
     movei t0, 65535
     st.w t0, 0[t6]
@@ -11631,8 +11111,7 @@ huffCreate:
     movei t0, 255
     and t7, t7, t0
     and s6, t7, t0
-    movei t0, 1
-    lsl t1, s6, t0
+    lsl t1, s6, 1
     adds.l t7, s5, t1
     st.w t6, 0[t7]
     ldu.w t6, 0[s3]
@@ -11653,12 +11132,10 @@ huffCreate:
     movei t0, 255
     and t7, t7, t0
     and s6, t7, t0
-    movei t0, 1
-    lsl t1, s6, t0
+    lsl t1, s6, 1
     adds.l t7, s5, t1
     st.w t6, 0[t7]
     ldu.b t6, 0[s2]
-    movei t0, 255
     and t6, t6, t0
     ldu.l t7, 0[s0]
     add.l s5, t7, 64
@@ -11694,13 +11171,13 @@ huffCreate:
     movei t0, 65535
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 1
-    lsl t6, t7, t1
+    lsl t6, t7, 1
     and t7, t6, t0
     st.w t7, 0[s3]
     ldu.b t6, 0[s1]
     movei t0, 255
     and t6, t6, t0
+    movei t1, 1
     adds.l t7, t6, t1
     and t7, t7, t0
     st.b t7, 0[s1]
@@ -11833,22 +11310,17 @@ locateSOIMarker:
 .L1131:
     # gBitBuf -> t0
     movei t0, (gBitBuf) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gBitBuf) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gBitBuf) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 8
-    lsr t6, t7, t1
     slts t3, t7, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t6, t7, 8
+    lsl t3, t3, 24
     or t6, t6, t3
     and t7, t6, 255
     movei t0, 255
@@ -11910,10 +11382,9 @@ readSOFMarker:
     call lr, getBits1
     # gImageYSize -> t1
     movei t1, (gImageYSize) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gImageYSize) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gImageYSize) & 0xFFFF
+    adds.l t1, t1, t4
     st.w a0, 0[t1]
     ldu.w t6, 0[t1]
     movei t0, 65535
@@ -11925,10 +11396,9 @@ readSOFMarker:
 .L1147:
     # gImageYSize -> t0
     movei t0, (gImageYSize) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gImageYSize) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gImageYSize) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -11947,10 +11417,9 @@ readSOFMarker:
     call lr, getBits1
     # gImageXSize -> t1
     movei t1, (gImageXSize) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gImageXSize) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gImageXSize) & 0xFFFF
+    adds.l t1, t1, t4
     st.w a0, 0[t1]
     ldu.w t6, 0[t1]
     movei t0, 65535
@@ -11962,10 +11431,9 @@ readSOFMarker:
 .L1150:
     # gImageXSize -> t0
     movei t0, (gImageXSize) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gImageXSize) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gImageXSize) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -11986,10 +11454,9 @@ readSOFMarker:
     and t7, a0, t0
     # gCompsInFrame -> t1
     movei t1, (gCompsInFrame) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (gCompsInFrame) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (gCompsInFrame) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t7, 0[t1]
     ldu.b t6, 0[t1]
     movei t0, 255
@@ -12011,20 +11478,18 @@ readSOFMarker:
     and t7, t6, t0
     # gCompsInFrame -> t0
     movei t0, (gCompsInFrame) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompsInFrame) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompsInFrame) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     and t8, t6, t0
     # gCompsInFrame -> t0
     movei t0, (gCompsInFrame) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompsInFrame) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompsInFrame) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -12032,10 +11497,9 @@ readSOFMarker:
     adds.l t6, t8, s2
     # gCompsInFrame -> t0
     movei t0, (gCompsInFrame) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompsInFrame) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompsInFrame) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t8, 0[t0]
     movei t0, 255
     and t8, t8, t0
@@ -12059,10 +11523,9 @@ readSOFMarker:
     and t7, t6, t0
     # gCompsInFrame -> t0
     movei t0, (gCompsInFrame) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (gCompsInFrame) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (gCompsInFrame) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -12081,10 +11544,9 @@ readSOFMarker:
     and t8, t6, t0
     # gCompIdent -> t6
     movei t6, (gCompIdent) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCompIdent) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gCompIdent) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t8
     st.b t7, 0[t6]
     movei a0, 4
@@ -12096,10 +11558,9 @@ readSOFMarker:
     and t8, t6, t0
     # gCompHSamp -> t6
     movei t6, (gCompHSamp) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCompHSamp) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gCompHSamp) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t8
     st.b t7, 0[t6]
     movei a0, 4
@@ -12111,10 +11572,9 @@ readSOFMarker:
     and t8, t6, t0
     # gCompVSamp -> t6
     movei t6, (gCompVSamp) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCompVSamp) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gCompVSamp) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t8
     st.b t7, 0[t6]
     movei a0, 8
@@ -12126,10 +11586,9 @@ readSOFMarker:
     and t8, t6, t0
     # gCompQuant -> t6
     movei t6, (gCompQuant) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCompQuant) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gCompQuant) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t8
     st.b t7, 0[t6]
     ldu.b t6, 0[s1]
@@ -12137,10 +11596,9 @@ readSOFMarker:
     and t7, t6, t0
     # gCompQuant -> t6
     movei t6, (gCompQuant) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (gCompQuant) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (gCompQuant) & 0xFFFF
+    adds.l t6, t6, t4
     smove t1, t7
     adds.l t6, t6, t7
     ldu.b t7, 0[t6]
@@ -12200,10 +11658,9 @@ pjpeg_need_bytes_callback:
     st.l s0, 76[sp]
     # jpeg_off -> t0
     movei t0, (jpeg_off) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (jpeg_off) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (jpeg_off) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t0, 570
     subs.l t7, t0, t6
@@ -12218,10 +11675,9 @@ pjpeg_need_bytes_callback:
 .L1176:
     # jpeg_off -> t0
     movei t0, (jpeg_off) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (jpeg_off) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (jpeg_off) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t0, 570
     subs.l t7, t0, t6
@@ -12238,17 +11694,15 @@ pjpeg_need_bytes_callback:
     ldu.l a0, 0[s1]
     # jpeg_off -> t0
     movei t0, (jpeg_off) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (jpeg_off) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (jpeg_off) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     # jpeg_data -> a1
     movei a1, (jpeg_data) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (jpeg_data) & 0xFFFF
-    adds.l a1, a1, t5
+    lsl a1, a1, 16
+    movei t4, (jpeg_data) & 0xFFFF
+    adds.l a1, a1, t4
     adds.l a1, a1, t7
     ldu.l a2, 0[s5]
     call lr, memcpy
@@ -12261,10 +11715,9 @@ pjpeg_need_bytes_callback:
     ldu.l t6, 0[s5]
     # jpeg_off -> t0
     movei t0, (jpeg_off) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (jpeg_off) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (jpeg_off) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     adds.l t8, t7, t6
     smove t1, t0
@@ -12286,17 +11739,15 @@ verify_benchmark:
     st.l t6, 16[sp]
     # pInfo + 32 -> t0
     movei t0, (pInfo + 32) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (pInfo + 32) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (pInfo + 32) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l a0, 0[t0]
     # verify_benchmark.r_ref -> a1
     movei a1, (verify_benchmark.r_ref) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (verify_benchmark.r_ref) & 0xFFFF
-    adds.l a1, a1, t5
+    lsl a1, a1, 16
+    movei t4, (verify_benchmark.r_ref) & 0xFFFF
+    adds.l a1, a1, t4
     movei a2, 64
     call lr, memcmp
     smove t7, a0
@@ -12308,17 +11759,15 @@ verify_benchmark:
 .L1183:
     # pInfo + 36 -> t0
     movei t0, (pInfo + 36) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (pInfo + 36) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (pInfo + 36) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l a0, 0[t0]
     # verify_benchmark.g_ref -> a1
     movei a1, (verify_benchmark.g_ref) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (verify_benchmark.g_ref) & 0xFFFF
-    adds.l a1, a1, t5
+    lsl a1, a1, 16
+    movei t4, (verify_benchmark.g_ref) & 0xFFFF
+    adds.l a1, a1, t4
     movei a2, 64
     call lr, memcmp
     smove t7, a0
@@ -12330,17 +11779,15 @@ verify_benchmark:
 .L1184:
     # pInfo + 40 -> t0
     movei t0, (pInfo + 40) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (pInfo + 40) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (pInfo + 40) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l a0, 0[t0]
     # verify_benchmark.b_ref -> a1
     movei a1, (verify_benchmark.b_ref) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (verify_benchmark.b_ref) & 0xFFFF
-    adds.l a1, a1, t5
+    lsl a1, a1, 16
+    movei t4, (verify_benchmark.b_ref) & 0xFFFF
+    adds.l a1, a1, t4
     movei a2, 64
     call lr, memcmp
     se t6, zero, a0
@@ -12410,23 +11857,20 @@ benchmark_body:
 .L1200:
     # jpeg_off -> t1
     movei t1, (jpeg_off) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (jpeg_off) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (jpeg_off) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     # pInfo -> a0
     movei a0, (pInfo) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (pInfo) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (pInfo) & 0xFFFF
+    adds.l a0, a0, t4
     # pjpeg_need_bytes_callback -> a1
     movei a1, (pjpeg_need_bytes_callback) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (pjpeg_need_bytes_callback) & 0xFFFF
-    adds.l a1, a1, t5
+    lsl a1, a1, 16
+    movei t4, (pjpeg_need_bytes_callback) & 0xFFFF
+    adds.l a1, a1, t4
     movei a2, 0
     movei a3, 0
     call lr, pjpeg_decode_init
@@ -12478,38 +11922,38 @@ benchmark:
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-gWinogradQuant:    # 0x15ba0
+gWinogradQuant:    # 0x14a40
     .data.b 0x80, 0xb2, 0xb2, 0xa7, 0xf6, 0xa7, 0x97, 0xe8, 0xe8, 0x97, 0x80, 0xd1, 0xdb, 0xd1, 0x80, 0x65
     .data.b 0xb2, 0xc5, 0xc5, 0xb2, 0x65, 0x45, 0x8b, 0xa7, 0xb1, 0xa7, 0x8b, 0x45, 0x23, 0x60, 0x83, 0x97
     .data.b 0x97, 0x83, 0x60, 0x23, 0x31, 0x5b, 0x76, 0x80, 0x76, 0x5b, 0x31, 0x2e, 0x51, 0x65, 0x65, 0x51
     .data.b 0x2e, 0x2a, 0x45, 0x4f, 0x45, 0x2a, 0x23, 0x36, 0x36, 0x23, 0x1c, 0x25, 0x1c, 0x13, 0x13, 0x0a
-gCallbackStatus:    # 0x15be0
+gCallbackStatus:    # 0x14a80
     .data.b 0x00
-gNumMCUSRemaining:    # 0x15be2
+gNumMCUSRemaining:    # 0x14a82
     .data.b 0x00, 0x00
-g_pNeedBytesCallback:    # 0x15be4
+g_pNeedBytesCallback:    # 0x14a84
     .data.b 0x00, 0x00, 0x00, 0x00
-g_pCallback_data:    # 0x15be8
+g_pCallback_data:    # 0x14a88
     .data.b 0x00, 0x00, 0x00, 0x00
-gReduce:    # 0x15bec
+gReduce:    # 0x14a8c
     .data.b 0x00
-gImageXSize:    # 0x15bee
+gImageXSize:    # 0x14a8e
     .data.b 0x00, 0x00
-gImageYSize:    # 0x15bf0
+gImageYSize:    # 0x14a90
     .data.b 0x00, 0x00
-gCompsInFrame:    # 0x15bf2
+gCompsInFrame:    # 0x14a92
     .data.b 0x00
-gScanType:    # 0x15bf4
+gScanType:    # 0x14a94
     .data.b 0x00, 0x00, 0x00, 0x00
-gMaxMCUSPerRow:    # 0x15bf8
+gMaxMCUSPerRow:    # 0x14a98
     .data.b 0x00, 0x00
-gMaxMCUSPerCol:    # 0x15bfa
+gMaxMCUSPerCol:    # 0x14a9a
     .data.b 0x00, 0x00
-gMaxMCUXSize:    # 0x15bfc
+gMaxMCUXSize:    # 0x14a9c
     .data.b 0x00
-gMaxMCUYSize:    # 0x15bfd
+gMaxMCUYSize:    # 0x14a9d
     .data.b 0x00
-gMCUBufR:    # 0x15bfe
+gMCUBufR:    # 0x14a9e
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -12526,7 +11970,7 @@ gMCUBufR:    # 0x15bfe
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-gMCUBufG:    # 0x15cfe
+gMCUBufG:    # 0x14b9e
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -12543,7 +11987,7 @@ gMCUBufG:    # 0x15cfe
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-gMCUBufB:    # 0x15dfe
+gMCUBufB:    # 0x14c9e
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -12560,27 +12004,27 @@ gMCUBufB:    # 0x15dfe
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-spectral_start:    # 0x15efe
+spectral_start:    # 0x14d9e
     .data.b 0x00
-spectral_end:    # 0x15eff
+spectral_end:    # 0x14d9f
     .data.b 0x00
-successive_high:    # 0x15f00
+successive_high:    # 0x14da0
     .data.b 0x00
-successive_low:    # 0x15f01
+successive_low:    # 0x14da1
     .data.b 0x00
-gRestartInterval:    # 0x15f02
+gRestartInterval:    # 0x14da2
     .data.b 0x00, 0x00
-gRestartsLeft:    # 0x15f04
+gRestartsLeft:    # 0x14da4
     .data.b 0x00, 0x00
-gMaxBlocksPerMCU:    # 0x15f06
+gMaxBlocksPerMCU:    # 0x14da6
     .data.b 0x00
-gMCUOrg:    # 0x15f07
+gMCUOrg:    # 0x14da7
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-gCompQuant:    # 0x15f0d
+gCompQuant:    # 0x14dad
     .data.b 0x00, 0x00, 0x00
-gCompDCTab:    # 0x15f10
+gCompDCTab:    # 0x14db0
     .data.b 0x00, 0x00, 0x00
-gQuant1:    # 0x15f14
+gQuant1:    # 0x14db4
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -12589,7 +12033,7 @@ gQuant1:    # 0x15f14
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-gQuant0:    # 0x15f94
+gQuant0:    # 0x14e34
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -12598,25 +12042,25 @@ gQuant0:    # 0x15f94
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-gHuffTab1:    # 0x16014
+gHuffTab1:    # 0x14eb4
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-gHuffTab0:    # 0x16064
+gHuffTab0:    # 0x14f04
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-gHuffVal1:    # 0x160b4
+gHuffVal1:    # 0x14f54
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-gHuffVal0:    # 0x160c4
+gHuffVal0:    # 0x14f64
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-gLastDC:    # 0x160d4
+gLastDC:    # 0x14f74
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-gCoeffBuf:    # 0x160da
+gCoeffBuf:    # 0x14f7a
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -12625,38 +12069,21 @@ gCoeffBuf:    # 0x160da
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-gCompACTab:    # 0x1615a
+gCompACTab:    # 0x14ffa
     .data.b 0x00, 0x00, 0x00
-gHuffTab3:    # 0x1615e
+gHuffTab3:    # 0x14ffe
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-gHuffTab2:    # 0x161ae
+gHuffTab2:    # 0x1504e
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-gHuffVal3:    # 0x161fe
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-gHuffVal2:    # 0x162fe
+gHuffVal3:    # 0x1509e
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -12673,20 +12100,37 @@ gHuffVal2:    # 0x162fe
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-ZAG:    # 0x163fe
+gHuffVal2:    # 0x1519e
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+ZAG:    # 0x1529e
     .data.b 0x00, 0x01, 0x08, 0x10, 0x09, 0x02, 0x03, 0x0a, 0x11, 0x18, 0x20, 0x19, 0x12, 0x0b, 0x04, 0x05
     .data.b 0x0c, 0x13, 0x1a, 0x21, 0x28, 0x30, 0x29, 0x22, 0x1b, 0x14, 0x0d, 0x06, 0x07, 0x0e, 0x15, 0x1c
     .data.b 0x23, 0x2a, 0x31, 0x38, 0x39, 0x32, 0x2b, 0x24, 0x1d, 0x16, 0x0f, 0x17, 0x1e, 0x25, 0x2c, 0x33
     .data.b 0x3a, 0x3b, 0x34, 0x2d, 0x26, 0x1f, 0x27, 0x2e, 0x35, 0x3c, 0x3d, 0x36, 0x2f, 0x37, 0x3e, 0x3f
-gNextRestartNum:    # 0x1643e
+gNextRestartNum:    # 0x152de
     .data.b 0x00, 0x00
-gBitsLeft:    # 0x16440
+gBitsLeft:    # 0x152e0
     .data.b 0x00
-gInBufLeft:    # 0x16441
+gInBufLeft:    # 0x152e1
     .data.b 0x00
-gTemFlag:    # 0x16442
+gTemFlag:    # 0x152e2
     .data.b 0x00
-gInBuf:    # 0x16443
+gInBuf:    # 0x152e3
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -12703,25 +12147,25 @@ gInBuf:    # 0x16443
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-gInBufOfs:    # 0x16543
+gInBufOfs:    # 0x153e3
     .data.b 0x00
-gBitBuf:    # 0x16544
+gBitBuf:    # 0x153e4
     .data.b 0x00, 0x00
-gCompsInScan:    # 0x16546
+gCompsInScan:    # 0x153e6
     .data.b 0x00
-gValidHuffTables:    # 0x16547
+gValidHuffTables:    # 0x153e7
     .data.b 0x00
-gValidQuantTables:    # 0x16548
+gValidQuantTables:    # 0x153e8
     .data.b 0x00
-gCompIdent:    # 0x16549
+gCompIdent:    # 0x153e9
     .data.b 0x00, 0x00, 0x00
-gCompHSamp:    # 0x1654c
+gCompHSamp:    # 0x153ec
     .data.b 0x00, 0x00, 0x00
-gCompVSamp:    # 0x1654f
+gCompVSamp:    # 0x153ef
     .data.b 0x00, 0x00, 0x00
-gCompList:    # 0x16552
+gCompList:    # 0x153f2
     .data.b 0x00, 0x00, 0x00
-jpeg_data:    # 0x16555
+jpeg_data:    # 0x153f5
     .data.b 0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01, 0x01, 0x01, 0x00, 0x48
     .data.b 0x00, 0x48, 0x00, 0x00, 0xff, 0xdb, 0x00, 0x43, 0x00, 0x50, 0x37, 0x3c, 0x46, 0x3c, 0x32, 0x50
     .data.b 0x46, 0x41, 0x46, 0x5a, 0x55, 0x50, 0x5f, 0x78, 0xc8, 0x82, 0x78, 0x6e, 0x6e, 0x78, 0xf5, 0xaf
@@ -12758,24 +12202,24 @@ jpeg_data:    # 0x16555
     .data.b 0xb5, 0xfe, 0x09, 0x51, 0x12, 0xd7, 0x01, 0xfd, 0x3b, 0x11, 0x99, 0x7b, 0x98, 0x55, 0x7d, 0x4b
     .data.b 0xbb, 0x64, 0x00, 0xec, 0xbd, 0x04, 0x05, 0x45, 0x62, 0x36, 0xb2, 0x3b, 0x42, 0x1b, 0x2a, 0x1c
     .data.b 0x40, 0x74, 0xb8, 0x11, 0x06, 0x00, 0xb8, 0x1f, 0xff, 0xd9
-jpeg_off:    # 0x16790
+jpeg_off:    # 0x15630
     .data.b 0x00, 0x00, 0x00, 0x00
-verify_benchmark.r_ref:    # 0x16794
+verify_benchmark.r_ref:    # 0x15634
     .data.b 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20
     .data.b 0x1d, 0x1d, 0x1d, 0x1d, 0x1d, 0x1d, 0x1d, 0x1d, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19
     .data.b 0x15, 0x15, 0x15, 0x15, 0x15, 0x15, 0x15, 0x15, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11
     .data.b 0x0e, 0x0e, 0x0e, 0x0e, 0x0e, 0x0e, 0x0e, 0x0e, 0x0d, 0x0d, 0x0d, 0x0d, 0x0d, 0x0d, 0x0d, 0x0d
-verify_benchmark.g_ref:    # 0x167d4
+verify_benchmark.g_ref:    # 0x15674
     .data.b 0x35, 0x35, 0x35, 0x35, 0x35, 0x35, 0x35, 0x35, 0x34, 0x34, 0x34, 0x34, 0x34, 0x34, 0x34, 0x34
     .data.b 0x31, 0x31, 0x31, 0x31, 0x31, 0x31, 0x31, 0x31, 0x2d, 0x2d, 0x2d, 0x2d, 0x2d, 0x2d, 0x2d, 0x2d
     .data.b 0x29, 0x29, 0x29, 0x29, 0x29, 0x29, 0x29, 0x29, 0x25, 0x25, 0x25, 0x25, 0x25, 0x25, 0x25, 0x25
     .data.b 0x22, 0x22, 0x22, 0x22, 0x22, 0x22, 0x22, 0x22, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21
-verify_benchmark.b_ref:    # 0x16814
+verify_benchmark.b_ref:    # 0x156b4
     .data.b 0x43, 0x43, 0x43, 0x43, 0x43, 0x43, 0x43, 0x43, 0x42, 0x42, 0x42, 0x42, 0x42, 0x42, 0x42, 0x42
     .data.b 0x3f, 0x3f, 0x3f, 0x3f, 0x3f, 0x3f, 0x3f, 0x3f, 0x3b, 0x3b, 0x3b, 0x3b, 0x3b, 0x3b, 0x3b, 0x3b
     .data.b 0x37, 0x37, 0x37, 0x37, 0x37, 0x37, 0x37, 0x37, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33
     .data.b 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x2f, 0x2f, 0x2f, 0x2f, 0x2f, 0x2f, 0x2f, 0x2f
-pInfo:    # 0x16854
+pInfo:    # 0x156f4
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

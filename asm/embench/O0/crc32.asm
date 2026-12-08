@@ -1,11 +1,10 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x848, fin des donnees 0xc4c
+# Disposition : code a 0x100, fin du code 0x7f8, fin des donnees 0xbfc
 
 _start:
     movei zero, 0
     movei sp, 32776
-    movei t4, 16
-    lsl sp, sp, t4
+    lsl sp, sp, 16
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -19,17 +18,14 @@ _start:
     st.l a0, 0[zero]
     break 0
 __dsc_write:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     movei t2, 16399
-    movei t4, 16
-    lsl t2, t2, t4
+    lsl t2, t2, 16
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
 __dsc_read:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     ldu.l a0, 0[t1]
     jump lr
 main:
@@ -61,29 +57,27 @@ rand_beebs:
     add.l sp, sp, -8
     # seed -> t0
     movei t0, (seed) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (seed) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (seed) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 16838
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, 20077
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, 20077
+    adds.l t1, t1, t4
     mulu t6, t1
     getmd P, t7
     movei t1, 12345
     adds.l t6, t7, t1
     movei t1, 32767
-    lsl t1, t1, t4
-    movei t5, 65535
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, 65535
+    adds.l t1, t1, t4
     and t7, t6, t1
+    smove t1, t0
     st.l t7, 0[t0]
     ldu.l a0, 0[t0]
-    movei t1, 16
-    lsr a0, a0, t1
+    lsr a0, a0, 16
     add.l sp, sp, 8
     jump lr
 srand_beebs:
@@ -93,10 +87,9 @@ srand_beebs:
     st.l t6, 8[sp]
     # seed -> t1
     movei t1, (seed) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (seed) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (seed) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     add.l sp, sp, 16
     jump lr
@@ -128,17 +121,14 @@ crc32pseudo:
     and t6, t7, 255
     # crc_32_tab -> t7
     movei t7, (crc_32_tab) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (crc_32_tab) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t7, t7, 16
+    movei t4, (crc_32_tab) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t6, 2
     adds.l t7, t7, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s1]
-    movei t1, 8
-    lsr t8, t7, t1
+    lsr t8, t7, 8
     xor t7, t6, t8
     st.l t7, 0[s1]
     ldu.l t6, 0[s0]
@@ -265,9 +255,9 @@ verify_benchmark:
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-seed:    # 0x848
+seed:    # 0x7f8
     .data.b 0x00, 0x00, 0x00, 0x00
-crc_32_tab:    # 0x84c
+crc_32_tab:    # 0x7fc
     .data.b 0x00, 0x00, 0x00, 0x00, 0x96, 0x30, 0x07, 0x77, 0x2c, 0x61, 0x0e, 0xee, 0xba, 0x51, 0x09, 0x99
     .data.b 0x19, 0xc4, 0x6d, 0x07, 0x8f, 0xf4, 0x6a, 0x70, 0x35, 0xa5, 0x63, 0xe9, 0xa3, 0x95, 0x64, 0x9e
     .data.b 0x32, 0x88, 0xdb, 0x0e, 0xa4, 0xb8, 0xdc, 0x79, 0x1e, 0xe9, 0xd5, 0xe0, 0x88, 0xd9, 0xd2, 0x97

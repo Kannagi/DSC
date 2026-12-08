@@ -1,11 +1,10 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x1268, fin des donnees 0x194c
+# Disposition : code a 0x100, fin du code 0x1110, fin des donnees 0x17f4
 
 _start:
     movei zero, 0
     movei sp, 32776
-    movei t4, 16
-    lsl sp, sp, t4
+    lsl sp, sp, 16
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -19,17 +18,14 @@ _start:
     st.l a0, 0[zero]
     break 0
 __dsc_write:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     movei t2, 16399
-    movei t4, 16
-    lsl t2, t2, t4
+    lsl t2, t2, 16
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
 __dsc_read:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     ldu.l a0, 0[t1]
     jump lr
 main:
@@ -76,10 +72,9 @@ main:
 .L7:
     # x -> t8
     movei t8, (x) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (x) & 0xFFFF
-    adds.l t8, t8, t5
+    lsl t8, t8, 16
+    movei t4, (x) & 0xFFFF
+    adds.l t8, t8, t4
     adds.l t8, t8, t6
     ldu.b s0, 0[t8]
     movei t0, 255
@@ -135,10 +130,9 @@ benchmark_body:
 .L18:
     # chkerr -> t0
     movei t0, (chkerr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (chkerr) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (chkerr) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l a0, 0[t0]
     bra .L15
 .L19:
@@ -160,16 +154,14 @@ benchmark_body:
     adds.l s7, s6, t6
     # a -> s8
     movei s8, (a) >> 16
-    movei t4, 16
-    lsl s8, s8, t4
-    movei t5, (a) & 0xFFFF
-    adds.l s8, s8, t5
+    lsl s8, s8, 16
+    movei t4, (a) & 0xFFFF
+    adds.l s8, s8, t4
     movei t0, 80
     mulu t7, t0
     getmd P, t1
     adds.l s8, s8, t1
-    movei t0, 2
-    lsl t1, s5, t0
+    lsl t1, s5, 2
     adds.l s8, s8, t1
     se s9, t7, s5
     movei t0, 1
@@ -187,12 +179,10 @@ benchmark_body:
 .L23:
     # b -> s8
     movei s8, (b) >> 16
-    movei t4, 16
-    lsl s8, s8, t4
-    movei t5, (b) & 0xFFFF
-    adds.l s8, s8, t5
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl s8, s8, 16
+    movei t4, (b) & 0xFFFF
+    adds.l s8, s8, t4
+    lsl t1, t7, 2
     adds.l s8, s8, t1
     st.l s7, 0[s8]
     movei t1, 6
@@ -208,10 +198,9 @@ benchmark_body:
     st.l a0, 124[sp]
     # chkerr -> t1
     movei t1, (chkerr) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (chkerr) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (chkerr) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     add.l t6, s4, 1
     bne t6, s0, .L29
@@ -270,31 +259,27 @@ ludcmp:
     add.l s3, s4, 1
     # a -> s5
     movei s5, (a) >> 16
-    movei t4, 16
-    lsl s5, s5, t4
-    movei t5, (a) & 0xFFFF
-    adds.l s5, s5, t5
+    lsl s5, s5, 16
+    movei t4, (a) & 0xFFFF
+    adds.l s5, s5, t4
     movei t0, 80
     mulu s4, t0
     getmd P, t1
     adds.l s5, s5, t1
-    movei t0, 2
-    lsl t1, s4, t0
+    lsl t1, s4, 2
     adds.l s5, s5, t1
     smove s6, s3
 .L35:
     # a -> s7
     movei s7, (a) >> 16
-    movei t4, 16
-    lsl s7, s7, t4
-    movei t5, (a) & 0xFFFF
-    adds.l s7, s7, t5
+    lsl s7, s7, 16
+    movei t4, (a) & 0xFFFF
+    adds.l s7, s7, t4
     movei t0, 80
     mulu s6, t0
     getmd P, t1
     adds.l s7, s7, t1
-    movei t0, 2
-    lsl t1, s4, t0
+    lsl t1, s4, 2
     adds.l s7, s7, t1
     ldu.l s8, 0[s7]
     bne s4, zero, .L52
@@ -307,32 +292,28 @@ ludcmp:
 .L36:
     # a -> t2
     movei t2, (a) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (a) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (a) & 0xFFFF
+    adds.l t2, t2, t4
     movei t0, 80
     mulu s6, t0
     getmd P, t1
     adds.l t2, t2, t1
-    movei t0, 2
-    lsl t1, s10, t0
+    lsl t1, s10, 2
     adds.l t2, t2, t1
     st.l t2, 528[sp]
     ldu.l t1, 0[t2]
     st.l t1, 532[sp]
     # a -> t2
     movei t2, (a) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (a) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (a) & 0xFFFF
+    adds.l t2, t2, t4
     movei t0, 80
     mulu s10, t0
     getmd P, t1
     adds.l t2, t2, t1
-    movei t0, 2
-    lsl t1, s4, t0
+    lsl t1, s4, 2
     adds.l t2, t2, t1
     st.l t2, 536[sp]
     ldu.l t1, 0[t2]
@@ -372,16 +353,14 @@ ludcmp:
 .L38:
     # a -> t7
     movei t7, (a) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (a) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (a) & 0xFFFF
+    adds.l t7, t7, t4
     movei t0, 80
     mulu s3, t0
     getmd P, t1
     adds.l t7, t7, t1
-    movei t0, 2
-    lsl t1, s8, t0
+    lsl t1, s8, 2
     adds.l t7, t7, t1
     ldu.l s4, 0[t7]
     smove s5, s4
@@ -389,30 +368,25 @@ ludcmp:
 .L39:
     # a -> s4
     movei s4, (a) >> 16
-    movei t4, 16
-    lsl s4, s4, t4
-    movei t5, (a) & 0xFFFF
-    adds.l s4, s4, t5
+    lsl s4, s4, 16
+    movei t4, (a) & 0xFFFF
+    adds.l s4, s4, t4
     movei t0, 80
     mulu s3, t0
     getmd P, t1
     adds.l s4, s4, t1
-    movei t0, 2
-    lsl t1, s6, t0
+    lsl t1, s6, 2
     adds.l s4, s4, t1
     ldu.l s7, 0[s4]
     # a -> s4
     movei s4, (a) >> 16
-    movei t4, 16
-    lsl s4, s4, t4
-    movei t5, (a) & 0xFFFF
-    adds.l s4, s4, t5
-    movei t0, 80
+    lsl s4, s4, 16
+    movei t4, (a) & 0xFFFF
+    adds.l s4, s4, t4
     mulu s6, t0
     getmd P, t1
     adds.l s4, s4, t1
-    movei t0, 2
-    lsl t1, s8, t0
+    lsl t1, s8, 2
     adds.l s4, s4, t1
     ldu.l s9, 0[s4]
     mulu s9, s7
@@ -436,10 +410,9 @@ ludcmp:
 .L41:
     # b -> t0
     movei t0, (b) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (b) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (b) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l s4, 0[t0]
     smove t7, s1
     st.l s4, 0[s1]
@@ -451,12 +424,10 @@ ludcmp:
 .L42:
     # b -> t8
     movei t8, (b) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (b) & 0xFFFF
-    adds.l t8, t8, t5
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t8, t8, 16
+    movei t4, (b) & 0xFFFF
+    adds.l t8, t8, t4
+    lsl t1, t7, 2
     adds.l t8, t8, t1
     ldu.l s3, 0[t8]
     smove t8, s3
@@ -464,19 +435,17 @@ ludcmp:
 .L43:
     # a -> s3
     movei s3, (a) >> 16
-    movei t4, 16
-    lsl s3, s3, t4
-    movei t5, (a) & 0xFFFF
-    adds.l s3, s3, t5
+    lsl s3, s3, 16
+    movei t4, (a) & 0xFFFF
+    adds.l s3, s3, t4
     movei t0, 80
     mulu t7, t0
     getmd P, t1
     adds.l s3, s3, t1
-    movei t0, 2
-    lsl t1, s4, t0
+    lsl t1, s4, 2
     adds.l s3, s3, t1
     ldu.l s5, 0[s3]
-    lsl t1, s4, t0
+    lsl t1, s4, 2
     adds.l s3, s1, t1
     ldu.l s6, 0[s3]
     mulu s6, s5
@@ -490,8 +459,7 @@ ludcmp:
     smove s4, s3
     bra .L43
 .L44:
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s6, s1, t1
     st.l s5, 0[s6]
     add.l t8, t7, 1
@@ -501,33 +469,29 @@ ludcmp:
     smove t7, t8
     bra .L42
 .L45:
-    movei t0, 2
-    lsl t1, s0, t0
+    lsl t1, s0, 2
     adds.l s3, s1, t1
     ldu.l t7, 0[s3]
     # a -> t8
     movei t8, (a) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (a) & 0xFFFF
-    adds.l t8, t8, t5
+    lsl t8, t8, 16
+    movei t4, (a) & 0xFFFF
+    adds.l t8, t8, t4
     movei t0, 80
     mulu s0, t0
     getmd P, t1
     adds.l t8, t8, t1
-    movei t0, 2
-    lsl t1, s0, t0
+    lsl t1, s0, 2
     adds.l t8, t8, t1
     ldu.l s3, 0[t8]
     div t7, s3
     getmd Q, t8
     # x -> t7
     movei t7, (x) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (x) & 0xFFFF
-    adds.l t7, t7, t5
-    lsl t1, s0, t0
+    lsl t7, t7, 16
+    movei t4, (x) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, s0, 2
     adds.l t7, t7, t1
     st.l t8, 0[t7]
     bge zero, s0, .L60
@@ -537,8 +501,7 @@ ludcmp:
     bra .L49
 .L46:
     add.l t7, t6, -1
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l t8, s1, t1
     ldu.l s3, 0[t8]
     bge s0, t6, .L61
@@ -550,25 +513,22 @@ ludcmp:
 .L47:
     # a -> s5
     movei s5, (a) >> 16
-    movei t4, 16
-    lsl s5, s5, t4
-    movei t5, (a) & 0xFFFF
-    adds.l s5, s5, t5
+    lsl s5, s5, 16
+    movei t4, (a) & 0xFFFF
+    adds.l s5, s5, t4
     movei t0, 80
     mulu t7, t0
     getmd P, t1
     adds.l s5, s5, t1
-    movei t0, 2
-    lsl t1, s4, t0
+    lsl t1, s4, 2
     adds.l s5, s5, t1
     ldu.l s6, 0[s5]
     # x -> s5
     movei s5, (x) >> 16
-    movei t4, 16
-    lsl s5, s5, t4
-    movei t5, (x) & 0xFFFF
-    adds.l s5, s5, t5
-    lsl t1, s4, t0
+    lsl s5, s5, 16
+    movei t4, (x) & 0xFFFF
+    adds.l s5, s5, t4
+    lsl t1, s4, 2
     adds.l s5, s5, t1
     ldu.l s7, 0[s5]
     mulu s7, s6
@@ -585,27 +545,24 @@ ludcmp:
 .L48:
     # a -> t8
     movei t8, (a) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (a) & 0xFFFF
-    adds.l t8, t8, t5
+    lsl t8, t8, 16
+    movei t4, (a) & 0xFFFF
+    adds.l t8, t8, t4
     movei t0, 80
     mulu t7, t0
     getmd P, t1
     adds.l t8, t8, t1
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l t8, t8, t1
     ldu.l s3, 0[t8]
     div s7, s3
     getmd Q, t8
     # x -> s3
     movei s3, (x) >> 16
-    movei t4, 16
-    lsl s3, s3, t4
-    movei t5, (x) & 0xFFFF
-    adds.l s3, s3, t5
-    lsl t1, t7, t0
+    lsl s3, s3, 16
+    movei t4, (x) & 0xFFFF
+    adds.l s3, s3, t4
+    lsl t1, t7, 2
     adds.l s3, s3, t1
     st.l t8, 0[s3]
     movei t0, 1
@@ -641,13 +598,13 @@ benchmark:
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-x:    # 0x1268
+x:    # 0x1110
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-a:    # 0x12b8
+a:    # 0x1160
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -748,11 +705,11 @@ a:    # 0x12b8
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-b:    # 0x18f8
+b:    # 0x17a0
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-chkerr:    # 0x1948
+chkerr:    # 0x17f0
     .data.b 0x00, 0x00, 0x00, 0x00

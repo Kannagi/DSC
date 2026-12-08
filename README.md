@@ -81,13 +81,14 @@ l'ancienne zone `0x0000..0x00FF`.
 
 | registre | alias | rôle |
 | --- | --- | --- |
-| `r0` | `zero` | zéro (accu réservé) |
+| `r0` | — | caller-saved, pool d'allocation |
 | `r1..r11` | `s0..s10` | callee-saved, pool d'allocation |
 | `r12..r19` | `a0..a7` | arguments ; retour en `a0` |
 | `r20..r28` | `t0..t8` | caller-saved / temporaires internes |
 | `r29` | `lr` | link register logiciel |
-| `r30` | `fp` | frame pointer |
+| `r30` | `fp` | caller-saved, pool d'allocation (pas de frame pointer) |
 | `r31` | `sp` | stack pointer |
+| `r63` | `zero` | zéro câblé par la VM |
 
 `r28` était prévu comme `tr` (thread register) mais n'a pas d'usage dans la VM
 actuelle : il est réutilisé en `t8`.
@@ -177,9 +178,10 @@ l'abaissement LLVM :
 - **allocation de registres** par intervalles de vie (linear scan) :
   - valeurs vivantes à travers un appel → `s0..s10` (callee-saved), sauvegardés
     uniquement s'ils sont réellement utilisés ;
-  - valeurs locales à un bloc → `t6..t8` (caller-saved), sans sauvegarde ;
-  - les copies de `phi` sont directes quand il n'y a pas de cycle, sinon
-    staging mémoire ;
+  - valeurs locales à un bloc → `t6..t8`, `r0` et `fp` (caller-saved),
+    sans sauvegarde ;
+  - les copies de `phi` forment une copie parallèle en registres, sans
+    staging mémoire ; les cycles sont cassés par un temporaire réservé ;
   - coalescence du retour : une valeur (ou un phi) utilisée uniquement par
     `ret` est affectée directement à `a0` ; son producteur est calculé dans
     `a0` quand il n'a qu'un seul usage, ce qui supprime les copies
@@ -189,8 +191,15 @@ l'abaissement LLVM :
     de `add t6, ...` puis `adds a0, t6, 0`) ;
   - un paramètre vivant à travers un appel est bien alloué dans `s0..s10`
     (son intervalle commence avant la première instruction) ;
+  - le banc FPU a sa propre allocation : `vt0..vt19` (`v8..v27`,
+    caller-saved) pour les valeurs locales, `vs0..vs19` (`v28..v47`,
+    callee-saved) pour les valeurs vivant à travers un appel ; les `vs`
+    utilisés sont sauvegardés/restaurés en 4 octets dans la frame ;
+  - les valeurs float ne prennent un slot de pile qu'en cas de pression de
+    registres ou de variable dont l'adresse est prise ;
 - **frame minimale** : seules les valeurs non allouées, le stockage des
-  `alloca` et les temporaires de `phi` (si nécessaire) occupent la pile ;
+  `alloca`, les sauvegardes `vs` et les temporaires de `phi` (si nécessaire)
+  occupent la pile ;
 - **immediats ALU** : `add/sub/and/or/xor` avec une petite constante devient
   `add.l d, src, imm` (ou `and d, src, imm`) au lieu de matérialiser la
   constante dans un registre ;
@@ -224,8 +233,11 @@ code réellement émis.
 
 ## Limites actuelles
 
-- Entiers uniquement : pas de `float`/`double`, pas de libc complète.
-- Pas de varargs, au plus 8 arguments par appel (`a0..a7`).
+- `float` 32 bits supporté (arithmétique, comparaisons, conversions) ;
+  `double` non supporté. Le banc FPU suit l'ABI `va0..va7` / `vt0..vt19` /
+  `vs0..vs19` ; `v61`/`v62` sont réservés à la VM (accumulateur FMA).
+- Pas de libc complète, pas de varargs, au plus 8 arguments entiers
+  (`a0..a7`) et 8 arguments float (`v0..v7`) par appel.
 - Les opérations sur des entiers de plus de 32 bits ne sont pas supportées
   (repli automatique en `-O1`).
 - Structures passées/retournées par valeur non supportées.

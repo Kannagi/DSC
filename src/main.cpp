@@ -76,6 +76,7 @@ void usage()
                  "  --emit-asm FILE   ecrit un listing assembleur AX\n"
                  "  --stack-top=ADDR  sommet de pile (defaut: 0x80080000)\n"
                  "  --stdlib          lie stdlib/stdlib.c et stdlib/string.c\n"
+                 "  --no-runtime      n'emet pas _start/__dsc_write/__dsc_read\n"
                  "  --clang=PATH      compilateur clang a utiliser\n"
                  "  -v                affiche les commandes executees\n");
 }
@@ -87,7 +88,7 @@ int buildRom(const std::vector<std::string> &inputs, const std::string &clang,
              const std::string &optLevel, const std::string &output,
              const std::string &edir, uint32_t stackTop, bool keep,
              bool keepIr, const std::string &asmOut, bool useStdlib,
-             bool verbose)
+             bool useRuntime, bool verbose)
 {
     // Repertoire temporaire.
     char tmpl[] = "/tmp/dsc-XXXXXX";
@@ -215,7 +216,7 @@ int buildRom(const std::vector<std::string> &inputs, const std::string &clang,
     try
     {
         dsc::Program prog;
-        dsc::lowerModule(mod, prog, stackTop);
+        dsc::lowerModule(mod, prog, stackTop, useRuntime);
         dsc::peephole(prog);
 
         if (!asmOut.empty())
@@ -273,6 +274,7 @@ int main(int argc, char **argv)
     bool keepIr = false;
     std::string asmOut;
     bool useStdlib = false;
+    bool useRuntime = true;
     bool verbose = false;
 
     for (int i = 1; i < argc; ++i)
@@ -314,6 +316,8 @@ int main(int argc, char **argv)
             asmOut = a.substr(12);
         else if (a == "--stdlib")
             useStdlib = true;
+        else if (a == "--no-runtime")
+            useRuntime = false;
         else if (a == "-v")
             verbose = true;
         else if (a.rfind("--stack-top=", 0) == 0)
@@ -352,7 +356,7 @@ int main(int argc, char **argv)
     std::string edir = exeDir(argv[0]);
 
     int rc = buildRom(inputs, clang, optLevel, output, edir, stackTop, keep,
-                      keepIr, asmOut, useStdlib, verbose);
+                      keepIr, asmOut, useStdlib, useRuntime, verbose);
     // Certaines optimisations agressives de -O2/-O3 introduisent des types
     // entiers > 32 bits (ex. i33) que le backend ne gere pas encore. On
     // retente alors en -O1, qui reste optimise mais evite cette legalisation.
@@ -362,7 +366,7 @@ int main(int argc, char **argv)
                      "dsc: entiers > 32 bits produits par %s, repli sur -O1\n",
                      optLevel.c_str());
         rc = buildRom(inputs, clang, "-O1", output, edir, stackTop, keep,
-                      keepIr, asmOut, useStdlib, verbose);
+                      keepIr, asmOut, useStdlib, useRuntime, verbose);
     }
     return rc == 0 ? 0 : 1;
 }

@@ -1,11 +1,10 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x3c68, fin des donnees 0x48f4
+# Disposition : code a 0x100, fin du code 0x3828, fin des donnees 0x44b4
 
 _start:
     movei zero, 0
     movei sp, 32776
-    movei t4, 16
-    lsl sp, sp, t4
+    lsl sp, sp, 16
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -19,17 +18,14 @@ _start:
     st.l a0, 0[zero]
     break 0
 __dsc_write:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     movei t2, 16399
-    movei t4, 16
-    lsl t2, t2, t4
+    lsl t2, t2, 16
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
 __dsc_read:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     ldu.l a0, 0[t1]
     jump lr
 main:
@@ -177,30 +173,22 @@ vec_mpy1:
     smove t7, t6
     ldu.l t6, 0[s1]
     ldu.l t8, 0[s3]
-    movei t0, 1
-    lsl t1, t8, t0
+    lsl t1, t8, 1
     adds.l s4, t6, t1
     ldu.w t6, 0[s4]
-    movei t0, 65535
     and t6, t6, t0
     mulu t7, t6
     getmd P, t6
-    movei t1, 15
-    lsr t7, t6, t1
     slts t3, t6, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t7, t6, 15
+    lsl t3, t3, 17
     or t7, t7, t3
     ldu.l t6, 0[s0]
     ldu.l t8, 0[s3]
-    movei t0, 1
-    lsl t1, t8, t0
+    lsl t1, t8, 1
     adds.l s4, t6, t1
     ldu.w t6, 0[s4]
-    movei t0, 65535
     and t6, t6, t0
     smove t8, t6
     adds.l t6, t6, t7
@@ -255,8 +243,7 @@ mac:
 .L30:
     ldu.l t6, 0[s2]
     ldu.l t7, 0[s5]
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t1, t7, 1
     adds.l t8, t6, t1
     ldu.w t6, 0[t8]
     movei t0, 65535
@@ -264,11 +251,9 @@ mac:
     smove t7, t6
     ldu.l t6, 0[s1]
     ldu.l t8, 0[s5]
-    movei t0, 1
-    lsl t1, t8, t0
+    lsl t1, t8, 1
     adds.l s0, t6, t1
     ldu.w t6, 0[s0]
-    movei t0, 65535
     and t6, t6, t0
     mulu t7, t6
     getmd P, t6
@@ -277,20 +262,16 @@ mac:
     st.l t8, 0[s6]
     ldu.l t6, 0[s2]
     ldu.l t7, 0[s5]
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t1, t7, 1
     adds.l t8, t6, t1
     ldu.w t6, 0[t8]
-    movei t0, 65535
     and t6, t6, t0
     smove t7, t6
     ldu.l t6, 0[s2]
     ldu.l t8, 0[s5]
-    movei t0, 1
-    lsl t1, t8, t0
+    lsl t1, t8, 1
     adds.l s0, t6, t1
     ldu.w t6, 0[s0]
-    movei t0, 65535
     and t6, t6, t0
     mulu t7, t6
     getmd P, t6
@@ -359,8 +340,7 @@ fir:
     ldu.l t7, 0[s3]
     ldu.l t8, 0[s4]
     adds.l s6, t7, t8
-    movei t0, 1
-    lsl t1, s6, t0
+    lsl t1, s6, 1
     adds.l t7, t6, t1
     ldu.w t6, 0[t7]
     movei t0, 65535
@@ -368,11 +348,9 @@ fir:
     smove t7, t6
     ldu.l t6, 0[s1]
     ldu.l t8, 0[s4]
-    movei t0, 1
-    lsl t1, t8, t0
+    lsl t1, t8, 1
     adds.l s6, t6, t1
     ldu.w t6, 0[s6]
-    movei t0, 65535
     and t6, t6, t0
     mulu t7, t6
     getmd P, t6
@@ -385,19 +363,14 @@ fir:
     bra .L39
 .L42:
     ldu.l t6, 0[s5]
-    movei t1, 15
-    lsr t7, t6, t1
     slts t3, t6, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t7, t6, 15
+    lsl t3, t3, 17
     or t7, t7, t3
     ldu.l t6, 0[s2]
     ldu.l t8, 0[s3]
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s6, t6, t1
     st.l t7, 0[s6]
     ldu.l t6, 0[s3]
@@ -457,8 +430,7 @@ fir_no_red_ld:
     st.l zero, 0[s6]
     ldu.l t6, 0[s0]
     ldu.l t7, 0[s4]
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t1, t7, 1
     adds.l t8, t6, t1
     ldu.w t6, 0[t8]
     movei t0, 65535
@@ -479,8 +451,7 @@ fir_no_red_ld:
     adds.l t2, t7, t8
     st.l t2, 140[sp]
     add.l t7, t2, 1
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t1, t7, 1
     adds.l t8, t6, t1
     ldu.w t6, 0[t8]
     movei t0, 65535
@@ -488,11 +459,9 @@ fir_no_red_ld:
     st.w t6, 0[s8]
     ldu.l t6, 0[s1]
     ldu.l t7, 0[s3]
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t1, t7, 1
     adds.l t8, t6, t1
     ldu.w t6, 0[t8]
-    movei t0, 65535
     and t6, t6, t0
     st.w t6, 0[s9]
     ldu.w t6, 0[s7]
@@ -521,8 +490,7 @@ fir_no_red_ld:
     adds.l t2, t7, t8
     st.l t2, 144[sp]
     add.l t7, t2, 2
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t1, t7, 1
     adds.l t8, t6, t1
     ldu.w t6, 0[t8]
     movei t0, 65535
@@ -531,11 +499,9 @@ fir_no_red_ld:
     ldu.l t6, 0[s1]
     ldu.l t7, 0[s3]
     add.l t8, t7, 1
-    movei t0, 1
-    lsl t1, t8, t0
+    lsl t1, t8, 1
     adds.l t7, t6, t1
     ldu.w t6, 0[t7]
-    movei t0, 65535
     and t6, t6, t0
     st.w t6, 0[s10]
     ldu.w t6, 0[s8]
@@ -564,37 +530,28 @@ fir_no_red_ld:
     bra .L52
 .L55:
     ldu.l t6, 0[s5]
-    movei t1, 15
-    lsr t7, t6, t1
     slts t3, t6, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t7, t6, 15
+    lsl t3, t3, 17
     or t7, t7, t3
     ldu.l t6, 0[s2]
     ldu.l t8, 0[s4]
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l t2, t6, t1
     st.l t2, 148[sp]
     st.l t7, 0[t2]
     ldu.l t6, 0[s6]
-    movei t1, 15
-    lsr t7, t6, t1
     slts t3, t6, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t7, t6, 15
+    lsl t3, t3, 17
     or t7, t7, t3
     ldu.l t6, 0[s2]
     ldu.l t8, 0[s4]
     add.l t2, t8, 1
     st.l t2, 152[sp]
-    lsl t1, t2, t0
+    lsl t1, t2, 2
     adds.l t8, t6, t1
     st.l t7, 0[t8]
     ldu.l t6, 0[s4]
@@ -637,8 +594,7 @@ latsynth:
     st.l t8, 64[sp]
     st.l s0, 68[sp]
     add.l t8, t8, -1
-    movei t0, 1
-    lsl t1, t8, t0
+    lsl t1, t8, 1
     adds.l t7, t6, t1
     ldu.w t6, 0[t7]
     movei t0, 65535
@@ -647,11 +603,9 @@ latsynth:
     ldu.l t6, 60[sp]
     ldu.l t8, 64[sp]
     add.l s0, t8, -1
-    movei t0, 1
-    lsl t1, s0, t0
+    lsl t1, s0, 1
     adds.l t8, t6, t1
     ldu.w t6, 0[t8]
-    movei t0, 65535
     and t6, t6, t0
     mulu t7, t6
     getmd P, t6
@@ -670,8 +624,7 @@ latsynth:
 .L64:
     ldu.l t6, 0[s1]
     ldu.l t7, 0[s5]
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t1, t7, 1
     adds.l t8, t6, t1
     ldu.w t6, 0[t8]
     movei t0, 65535
@@ -679,11 +632,9 @@ latsynth:
     smove t7, t6
     ldu.l t6, 0[s2]
     ldu.l t8, 0[s5]
-    movei t0, 1
-    lsl t1, t8, t0
+    lsl t1, t8, 1
     adds.l s0, t6, t1
     ldu.w t6, 0[s0]
-    movei t0, 65535
     and t6, t6, t0
     mulu t7, t6
     getmd P, t6
@@ -692,49 +643,37 @@ latsynth:
     st.l t8, 0[s4]
     ldu.l t6, 0[s1]
     ldu.l t7, 0[s5]
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t1, t7, 1
     adds.l t8, t6, t1
     ldu.w t6, 0[t8]
-    movei t0, 65535
     and t6, t6, t0
     smove t7, t6
     ldu.l t6, 0[s2]
     ldu.l t8, 0[s5]
-    movei t0, 1
-    lsl t1, t8, t0
+    lsl t1, t8, 1
     adds.l s0, t6, t1
     ldu.w t6, 0[s0]
-    movei t0, 65535
     and t6, t6, t0
     smove t8, t6
     ldu.l t6, 0[s4]
-    movei t1, 16
-    lsr s0, t6, t1
     slts t3, t6, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr s0, t6, 16
+    lsl t3, t3, 16
     or s0, s0, t3
     mulu t8, s0
     getmd P, t6
-    lsr t8, t6, t1
     slts t3, t6, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t8, t6, 16
+    lsl t3, t3, 16
     or t8, t8, t3
     adds.l t6, t7, t8
     and t7, t6, t0
     ldu.l t6, 0[s1]
     ldu.l t8, 0[s5]
     add.l s0, t8, 1
-    movei t0, 1
-    lsl t1, s0, t0
+    lsl t1, s0, 1
     adds.l t8, t6, t1
     st.w t7, 0[t8]
     ldu.l t6, 0[s5]
@@ -743,14 +682,10 @@ latsynth:
     bra .L63
 .L66:
     ldu.l t6, 0[s4]
-    movei t1, 16
-    lsr t7, t6, t1
     slts t3, t6, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t7, t6, 16
+    lsl t3, t3, 16
     or t7, t7, t3
     movei t0, 65535
     and t6, t7, t0
@@ -824,14 +759,10 @@ iir1:
     mulu t8, t7
     getmd P, s2
     adds.l t7, s0, s2
-    movei t1, 15
-    lsr t8, t7, t1
     slts t3, t7, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t8, t7, 15
+    lsl t3, t3, 17
     or t8, t8, t3
     adds.l t7, t6, t8
     st.l t7, 0[s6]
@@ -853,13 +784,10 @@ iir1:
     mulu t8, t7
     getmd P, s2
     adds.l t7, s0, s2
-    lsr t8, t7, t1
     slts t3, t7, zero
     subs.l t3, zero, t3
-    movei t4, 32
-    subs.l t4, t4, t1
-    lsl t3, t3, t4
-    cmove t3, t1, zero
+    lsr t8, t7, 15
+    lsl t3, t3, 17
     or t8, t8, t3
     adds.l t7, t6, t8
     st.l t7, 0[s5]
@@ -1051,11 +979,9 @@ jpegdct:
     and t7, t7, t0
     mulu s8, t7
     getmd P, t7
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t1, t7, 1
     adds.l s8, t6, t1
     ldu.w t6, 0[s8]
-    movei t0, 65535
     and t6, t6, t0
     smove t7, t6
     ldu.l t6, 0[t8]
@@ -1068,8 +994,7 @@ jpegdct:
     subs.l s8, t0, s8
     mulu s9, s8
     getmd P, s10
-    movei t0, 1
-    lsl t1, s10, t0
+    lsl t1, s10, 1
     adds.l s8, t6, t1
     ldu.w t6, 0[s8]
     movei t0, 65535
@@ -1078,24 +1003,20 @@ jpegdct:
     ldu.w t7, 0[s3]
     and t7, t7, t0
     smove s8, t7
-    movei t0, 2
-    lsl t1, s8, t0
+    lsl t1, s8, 2
     adds.l t7, s1, t1
     st.l t6, 0[t7]
     ldu.l t6, 0[t8]
     ldu.w t7, 0[s4]
-    movei t0, 65535
     and t7, t7, t0
     smove s8, t7
     ldu.w t7, 0[s3]
     and t7, t7, t0
     mulu s8, t7
     getmd P, t7
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t1, t7, 1
     adds.l s8, t6, t1
     ldu.w t6, 0[s8]
-    movei t0, 65535
     and t6, t6, t0
     smove t7, t6
     ldu.l t6, 0[t8]
@@ -1108,8 +1029,7 @@ jpegdct:
     subs.l s8, t0, s8
     mulu s9, s8
     getmd P, s10
-    movei t0, 1
-    lsl t1, s10, t0
+    lsl t1, s10, 1
     adds.l s8, t6, t1
     ldu.w t6, 0[s8]
     movei t0, 65535
@@ -1119,8 +1039,7 @@ jpegdct:
     and t7, t7, t0
     movei t0, 7
     subs.l t7, t0, t7
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s8, s1, t1
     st.l t6, 0[s8]
     ldu.w t6, 0[s3]
@@ -1155,9 +1074,9 @@ jpegdct:
     movei t0, 65535
     and t7, t7, t0
     smove s8, t7
-    lsr t7, t6, t7
     slts t3, t6, zero
     subs.l t3, zero, t3
+    lsr t7, t6, t7
     movei t4, 32
     subs.l t4, t4, s8
     lsl t3, t3, t4
@@ -1172,9 +1091,9 @@ jpegdct:
     ldu.w t7, 0[s5]
     and t7, t7, t0
     smove s8, t7
-    lsr t7, t6, t7
     slts t3, t6, zero
     subs.l t3, zero, t3
+    lsr t7, t6, t7
     movei t4, 32
     subs.l t4, t4, s8
     lsl t3, t3, t4
@@ -1187,8 +1106,7 @@ jpegdct:
     movei t0, 4
     mulu t0, s8
     getmd P, s8
-    movei t0, 1
-    lsl t1, s8, t0
+    lsl t1, s8, 1
     adds.l s9, t7, t1
     st.w t6, 0[s9]
     ldu.l t7, 44[s1]
@@ -1213,9 +1131,9 @@ jpegdct:
     ldu.w s8, 0[s6]
     and s8, s8, t0
     smove s9, s8
-    lsr s8, t6, s8
     slts t3, t6, zero
     subs.l t3, zero, t3
+    lsr s8, t6, s8
     movei t4, 32
     subs.l t4, t4, s9
     lsl t3, t3, t4
@@ -1230,8 +1148,7 @@ jpegdct:
     movei t0, 2
     mulu t0, s8
     getmd P, s8
-    movei t0, 1
-    lsl t1, s8, t0
+    lsl t1, s8, 1
     adds.l s9, t6, t1
     st.w t7, 0[s9]
     ldu.l t7, 32[s1]
@@ -1245,9 +1162,9 @@ jpegdct:
     ldu.w s8, 0[s6]
     and s8, s8, t0
     smove s9, s8
-    lsr s8, t6, s8
     slts t3, t6, zero
     subs.l t3, zero, t3
+    lsr s8, t6, s8
     movei t4, 32
     subs.l t4, t4, s9
     lsl t3, t3, t4
@@ -1262,8 +1179,7 @@ jpegdct:
     movei t0, 6
     mulu t0, s8
     getmd P, s8
-    movei t0, 1
-    lsl t1, s8, t0
+    lsl t1, s8, 1
     adds.l s9, t6, t1
     st.w t7, 0[s9]
     ldu.l t7, 16[s1]
@@ -1345,9 +1261,9 @@ jpegdct:
     ldu.w t7, 0[s6]
     and t7, t7, t0
     smove s8, t7
-    lsr t7, t6, t7
     slts t3, t6, zero
     subs.l t3, zero, t3
+    lsr t7, t6, t7
     movei t4, 32
     subs.l t4, t4, s8
     lsl t3, t3, t4
@@ -1360,8 +1276,7 @@ jpegdct:
     movei t0, 7
     mulu t0, s8
     getmd P, s8
-    movei t0, 1
-    lsl t1, s8, t0
+    lsl t1, s8, 1
     adds.l s9, t7, t1
     st.w t6, 0[s9]
     ldu.l t7, 20[s1]
@@ -1380,9 +1295,9 @@ jpegdct:
     ldu.w t7, 0[s6]
     and t7, t7, t0
     smove s8, t7
-    lsr t7, t6, t7
     slts t3, t6, zero
     subs.l t3, zero, t3
+    lsr t7, t6, t7
     movei t4, 32
     subs.l t4, t4, s8
     lsl t3, t3, t4
@@ -1395,8 +1310,7 @@ jpegdct:
     movei t0, 5
     mulu t0, s8
     getmd P, s8
-    movei t0, 1
-    lsl t1, s8, t0
+    lsl t1, s8, 1
     adds.l s9, t7, t1
     st.w t6, 0[s9]
     ldu.l t7, 24[s1]
@@ -1415,9 +1329,9 @@ jpegdct:
     ldu.w t7, 0[s6]
     and t7, t7, t0
     smove s8, t7
-    lsr t7, t6, t7
     slts t3, t6, zero
     subs.l t3, zero, t3
+    lsr t7, t6, t7
     movei t4, 32
     subs.l t4, t4, s8
     lsl t3, t3, t4
@@ -1430,8 +1344,7 @@ jpegdct:
     movei t0, 3
     mulu t0, s8
     getmd P, s8
-    movei t0, 1
-    lsl t1, s8, t0
+    lsl t1, s8, 1
     adds.l s9, t7, t1
     st.w t6, 0[s9]
     ldu.l t7, 28[s1]
@@ -1450,9 +1363,9 @@ jpegdct:
     ldu.w t7, 0[s6]
     and t7, t7, t0
     smove s8, t7
-    lsr t7, t6, t7
     slts t3, t6, zero
     subs.l t3, zero, t3
+    lsr t7, t6, t7
     movei t4, 32
     subs.l t4, t4, s8
     lsl t3, t3, t4
@@ -1463,7 +1376,7 @@ jpegdct:
     ldu.w s8, 0[s4]
     and s8, s8, t0
     movei t0, 1
-    lsl t1, s8, t0
+    lsl t1, s8, 1
     adds.l s9, t7, t1
     st.w t6, 0[s9]
     ldu.w t6, 0[s2]
@@ -1477,8 +1390,7 @@ jpegdct:
     and t6, t6, t0
     smove t7, t6
     ldu.l t6, 0[t8]
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t1, t7, 1
     adds.l s8, t6, t1
     st.l s8, 0[t8]
     bra .L89
@@ -1590,10 +1502,9 @@ benchmark_body:
     smove t0, s4
     # __const.benchmark_body.in_a -> t1
     movei t1, (__const.benchmark_body.in_a) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (__const.benchmark_body.in_a) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (__const.benchmark_body.in_a) & 0xFFFF
+    adds.l t1, t1, t4
     movei t2, 400
 .L125:
     beq t2, zero, .L126
@@ -1609,10 +1520,9 @@ benchmark_body:
     smove t0, s5
     # __const.benchmark_body.in_b -> t1
     movei t1, (__const.benchmark_body.in_b) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (__const.benchmark_body.in_b) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (__const.benchmark_body.in_b) & 0xFFFF
+    adds.l t1, t1, t4
     movei t2, 400
 .L127:
     beq t2, zero, .L128
@@ -1627,26 +1537,23 @@ benchmark_body:
     movei t0, 3
     # c -> t1
     movei t1, (c) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (c) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (c) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t0, 0[t1]
     movei t0, 43690
     # d -> t1
     movei t1, (d) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (d) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (d) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     movei t0, 61166
     # e -> t1
     movei t1, (e) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (e) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (e) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     st.l zero, 0[s6]
 .L115:
@@ -1658,8 +1565,7 @@ benchmark_body:
     bra .L118
 .L116:
     ldu.l t6, 0[s6]
-    movei t0, 1
-    lsl t1, t6, t0
+    lsl t1, t6, 1
     adds.l t7, s4, t1
     ldu.w t6, 0[t7]
     movei t0, 65535
@@ -1667,29 +1573,24 @@ benchmark_body:
     ldu.l t7, 0[s6]
     # a -> t8
     movei t8, (a) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (a) & 0xFFFF
-    adds.l t8, t8, t5
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t8, t8, 16
+    movei t4, (a) & 0xFFFF
+    adds.l t8, t8, t4
+    lsl t1, t7, 1
     adds.l t8, t8, t1
     st.w t6, 0[t8]
     ldu.l t6, 0[s6]
-    lsl t1, t6, t0
+    lsl t1, t6, 1
     adds.l t7, s5, t1
     ldu.w t6, 0[t7]
-    movei t0, 65535
     and t6, t6, t0
     ldu.l t7, 0[s6]
     # b -> t8
     movei t8, (b) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (b) & 0xFFFF
-    adds.l t8, t8, t5
-    movei t0, 1
-    lsl t1, t7, t0
+    lsl t8, t8, 16
+    movei t4, (b) & 0xFFFF
+    adds.l t8, t8, t4
+    lsl t1, t7, 1
     adds.l t8, t8, t1
     st.w t6, 0[t8]
     ldu.l t6, 0[s6]
@@ -1699,184 +1600,158 @@ benchmark_body:
 .L118:
     # c -> t0
     movei t0, (c) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (c) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (c) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w a2, 0[t0]
     movei t0, 65535
     and a2, a2, t0
     # a -> a0
     movei a0, (a) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (a) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (a) & 0xFFFF
+    adds.l a0, a0, t4
     # b -> a1
     movei a1, (b) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (b) & 0xFFFF
-    adds.l a1, a1, t5
+    lsl a1, a1, 16
+    movei t4, (b) & 0xFFFF
+    adds.l a1, a1, t4
     call lr, vec_mpy1
     # c -> t0
     movei t0, (c) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (c) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (c) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
     smove a2, t6
     # a -> a0
     movei a0, (a) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (a) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (a) & 0xFFFF
+    adds.l a0, a0, t4
     # b -> a1
     movei a1, (b) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (b) & 0xFFFF
-    adds.l a1, a1, t5
+    lsl a1, a1, 16
+    movei t4, (b) & 0xFFFF
+    adds.l a1, a1, t4
     # output -> a3
     movei a3, (output) >> 16
-    movei t4, 16
-    lsl a3, a3, t4
-    movei t5, (output) & 0xFFFF
-    adds.l a3, a3, t5
+    lsl a3, a3, 16
+    movei t4, (output) & 0xFFFF
+    adds.l a3, a3, t4
     call lr, mac
     smove t6, a0
     movei t0, 65535
     and t7, a0, t0
     # c -> t1
     movei t1, (c) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (c) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (c) & 0xFFFF
+    adds.l t1, t1, t4
     st.w t7, 0[t1]
     # a -> a0
     movei a0, (a) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (a) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (a) & 0xFFFF
+    adds.l a0, a0, t4
     # b -> a1
     movei a1, (b) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (b) & 0xFFFF
-    adds.l a1, a1, t5
+    lsl a1, a1, 16
+    movei t4, (b) & 0xFFFF
+    adds.l a1, a1, t4
     # output -> a2
     movei a2, (output) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (output) & 0xFFFF
-    adds.l a2, a2, t5
+    lsl a2, a2, 16
+    movei t4, (output) & 0xFFFF
+    adds.l a2, a2, t4
     call lr, fir
     # a -> a0
     movei a0, (a) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (a) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (a) & 0xFFFF
+    adds.l a0, a0, t4
     # b -> a1
     movei a1, (b) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (b) & 0xFFFF
-    adds.l a1, a1, t5
+    lsl a1, a1, 16
+    movei t4, (b) & 0xFFFF
+    adds.l a1, a1, t4
     # output -> a2
     movei a2, (output) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (output) & 0xFFFF
-    adds.l a2, a2, t5
+    lsl a2, a2, 16
+    movei t4, (output) & 0xFFFF
+    adds.l a2, a2, t4
     call lr, fir_no_red_ld
     # d -> t0
     movei t0, (d) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (d) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (d) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l a3, 0[t0]
     # a -> a0
     movei a0, (a) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (a) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (a) & 0xFFFF
+    adds.l a0, a0, t4
     # b -> a1
     movei a1, (b) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (b) & 0xFFFF
-    adds.l a1, a1, t5
+    lsl a1, a1, 16
+    movei t4, (b) & 0xFFFF
+    adds.l a1, a1, t4
     movei a2, 100
     call lr, latsynth
     smove t7, a0
     # d -> t1
     movei t1, (d) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (d) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (d) & 0xFFFF
+    adds.l t1, t1, t4
     st.l a0, 0[t1]
     # a -> a0
     movei a0, (a) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (a) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (a) & 0xFFFF
+    adds.l a0, a0, t4
     # b -> a1
     movei a1, (b) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (b) & 0xFFFF
-    adds.l a1, a1, t5
+    lsl a1, a1, 16
+    movei t4, (b) & 0xFFFF
+    adds.l a1, a1, t4
     # output + 400 -> a2
     movei a2, (output + 400) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (output + 400) & 0xFFFF
-    adds.l a2, a2, t5
+    lsl a2, a2, 16
+    movei t4, (output + 400) & 0xFFFF
+    adds.l a2, a2, t4
     # output -> a3
     movei a3, (output) >> 16
-    movei t4, 16
-    lsl a3, a3, t4
-    movei t5, (output) & 0xFFFF
-    adds.l a3, a3, t5
+    lsl a3, a3, 16
+    movei t4, (output) & 0xFFFF
+    adds.l a3, a3, t4
     call lr, iir1
     # d -> t0
     movei t0, (d) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (d) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (d) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l a0, 0[t0]
     # e -> t0
     movei t0, (e) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (e) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (e) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l a3, 0[t0]
     # d -> t0
     movei t0, (d) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (d) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (d) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l a4, 0[t0]
     # c -> t0
     movei t0, (c) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (c) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (c) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w a6, 0[t0]
     movei t0, 65535
     and a6, a6, t0
@@ -1884,32 +1759,28 @@ benchmark_body:
     movei a2, 17
     # a -> a5
     movei a5, (a) >> 16
-    movei t4, 16
-    lsl a5, a5, t4
-    movei t5, (a) & 0xFFFF
-    adds.l a5, a5, t5
+    lsl a5, a5, 16
+    movei t4, (a) & 0xFFFF
+    adds.l a5, a5, t4
     movei a7, 1
     call lr, codebook
     smove s8, a0
     # e -> t1
     movei t1, (e) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (e) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (e) & 0xFFFF
+    adds.l t1, t1, t4
     st.l a0, 0[t1]
     # a -> a0
     movei a0, (a) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (a) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (a) & 0xFFFF
+    adds.l a0, a0, t4
     # b -> a1
     movei a1, (b) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (b) & 0xFFFF
-    adds.l a1, a1, t5
+    lsl a1, a1, 16
+    movei t4, (b) & 0xFFFF
+    adds.l a1, a1, t4
     call lr, jpegdct
     ldu.l t6, 0[s3]
     add.l t7, t6, 1
@@ -1955,10 +1826,9 @@ verify_benchmark:
     smove t0, s0
     # __const.verify_benchmark.exp_output -> t1
     movei t1, (__const.verify_benchmark.exp_output) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (__const.verify_benchmark.exp_output) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (__const.verify_benchmark.exp_output) & 0xFFFF
+    adds.l t1, t1, t4
     movei t2, 800
 .L140:
     beq t2, zero, .L141
@@ -1973,10 +1843,9 @@ verify_benchmark:
     smove a1, s0
     # output -> a0
     movei a0, (output) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (output) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (output) & 0xFFFF
+    adds.l a0, a0, t4
     movei a2, 800
     call lr, memcmp
     smove t6, a0
@@ -1988,10 +1857,9 @@ verify_benchmark:
 .L136:
     # c -> t0
     movei t0, (c) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (c) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (c) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.w t6, 0[t0]
     movei t0, 65535
     and t6, t6, t0
@@ -2005,16 +1873,14 @@ verify_benchmark:
 .L137:
     # d -> t0
     movei t0, (d) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (d) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (d) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t0, 58793
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, 23018
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, 23018
+    adds.l t0, t0, t4
     bne t0, t6, .L144
     bra .L138
 .L144:
@@ -2023,16 +1889,14 @@ verify_benchmark:
 .L138:
     # e -> t0
     movei t0, (e) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (e) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (e) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t0, 58793
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, 23018
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, 23018
+    adds.l t0, t0, t4
     se t7, t0, t6
     smove t6, t7
 .L139:
@@ -2047,7 +1911,7 @@ verify_benchmark:
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-__const.verify_benchmark.exp_output:    # 0x3c68
+__const.verify_benchmark.exp_output:    # 0x3828
     .data.b 0xb0, 0x0e, 0x00, 0x00, 0xad, 0x10, 0x00, 0x00, 0x36, 0x0c, 0x00, 0x00, 0x06, 0x04, 0x00, 0x00
     .data.b 0x95, 0x09, 0x00, 0x00, 0x07, 0xee, 0xff, 0xff, 0xbd, 0x07, 0x00, 0x00, 0xe0, 0xfb, 0xff, 0xff
     .data.b 0x3d, 0x0a, 0x00, 0x00, 0xad, 0x10, 0x00, 0x00, 0xf2, 0x0b, 0x00, 0x00, 0x06, 0x04, 0x00, 0x00
@@ -2098,7 +1962,7 @@ __const.verify_benchmark.exp_output:    # 0x3c68
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-output:    # 0x3f88
+output:    # 0x3b48
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -2149,13 +2013,13 @@ output:    # 0x3f88
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-c:    # 0x42a8
+c:    # 0x3e68
     .data.b 0x00, 0x00
-d:    # 0x42ac
+d:    # 0x3e6c
     .data.b 0x00, 0x00, 0x00, 0x00
-e:    # 0x42b0
+e:    # 0x3e70
     .data.b 0x00, 0x00, 0x00, 0x00
-__const.benchmark_body.in_a:    # 0x42b4
+__const.benchmark_body.in_a:    # 0x3e74
     .data.b 0x00, 0x00, 0xff, 0x07, 0x00, 0x0c, 0x00, 0x08, 0x00, 0x02, 0x00, 0xf8, 0x00, 0xf3, 0x00, 0x04
     .data.b 0x00, 0x00, 0xff, 0x07, 0x00, 0x0c, 0x00, 0x08, 0x00, 0x02, 0x00, 0xf8, 0x00, 0xf3, 0x00, 0x04
     .data.b 0x00, 0x00, 0xff, 0x07, 0x00, 0x0c, 0x00, 0x08, 0x00, 0x02, 0x00, 0xf8, 0x00, 0xf3, 0x00, 0x04
@@ -2181,7 +2045,7 @@ __const.benchmark_body.in_a:    # 0x42b4
     .data.b 0x00, 0x00, 0xff, 0x07, 0x00, 0x0c, 0x00, 0x08, 0x00, 0x02, 0x00, 0xf8, 0x00, 0xf3, 0x00, 0x04
     .data.b 0x00, 0x00, 0xff, 0x07, 0x00, 0x0c, 0x00, 0x08, 0x00, 0x02, 0x00, 0xf8, 0x00, 0xf3, 0x00, 0x04
     .data.b 0x00, 0x00, 0xff, 0x07, 0x00, 0x0c, 0x00, 0x08, 0x00, 0x02, 0x00, 0xf8, 0x00, 0xf3, 0x00, 0x04
-__const.benchmark_body.in_b:    # 0x4444
+__const.benchmark_body.in_b:    # 0x4004
     .data.b 0x60, 0x0c, 0x40, 0x0c, 0x20, 0x0c, 0x00, 0x0c, 0x00, 0xf6, 0x00, 0xf4, 0x00, 0xf2, 0x00, 0xf0
     .data.b 0x60, 0x0c, 0x40, 0x0c, 0x20, 0x0c, 0x00, 0x0c, 0x00, 0xf6, 0x00, 0xf4, 0x00, 0xf2, 0x00, 0xf0
     .data.b 0x60, 0x0c, 0x40, 0x0c, 0x20, 0x0c, 0x00, 0x0c, 0x00, 0xf6, 0x00, 0xf4, 0x00, 0xf2, 0x00, 0xf0
@@ -2207,7 +2071,7 @@ __const.benchmark_body.in_b:    # 0x4444
     .data.b 0x60, 0x0c, 0x40, 0x0c, 0x20, 0x0c, 0x00, 0x0c, 0x00, 0xf6, 0x00, 0xf4, 0x00, 0xf2, 0x00, 0xf0
     .data.b 0x60, 0x0c, 0x40, 0x0c, 0x20, 0x0c, 0x00, 0x0c, 0x00, 0xf6, 0x00, 0xf4, 0x00, 0xf2, 0x00, 0xf0
     .data.b 0x60, 0x0c, 0x40, 0x0c, 0x20, 0x0c, 0x00, 0x0c, 0x00, 0xf6, 0x00, 0xf4, 0x00, 0xf2, 0x00, 0xf0
-a:    # 0x45d4
+a:    # 0x4194
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -2233,7 +2097,7 @@ a:    # 0x45d4
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-b:    # 0x4764
+b:    # 0x4324
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

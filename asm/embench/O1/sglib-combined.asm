@@ -1,11 +1,10 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x5218, fin des donnees 0x7728
+# Disposition : code a 0x100, fin du code 0x4e88, fin des donnees 0x7398
 
 _start:
     movei zero, 0
     movei sp, 32776
-    movei t4, 16
-    lsl sp, sp, t4
+    lsl sp, sp, 16
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -19,17 +18,14 @@ _start:
     st.l a0, 0[zero]
     break 0
 __dsc_write:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     movei t2, 16399
-    movei t4, 16
-    lsl t2, t2, t4
+    lsl t2, t2, 16
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
 __dsc_read:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     ldu.l a0, 0[t1]
     jump lr
 main:
@@ -46,10 +42,9 @@ main:
     smove t6, a0
     # the_list -> t0
     movei t0, (the_list) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (the_list) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (the_list) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t7, zero, .L22
     movei t7, 0
@@ -102,12 +97,10 @@ main:
 .L12:
     # array -> t7
     movei t7, (array) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (array) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t7, t7, 16
+    movei t4, (array) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t8, 2
     adds.l t7, t7, t1
     ldu.l s0, 0[t7]
     movei t1, 20
@@ -118,11 +111,10 @@ main:
     subs.l t7, s0, t3
     # htab -> s1
     movei s1, (htab) >> 16
-    movei t4, 16
-    lsl s1, s1, t4
-    movei t5, (htab) & 0xFFFF
-    adds.l s1, s1, t5
-    lsl t1, t7, t0
+    lsl s1, s1, 16
+    movei t4, (htab) & 0xFFFF
+    adds.l s1, s1, t4
+    lsl t1, t7, 2
     adds.l s1, s1, t1
     ldu.l t7, 0[s1]
     bne t7, zero, .L28
@@ -167,25 +159,22 @@ main:
 .L18:
     # heap_requested -> t0
     movei t0, (heap_requested) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap_requested) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap_requested) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # heap -> t7
     movei t7, (heap) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (heap) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (heap) & 0xFFFF
+    adds.l t7, t7, t4
     smove t1, t6
     adds.l t7, t7, t6
     # heap_end -> t0
     movei t0, (heap_end) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap_end) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap_end) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     bgeu t6, t7, .L34
     movei a0, 1
@@ -195,20 +184,18 @@ main:
 .L19:
     # array2 -> t7
     movei t7, (array2) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (array2) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (array2) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t6
     ldu.b t8, 0[t7]
     movei t0, 255
     and t8, t8, t0
     # verify_benchmark.array_exp -> t7
     movei t7, (verify_benchmark.array_exp) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (verify_benchmark.array_exp) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (verify_benchmark.array_exp) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t6
     ldu.b s0, 0[t7]
     and s0, s0, t0
@@ -449,8 +436,7 @@ sglib_dllist_sort:
     smove s3, s5
     bra .L58
 .L59:
-    movei t1, 1
-    lsl t8, t6, t1
+    lsl t8, t6, 1
     bne t7, zero, .L78
     bra .L60
 .L78:
@@ -900,8 +886,7 @@ sglib__rbtree_it_compute_current_elem:
 .L156:
     se t8, t7, zero
     add.l t7, s0, 132
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t1, t6, 2
     adds.l t7, t7, t1
     ldu.l t6, 0[t7]
     add.l t7, t6, 8
@@ -1005,8 +990,7 @@ sglib__rbtree_it_compute_current_elem:
     bra .L173
 .L172:
     add.l t6, s0, 132
-    movei t0, 2
-    lsl t1, s10, t0
+    lsl t1, s10, 2
     adds.l t6, t6, t1
     st.l t7, 0[t6]
     add.l t6, s0, 4
@@ -1058,8 +1042,7 @@ sglib__rbtree_it_compute_current_elem:
 .L176:
     add.l t8, s0, 132
     ldu.l t1, 156[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t8, t8, t1
     ldu.l s10, 0[t8]
     st.l s10, 0[s3]
@@ -1165,20 +1148,18 @@ benchmark_body:
 .L203:
     # array -> t7
     movei t7, (array) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (array) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (array) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t6
     ldu.b t8, 0[t7]
     movei t0, 255
     and t8, t8, t0
     # array2 -> t7
     movei t7, (array2) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (array2) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (array2) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t6
     st.b t8, 0[t7]
     add.l t7, t6, 1
@@ -1197,12 +1178,11 @@ benchmark_body:
     movei t6, 1
 .L205:
     add.l t7, t6, -1
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l t8, s6, t1
     ldu.l t1, 0[t8]
     st.l t1, 1764[sp]
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l t8, s7, t1
     ldu.l t1, 0[t8]
     st.l t1, 1768[sp]
@@ -1247,13 +1227,11 @@ benchmark_body:
 .L207:
     # array2 -> t2
     movei t2, (array2) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (array2) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (array2) & 0xFFFF
+    adds.l t2, t2, t4
     ldu.l t1, 1788[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 1812[sp]
     ldu.l t0, 1804[sp]
@@ -1271,13 +1249,11 @@ benchmark_body:
     st.l t1, 1836[sp]
     # array2 -> t2
     movei t2, (array2) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (array2) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (array2) & 0xFFFF
+    adds.l t2, t2, t4
     ldu.l t1, 1828[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 1840[sp]
     ldu.l t1, 0[t2]
@@ -1296,13 +1272,11 @@ benchmark_body:
 .L210:
     # array2 -> t2
     movei t2, (array2) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (array2) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (array2) & 0xFFFF
+    adds.l t2, t2, t4
     ldu.l t1, 1872[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 1852[sp]
     ldu.l t1, 0[t2]
@@ -1349,13 +1323,11 @@ benchmark_body:
     st.l t2, 1904[sp]
     # array2 -> t2
     movei t2, (array2) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (array2) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (array2) & 0xFFFF
+    adds.l t2, t2, t4
     ldu.l t1, 1820[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 1908[sp]
     ldu.l t1, 0[t2]
@@ -1373,13 +1345,11 @@ benchmark_body:
 .L216:
     # array2 -> t2
     movei t2, (array2) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (array2) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (array2) & 0xFFFF
+    adds.l t2, t2, t4
     ldu.l t1, 1820[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 1920[sp]
     ldu.l t1, 0[t2]
@@ -1400,13 +1370,11 @@ benchmark_body:
 .L217:
     # array2 -> t2
     movei t2, (array2) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (array2) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (array2) & 0xFFFF
+    adds.l t2, t2, t4
     ldu.l t1, 1952[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 1932[sp]
     ldu.l t1, 0[t2]
@@ -1434,13 +1402,11 @@ benchmark_body:
 .L219:
     # array2 -> t2
     movei t2, (array2) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (array2) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (array2) & 0xFFFF
+    adds.l t2, t2, t4
     ldu.l t1, 1964[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 1968[sp]
     ldu.l t1, 0[t2]
@@ -1469,26 +1435,22 @@ benchmark_body:
 .L221:
     # array2 -> t2
     movei t2, (array2) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (array2) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (array2) & 0xFFFF
+    adds.l t2, t2, t4
     ldu.l t1, 1896[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 1988[sp]
     ldu.l t1, 0[t2]
     st.l t1, 1992[sp]
     # array2 -> t2
     movei t2, (array2) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (array2) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (array2) & 0xFFFF
+    adds.l t2, t2, t4
     ldu.l t1, 1980[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 1996[sp]
     ldu.l t1, 0[t2]
@@ -1591,15 +1553,13 @@ benchmark_body:
     add.l t2, t0, 1
     st.l t2, 2088[sp]
     ldu.l t1, 1796[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s6, t1
     st.l t2, 2092[sp]
     ldu.l t0, 2088[sp]
     st.l t0, 0[t2]
     ldu.l t1, 1796[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s7, t1
     st.l t2, 2096[sp]
     ldu.l t0, 1780[sp]
@@ -1616,15 +1576,13 @@ benchmark_body:
     bra .L231
 .L229:
     ldu.l t1, 1796[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s6, t1
     st.l t2, 2104[sp]
     ldu.l t0, 1788[sp]
     st.l t0, 0[t2]
     ldu.l t1, 1796[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s7, t1
     st.l t2, 2108[sp]
     ldu.l t0, 2052[sp]
@@ -1685,13 +1643,11 @@ benchmark_body:
 .L233:
     # array2 -> t7
     movei t7, (array2) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (array2) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (array2) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 2168[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     ldu.l t8, 0[t7]
     ldu.l t0, 2176[sp]
@@ -1699,13 +1655,11 @@ benchmark_body:
     st.l t2, 2188[sp]
     # array2 -> t2
     movei t2, (array2) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (array2) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (array2) & 0xFFFF
+    adds.l t2, t2, t4
     ldu.l t1, 2188[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 2192[sp]
     ldu.l t1, 0[t2]
@@ -1728,62 +1682,54 @@ benchmark_body:
 .L236:
     # heap -> t0
     movei t0, (heap) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap) & 0xFFFF
+    adds.l t0, t0, t4
     # heap_ptr -> t1
     movei t1, (heap_ptr) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (heap_ptr) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (heap_ptr) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     # heap + 8192 -> t0
     movei t0, (heap + 8192) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap + 8192) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap + 8192) & 0xFFFF
+    adds.l t0, t0, t4
     # heap_end -> t1
     movei t1, (heap_end) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (heap_end) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (heap_end) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     # heap_requested -> t1
     movei t1, (heap_requested) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (heap_requested) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (heap_requested) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     # the_list -> t1
     movei t1, (the_list) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (the_list) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (the_list) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     movei t0, 0
     st.l t0, 2208[sp]
 .L237:
     # heap_ptr -> t0
     movei t0, (heap_ptr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap_ptr) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap_ptr) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2212[sp]
     add.l t6, t1, 12
     # heap_requested -> t0
     movei t0, (heap_requested) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap_requested) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap_requested) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t8, t7, 12
     and t2, t6, 3
@@ -1800,17 +1746,15 @@ benchmark_body:
     st.l t2, 2228[sp]
     # heap_requested -> t1
     movei t1, (heap_requested) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (heap_requested) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (heap_requested) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t7, 0[t1]
     # heap_end -> t0
     movei t0, (heap_end) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap_end) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap_end) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t0, 2228[sp]
     sltu a0, t6, t0
@@ -1818,30 +1762,26 @@ benchmark_body:
     ldu.l t0, 2228[sp]
     # heap_ptr -> t1
     movei t1, (heap_ptr) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (heap_ptr) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (heap_ptr) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     # array -> t6
     movei t6, (array) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (array) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (array) & 0xFFFF
+    adds.l t6, t6, t4
     ldu.l t1, 2208[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t6, t6, t1
     ldu.l t7, 0[t6]
     ldu.l t0, 2212[sp]
     st.l t7, 0[t0]
     # the_list -> t0
     movei t0, (the_list) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (the_list) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (the_list) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     bne t6, zero, .L342
     bra .L238
@@ -1851,10 +1791,9 @@ benchmark_body:
     ldu.l t0, 2212[sp]
     # the_list -> t1
     movei t1, (the_list) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (the_list) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (the_list) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     ldu.l t7, 2212[sp]
     add.l t7, t7, 8
@@ -1900,18 +1839,16 @@ benchmark_body:
 .L242:
     # the_list -> a0
     movei a0, (the_list) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (the_list) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (the_list) & 0xFFFF
+    adds.l a0, a0, t4
     call lr, sglib_dllist_sort
     st.l zero, 0[s2]
     # the_list -> t0
     movei t0, (the_list) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (the_list) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (the_list) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     bne t6, zero, .L345
     movei t6, 0
@@ -1948,12 +1885,10 @@ benchmark_body:
 .L247:
     # htab -> t7
     movei t7, (htab) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (htab) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t7, t7, 16
+    movei t4, (htab) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t6, 2
     adds.l t7, t7, t1
     st.l zero, 0[t7]
     add.l t7, t6, 1
@@ -1968,13 +1903,11 @@ benchmark_body:
 .L248:
     # array -> t6
     movei t6, (array) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (array) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (array) & 0xFFFF
+    adds.l t6, t6, t4
     ldu.l t1, 2256[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t6, t6, t1
     ldu.l t1, 0[t6]
     st.l t1, 2260[sp]
@@ -1987,12 +1920,10 @@ benchmark_body:
     subs.l t6, t0, t3
     # htab -> t2
     movei t2, (htab) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (htab) & 0xFFFF
-    adds.l t2, t2, t5
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t2, t2, 16
+    movei t4, (htab) & 0xFFFF
+    adds.l t2, t2, t4
+    lsl t1, t6, 2
     adds.l t2, t2, t1
     st.l t2, 2264[sp]
     smove t0, t2
@@ -2026,19 +1957,17 @@ benchmark_body:
 .L252:
     # heap_ptr -> t0
     movei t0, (heap_ptr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap_ptr) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap_ptr) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2276[sp]
     add.l t6, t1, 8
     # heap_requested -> t0
     movei t0, (heap_requested) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap_requested) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap_requested) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t8, t7, 8
     and t2, t6, 3
@@ -2055,17 +1984,15 @@ benchmark_body:
     st.l t2, 2292[sp]
     # heap_requested -> t1
     movei t1, (heap_requested) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (heap_requested) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (heap_requested) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t7, 0[t1]
     # heap_end -> t0
     movei t0, (heap_end) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap_end) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap_end) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t0, 2292[sp]
     sltu a0, t6, t0
@@ -2073,10 +2000,9 @@ benchmark_body:
     ldu.l t0, 2292[sp]
     # heap_ptr -> t1
     movei t1, (heap_ptr) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (heap_ptr) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (heap_ptr) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     ldu.l t0, 2276[sp]
     smove t6, t0
@@ -2105,10 +2031,9 @@ benchmark_body:
 .L254:
     # htab -> t0
     movei t0, (htab) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t7, zero, .L355
     bra .L273
@@ -2120,10 +2045,9 @@ benchmark_body:
 .L255:
     # htab + 8 -> t0
     movei t0, (htab + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     bne t6, zero, .L356
     bra .L256
@@ -2135,10 +2059,9 @@ benchmark_body:
 .L256:
     # htab + 12 -> t0
     movei t0, (htab + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t8, 0[t0]
     bne t8, zero, .L357
     bra .L257
@@ -2150,10 +2073,9 @@ benchmark_body:
 .L257:
     # htab + 16 -> t0
     movei t0, (htab + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2300[sp]
     smove t0, t1
@@ -2168,10 +2090,9 @@ benchmark_body:
 .L258:
     # htab + 20 -> t0
     movei t0, (htab + 20) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 20) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 20) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2308[sp]
     smove t0, t1
@@ -2186,10 +2107,9 @@ benchmark_body:
 .L259:
     # htab + 24 -> t0
     movei t0, (htab + 24) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 24) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 24) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2316[sp]
     smove t0, t1
@@ -2204,10 +2124,9 @@ benchmark_body:
 .L260:
     # htab + 28 -> t0
     movei t0, (htab + 28) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 28) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 28) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2324[sp]
     smove t0, t1
@@ -2222,10 +2141,9 @@ benchmark_body:
 .L261:
     # htab + 32 -> t0
     movei t0, (htab + 32) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 32) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 32) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2332[sp]
     smove t0, t1
@@ -2240,10 +2158,9 @@ benchmark_body:
 .L262:
     # htab + 36 -> t0
     movei t0, (htab + 36) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 36) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 36) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2340[sp]
     smove t0, t1
@@ -2258,10 +2175,9 @@ benchmark_body:
 .L263:
     # htab + 40 -> t0
     movei t0, (htab + 40) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 40) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 40) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2348[sp]
     smove t0, t1
@@ -2276,10 +2192,9 @@ benchmark_body:
 .L264:
     # htab + 44 -> t0
     movei t0, (htab + 44) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 44) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 44) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2356[sp]
     smove t0, t1
@@ -2294,10 +2209,9 @@ benchmark_body:
 .L265:
     # htab + 48 -> t0
     movei t0, (htab + 48) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 48) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 48) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2364[sp]
     smove t0, t1
@@ -2312,10 +2226,9 @@ benchmark_body:
 .L266:
     # htab + 52 -> t0
     movei t0, (htab + 52) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 52) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 52) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2372[sp]
     smove t0, t1
@@ -2330,10 +2243,9 @@ benchmark_body:
 .L267:
     # htab + 56 -> t0
     movei t0, (htab + 56) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 56) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 56) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2380[sp]
     smove t0, t1
@@ -2348,10 +2260,9 @@ benchmark_body:
 .L268:
     # htab + 60 -> t0
     movei t0, (htab + 60) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 60) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 60) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2388[sp]
     smove t0, t1
@@ -2366,10 +2277,9 @@ benchmark_body:
 .L269:
     # htab + 64 -> t0
     movei t0, (htab + 64) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 64) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 64) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2396[sp]
     smove t0, t1
@@ -2384,10 +2294,9 @@ benchmark_body:
 .L270:
     # htab + 68 -> t0
     movei t0, (htab + 68) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 68) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 68) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2404[sp]
     smove t0, t1
@@ -2402,10 +2311,9 @@ benchmark_body:
 .L271:
     # htab + 72 -> t0
     movei t0, (htab + 72) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 72) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 72) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2412[sp]
     smove t0, t1
@@ -2420,10 +2328,9 @@ benchmark_body:
 .L272:
     # htab + 76 -> t0
     movei t0, (htab + 76) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 76) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 76) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2420[sp]
     smove t0, t1
@@ -2442,10 +2349,9 @@ benchmark_body:
 .L273:
     # htab + 4 -> t0
     movei t0, (htab + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (htab + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (htab + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2428[sp]
     smove t0, t1
@@ -2531,13 +2437,11 @@ benchmark_body:
 .L281:
     # htab -> t2
     movei t2, (htab) >> 16
-    movei t4, 16
-    lsl t2, t2, t4
-    movei t5, (htab) & 0xFFFF
-    adds.l t2, t2, t5
+    lsl t2, t2, 16
+    movei t4, (htab) & 0xFFFF
+    adds.l t2, t2, t4
     ldu.l t1, 2512[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 2516[sp]
     ldu.l t1, 0[t2]
@@ -2582,17 +2486,15 @@ benchmark_body:
 .L286:
     # array -> t6
     movei t6, (array) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (array) & 0xFFFF
-    adds.l t6, t6, t5
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t6, t6, 16
+    movei t4, (array) & 0xFFFF
+    adds.l t6, t6, t4
+    lsl t1, t7, 2
     adds.l t6, t6, t1
     ldu.l t1, 0[t6]
     st.l t1, 2576[sp]
     ldu.l t1, 2572[sp]
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t6, s3, t1
     ldu.l t0, 2576[sp]
     st.l t0, 0[t6]
@@ -2611,8 +2513,7 @@ benchmark_body:
 .L287:
     bra .L287
 .L288:
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t1, t6, 2
     adds.l t7, s3, t1
     ldu.l t1, 0[t7]
     st.l t1, 2584[sp]
@@ -2638,15 +2539,13 @@ benchmark_body:
 .L289:
     # array -> t6
     movei t6, (array) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (array) & 0xFFFF
-    adds.l t6, t6, t5
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t6, t6, 16
+    movei t4, (array) & 0xFFFF
+    adds.l t6, t6, t4
+    lsl t1, t7, 2
     adds.l t6, t6, t1
     ldu.l t8, 0[t6]
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l t6, s3, t1
     st.l t8, 0[t6]
     add.l t6, t7, 1
@@ -2660,14 +2559,12 @@ benchmark_body:
     getmd Q, t2
     st.l t2, 2604[sp]
     ldu.l t1, 2604[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s3, t1
     st.l t2, 2608[sp]
     ldu.l t1, 0[t2]
     st.l t1, 2612[sp]
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l t2, s3, t1
     st.l t2, 2616[sp]
     ldu.l t1, 0[t2]
@@ -2708,19 +2605,18 @@ benchmark_body:
     ldu.l t8, 0[s2]
     adds.l t2, t8, t7
     st.l t2, 2640[sp]
+    smove t0, t2
     st.l t2, 0[s2]
     add.l t2, t6, -1
     st.l t2, 2644[sp]
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t1, t2, 2
     adds.l t6, s3, t1
     ldu.l t7, 0[t6]
     ldu.l t1, 1704[sp]
     st.l t7, 0[t1]
     movei t6, 0
 .L295:
-    movei t1, 1
-    lsl t7, t6, t1
+    lsl t7, t6, 1
     or t8, t7, 1
     add.l t2, t7, 2
     st.l t2, 2652[sp]
@@ -2731,12 +2627,11 @@ benchmark_body:
     smove t7, t6
     bra .L298
 .L296:
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t1, t6, 2
     adds.l t7, s3, t1
     ldu.l t1, 0[t7]
     st.l t1, 2656[sp]
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l t7, s3, t1
     ldu.l t1, 0[t7]
     st.l t1, 2660[sp]
@@ -2754,12 +2649,11 @@ benchmark_body:
     bra .L298
 .L297:
     ldu.l t1, 2664[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, s3, t1
     ldu.l t8, 0[t7]
     ldu.l t1, 2652[sp]
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, s3, t1
     ldu.l t1, 0[t7]
     st.l t1, 2668[sp]
@@ -2773,12 +2667,11 @@ benchmark_body:
     bne t7, t6, .L299
     bra .L293
 .L299:
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t1, t6, 2
     adds.l t8, s3, t1
     ldu.l t1, 0[t8]
     st.l t1, 2676[sp]
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l t2, s3, t1
     st.l t2, 2680[sp]
     ldu.l t1, 0[t2]
@@ -2796,13 +2689,11 @@ benchmark_body:
 .L301:
     # array -> t6
     movei t6, (array) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (array) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (array) & 0xFFFF
+    adds.l t6, t6, t4
     ldu.l t1, 2692[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t6, t6, t1
     ldu.l t7, 0[t6]
     ldu.l t6, 0[s4]
@@ -2854,18 +2745,16 @@ benchmark_body:
 .L308:
     # heap_ptr -> t0
     movei t0, (heap_ptr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap_ptr) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap_ptr) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t8, t6, 16
     # heap_requested -> t0
     movei t0, (heap_requested) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap_requested) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap_requested) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t1, 0[t0]
     st.l t1, 2736[sp]
     add.l t2, t1, 16
@@ -2891,17 +2780,15 @@ benchmark_body:
     ldu.l t0, 2764[sp]
     # heap_requested -> t1
     movei t1, (heap_requested) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (heap_requested) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (heap_requested) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     # heap_end -> t0
     movei t0, (heap_end) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap_end) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap_end) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t8, 0[t0]
     ldu.l t1, 2768[sp]
     bgeu t8, t1, .L309
@@ -2911,10 +2798,9 @@ benchmark_body:
     ldu.l t0, 2768[sp]
     # heap_ptr -> t1
     movei t1, (heap_ptr) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (heap_ptr) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (heap_ptr) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     smove t8, t6
 .L310:
@@ -3034,13 +2920,13 @@ benchmark:
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-heap_ptr:    # 0x5218
+heap_ptr:    # 0x4e88
     .data.b 0x00, 0x00, 0x00, 0x00
-heap_end:    # 0x521c
+heap_end:    # 0x4e8c
     .data.b 0x00, 0x00, 0x00, 0x00
-heap_requested:    # 0x5220
+heap_requested:    # 0x4e90
     .data.b 0x00, 0x00, 0x00, 0x00
-verify_benchmark.array_exp:    # 0x5224
+verify_benchmark.array_exp:    # 0x4e94
     .data.b 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00
     .data.b 0x04, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00
     .data.b 0x08, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00
@@ -3066,9 +2952,9 @@ verify_benchmark.array_exp:    # 0x5224
     .data.b 0x58, 0x00, 0x00, 0x00, 0x59, 0x00, 0x00, 0x00, 0x5a, 0x00, 0x00, 0x00, 0x5b, 0x00, 0x00, 0x00
     .data.b 0x5c, 0x00, 0x00, 0x00, 0x5d, 0x00, 0x00, 0x00, 0x5e, 0x00, 0x00, 0x00, 0x5f, 0x00, 0x00, 0x00
     .data.b 0x60, 0x00, 0x00, 0x00, 0x61, 0x00, 0x00, 0x00, 0x62, 0x00, 0x00, 0x00, 0x63, 0x00, 0x00, 0x00
-the_list:    # 0x53b4
+the_list:    # 0x5024
     .data.b 0x00, 0x00, 0x00, 0x00
-array:    # 0x53b8
+array:    # 0x5028
     .data.b 0x0e, 0x00, 0x00, 0x00, 0x42, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x29, 0x00, 0x00, 0x00
     .data.b 0x56, 0x00, 0x00, 0x00, 0x45, 0x00, 0x00, 0x00, 0x13, 0x00, 0x00, 0x00, 0x4d, 0x00, 0x00, 0x00
     .data.b 0x44, 0x00, 0x00, 0x00, 0x26, 0x00, 0x00, 0x00, 0x1a, 0x00, 0x00, 0x00, 0x2a, 0x00, 0x00, 0x00
@@ -3094,13 +2980,13 @@ array:    # 0x53b8
     .data.b 0x22, 0x00, 0x00, 0x00, 0x23, 0x00, 0x00, 0x00, 0x3e, 0x00, 0x00, 0x00, 0x61, 0x00, 0x00, 0x00
     .data.b 0x02, 0x00, 0x00, 0x00, 0x4f, 0x00, 0x00, 0x00, 0x62, 0x00, 0x00, 0x00, 0x19, 0x00, 0x00, 0x00
     .data.b 0x16, 0x00, 0x00, 0x00, 0x41, 0x00, 0x00, 0x00, 0x47, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-htab:    # 0x5548
+htab:    # 0x51b8
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-heap:    # 0x5598
+heap:    # 0x5208
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -3613,7 +3499,7 @@ heap:    # 0x5598
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-array2:    # 0x7598
+array2:    # 0x7208
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

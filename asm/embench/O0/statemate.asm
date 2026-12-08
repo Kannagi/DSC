@@ -1,11 +1,10 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0xc268, fin des donnees 0xc359
+# Disposition : code a 0x100, fin du code 0xab28, fin des donnees 0xac19
 
 _start:
     movei zero, 0
     movei sp, 32776
-    movei t4, 16
-    lsl sp, sp, t4
+    lsl sp, sp, 16
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -19,17 +18,14 @@ _start:
     st.l a0, 0[zero]
     break 0
 __dsc_write:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     movei t2, 16399
-    movei t4, 16
-    lsl t2, t2, t4
+    lsl t2, t2, 16
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
 __dsc_read:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     ldu.l a0, 0[t1]
     jump lr
 main:
@@ -112,10 +108,9 @@ interface:
     add.l sp, sp, -8
     # Bitlist + 4 -> t0
     movei t0, (Bitlist + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -126,25 +121,22 @@ interface:
 .L17:
     # time -> t0
     movei t0, (time) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL -> t1
     movei t1, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
 .L18:
     # Bitlist + 4 -> t0
     movei t0, (Bitlist + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -154,10 +146,9 @@ interface:
 .L19:
     # Bitlist + 6 -> t0
     movei t0, (Bitlist + 6) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 6) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 6) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -169,25 +160,22 @@ interface:
 .L20:
     # time -> t0
     movei t0, (time) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL -> t1
     movei t1, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
 .L21:
     # sc_FH_TUERMODUL_CTRL_2375_2 -> t0
     movei t0, (sc_FH_TUERMODUL_CTRL_2375_2) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_2375_2) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_2375_2) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     beq t6, zero, .L43
     bra .L22
@@ -196,17 +184,15 @@ interface:
 .L22:
     # time -> t0
     movei t0, (time) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # sc_FH_TUERMODUL_CTRL_2375_2 -> t0
     movei t0, (sc_FH_TUERMODUL_CTRL_2375_2) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_2375_2) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_2375_2) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     subs.l t8, t6, t7
     movei t1, 1
@@ -217,25 +203,22 @@ interface:
 .L23:
     # FH_TUERMODUL__MFHA_copy -> t1
     movei t1, (FH_TUERMODUL__MFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # sc_FH_TUERMODUL_CTRL_2375_2 -> t1
     movei t1, (sc_FH_TUERMODUL_CTRL_2375_2) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_2375_2) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_2375_2) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
 .L24:
     # sc_FH_TUERMODUL_CTRL_2352_1 -> t0
     movei t0, (sc_FH_TUERMODUL_CTRL_2352_1) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_2352_1) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_2352_1) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     beq t6, zero, .L45
     bra .L25
@@ -244,17 +227,15 @@ interface:
 .L25:
     # time -> t0
     movei t0, (time) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # sc_FH_TUERMODUL_CTRL_2352_1 -> t0
     movei t0, (sc_FH_TUERMODUL_CTRL_2352_1) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_2352_1) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_2352_1) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     subs.l t8, t6, t7
     movei t1, 1
@@ -265,25 +246,22 @@ interface:
 .L26:
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # sc_FH_TUERMODUL_CTRL_2352_1 -> t1
     movei t1, (sc_FH_TUERMODUL_CTRL_2352_1) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_2352_1) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_2352_1) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
 .L27:
     # sc_FH_TUERMODUL_CTRL_2329_1 -> t0
     movei t0, (sc_FH_TUERMODUL_CTRL_2329_1) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_2329_1) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_2329_1) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     beq t6, zero, .L47
     bra .L28
@@ -292,17 +270,15 @@ interface:
 .L28:
     # time -> t0
     movei t0, (time) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # sc_FH_TUERMODUL_CTRL_2329_1 -> t0
     movei t0, (sc_FH_TUERMODUL_CTRL_2329_1) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_2329_1) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_2329_1) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     subs.l t8, t6, t7
     movei t1, 1
@@ -313,25 +289,22 @@ interface:
 .L29:
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # sc_FH_TUERMODUL_CTRL_2329_1 -> t1
     movei t1, (sc_FH_TUERMODUL_CTRL_2329_1) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_2329_1) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_2329_1) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
 .L30:
     # sc_FH_TUERMODUL_CTRL_1781_10 -> t0
     movei t0, (sc_FH_TUERMODUL_CTRL_1781_10) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_1781_10) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_1781_10) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     beq t6, zero, .L49
     bra .L31
@@ -340,17 +313,15 @@ interface:
 .L31:
     # time -> t0
     movei t0, (time) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # sc_FH_TUERMODUL_CTRL_1781_10 -> t0
     movei t0, (sc_FH_TUERMODUL_CTRL_1781_10) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_1781_10) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_1781_10) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     subs.l t8, t6, t7
     movei t1, 1
@@ -361,18 +332,16 @@ interface:
 .L32:
     # sc_FH_TUERMODUL_CTRL_1781_10 -> t1
     movei t1, (sc_FH_TUERMODUL_CTRL_1781_10) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_1781_10) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_1781_10) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
 .L33:
     # sc_FH_TUERMODUL_CTRL_1739_10 -> t0
     movei t0, (sc_FH_TUERMODUL_CTRL_1739_10) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_1739_10) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_1739_10) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     beq t6, zero, .L51
     bra .L34
@@ -381,17 +350,15 @@ interface:
 .L34:
     # time -> t0
     movei t0, (time) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # sc_FH_TUERMODUL_CTRL_1739_10 -> t0
     movei t0, (sc_FH_TUERMODUL_CTRL_1739_10) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_1739_10) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_1739_10) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     subs.l t8, t6, t7
     movei t1, 1
@@ -402,18 +369,16 @@ interface:
 .L35:
     # sc_FH_TUERMODUL_CTRL_1739_10 -> t1
     movei t1, (sc_FH_TUERMODUL_CTRL_1739_10) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_1739_10) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_1739_10) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
 .L36:
     # Bitlist -> t0
     movei t0, (Bitlist) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -423,17 +388,15 @@ interface:
 .L37:
     # BLOCK_ERKENNUNG_CTRL__N -> t0
     movei t0, (BLOCK_ERKENNUNG_CTRL__N) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL__N) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL__N) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # BLOCK_ERKENNUNG_CTRL__N_old -> t0
     movei t0, (BLOCK_ERKENNUNG_CTRL__N_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL__N_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL__N_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     beq t6, t7, .L54
     bra .L38
@@ -442,17 +405,15 @@ interface:
 .L38:
     # time -> t0
     movei t0, (time) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy -> t1
     movei t1, (tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
 .L15:
     add.l sp, sp, 8
@@ -461,136 +422,117 @@ init:
     add.l sp, sp, -8
     # tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy -> t1
     movei t1, (tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     # tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL -> t1
     movei t1, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     # tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL -> t1
     movei t1, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     # NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state -> t1
     movei t1, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # ZENTRAL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # MEC_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (MEC_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # B_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (B_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # A_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (A_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (A_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (A_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # INITIALISIERT_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # OEFFNEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state -> t1
     movei t1, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state -> t1
     movei t1, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state -> t1
     movei t1, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state -> t1
     movei t1, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     add.l sp, sp, 8
     jump lr
@@ -598,10 +540,9 @@ generic_KINDERSICHERUNG_CTRL:
     add.l sp, sp, -8
     # Bitlist + 10 -> t0
     movei t0, (Bitlist + 10) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 10) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 10) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -612,10 +553,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L61:
     # KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state -> t0
     movei t0, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -641,10 +581,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L62:
     # FH_TUERMODUL__SFHA_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHA_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -654,10 +593,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L63:
     # FH_TUERMODUL__SFHZ_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHZ_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -667,48 +605,42 @@ generic_KINDERSICHERUNG_CTRL:
 .L64:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__SFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__SFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__SFHA_copy -> t1
     movei t1, (FH_TUERMODUL__SFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 3
     # KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # ZENTRAL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     bra .L59
 .L65:
     # ZENTRAL_KINDERSICHERUNG_CTRL_next_state -> t0
     movei t0, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -722,10 +654,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L66:
     # FH_TUERMODUL__SFHA_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHA_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -737,10 +668,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L67:
     # FH_TUERMODUL__SFHA_ZENTRAL_old -> t0
     movei t0, (FH_TUERMODUL__SFHA_ZENTRAL_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -749,34 +679,30 @@ generic_KINDERSICHERUNG_CTRL:
 .L68:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__SFHA_copy -> t1
     movei t1, (FH_TUERMODUL__SFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # ZENTRAL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L59
 .L69:
     # FH_TUERMODUL__SFHZ_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHZ_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -788,10 +714,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L70:
     # FH_TUERMODUL__SFHZ_ZENTRAL_old -> t0
     movei t0, (FH_TUERMODUL__SFHZ_ZENTRAL_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -800,34 +725,30 @@ generic_KINDERSICHERUNG_CTRL:
 .L71:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__SFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__SFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # ZENTRAL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L59
 .L72:
     # FH_TUERMODUL__SFHA_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHA_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -836,10 +757,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L73:
     # FH_TUERMODUL__SFHA_ZENTRAL_old -> t0
     movei t0, (FH_TUERMODUL__SFHA_ZENTRAL_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -851,34 +771,30 @@ generic_KINDERSICHERUNG_CTRL:
 .L74:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__SFHA_copy -> t1
     movei t1, (FH_TUERMODUL__SFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # ZENTRAL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L59
 .L75:
     # FH_TUERMODUL__SFHZ_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHZ_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -887,10 +803,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L76:
     # FH_TUERMODUL__SFHZ_ZENTRAL_old -> t0
     movei t0, (FH_TUERMODUL__SFHZ_ZENTRAL_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -902,44 +817,39 @@ generic_KINDERSICHERUNG_CTRL:
 .L77:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__SFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__SFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # ZENTRAL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L59
     bra .L59
 .L79:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     bra .L59
 .L81:
     # FH_TUERMODUL__SFHA_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHA_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -949,10 +859,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L82:
     # FH_TUERMODUL__SFHZ_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHZ_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -962,48 +871,42 @@ generic_KINDERSICHERUNG_CTRL:
 .L83:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__SFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__SFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__SFHA_copy -> t1
     movei t1, (FH_TUERMODUL__SFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 3
     # KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # MEC_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (MEC_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     bra .L59
 .L84:
     # MEC_KINDERSICHERUNG_CTRL_next_state -> t0
     movei t0, (MEC_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1017,10 +920,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L85:
     # FH_TUERMODUL__SFHA_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHA_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1032,10 +934,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L86:
     # FH_TUERMODUL__SFHA_MEC_old -> t0
     movei t0, (FH_TUERMODUL__SFHA_MEC_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1044,34 +945,30 @@ generic_KINDERSICHERUNG_CTRL:
 .L87:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__SFHA_copy -> t1
     movei t1, (FH_TUERMODUL__SFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # MEC_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (MEC_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L59
 .L88:
     # FH_TUERMODUL__SFHZ_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHZ_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1083,10 +980,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L89:
     # FH_TUERMODUL__SFHZ_MEC_old -> t0
     movei t0, (FH_TUERMODUL__SFHZ_MEC_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1095,34 +991,30 @@ generic_KINDERSICHERUNG_CTRL:
 .L90:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__SFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__SFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # MEC_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (MEC_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L59
 .L91:
     # FH_TUERMODUL__SFHA_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHA_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1131,10 +1023,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L92:
     # FH_TUERMODUL__SFHA_MEC_old -> t0
     movei t0, (FH_TUERMODUL__SFHA_MEC_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1146,34 +1037,30 @@ generic_KINDERSICHERUNG_CTRL:
 .L93:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__SFHA_copy -> t1
     movei t1, (FH_TUERMODUL__SFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # MEC_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (MEC_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L59
 .L94:
     # FH_TUERMODUL__SFHZ_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHZ_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1182,10 +1069,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L95:
     # FH_TUERMODUL__SFHZ_MEC_old -> t0
     movei t0, (FH_TUERMODUL__SFHZ_MEC_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1197,44 +1083,39 @@ generic_KINDERSICHERUNG_CTRL:
 .L96:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__SFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__SFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # MEC_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (MEC_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L59
     bra .L59
 .L98:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     bra .L59
 .L100:
     # FH_TUERMODUL__KL_50 -> t0
     movei t0, (FH_TUERMODUL__KL_50) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__KL_50) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__KL_50) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1243,10 +1124,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L101:
     # FH_TUERMODUL__SFHZ_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHZ_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1258,10 +1138,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L102:
     # FH_TUERMODUL__SFHA_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHA_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1273,42 +1152,37 @@ generic_KINDERSICHERUNG_CTRL:
 .L103:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__SFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__SFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # FH_TUERMODUL__SFHA_copy -> t1
     movei t1, (FH_TUERMODUL__SFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 2
     # KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L59
 .L104:
     # FH_TUERMODUL__KL_50 -> t0
     movei t0, (FH_TUERMODUL__KL_50) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__KL_50) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__KL_50) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1317,10 +1191,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L105:
     # FH_TUERMODUL__SFHZ_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHZ_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1332,10 +1205,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L106:
     # FH_TUERMODUL__SFHA_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHA_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1344,35 +1216,31 @@ generic_KINDERSICHERUNG_CTRL:
 .L107:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__SFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__SFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 2
     # KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L59
 .L108:
     # FH_TUERMODUL__KL_50 -> t0
     movei t0, (FH_TUERMODUL__KL_50) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__KL_50) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__KL_50) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1381,10 +1249,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L109:
     # FH_TUERMODUL__SFHZ_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHZ_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1393,10 +1260,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L110:
     # FH_TUERMODUL__SFHA_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHA_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1408,35 +1274,31 @@ generic_KINDERSICHERUNG_CTRL:
 .L111:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__SFHA_copy -> t1
     movei t1, (FH_TUERMODUL__SFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 2
     # KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L59
 .L112:
     # FH_TUERMODUL__SFHZ_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHZ_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1445,10 +1307,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L113:
     # FH_TUERMODUL__SFHA_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHA_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1460,10 +1321,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L114:
     # FH_TUERMODUL__KL_50 -> t0
     movei t0, (FH_TUERMODUL__KL_50) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__KL_50) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__KL_50) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1472,34 +1332,30 @@ generic_KINDERSICHERUNG_CTRL:
 .L115:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__SFHA_copy -> t1
     movei t1, (FH_TUERMODUL__SFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L59
 .L116:
     # FH_TUERMODUL__SFHZ_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHZ_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1511,10 +1367,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L117:
     # FH_TUERMODUL__SFHA_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHA_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1526,41 +1381,36 @@ generic_KINDERSICHERUNG_CTRL:
 .L118:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__SFHA_copy -> t1
     movei t1, (FH_TUERMODUL__SFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # FH_TUERMODUL__SFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__SFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L59
 .L119:
     # FH_TUERMODUL__SFHZ_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHZ_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1572,10 +1422,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L120:
     # FH_TUERMODUL__SFHA_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHA_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1584,10 +1433,9 @@ generic_KINDERSICHERUNG_CTRL:
 .L121:
     # FH_TUERMODUL__KL_50 -> t0
     movei t0, (FH_TUERMODUL__KL_50) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__KL_50) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__KL_50) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1596,43 +1444,38 @@ generic_KINDERSICHERUNG_CTRL:
 .L122:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__SFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__SFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L59
     bra .L59
 .L124:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 3
     # KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
 .L59:
     add.l sp, sp, 8
@@ -1641,10 +1484,9 @@ generic_FH_TUERMODUL_CTRL:
     add.l sp, sp, -8
     # Bitlist + 13 -> t0
     movei t0, (Bitlist + 13) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 13) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 13) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1653,10 +1495,9 @@ generic_FH_TUERMODUL_CTRL:
 .L178:
     # Bitlist + 15 -> t0
     movei t0, (Bitlist + 15) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 15) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 15) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1668,10 +1509,9 @@ generic_FH_TUERMODUL_CTRL:
 .L179:
     # Bitlist + 14 -> t0
     movei t0, (Bitlist + 14) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 14) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 14) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1680,25 +1520,22 @@ generic_FH_TUERMODUL_CTRL:
 .L180:
     # Bitlist + 4 -> t1
     movei t1, (Bitlist + 4) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 4) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 4) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # Bitlist + 6 -> t1
     movei t1, (Bitlist + 6) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 6) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 6) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
 .L181:
     # Bitlist + 13 -> t0
     movei t0, (Bitlist + 13) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 13) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 13) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1709,10 +1546,9 @@ generic_FH_TUERMODUL_CTRL:
 .L182:
     # Bitlist + 10 -> t0
     movei t0, (Bitlist + 10) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 10) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 10) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1722,25 +1558,22 @@ generic_FH_TUERMODUL_CTRL:
     movei t0, 3
     # KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
 .L184:
     # Bitlist + 11 -> t1
     movei t1, (Bitlist + 11) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 11) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 11) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # Bitlist + 19 -> t0
     movei t0, (Bitlist + 19) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 19) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 19) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1749,48 +1582,42 @@ generic_FH_TUERMODUL_CTRL:
 .L185:
     # Bitlist -> t1
     movei t1, (Bitlist) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state -> t1
     movei t1, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
 .L186:
     # Bitlist + 20 -> t1
     movei t1, (Bitlist + 20) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 20) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 20) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # Bitlist + 11 -> t1
     movei t1, (Bitlist + 11) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 11) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 11) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # Bitlist + 20 -> t1
     movei t1, (Bitlist + 20) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 20) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 20) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # B_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (B_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1816,10 +1643,9 @@ generic_FH_TUERMODUL_CTRL:
 .L187:
     # FH_TUERMODUL_CTRL__N -> t0
     movei t0, (FH_TUERMODUL_CTRL__N) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL_CTRL__N) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL_CTRL__N) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 59
     bne t6, t1, .L320
@@ -1829,10 +1655,9 @@ generic_FH_TUERMODUL_CTRL:
 .L188:
     # FH_TUERMODUL_CTRL__N_old -> t0
     movei t0, (FH_TUERMODUL_CTRL__N_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL_CTRL__N_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL_CTRL__N_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 59
     bne t6, t1, .L189
@@ -1840,35 +1665,31 @@ generic_FH_TUERMODUL_CTRL:
 .L189:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 3
     # B_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (B_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # INITIALISIERT_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
     bra .L287
 .L191:
     # FH_TUERMODUL__BLOCK -> t0
     movei t0, (FH_TUERMODUL__BLOCK) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__BLOCK) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__BLOCK) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1880,10 +1701,9 @@ generic_FH_TUERMODUL_CTRL:
 .L192:
     # FH_TUERMODUL__BLOCK_old -> t0
     movei t0, (FH_TUERMODUL__BLOCK_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__BLOCK_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__BLOCK_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1892,10 +1712,9 @@ generic_FH_TUERMODUL_CTRL:
 .L193:
     # FH_TUERMODUL__MFHZ -> t0
     movei t0, (FH_TUERMODUL__MFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1907,55 +1726,48 @@ generic_FH_TUERMODUL_CTRL:
 .L194:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # time -> t0
     movei t0, (time) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # sc_FH_TUERMODUL_CTRL_2329_1 -> t1
     movei t1, (sc_FH_TUERMODUL_CTRL_2329_1) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_2329_1) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_2329_1) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     movei t0, 3
     # B_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (B_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # INITIALISIERT_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L195:
     # NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state -> t0
     movei t0, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1981,10 +1793,9 @@ generic_FH_TUERMODUL_CTRL:
 .L196:
     # FH_TUERMODUL__SFHZ -> t0
     movei t0, (FH_TUERMODUL__SFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -1993,35 +1804,31 @@ generic_FH_TUERMODUL_CTRL:
 .L197:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 3
     # NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state -> t1
     movei t1, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
     bra .L287
 .L199:
     # FH_TUERMODUL__SFHA -> t0
     movei t0, (FH_TUERMODUL__SFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2030,35 +1837,31 @@ generic_FH_TUERMODUL_CTRL:
 .L200:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__MFHA_copy -> t1
     movei t1, (FH_TUERMODUL__MFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 3
     # NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state -> t1
     movei t1, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
     bra .L287
 .L202:
     # FH_TUERMODUL__SFHA -> t0
     movei t0, (FH_TUERMODUL__SFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2069,35 +1872,31 @@ generic_FH_TUERMODUL_CTRL:
 .L203:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__MFHA_copy -> t1
     movei t1, (FH_TUERMODUL__MFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 2
     # NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state -> t1
     movei t1, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L204:
     # FH_TUERMODUL__SFHZ -> t0
     movei t0, (FH_TUERMODUL__SFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2108,52 +1907,46 @@ generic_FH_TUERMODUL_CTRL:
 .L205:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state -> t1
     movei t1, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
     bra .L287
 .L207:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 3
     # NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state -> t1
     movei t1, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L209:
     # FH_TUERMODUL_CTRL__N -> t0
     movei t0, (FH_TUERMODUL_CTRL__N) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL_CTRL__N) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL_CTRL__N) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t0, 60
     bge t0, t6, .L335
@@ -2163,10 +1956,9 @@ generic_FH_TUERMODUL_CTRL:
 .L210:
     # FH_TUERMODUL_CTRL__N_old -> t0
     movei t0, (FH_TUERMODUL_CTRL__N_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL_CTRL__N_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL_CTRL__N_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t0, 60
     bge t0, t6, .L211
@@ -2174,10 +1966,9 @@ generic_FH_TUERMODUL_CTRL:
 .L211:
     # FH_TUERMODUL_CTRL__INREVERS1 -> t0
     movei t0, (FH_TUERMODUL_CTRL__INREVERS1) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL_CTRL__INREVERS1) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL_CTRL__INREVERS1) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2187,10 +1978,9 @@ generic_FH_TUERMODUL_CTRL:
 .L212:
     # FH_TUERMODUL_CTRL__INREVERS2 -> t0
     movei t0, (FH_TUERMODUL_CTRL__INREVERS2) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL_CTRL__INREVERS2) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL_CTRL__INREVERS2) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2200,41 +1990,36 @@ generic_FH_TUERMODUL_CTRL:
 .L213:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__MFHA_copy -> t1
     movei t1, (FH_TUERMODUL__MFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # B_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (B_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L214:
     # FH_TUERMODUL__BLOCK -> t0
     movei t0, (FH_TUERMODUL__BLOCK) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__BLOCK) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__BLOCK) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2246,10 +2031,9 @@ generic_FH_TUERMODUL_CTRL:
 .L215:
     # FH_TUERMODUL__BLOCK_old -> t0
     movei t0, (FH_TUERMODUL__BLOCK_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__BLOCK_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__BLOCK_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2258,10 +2042,9 @@ generic_FH_TUERMODUL_CTRL:
 .L216:
     # FH_TUERMODUL__MFHA -> t0
     movei t0, (FH_TUERMODUL__MFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2273,56 +2056,49 @@ generic_FH_TUERMODUL_CTRL:
 .L217:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__MFHA_copy -> t1
     movei t1, (FH_TUERMODUL__MFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # time -> t0
     movei t0, (time) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # sc_FH_TUERMODUL_CTRL_2375_2 -> t1
     movei t1, (sc_FH_TUERMODUL_CTRL_2375_2) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_2375_2) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_2375_2) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     movei t0, 2
     # B_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (B_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 3
     # NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state -> t1
     movei t1, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L218:
     # FH_TUERMODUL__BLOCK -> t0
     movei t0, (FH_TUERMODUL__BLOCK) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__BLOCK) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__BLOCK) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2334,10 +2110,9 @@ generic_FH_TUERMODUL_CTRL:
 .L219:
     # FH_TUERMODUL__BLOCK_old -> t0
     movei t0, (FH_TUERMODUL__BLOCK_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__BLOCK_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__BLOCK_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2346,10 +2121,9 @@ generic_FH_TUERMODUL_CTRL:
 .L220:
     # FH_TUERMODUL__MFHZ -> t0
     movei t0, (FH_TUERMODUL__MFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2361,56 +2135,49 @@ generic_FH_TUERMODUL_CTRL:
 .L221:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # time -> t0
     movei t0, (time) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # sc_FH_TUERMODUL_CTRL_2352_1 -> t1
     movei t1, (sc_FH_TUERMODUL_CTRL_2352_1) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_2352_1) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_2352_1) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     movei t0, 2
     # B_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (B_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 3
     # NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state -> t1
     movei t1, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L222:
     # INITIALISIERT_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2436,10 +2203,9 @@ generic_FH_TUERMODUL_CTRL:
 .L223:
     # FH_TUERMODUL__POSITION -> t0
     movei t0, (FH_TUERMODUL__POSITION) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__POSITION) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__POSITION) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 405
     blt t6, t1, .L351
@@ -2449,34 +2215,30 @@ generic_FH_TUERMODUL_CTRL:
 .L224:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__MFHA_copy -> t1
     movei t1, (FH_TUERMODUL__MFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 3
     # INITIALISIERT_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L225:
     # OEFFNEN_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2496,10 +2258,9 @@ generic_FH_TUERMODUL_CTRL:
 .L226:
     # FH_TUERMODUL__SFHZ -> t0
     movei t0, (FH_TUERMODUL__SFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2511,10 +2272,9 @@ generic_FH_TUERMODUL_CTRL:
 .L227:
     # FH_TUERMODUL__SFHZ_old -> t0
     movei t0, (FH_TUERMODUL__SFHZ_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2525,10 +2285,9 @@ generic_FH_TUERMODUL_CTRL:
 .L228:
     # FH_TUERMODUL__SFHA -> t0
     movei t0, (FH_TUERMODUL__SFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2540,10 +2299,9 @@ generic_FH_TUERMODUL_CTRL:
 .L229:
     # FH_TUERMODUL__SFHA_old -> t0
     movei t0, (FH_TUERMODUL__SFHA_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2552,42 +2310,37 @@ generic_FH_TUERMODUL_CTRL:
 .L230:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__MFHA_copy -> t1
     movei t1, (FH_TUERMODUL__MFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 3
     # INITIALISIERT_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # OEFFNEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     bra .L287
     bra .L287
 .L232:
     # FH_TUERMODUL__SFHZ -> t0
     movei t0, (FH_TUERMODUL__SFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2599,10 +2352,9 @@ generic_FH_TUERMODUL_CTRL:
 .L233:
     # FH_TUERMODUL__SFHZ_old -> t0
     movei t0, (FH_TUERMODUL__SFHZ_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2611,27 +2363,24 @@ generic_FH_TUERMODUL_CTRL:
 .L234:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # OEFFNEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L235:
     # FH_TUERMODUL__SFHA -> t0
     movei t0, (FH_TUERMODUL__SFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2640,10 +2389,9 @@ generic_FH_TUERMODUL_CTRL:
 .L236:
     # FH_TUERMODUL__SFHA_old -> t0
     movei t0, (FH_TUERMODUL__SFHA_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2655,59 +2403,52 @@ generic_FH_TUERMODUL_CTRL:
 .L237:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__MFHA_copy -> t1
     movei t1, (FH_TUERMODUL__MFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 3
     # INITIALISIERT_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # OEFFNEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     bra .L287
     bra .L287
 .L239:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 2
     # OEFFNEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L241:
     # FH_TUERMODUL__POSITION -> t0
     movei t0, (FH_TUERMODUL__POSITION) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__POSITION) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__POSITION) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     blt zero, t6, .L364
     bra .L242
@@ -2716,34 +2457,30 @@ generic_FH_TUERMODUL_CTRL:
 .L242:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 3
     # INITIALISIERT_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L243:
     # SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2763,10 +2500,9 @@ generic_FH_TUERMODUL_CTRL:
 .L244:
     # FH_TUERMODUL__SFHA -> t0
     movei t0, (FH_TUERMODUL__SFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2778,10 +2514,9 @@ generic_FH_TUERMODUL_CTRL:
 .L245:
     # FH_TUERMODUL__SFHA_old -> t0
     movei t0, (FH_TUERMODUL__SFHA_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2792,10 +2527,9 @@ generic_FH_TUERMODUL_CTRL:
 .L246:
     # FH_TUERMODUL__SFHZ -> t0
     movei t0, (FH_TUERMODUL__SFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2807,10 +2541,9 @@ generic_FH_TUERMODUL_CTRL:
 .L247:
     # FH_TUERMODUL__SFHZ_old -> t0
     movei t0, (FH_TUERMODUL__SFHZ_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2819,34 +2552,30 @@ generic_FH_TUERMODUL_CTRL:
 .L248:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 3
     # INITIALISIERT_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L249:
     # TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2866,17 +2595,15 @@ generic_FH_TUERMODUL_CTRL:
 .L250:
     # Bitlist + 23 -> t1
     movei t1, (Bitlist + 23) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 23) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 23) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # Bitlist + 22 -> t0
     movei t0, (Bitlist + 22) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 22) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 22) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2887,58 +2614,51 @@ generic_FH_TUERMODUL_CTRL:
 .L251:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # FH_TUERMODUL_CTRL__INREVERS2_copy -> t1
     movei t1, (FH_TUERMODUL_CTRL__INREVERS2_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL_CTRL__INREVERS2_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL_CTRL__INREVERS2_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 2
     # TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # FH_TUERMODUL__MFHA_copy -> t1
     movei t1, (FH_TUERMODUL__MFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # Bitlist + 17 -> t1
     movei t1, (Bitlist + 17) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 17) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 17) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
     bra .L287
 .L253:
     # Bitlist + 24 -> t0
     movei t0, (Bitlist + 24) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 24) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 24) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -2949,103 +2669,90 @@ generic_FH_TUERMODUL_CTRL:
 .L254:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL_CTRL__INREVERS2_copy -> t1
     movei t1, (FH_TUERMODUL_CTRL__INREVERS2_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL_CTRL__INREVERS2_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL_CTRL__INREVERS2_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # Bitlist + 23 -> t1
     movei t1, (Bitlist + 23) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 23) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 23) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # Bitlist + 17 -> t1
     movei t1, (Bitlist + 17) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 17) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 17) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # time -> t0
     movei t0, (time) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # sc_FH_TUERMODUL_CTRL_1781_10 -> t1
     movei t1, (sc_FH_TUERMODUL_CTRL_1781_10) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_1781_10) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_1781_10) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__MFHA_copy -> t1
     movei t1, (FH_TUERMODUL__MFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
     bra .L287
 .L256:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 2
     # TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 1
     # Bitlist + 17 -> t1
     movei t1, (Bitlist + 17) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 17) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 17) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L258:
     # FH_TUERMODUL__SFHZ -> t0
     movei t0, (FH_TUERMODUL__SFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3054,10 +2761,9 @@ generic_FH_TUERMODUL_CTRL:
 .L259:
     # FH_TUERMODUL__SFHZ_old -> t0
     movei t0, (FH_TUERMODUL__SFHZ_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3069,34 +2775,30 @@ generic_FH_TUERMODUL_CTRL:
 .L260:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 3
     # INITIALISIERT_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L261:
     # MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3116,17 +2818,15 @@ generic_FH_TUERMODUL_CTRL:
 .L262:
     # Bitlist + 23 -> t1
     movei t1, (Bitlist + 23) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 23) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 23) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # Bitlist + 22 -> t0
     movei t0, (Bitlist + 22) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 22) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 22) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3137,57 +2837,50 @@ generic_FH_TUERMODUL_CTRL:
 .L263:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL_CTRL__INREVERS1_copy -> t1
     movei t1, (FH_TUERMODUL_CTRL__INREVERS1_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL_CTRL__INREVERS1_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL_CTRL__INREVERS1_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 2
     # MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # FH_TUERMODUL__MFHA_copy -> t1
     movei t1, (FH_TUERMODUL__MFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # Bitlist + 17 -> t1
     movei t1, (Bitlist + 17) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 17) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 17) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
     bra .L287
 .L265:
     # Bitlist + 24 -> t0
     movei t0, (Bitlist + 24) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 24) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 24) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3198,77 +2891,67 @@ generic_FH_TUERMODUL_CTRL:
 .L266:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL_CTRL__INREVERS1_copy -> t1
     movei t1, (FH_TUERMODUL_CTRL__INREVERS1_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL_CTRL__INREVERS1_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL_CTRL__INREVERS1_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # Bitlist + 23 -> t1
     movei t1, (Bitlist + 23) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 23) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 23) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # Bitlist + 17 -> t1
     movei t1, (Bitlist + 17) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 17) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 17) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # time -> t0
     movei t0, (time) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # sc_FH_TUERMODUL_CTRL_1739_10 -> t1
     movei t1, (sc_FH_TUERMODUL_CTRL_1739_10) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (sc_FH_TUERMODUL_CTRL_1739_10) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (sc_FH_TUERMODUL_CTRL_1739_10) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__MFHA_copy -> t1
     movei t1, (FH_TUERMODUL__MFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L267:
     # FH_TUERMODUL__SFHA -> t0
     movei t0, (FH_TUERMODUL__SFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3280,10 +2963,9 @@ generic_FH_TUERMODUL_CTRL:
 .L268:
     # FH_TUERMODUL__SFHA_old -> t0
     movei t0, (FH_TUERMODUL__SFHA_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3292,106 +2974,93 @@ generic_FH_TUERMODUL_CTRL:
 .L269:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     bra .L287
     bra .L287
 .L271:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 2
     # MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 1
     # Bitlist + 17 -> t1
     movei t1, (Bitlist + 17) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 17) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 17) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L273:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 2
     # SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 1
     # Bitlist + 17 -> t1
     movei t1, (Bitlist + 17) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 17) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 17) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L275:
     # FH_TUERMODUL__SFHZ -> t0
     movei t0, (FH_TUERMODUL__SFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3403,10 +3072,9 @@ generic_FH_TUERMODUL_CTRL:
 .L276:
     # FH_TUERMODUL__SFHZ_old -> t0
     movei t0, (FH_TUERMODUL__SFHZ_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3415,10 +3083,9 @@ generic_FH_TUERMODUL_CTRL:
 .L277:
     # FH_TUERMODUL__POSITION -> t0
     movei t0, (FH_TUERMODUL__POSITION) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__POSITION) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__POSITION) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     bge zero, t6, .L391
     bra .L278
@@ -3427,56 +3094,49 @@ generic_FH_TUERMODUL_CTRL:
 .L278:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 2
     # INITIALISIERT_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 1
     # Bitlist + 17 -> t1
     movei t1, (Bitlist + 17) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 17) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 17) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # FH_TUERMODUL__MFHZ_copy -> t1
     movei t1, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L279:
     # FH_TUERMODUL__SFHA -> t0
     movei t0, (FH_TUERMODUL__SFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3488,10 +3148,9 @@ generic_FH_TUERMODUL_CTRL:
 .L280:
     # FH_TUERMODUL__SFHA_old -> t0
     movei t0, (FH_TUERMODUL__SFHA_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3500,10 +3159,9 @@ generic_FH_TUERMODUL_CTRL:
 .L281:
     # FH_TUERMODUL__POSITION -> t0
     movei t0, (FH_TUERMODUL__POSITION) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__POSITION) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__POSITION) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 405
     bge t6, t1, .L394
@@ -3513,76 +3171,67 @@ generic_FH_TUERMODUL_CTRL:
 .L282:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__MFHA_copy -> t1
     movei t1, (FH_TUERMODUL__MFHA_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # INITIALISIERT_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 2
     # OEFFNEN_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
     bra .L287
 .L284:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 3
     # INITIALISIERT_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L287
 .L286:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 2
     # B_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (B_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
 .L287:
     # A_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (A_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (A_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (A_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3596,17 +3245,15 @@ generic_FH_TUERMODUL_CTRL:
 .L288:
     # Bitlist + 5 -> t1
     movei t1, (Bitlist + 5) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 5) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 5) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # step -> t0
     movei t0, (step) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (step) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (step) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3619,10 +3266,9 @@ generic_FH_TUERMODUL_CTRL:
 .L289:
     # tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL -> t0
     movei t0, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     beq t6, zero, .L398
     bra .L290
@@ -3631,17 +3277,15 @@ generic_FH_TUERMODUL_CTRL:
 .L290:
     # time -> t0
     movei t0, (time) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL -> t0
     movei t0, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     subs.l t8, t6, t7
     movei t1, 1
@@ -3652,10 +3296,9 @@ generic_FH_TUERMODUL_CTRL:
 .L291:
     # FH_TUERMODUL__MFHZ -> t0
     movei t0, (FH_TUERMODUL__MFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3665,10 +3308,9 @@ generic_FH_TUERMODUL_CTRL:
 .L292:
     # FH_TUERMODUL__MFHA -> t0
     movei t0, (FH_TUERMODUL__MFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3680,50 +3322,44 @@ generic_FH_TUERMODUL_CTRL:
 .L293:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL_CTRL__N -> t0
     movei t0, (FH_TUERMODUL_CTRL__N) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL_CTRL__N) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL_CTRL__N) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 1
     st.l t7, 0[t0]
     movei t0, 1
     # A_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (A_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (A_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (A_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # Bitlist + 5 -> t1
     movei t1, (Bitlist + 5) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 5) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 5) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L306
 .L294:
     # WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3737,10 +3373,9 @@ generic_FH_TUERMODUL_CTRL:
 .L295:
     # step -> t0
     movei t0, (step) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (step) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (step) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3753,10 +3388,9 @@ generic_FH_TUERMODUL_CTRL:
 .L296:
     # tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL -> t0
     movei t0, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     beq t6, zero, .L405
     bra .L297
@@ -3765,17 +3399,15 @@ generic_FH_TUERMODUL_CTRL:
 .L297:
     # time -> t0
     movei t0, (time) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL -> t0
     movei t0, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     subs.l t8, t6, t7
     movei t1, 3
@@ -3786,10 +3418,9 @@ generic_FH_TUERMODUL_CTRL:
 .L298:
     # FH_TUERMODUL__MFHZ -> t0
     movei t0, (FH_TUERMODUL__MFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3799,10 +3430,9 @@ generic_FH_TUERMODUL_CTRL:
 .L299:
     # FH_TUERMODUL__MFHA -> t0
     movei t0, (FH_TUERMODUL__MFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3812,10 +3442,9 @@ generic_FH_TUERMODUL_CTRL:
 .L300:
     # FH_TUERMODUL_CTRL__N -> t0
     movei t0, (FH_TUERMODUL_CTRL__N) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL_CTRL__N) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL_CTRL__N) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     bge zero, t6, .L409
     bra .L301
@@ -3824,123 +3453,108 @@ generic_FH_TUERMODUL_CTRL:
 .L301:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL_CTRL__N -> t0
     movei t0, (FH_TUERMODUL_CTRL__N) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL_CTRL__N) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL_CTRL__N) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -1
     st.l t7, 0[t0]
     movei t0, 1
     # WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L306
     bra .L306
 .L303:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # Bitlist + 5 -> t1
     movei t1, (Bitlist + 5) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 5) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 5) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L306
 .L305:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL_CTRL__N -> t1
     movei t1, (FH_TUERMODUL_CTRL__N) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL_CTRL__N) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL_CTRL__N) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     movei t0, 1
     # A_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (A_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (A_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (A_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # Bitlist + 5 -> t1
     movei t1, (Bitlist + 5) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 5) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 5) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
 .L306:
     # Bitlist + 4 -> t0
     movei t0, (Bitlist + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # Bitlist + 5 -> t1
     movei t1, (Bitlist + 5) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 5) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 5) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # Bitlist + 6 -> t0
     movei t0, (Bitlist + 6) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 6) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 6) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # Bitlist + 7 -> t1
     movei t1, (Bitlist + 7) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 7) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 7) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
 .L176:
     add.l sp, sp, 8
@@ -3949,10 +3563,9 @@ generic_EINKLEMMSCHUTZ_CTRL:
     add.l sp, sp, -8
     # Bitlist + 16 -> t0
     movei t0, (Bitlist + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3963,10 +3576,9 @@ generic_EINKLEMMSCHUTZ_CTRL:
 .L413:
     # EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state -> t0
     movei t0, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -3986,10 +3598,9 @@ generic_EINKLEMMSCHUTZ_CTRL:
 .L414:
     # FH_TUERMODUL__EKS_LEISTE_AKTIV -> t0
     movei t0, (FH_TUERMODUL__EKS_LEISTE_AKTIV) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__EKS_LEISTE_AKTIV) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__EKS_LEISTE_AKTIV) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4001,10 +3612,9 @@ generic_EINKLEMMSCHUTZ_CTRL:
 .L415:
     # FH_TUERMODUL__EKS_LEISTE_AKTIV_old -> t0
     movei t0, (FH_TUERMODUL__EKS_LEISTE_AKTIV_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__EKS_LEISTE_AKTIV_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__EKS_LEISTE_AKTIV_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4013,10 +3623,9 @@ generic_EINKLEMMSCHUTZ_CTRL:
 .L416:
     # FH_TUERMODUL__SFHZ -> t0
     movei t0, (FH_TUERMODUL__SFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4028,10 +3637,9 @@ generic_EINKLEMMSCHUTZ_CTRL:
 .L417:
     # FH_TUERMODUL__SFHA -> t0
     movei t0, (FH_TUERMODUL__SFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4041,43 +3649,38 @@ generic_EINKLEMMSCHUTZ_CTRL:
 .L418:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # Bitlist + 24 -> t1
     movei t1, (Bitlist + 24) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 24) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 24) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 2
     # EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state -> t1
     movei t1, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L411
     bra .L411
 .L420:
     # Bitlist + 24 -> t1
     movei t1, (Bitlist + 24) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 24) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 24) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__EKS_LEISTE_AKTIV -> t0
     movei t0, (FH_TUERMODUL__EKS_LEISTE_AKTIV) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__EKS_LEISTE_AKTIV) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__EKS_LEISTE_AKTIV) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4086,10 +3689,9 @@ generic_EINKLEMMSCHUTZ_CTRL:
 .L421:
     # FH_TUERMODUL__EKS_LEISTE_AKTIV_old -> t0
     movei t0, (FH_TUERMODUL__EKS_LEISTE_AKTIV_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__EKS_LEISTE_AKTIV_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__EKS_LEISTE_AKTIV_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4101,36 +3703,32 @@ generic_EINKLEMMSCHUTZ_CTRL:
 .L422:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state -> t1
     movei t1, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L411
     bra .L411
 .L424:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state -> t1
     movei t1, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
 .L411:
     add.l sp, sp, 8
@@ -4139,10 +3737,9 @@ generic_BLOCK_ERKENNUNG_CTRL:
     add.l sp, sp, -8
     # Bitlist + 19 -> t0
     movei t0, (Bitlist + 19) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 19) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 19) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4151,10 +3748,9 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L441:
     # Bitlist + 21 -> t0
     movei t0, (Bitlist + 21) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 21) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 21) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4166,10 +3762,9 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L442:
     # Bitlist + 20 -> t0
     movei t0, (Bitlist + 20) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 20) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 20) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4178,18 +3773,16 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L443:
     # Bitlist -> t1
     movei t1, (Bitlist) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
 .L444:
     # Bitlist + 19 -> t0
     movei t0, (Bitlist + 19) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 19) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 19) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4200,10 +3793,9 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L445:
     # BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state -> t0
     movei t0, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4223,17 +3815,15 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L446:
     # FH_TUERMODUL__I_EIN -> t0
     movei t0, (FH_TUERMODUL__I_EIN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__I_EIN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__I_EIN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # FH_TUERMODUL__I_EIN_old -> t0
     movei t0, (FH_TUERMODUL__I_EIN_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__I_EIN_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__I_EIN_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     beq t6, t7, .L485
     bra .L447
@@ -4242,10 +3832,9 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L447:
     # FH_TUERMODUL__I_EIN -> t0
     movei t0, (FH_TUERMODUL__I_EIN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__I_EIN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__I_EIN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     bge zero, t6, .L486
     bra .L448
@@ -4254,65 +3843,57 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L448:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_TUERMODUL__BLOCK_copy -> t1
     movei t1, (FH_TUERMODUL__BLOCK_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__BLOCK_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__BLOCK_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 2
     # BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state -> t1
     movei t1, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # BLOCK_ERKENNUNG_CTRL__N -> t1
     movei t1, (BLOCK_ERKENNUNG_CTRL__N) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL__N) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL__N) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     # BLOCK_ERKENNUNG_CTRL__I_EIN_MAX -> t1
     movei t1, (BLOCK_ERKENNUNG_CTRL__I_EIN_MAX) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL__I_EIN_MAX) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL__I_EIN_MAX) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     movei t0, 3
     # BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state -> t1
     movei t1, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 1
     # Bitlist -> t1
     movei t1, (Bitlist) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L439
     bra .L439
 .L450:
     # FH_TUERMODUL__MFHA -> t0
     movei t0, (FH_TUERMODUL__MFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4321,10 +3902,9 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L451:
     # FH_TUERMODUL__MFHA_old -> t0
     movei t0, (FH_TUERMODUL__MFHA_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHA_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHA_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4334,10 +3914,9 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L452:
     # FH_TUERMODUL__MFHZ -> t0
     movei t0, (FH_TUERMODUL__MFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4346,10 +3925,9 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L453:
     # FH_TUERMODUL__MFHZ_old -> t0
     movei t0, (FH_TUERMODUL__MFHZ_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHZ_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHZ_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4361,34 +3939,30 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L454:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state -> t1
     movei t1, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state -> t1
     movei t1, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     bra .L439
 .L455:
     # BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state -> t0
     movei t0, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4415,17 +3989,15 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L457:
     # FH_TUERMODUL__I_EIN -> t0
     movei t0, (FH_TUERMODUL__I_EIN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__I_EIN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__I_EIN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # BLOCK_ERKENNUNG_CTRL__I_EIN_MAX -> t0
     movei t0, (BLOCK_ERKENNUNG_CTRL__I_EIN_MAX) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL__I_EIN_MAX) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL__I_EIN_MAX) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t8, t7, -2
     bge t8, t6, .L497
@@ -4435,42 +4007,37 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L458:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # FH_TUERMODUL__BLOCK_copy -> t1
     movei t1, (FH_TUERMODUL__BLOCK_copy) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__BLOCK_copy) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__BLOCK_copy) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state -> t1
     movei t1, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L439
     bra .L439
 .L460:
     # Bitlist -> t1
     movei t1, (Bitlist) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # BLOCK_ERKENNUNG_CTRL__N -> t0
     movei t0, (BLOCK_ERKENNUNG_CTRL__N) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL__N) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL__N) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 11
     bne t6, t1, .L498
@@ -4480,10 +4047,9 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L461:
     # BLOCK_ERKENNUNG_CTRL__N_old -> t0
     movei t0, (BLOCK_ERKENNUNG_CTRL__N_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL__N_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL__N_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 11
     bne t6, t1, .L462
@@ -4491,27 +4057,24 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L462:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 2
     # BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state -> t1
     movei t1, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L439
 .L463:
     # BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state -> t0
     movei t0, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4524,10 +4087,9 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L464:
     # step -> t0
     movei t0, (step) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (step) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (step) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4540,10 +4102,9 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L465:
     # tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy -> t0
     movei t0, (tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     beq t6, zero, .L502
     bra .L466
@@ -4557,27 +4118,24 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L467:
     # BLOCK_ERKENNUNG_CTRL__N -> t0
     movei t0, (BLOCK_ERKENNUNG_CTRL__N) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL__N) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL__N) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 1
     smove t1, t0
     st.l t7, 0[t0]
     # FH_TUERMODUL__I_EIN -> t0
     movei t0, (FH_TUERMODUL__I_EIN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__I_EIN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__I_EIN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # BLOCK_ERKENNUNG_CTRL__I_EIN_MAX -> t0
     movei t0, (BLOCK_ERKENNUNG_CTRL__I_EIN_MAX) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL__I_EIN_MAX) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL__I_EIN_MAX) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bge t7, t6, .L504
     bra .L468
@@ -4586,74 +4144,65 @@ generic_BLOCK_ERKENNUNG_CTRL:
 .L468:
     # FH_TUERMODUL__I_EIN -> t0
     movei t0, (FH_TUERMODUL__I_EIN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__I_EIN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__I_EIN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # BLOCK_ERKENNUNG_CTRL__I_EIN_MAX -> t1
     movei t1, (BLOCK_ERKENNUNG_CTRL__I_EIN_MAX) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL__I_EIN_MAX) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL__I_EIN_MAX) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     bra .L439
 .L472:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # BLOCK_ERKENNUNG_CTRL__N -> t1
     movei t1, (BLOCK_ERKENNUNG_CTRL__N) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL__N) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL__N) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     movei t0, 2
     # BLOCK_ERKENNUNG_CTRL__I_EIN_MAX -> t1
     movei t1, (BLOCK_ERKENNUNG_CTRL__I_EIN_MAX) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL__I_EIN_MAX) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL__I_EIN_MAX) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     movei t0, 3
     # BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state -> t1
     movei t1, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     movei t0, 1
     # Bitlist -> t1
     movei t1, (Bitlist) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L439
 .L474:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state -> t1
     movei t1, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
 .L439:
     add.l sp, sp, 8
@@ -4664,32 +4213,28 @@ FH_DU:
     movei t0, 1
     # time -> t1
     movei t1, (time) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (time) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (time) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # step -> t1
     movei t1, (step) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (step) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (step) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
 .L508:
     # stable -> t0
     movei t0, (stable) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4706,17 +4251,15 @@ FH_DU:
     movei t0, 1
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # step -> t0
     movei t0, (step) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (step) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (step) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4725,17 +4268,15 @@ FH_DU:
     and t7, t7, t0
     # step -> t1
     movei t1, (step) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (step) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (step) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t7, 0[t1]
     # FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state -> t0
     movei t0, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4761,10 +4302,9 @@ FH_DU:
 .L510:
     # FH_DU__MFHZ -> t0
     movei t0, (FH_DU__MFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__MFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__MFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4773,10 +4313,9 @@ FH_DU:
 .L511:
     # FH_DU__MFHZ_old -> t0
     movei t0, (FH_DU__MFHZ_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__MFHZ_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__MFHZ_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4788,35 +4327,31 @@ FH_DU:
 .L512:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_DU__MFH -> t1
     movei t1, (FH_DU__MFH) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFH) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFH) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     movei t0, 2
     # FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state -> t1
     movei t1, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L526
     bra .L526
 .L514:
     # FH_DU__MFHZ -> t0
     movei t0, (FH_DU__MFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__MFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__MFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4828,10 +4363,9 @@ FH_DU:
 .L515:
     # FH_DU__MFHZ_old -> t0
     movei t0, (FH_DU__MFHZ_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__MFHZ_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__MFHZ_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4840,35 +4374,31 @@ FH_DU:
 .L516:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, -100
     # FH_DU__MFH -> t1
     movei t1, (FH_DU__MFH) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFH) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFH) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     movei t0, 1
     # FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state -> t1
     movei t1, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L526
 .L517:
     # FH_DU__MFHA -> t0
     movei t0, (FH_DU__MFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__MFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__MFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4880,10 +4410,9 @@ FH_DU:
 .L518:
     # FH_DU__MFHA_old -> t0
     movei t0, (FH_DU__MFHA_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__MFHA_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__MFHA_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4892,36 +4421,32 @@ FH_DU:
 .L519:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 100
     # FH_DU__MFH -> t1
     movei t1, (FH_DU__MFH) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFH) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFH) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     movei t0, 3
     # FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state -> t1
     movei t1, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L526
     bra .L526
 .L521:
     # FH_DU__MFHA -> t0
     movei t0, (FH_DU__MFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__MFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__MFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4930,10 +4455,9 @@ FH_DU:
 .L522:
     # FH_DU__MFHA_old -> t0
     movei t0, (FH_DU__MFHA_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__MFHA_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__MFHA_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -4945,58 +4469,51 @@ FH_DU:
 .L523:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_DU__MFH -> t1
     movei t1, (FH_DU__MFH) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFH) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFH) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     movei t0, 2
     # FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state -> t1
     movei t1, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     bra .L526
     bra .L526
 .L525:
     # stable -> t1
     movei t1, (stable) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (stable) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (stable) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # FH_DU__MFH -> t1
     movei t1, (FH_DU__MFH) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFH) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFH) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     movei t0, 2
     # FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state -> t1
     movei t1, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
 .L526:
     # Bitlist + 10 -> t0
     movei t0, (Bitlist + 10) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 10) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 10) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -5006,25 +4523,22 @@ FH_DU:
     movei t0, 3
     # KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state -> t1
     movei t1, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
 .L528:
     # Bitlist + 11 -> t1
     movei t1, (Bitlist + 11) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 11) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 11) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # Bitlist + 16 -> t0
     movei t0, (Bitlist + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -5034,25 +4548,22 @@ FH_DU:
     movei t0, 1
     # EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state -> t1
     movei t1, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
 .L530:
     # Bitlist + 17 -> t1
     movei t1, (Bitlist + 17) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 17) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 17) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # Bitlist + 19 -> t0
     movei t0, (Bitlist + 19) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 19) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 19) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -5061,33 +4572,29 @@ FH_DU:
 .L531:
     # Bitlist -> t1
     movei t1, (Bitlist) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state -> t1
     movei t1, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
 .L532:
     # Bitlist + 20 -> t1
     movei t1, (Bitlist + 20) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 20) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 20) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # Bitlist + 13 -> t0
     movei t0, (Bitlist + 13) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 13) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 13) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -5096,108 +4603,94 @@ FH_DU:
 .L533:
     # Bitlist + 4 -> t1
     movei t1, (Bitlist + 4) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 4) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 4) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     # Bitlist + 6 -> t1
     movei t1, (Bitlist + 6) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 6) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 6) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 2
     # B_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (B_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # FH_TUERMODUL_CTRL__N -> t1
     movei t1, (FH_TUERMODUL_CTRL__N) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL_CTRL__N) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL_CTRL__N) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     movei t0, 1
     # A_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (A_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (A_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (A_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # Bitlist + 5 -> t1
     movei t1, (Bitlist + 5) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 5) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 5) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state -> t1
     movei t1, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
 .L534:
     # Bitlist + 14 -> t1
     movei t1, (Bitlist + 14) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 14) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 14) & 0xFFFF
+    adds.l t1, t1, t4
     st.b zero, 0[t1]
     movei t0, 1
     # Bitlist + 11 -> t1
     movei t1, (Bitlist + 11) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 11) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 11) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # Bitlist + 17 -> t1
     movei t1, (Bitlist + 17) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 17) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 17) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # Bitlist + 20 -> t1
     movei t1, (Bitlist + 20) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 20) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 20) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # Bitlist + 14 -> t1
     movei t1, (Bitlist + 14) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 14) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 14) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t0, 0[t1]
     # FH_DU__S_FH_TMBFZUCAN -> t0
     movei t0, (FH_DU__S_FH_TMBFZUCAN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFZUCAN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFZUCAN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     smove t7, t6
     # FH_DU__S_FH_TMBFZUCAN_old -> t0
     movei t0, (FH_DU__S_FH_TMBFZUCAN_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFZUCAN_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFZUCAN_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -5209,10 +4702,9 @@ FH_DU:
 .L535:
     # FH_DU__DOOR_ID -> t0
     movei t0, (FH_DU__DOOR_ID) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__DOOR_ID) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__DOOR_ID) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -5221,37 +4713,33 @@ FH_DU:
 .L536:
     # FH_DU__S_FH_TMBFZUCAN -> t0
     movei t0, (FH_DU__S_FH_TMBFZUCAN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFZUCAN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFZUCAN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_FTZU -> t1
     movei t1, (FH_DU__S_FH_FTZU) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_FTZU) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_FTZU) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
 .L538:
     # FH_DU__S_FH_TMBFZUDISC -> t0
     movei t0, (FH_DU__S_FH_TMBFZUDISC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFZUDISC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFZUDISC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     smove t7, t6
     # FH_DU__S_FH_TMBFZUDISC_old -> t0
     movei t0, (FH_DU__S_FH_TMBFZUDISC_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFZUDISC_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFZUDISC_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -5263,10 +4751,9 @@ FH_DU:
 .L539:
     # FH_DU__DOOR_ID -> t0
     movei t0, (FH_DU__DOOR_ID) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__DOOR_ID) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__DOOR_ID) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -5277,37 +4764,33 @@ FH_DU:
 .L540:
     # FH_DU__S_FH_TMBFZUDISC -> t0
     movei t0, (FH_DU__S_FH_TMBFZUDISC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFZUDISC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFZUDISC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_TMBFZUCAN -> t1
     movei t1, (FH_DU__S_FH_TMBFZUCAN) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_TMBFZUCAN) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_TMBFZUCAN) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
 .L542:
     # FH_DU__S_FH_TMBFAUFCAN -> t0
     movei t0, (FH_DU__S_FH_TMBFAUFCAN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFAUFCAN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFAUFCAN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     smove t7, t6
     # FH_DU__S_FH_TMBFAUFCAN_old -> t0
     movei t0, (FH_DU__S_FH_TMBFAUFCAN_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFAUFCAN_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFAUFCAN_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -5319,10 +4802,9 @@ FH_DU:
 .L543:
     # FH_DU__DOOR_ID -> t0
     movei t0, (FH_DU__DOOR_ID) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__DOOR_ID) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__DOOR_ID) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -5331,37 +4813,33 @@ FH_DU:
 .L544:
     # FH_DU__S_FH_TMBFAUFCAN -> t0
     movei t0, (FH_DU__S_FH_TMBFAUFCAN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFAUFCAN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFAUFCAN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_FTAUF -> t1
     movei t1, (FH_DU__S_FH_FTAUF) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_FTAUF) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_FTAUF) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
 .L546:
     # FH_DU__S_FH_TMBFAUFDISC -> t0
     movei t0, (FH_DU__S_FH_TMBFAUFDISC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFAUFDISC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFAUFDISC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     smove t7, t6
     # FH_DU__S_FH_TMBFAUFDISC_old -> t0
     movei t0, (FH_DU__S_FH_TMBFAUFDISC_old) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFAUFDISC_old) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFAUFDISC_old) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -5373,10 +4851,9 @@ FH_DU:
 .L547:
     # FH_DU__DOOR_ID -> t0
     movei t0, (FH_DU__DOOR_ID) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__DOOR_ID) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__DOOR_ID) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -5387,1598 +4864,1398 @@ FH_DU:
 .L548:
     # FH_DU__S_FH_TMBFAUFDISC -> t0
     movei t0, (FH_DU__S_FH_TMBFAUFDISC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFAUFDISC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFAUFDISC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_TMBFAUFCAN -> t1
     movei t1, (FH_DU__S_FH_TMBFAUFCAN) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_TMBFAUFCAN) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_TMBFAUFCAN) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
 .L550:
     # Bitlist + 12 -> t0
     movei t0, (Bitlist + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # Bitlist + 10 -> t1
     movei t1, (Bitlist + 10) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 10) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 10) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # Bitlist + 15 -> t0
     movei t0, (Bitlist + 15) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 15) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 15) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # Bitlist + 13 -> t1
     movei t1, (Bitlist + 13) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 13) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 13) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # Bitlist + 18 -> t0
     movei t0, (Bitlist + 18) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 18) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 18) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # Bitlist + 16 -> t1
     movei t1, (Bitlist + 16) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 16) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 16) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # Bitlist + 21 -> t0
     movei t0, (Bitlist + 21) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 21) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 21) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # Bitlist + 19 -> t1
     movei t1, (Bitlist + 19) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 19) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 19) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_AUFDISC -> t0
     movei t0, (FH_DU__S_FH_AUFDISC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_AUFDISC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_AUFDISC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHA_MEC -> t1
     movei t1, (FH_TUERMODUL__SFHA_MEC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_FTAUF -> t0
     movei t0, (FH_DU__S_FH_FTAUF) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_FTAUF) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_FTAUF) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHA_ZENTRAL -> t1
     movei t1, (FH_TUERMODUL__SFHA_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_ZUDISC -> t0
     movei t0, (FH_DU__S_FH_ZUDISC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_ZUDISC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_ZUDISC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHZ_MEC -> t1
     movei t1, (FH_TUERMODUL__SFHZ_MEC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_FTZU -> t0
     movei t0, (FH_DU__S_FH_FTZU) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_FTZU) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_FTZU) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHZ_ZENTRAL -> t1
     movei t1, (FH_TUERMODUL__SFHZ_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     call lr, generic_KINDERSICHERUNG_CTRL
     # FH_TUERMODUL__MFHA -> t0
     movei t0, (FH_TUERMODUL__MFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__MFHA -> t1
     movei t1, (FH_DU__MFHA) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFHA) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFHA) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__MFHZ -> t0
     movei t0, (FH_TUERMODUL__MFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__MFHZ -> t1
     movei t1, (FH_DU__MFHZ) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFHZ) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFHZ) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__I_EIN -> t0
     movei t0, (FH_TUERMODUL__I_EIN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__I_EIN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__I_EIN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # FH_DU__I_EIN -> t1
     movei t1, (FH_DU__I_EIN) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__I_EIN) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__I_EIN) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # FH_TUERMODUL__EKS_LEISTE_AKTIV -> t0
     movei t0, (FH_TUERMODUL__EKS_LEISTE_AKTIV) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__EKS_LEISTE_AKTIV) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__EKS_LEISTE_AKTIV) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__EKS_LEISTE_AKTIV -> t1
     movei t1, (FH_DU__EKS_LEISTE_AKTIV) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__EKS_LEISTE_AKTIV) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__EKS_LEISTE_AKTIV) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__POSITION -> t0
     movei t0, (FH_TUERMODUL__POSITION) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__POSITION) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__POSITION) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # FH_DU__POSITION -> t1
     movei t1, (FH_DU__POSITION) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__POSITION) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__POSITION) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # FH_TUERMODUL__FT -> t0
     movei t0, (FH_TUERMODUL__FT) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__FT) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__FT) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__FT -> t1
     movei t1, (FH_DU__FT) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__FT) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__FT) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHA_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHA_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_AUFDISC -> t1
     movei t1, (FH_DU__S_FH_AUFDISC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_AUFDISC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_AUFDISC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHA_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHA_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_FTAUF -> t1
     movei t1, (FH_DU__S_FH_FTAUF) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_FTAUF) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_FTAUF) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHZ_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHZ_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_ZUDISC -> t1
     movei t1, (FH_DU__S_FH_ZUDISC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_ZUDISC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_ZUDISC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHZ_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHZ_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_FTZU -> t1
     movei t1, (FH_DU__S_FH_FTZU) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_FTZU) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_FTZU) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__KL_50 -> t0
     movei t0, (FH_TUERMODUL__KL_50) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__KL_50) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__KL_50) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__KL_50 -> t1
     movei t1, (FH_DU__KL_50) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__KL_50) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__KL_50) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__BLOCK -> t0
     movei t0, (FH_TUERMODUL__BLOCK) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__BLOCK) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__BLOCK) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__BLOCK -> t1
     movei t1, (FH_DU__BLOCK) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__BLOCK) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__BLOCK) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_AUFDISC -> t0
     movei t0, (FH_DU__S_FH_AUFDISC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_AUFDISC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_AUFDISC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHA_MEC -> t1
     movei t1, (FH_TUERMODUL__SFHA_MEC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_FTAUF -> t0
     movei t0, (FH_DU__S_FH_FTAUF) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_FTAUF) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_FTAUF) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHA_ZENTRAL -> t1
     movei t1, (FH_TUERMODUL__SFHA_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_ZUDISC -> t0
     movei t0, (FH_DU__S_FH_ZUDISC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_ZUDISC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_ZUDISC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHZ_MEC -> t1
     movei t1, (FH_TUERMODUL__SFHZ_MEC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_FTZU -> t0
     movei t0, (FH_DU__S_FH_FTZU) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_FTZU) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_FTZU) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHZ_ZENTRAL -> t1
     movei t1, (FH_TUERMODUL__SFHZ_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     call lr, generic_FH_TUERMODUL_CTRL
     # FH_TUERMODUL__MFHA -> t0
     movei t0, (FH_TUERMODUL__MFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__MFHA -> t1
     movei t1, (FH_DU__MFHA) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFHA) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFHA) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__MFHZ -> t0
     movei t0, (FH_TUERMODUL__MFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__MFHZ -> t1
     movei t1, (FH_DU__MFHZ) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFHZ) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFHZ) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__I_EIN -> t0
     movei t0, (FH_TUERMODUL__I_EIN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__I_EIN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__I_EIN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # FH_DU__I_EIN -> t1
     movei t1, (FH_DU__I_EIN) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__I_EIN) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__I_EIN) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # FH_TUERMODUL__EKS_LEISTE_AKTIV -> t0
     movei t0, (FH_TUERMODUL__EKS_LEISTE_AKTIV) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__EKS_LEISTE_AKTIV) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__EKS_LEISTE_AKTIV) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__EKS_LEISTE_AKTIV -> t1
     movei t1, (FH_DU__EKS_LEISTE_AKTIV) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__EKS_LEISTE_AKTIV) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__EKS_LEISTE_AKTIV) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__POSITION -> t0
     movei t0, (FH_TUERMODUL__POSITION) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__POSITION) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__POSITION) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # FH_DU__POSITION -> t1
     movei t1, (FH_DU__POSITION) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__POSITION) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__POSITION) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # FH_TUERMODUL__FT -> t0
     movei t0, (FH_TUERMODUL__FT) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__FT) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__FT) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__FT -> t1
     movei t1, (FH_DU__FT) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__FT) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__FT) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHA_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHA_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_AUFDISC -> t1
     movei t1, (FH_DU__S_FH_AUFDISC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_AUFDISC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_AUFDISC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHA_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHA_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_FTAUF -> t1
     movei t1, (FH_DU__S_FH_FTAUF) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_FTAUF) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_FTAUF) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHZ_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHZ_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_ZUDISC -> t1
     movei t1, (FH_DU__S_FH_ZUDISC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_ZUDISC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_ZUDISC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHZ_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHZ_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_FTZU -> t1
     movei t1, (FH_DU__S_FH_FTZU) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_FTZU) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_FTZU) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__KL_50 -> t0
     movei t0, (FH_TUERMODUL__KL_50) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__KL_50) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__KL_50) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__KL_50 -> t1
     movei t1, (FH_DU__KL_50) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__KL_50) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__KL_50) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__BLOCK -> t0
     movei t0, (FH_TUERMODUL__BLOCK) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__BLOCK) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__BLOCK) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__BLOCK -> t1
     movei t1, (FH_DU__BLOCK) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__BLOCK) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__BLOCK) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_AUFDISC -> t0
     movei t0, (FH_DU__S_FH_AUFDISC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_AUFDISC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_AUFDISC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHA_MEC -> t1
     movei t1, (FH_TUERMODUL__SFHA_MEC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_FTAUF -> t0
     movei t0, (FH_DU__S_FH_FTAUF) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_FTAUF) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_FTAUF) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHA_ZENTRAL -> t1
     movei t1, (FH_TUERMODUL__SFHA_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_ZUDISC -> t0
     movei t0, (FH_DU__S_FH_ZUDISC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_ZUDISC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_ZUDISC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHZ_MEC -> t1
     movei t1, (FH_TUERMODUL__SFHZ_MEC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_FTZU -> t0
     movei t0, (FH_DU__S_FH_FTZU) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_FTZU) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_FTZU) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHZ_ZENTRAL -> t1
     movei t1, (FH_TUERMODUL__SFHZ_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     call lr, generic_EINKLEMMSCHUTZ_CTRL
     # FH_TUERMODUL__MFHA -> t0
     movei t0, (FH_TUERMODUL__MFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__MFHA -> t1
     movei t1, (FH_DU__MFHA) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFHA) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFHA) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__MFHZ -> t0
     movei t0, (FH_TUERMODUL__MFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__MFHZ -> t1
     movei t1, (FH_DU__MFHZ) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFHZ) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFHZ) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__I_EIN -> t0
     movei t0, (FH_TUERMODUL__I_EIN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__I_EIN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__I_EIN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # FH_DU__I_EIN -> t1
     movei t1, (FH_DU__I_EIN) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__I_EIN) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__I_EIN) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # FH_TUERMODUL__EKS_LEISTE_AKTIV -> t0
     movei t0, (FH_TUERMODUL__EKS_LEISTE_AKTIV) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__EKS_LEISTE_AKTIV) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__EKS_LEISTE_AKTIV) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__EKS_LEISTE_AKTIV -> t1
     movei t1, (FH_DU__EKS_LEISTE_AKTIV) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__EKS_LEISTE_AKTIV) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__EKS_LEISTE_AKTIV) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__POSITION -> t0
     movei t0, (FH_TUERMODUL__POSITION) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__POSITION) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__POSITION) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # FH_DU__POSITION -> t1
     movei t1, (FH_DU__POSITION) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__POSITION) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__POSITION) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # FH_TUERMODUL__FT -> t0
     movei t0, (FH_TUERMODUL__FT) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__FT) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__FT) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__FT -> t1
     movei t1, (FH_DU__FT) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__FT) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__FT) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHA_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHA_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_AUFDISC -> t1
     movei t1, (FH_DU__S_FH_AUFDISC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_AUFDISC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_AUFDISC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHA_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHA_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_FTAUF -> t1
     movei t1, (FH_DU__S_FH_FTAUF) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_FTAUF) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_FTAUF) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHZ_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHZ_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_ZUDISC -> t1
     movei t1, (FH_DU__S_FH_ZUDISC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_ZUDISC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_ZUDISC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHZ_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHZ_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_FTZU -> t1
     movei t1, (FH_DU__S_FH_FTZU) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_FTZU) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_FTZU) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__KL_50 -> t0
     movei t0, (FH_TUERMODUL__KL_50) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__KL_50) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__KL_50) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__KL_50 -> t1
     movei t1, (FH_DU__KL_50) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__KL_50) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__KL_50) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__BLOCK -> t0
     movei t0, (FH_TUERMODUL__BLOCK) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__BLOCK) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__BLOCK) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__BLOCK -> t1
     movei t1, (FH_DU__BLOCK) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__BLOCK) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__BLOCK) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_AUFDISC -> t0
     movei t0, (FH_DU__S_FH_AUFDISC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_AUFDISC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_AUFDISC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHA_MEC -> t1
     movei t1, (FH_TUERMODUL__SFHA_MEC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_FTAUF -> t0
     movei t0, (FH_DU__S_FH_FTAUF) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_FTAUF) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_FTAUF) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHA_ZENTRAL -> t1
     movei t1, (FH_TUERMODUL__SFHA_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_ZUDISC -> t0
     movei t0, (FH_DU__S_FH_ZUDISC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_ZUDISC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_ZUDISC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHZ_MEC -> t1
     movei t1, (FH_TUERMODUL__SFHZ_MEC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_FTZU -> t0
     movei t0, (FH_DU__S_FH_FTZU) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_FTZU) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_FTZU) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHZ_ZENTRAL -> t1
     movei t1, (FH_TUERMODUL__SFHZ_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     call lr, generic_BLOCK_ERKENNUNG_CTRL
     # FH_TUERMODUL__MFHA -> t0
     movei t0, (FH_TUERMODUL__MFHA) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHA) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHA) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__MFHA -> t1
     movei t1, (FH_DU__MFHA) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFHA) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFHA) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__MFHZ -> t0
     movei t0, (FH_TUERMODUL__MFHZ) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHZ) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHZ) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__MFHZ -> t1
     movei t1, (FH_DU__MFHZ) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFHZ) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFHZ) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__I_EIN -> t0
     movei t0, (FH_TUERMODUL__I_EIN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__I_EIN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__I_EIN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # FH_DU__I_EIN -> t1
     movei t1, (FH_DU__I_EIN) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__I_EIN) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__I_EIN) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # FH_TUERMODUL__EKS_LEISTE_AKTIV -> t0
     movei t0, (FH_TUERMODUL__EKS_LEISTE_AKTIV) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__EKS_LEISTE_AKTIV) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__EKS_LEISTE_AKTIV) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__EKS_LEISTE_AKTIV -> t1
     movei t1, (FH_DU__EKS_LEISTE_AKTIV) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__EKS_LEISTE_AKTIV) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__EKS_LEISTE_AKTIV) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__POSITION -> t0
     movei t0, (FH_TUERMODUL__POSITION) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__POSITION) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__POSITION) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # FH_DU__POSITION -> t1
     movei t1, (FH_DU__POSITION) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__POSITION) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__POSITION) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # FH_TUERMODUL__FT -> t0
     movei t0, (FH_TUERMODUL__FT) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__FT) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__FT) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__FT -> t1
     movei t1, (FH_DU__FT) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__FT) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__FT) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHA_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHA_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_AUFDISC -> t1
     movei t1, (FH_DU__S_FH_AUFDISC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_AUFDISC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_AUFDISC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHA_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHA_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_FTAUF -> t1
     movei t1, (FH_DU__S_FH_FTAUF) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_FTAUF) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_FTAUF) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHZ_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHZ_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_ZUDISC -> t1
     movei t1, (FH_DU__S_FH_ZUDISC) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_ZUDISC) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_ZUDISC) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHZ_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHZ_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_FTZU -> t1
     movei t1, (FH_DU__S_FH_FTZU) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_FTZU) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_FTZU) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__KL_50 -> t0
     movei t0, (FH_TUERMODUL__KL_50) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__KL_50) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__KL_50) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__KL_50 -> t1
     movei t1, (FH_DU__KL_50) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__KL_50) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__KL_50) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__BLOCK -> t0
     movei t0, (FH_TUERMODUL__BLOCK) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__BLOCK) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__BLOCK) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__BLOCK -> t1
     movei t1, (FH_DU__BLOCK) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__BLOCK) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__BLOCK) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # Bitlist + 10 -> t0
     movei t0, (Bitlist + 10) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 10) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 10) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # Bitlist + 11 -> t1
     movei t1, (Bitlist + 11) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 11) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 11) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # Bitlist + 13 -> t0
     movei t0, (Bitlist + 13) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 13) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 13) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # Bitlist + 14 -> t1
     movei t1, (Bitlist + 14) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 14) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 14) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # Bitlist + 16 -> t0
     movei t0, (Bitlist + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # Bitlist + 17 -> t1
     movei t1, (Bitlist + 17) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 17) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 17) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # Bitlist + 19 -> t0
     movei t0, (Bitlist + 19) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (Bitlist + 19) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (Bitlist + 19) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # Bitlist + 20 -> t1
     movei t1, (Bitlist + 20) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (Bitlist + 20) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (Bitlist + 20) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL_CTRL__N -> t0
     movei t0, (FH_TUERMODUL_CTRL__N) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL_CTRL__N) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL_CTRL__N) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # FH_TUERMODUL_CTRL__N_old -> t1
     movei t1, (FH_TUERMODUL_CTRL__N_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL_CTRL__N_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL_CTRL__N_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # FH_TUERMODUL__I_EIN -> t0
     movei t0, (FH_TUERMODUL__I_EIN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__I_EIN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__I_EIN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # FH_TUERMODUL__I_EIN_old -> t1
     movei t1, (FH_TUERMODUL__I_EIN_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__I_EIN_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__I_EIN_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # FH_DU__MFH_copy -> t0
     movei t0, (FH_DU__MFH_copy) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__MFH_copy) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__MFH_copy) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # FH_DU__MFH -> t1
     movei t1, (FH_DU__MFH) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFH) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFH) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # FH_DU__I_EIN -> t0
     movei t0, (FH_DU__I_EIN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__I_EIN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__I_EIN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # FH_DU__I_EIN_old -> t1
     movei t1, (FH_DU__I_EIN_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__I_EIN_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__I_EIN_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # BLOCK_ERKENNUNG_CTRL__N -> t0
     movei t0, (BLOCK_ERKENNUNG_CTRL__N) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL__N) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL__N) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # BLOCK_ERKENNUNG_CTRL__N_old -> t1
     movei t1, (BLOCK_ERKENNUNG_CTRL__N_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL__N_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL__N_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # FH_TUERMODUL__SFHZ_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHZ_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHZ_ZENTRAL_old -> t1
     movei t1, (FH_TUERMODUL__SFHZ_ZENTRAL_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_ZENTRAL_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_ZENTRAL_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHZ_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHZ_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHZ_MEC_old -> t1
     movei t1, (FH_TUERMODUL__SFHZ_MEC_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_MEC_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_MEC_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHA_ZENTRAL -> t0
     movei t0, (FH_TUERMODUL__SFHA_ZENTRAL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHA_ZENTRAL_old -> t1
     movei t1, (FH_TUERMODUL__SFHA_ZENTRAL_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_ZENTRAL_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_ZENTRAL_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHA_MEC -> t0
     movei t0, (FH_TUERMODUL__SFHA_MEC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHA_MEC_old -> t1
     movei t1, (FH_TUERMODUL__SFHA_MEC_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_MEC_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_MEC_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__BLOCK_copy -> t0
     movei t0, (FH_TUERMODUL__BLOCK_copy) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__BLOCK_copy) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__BLOCK_copy) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__BLOCK -> t1
     movei t1, (FH_TUERMODUL__BLOCK) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__BLOCK) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__BLOCK) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[t1]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__BLOCK_old -> t1
     movei t1, (FH_TUERMODUL__BLOCK_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__BLOCK_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__BLOCK_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHZ_copy -> t0
     movei t0, (FH_TUERMODUL__SFHZ_copy) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHZ_copy) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHZ -> t1
     movei t1, (FH_TUERMODUL__SFHZ) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[t1]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHZ_old -> t1
     movei t1, (FH_TUERMODUL__SFHZ_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHZ_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHZ_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__SFHA_copy -> t0
     movei t0, (FH_TUERMODUL__SFHA_copy) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__SFHA_copy) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHA -> t1
     movei t1, (FH_TUERMODUL__SFHA) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[t1]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__SFHA_old -> t1
     movei t1, (FH_TUERMODUL__SFHA_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__SFHA_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__SFHA_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__MFHZ_copy -> t0
     movei t0, (FH_TUERMODUL__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHZ_copy) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__MFHZ -> t1
     movei t1, (FH_TUERMODUL__MFHZ) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[t1]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__MFHZ_old -> t1
     movei t1, (FH_TUERMODUL__MFHZ_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHZ_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHZ_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__MFHA_copy -> t0
     movei t0, (FH_TUERMODUL__MFHA_copy) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__MFHA_copy) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__MFHA -> t1
     movei t1, (FH_TUERMODUL__MFHA) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHA) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHA) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[t1]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__MFHA_old -> t1
     movei t1, (FH_TUERMODUL__MFHA_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__MFHA_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__MFHA_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_TUERMODUL__EKS_LEISTE_AKTIV -> t0
     movei t0, (FH_TUERMODUL__EKS_LEISTE_AKTIV) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_TUERMODUL__EKS_LEISTE_AKTIV) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_TUERMODUL__EKS_LEISTE_AKTIV) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_TUERMODUL__EKS_LEISTE_AKTIV_old -> t1
     movei t1, (FH_TUERMODUL__EKS_LEISTE_AKTIV_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_TUERMODUL__EKS_LEISTE_AKTIV_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_TUERMODUL__EKS_LEISTE_AKTIV_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__EKS_LEISTE_AKTIV -> t0
     movei t0, (FH_DU__EKS_LEISTE_AKTIV) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__EKS_LEISTE_AKTIV) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__EKS_LEISTE_AKTIV) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__EKS_LEISTE_AKTIV_old -> t1
     movei t1, (FH_DU__EKS_LEISTE_AKTIV_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__EKS_LEISTE_AKTIV_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__EKS_LEISTE_AKTIV_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_TMBFAUFCAN -> t0
     movei t0, (FH_DU__S_FH_TMBFAUFCAN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFAUFCAN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFAUFCAN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_TMBFAUFCAN_old -> t1
     movei t1, (FH_DU__S_FH_TMBFAUFCAN_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_TMBFAUFCAN_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_TMBFAUFCAN_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_TMBFZUCAN -> t0
     movei t0, (FH_DU__S_FH_TMBFZUCAN) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFZUCAN) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFZUCAN) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_TMBFZUCAN_old -> t1
     movei t1, (FH_DU__S_FH_TMBFZUCAN_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_TMBFZUCAN_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_TMBFZUCAN_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_TMBFZUDISC -> t0
     movei t0, (FH_DU__S_FH_TMBFZUDISC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFZUDISC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFZUDISC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_TMBFZUDISC_old -> t1
     movei t1, (FH_DU__S_FH_TMBFZUDISC_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_TMBFZUDISC_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_TMBFZUDISC_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__S_FH_TMBFAUFDISC -> t0
     movei t0, (FH_DU__S_FH_TMBFAUFDISC) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__S_FH_TMBFAUFDISC) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__S_FH_TMBFAUFDISC) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__S_FH_TMBFAUFDISC_old -> t1
     movei t1, (FH_DU__S_FH_TMBFAUFDISC_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__S_FH_TMBFAUFDISC_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__S_FH_TMBFAUFDISC_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__BLOCK_copy -> t0
     movei t0, (FH_DU__BLOCK_copy) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__BLOCK_copy) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__BLOCK_copy) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__BLOCK -> t1
     movei t1, (FH_DU__BLOCK) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__BLOCK) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__BLOCK) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[t1]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__BLOCK_old -> t1
     movei t1, (FH_DU__BLOCK_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__BLOCK_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__BLOCK_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__MFHZ_copy -> t0
     movei t0, (FH_DU__MFHZ_copy) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__MFHZ_copy) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__MFHZ_copy) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__MFHZ -> t1
     movei t1, (FH_DU__MFHZ) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFHZ) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFHZ) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[t1]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__MFHZ_old -> t1
     movei t1, (FH_DU__MFHZ_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFHZ_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFHZ_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     # FH_DU__MFHA_copy -> t0
     movei t0, (FH_DU__MFHA_copy) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_DU__MFHA_copy) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_DU__MFHA_copy) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__MFHA -> t1
     movei t1, (FH_DU__MFHA) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFHA) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFHA) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     ldu.b t6, 0[t1]
     movei t0, 255
     and t6, t6, t0
     # FH_DU__MFHA_old -> t1
     movei t1, (FH_DU__MFHA_old) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (FH_DU__MFHA_old) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (FH_DU__MFHA_old) & 0xFFFF
+    adds.l t1, t1, t4
     st.b t6, 0[t1]
     bra .L508
 .L506:
@@ -7038,10 +6315,9 @@ benchmark_body:
 .L588:
     # Bitlist -> a0
     movei a0, (Bitlist) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (Bitlist) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (Bitlist) & 0xFFFF
+    adds.l a0, a0, t4
     movei a1, 0
     movei a2, 64
     call lr, memset
@@ -7120,10 +6396,9 @@ verify_benchmark:
     ldu.l t6, 0[s2]
     # Bitlist -> t7
     movei t7, (Bitlist) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (Bitlist) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (Bitlist) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t6
     ldu.b t6, 0[t7]
     movei t0, 255
@@ -7150,40 +6425,36 @@ verify_benchmark:
 .L609:
     # tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy -> t0
     movei t0, (tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     beq t6, zero, .L610
     bra .L628
 .L610:
     # tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL -> t0
     movei t0, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     beq t6, zero, .L611
     bra .L628
 .L611:
     # tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL -> t0
     movei t0, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     beq t6, zero, .L612
     bra .L628
 .L612:
     # NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state -> t0
     movei t0, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7193,10 +6464,9 @@ verify_benchmark:
 .L613:
     # ZENTRAL_KINDERSICHERUNG_CTRL_next_state -> t0
     movei t0, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (ZENTRAL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7206,10 +6476,9 @@ verify_benchmark:
 .L614:
     # MEC_KINDERSICHERUNG_CTRL_next_state -> t0
     movei t0, (MEC_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (MEC_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7219,10 +6488,9 @@ verify_benchmark:
 .L615:
     # KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state -> t0
     movei t0, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7233,10 +6501,9 @@ verify_benchmark:
 .L616:
     # B_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (B_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (B_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7247,10 +6514,9 @@ verify_benchmark:
 .L617:
     # A_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (A_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (A_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (A_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7261,10 +6527,9 @@ verify_benchmark:
 .L618:
     # WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7275,10 +6540,9 @@ verify_benchmark:
 .L619:
     # INITIALISIERT_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (INITIALISIERT_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7288,10 +6552,9 @@ verify_benchmark:
 .L620:
     # TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7301,10 +6564,9 @@ verify_benchmark:
 .L621:
     # MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7314,10 +6576,9 @@ verify_benchmark:
 .L622:
     # OEFFNEN_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (OEFFNEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7327,10 +6588,9 @@ verify_benchmark:
 .L623:
     # SCHLIESSEN_FH_TUERMODUL_CTRL_next_state -> t0
     movei t0, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (SCHLIESSEN_FH_TUERMODUL_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7340,10 +6600,9 @@ verify_benchmark:
 .L624:
     # FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state -> t0
     movei t0, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7354,10 +6613,9 @@ verify_benchmark:
 .L625:
     # EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state -> t0
     movei t0, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7368,10 +6626,9 @@ verify_benchmark:
 .L626:
     # BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state -> t0
     movei t0, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7381,10 +6638,9 @@ verify_benchmark:
 .L627:
     # BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state -> t0
     movei t0, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
@@ -7413,202 +6669,202 @@ verify_benchmark:
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-Bitlist:    # 0xc268
+Bitlist:    # 0xab28
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-time:    # 0xc2a8
+time:    # 0xab68
     .data.b 0x00, 0x00, 0x00, 0x00
-tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL:    # 0xc2ac
+tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRL:    # 0xab6c
     .data.b 0x00, 0x00, 0x00, 0x00
-tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL:    # 0xc2b0
+tm_entered_WIEDERHOLSPERRE_FH_TUERMODUL_CTRLexited_BEREIT_FH_TUERMODUL_CTRL:    # 0xab70
     .data.b 0x00, 0x00, 0x00, 0x00
-sc_FH_TUERMODUL_CTRL_2375_2:    # 0xc2b4
+sc_FH_TUERMODUL_CTRL_2375_2:    # 0xab74
     .data.b 0x00, 0x00, 0x00, 0x00
-FH_TUERMODUL__MFHA_copy:    # 0xc2b8
+FH_TUERMODUL__MFHA_copy:    # 0xab78
     .data.b 0x00
-sc_FH_TUERMODUL_CTRL_2352_1:    # 0xc2bc
+sc_FH_TUERMODUL_CTRL_2352_1:    # 0xab7c
     .data.b 0x00, 0x00, 0x00, 0x00
-FH_TUERMODUL__MFHZ_copy:    # 0xc2c0
+FH_TUERMODUL__MFHZ_copy:    # 0xab80
     .data.b 0x00
-sc_FH_TUERMODUL_CTRL_2329_1:    # 0xc2c4
+sc_FH_TUERMODUL_CTRL_2329_1:    # 0xab84
     .data.b 0x00, 0x00, 0x00, 0x00
-sc_FH_TUERMODUL_CTRL_1781_10:    # 0xc2c8
+sc_FH_TUERMODUL_CTRL_1781_10:    # 0xab88
     .data.b 0x00, 0x00, 0x00, 0x00
-sc_FH_TUERMODUL_CTRL_1739_10:    # 0xc2cc
+sc_FH_TUERMODUL_CTRL_1739_10:    # 0xab8c
     .data.b 0x00, 0x00, 0x00, 0x00
-BLOCK_ERKENNUNG_CTRL__N:    # 0xc2d0
+BLOCK_ERKENNUNG_CTRL__N:    # 0xab90
     .data.b 0x00, 0x00, 0x00, 0x00
-BLOCK_ERKENNUNG_CTRL__N_old:    # 0xc2d4
+BLOCK_ERKENNUNG_CTRL__N_old:    # 0xab94
     .data.b 0x00, 0x00, 0x00, 0x00
-tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy:    # 0xc2d8
+tm_entered_EINSCHALTSTROM_MESSEN_BLOCK_ERKENNUNG_CTRLch_BLOCK_ERKENNUNG_CTRL__N_copy:    # 0xab98
     .data.b 0x00, 0x00, 0x00, 0x00
-NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state:    # 0xc2dc
+NICHT_INITIALISIERT_NICHT_INITIALISIERT_next_state:    # 0xab9c
     .data.b 0x00
-ZENTRAL_KINDERSICHERUNG_CTRL_next_state:    # 0xc2dd
+ZENTRAL_KINDERSICHERUNG_CTRL_next_state:    # 0xab9d
     .data.b 0x00
-MEC_KINDERSICHERUNG_CTRL_next_state:    # 0xc2de
+MEC_KINDERSICHERUNG_CTRL_next_state:    # 0xab9e
     .data.b 0x00
-KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state:    # 0xc2df
+KINDERSICHERUNG_CTRL_KINDERSICHERUNG_CTRL_next_state:    # 0xab9f
     .data.b 0x00
-B_FH_TUERMODUL_CTRL_next_state:    # 0xc2e0
+B_FH_TUERMODUL_CTRL_next_state:    # 0xaba0
     .data.b 0x00
-A_FH_TUERMODUL_CTRL_next_state:    # 0xc2e1
+A_FH_TUERMODUL_CTRL_next_state:    # 0xaba1
     .data.b 0x00
-WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state:    # 0xc2e2
+WIEDERHOLSPERRE_FH_TUERMODUL_CTRL_next_state:    # 0xaba2
     .data.b 0x00
-INITIALISIERT_FH_TUERMODUL_CTRL_next_state:    # 0xc2e3
+INITIALISIERT_FH_TUERMODUL_CTRL_next_state:    # 0xaba3
     .data.b 0x00
-TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state:    # 0xc2e4
+TIPP_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state:    # 0xaba4
     .data.b 0x00
-MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state:    # 0xc2e5
+MANUELL_SCHLIESSEN_FH_TUERMODUL_CTRL_next_state:    # 0xaba5
     .data.b 0x00
-OEFFNEN_FH_TUERMODUL_CTRL_next_state:    # 0xc2e6
+OEFFNEN_FH_TUERMODUL_CTRL_next_state:    # 0xaba6
     .data.b 0x00
-SCHLIESSEN_FH_TUERMODUL_CTRL_next_state:    # 0xc2e7
+SCHLIESSEN_FH_TUERMODUL_CTRL_next_state:    # 0xaba7
     .data.b 0x00
-FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state:    # 0xc2e8
+FH_STEUERUNG_DUMMY_FH_STEUERUNG_DUMMY_next_state:    # 0xaba8
     .data.b 0x00
-EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state:    # 0xc2e9
+EINKLEMMSCHUTZ_CTRL_EINKLEMMSCHUTZ_CTRL_next_state:    # 0xaba9
     .data.b 0x00
-BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state:    # 0xc2ea
+BEWEGUNG_BLOCK_ERKENNUNG_CTRL_next_state:    # 0xabaa
     .data.b 0x00
-BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state:    # 0xc2eb
+BLOCK_ERKENNUNG_CTRL_BLOCK_ERKENNUNG_CTRL_next_state:    # 0xabab
     .data.b 0x00
-FH_TUERMODUL__SFHA_ZENTRAL:    # 0xc2ec
+FH_TUERMODUL__SFHA_ZENTRAL:    # 0xabac
     .data.b 0x00
-FH_TUERMODUL__SFHZ_ZENTRAL:    # 0xc2ed
+FH_TUERMODUL__SFHZ_ZENTRAL:    # 0xabad
     .data.b 0x00
-stable:    # 0xc2ee
+stable:    # 0xabae
     .data.b 0x00
-FH_TUERMODUL__SFHZ_copy:    # 0xc2ef
+FH_TUERMODUL__SFHZ_copy:    # 0xabaf
     .data.b 0x00
-FH_TUERMODUL__SFHA_copy:    # 0xc2f0
+FH_TUERMODUL__SFHA_copy:    # 0xabb0
     .data.b 0x00
-FH_TUERMODUL__SFHA_ZENTRAL_old:    # 0xc2f1
+FH_TUERMODUL__SFHA_ZENTRAL_old:    # 0xabb1
     .data.b 0x00
-FH_TUERMODUL__SFHZ_ZENTRAL_old:    # 0xc2f2
+FH_TUERMODUL__SFHZ_ZENTRAL_old:    # 0xabb2
     .data.b 0x00
-FH_TUERMODUL__SFHA_MEC:    # 0xc2f3
+FH_TUERMODUL__SFHA_MEC:    # 0xabb3
     .data.b 0x00
-FH_TUERMODUL__SFHZ_MEC:    # 0xc2f4
+FH_TUERMODUL__SFHZ_MEC:    # 0xabb4
     .data.b 0x00
-FH_TUERMODUL__SFHA_MEC_old:    # 0xc2f5
+FH_TUERMODUL__SFHA_MEC_old:    # 0xabb5
     .data.b 0x00
-FH_TUERMODUL__SFHZ_MEC_old:    # 0xc2f6
+FH_TUERMODUL__SFHZ_MEC_old:    # 0xabb6
     .data.b 0x00
-FH_TUERMODUL__KL_50:    # 0xc2f7
+FH_TUERMODUL__KL_50:    # 0xabb7
     .data.b 0x00
-FH_TUERMODUL_CTRL__N:    # 0xc2f8
+FH_TUERMODUL_CTRL__N:    # 0xabb8
     .data.b 0x00, 0x00, 0x00, 0x00
-FH_TUERMODUL_CTRL__N_old:    # 0xc2fc
+FH_TUERMODUL_CTRL__N_old:    # 0xabbc
     .data.b 0x00, 0x00, 0x00, 0x00
-FH_TUERMODUL__BLOCK:    # 0xc300
+FH_TUERMODUL__BLOCK:    # 0xabc0
     .data.b 0x00
-FH_TUERMODUL__BLOCK_old:    # 0xc301
+FH_TUERMODUL__BLOCK_old:    # 0xabc1
     .data.b 0x00
-FH_TUERMODUL__MFHZ:    # 0xc302
+FH_TUERMODUL__MFHZ:    # 0xabc2
     .data.b 0x00
-FH_TUERMODUL__SFHZ:    # 0xc303
+FH_TUERMODUL__SFHZ:    # 0xabc3
     .data.b 0x00
-FH_TUERMODUL__SFHA:    # 0xc304
+FH_TUERMODUL__SFHA:    # 0xabc4
     .data.b 0x00
-FH_TUERMODUL_CTRL__INREVERS1:    # 0xc305
+FH_TUERMODUL_CTRL__INREVERS1:    # 0xabc5
     .data.b 0x00
-FH_TUERMODUL_CTRL__INREVERS2:    # 0xc306
+FH_TUERMODUL_CTRL__INREVERS2:    # 0xabc6
     .data.b 0x00
-FH_TUERMODUL__MFHA:    # 0xc307
+FH_TUERMODUL__MFHA:    # 0xabc7
     .data.b 0x00
-FH_TUERMODUL__POSITION:    # 0xc308
+FH_TUERMODUL__POSITION:    # 0xabc8
     .data.b 0x00, 0x00, 0x00, 0x00
-FH_TUERMODUL__SFHZ_old:    # 0xc30c
+FH_TUERMODUL__SFHZ_old:    # 0xabcc
     .data.b 0x00
-FH_TUERMODUL__SFHA_old:    # 0xc30d
+FH_TUERMODUL__SFHA_old:    # 0xabcd
     .data.b 0x00
-FH_TUERMODUL_CTRL__INREVERS2_copy:    # 0xc30e
+FH_TUERMODUL_CTRL__INREVERS2_copy:    # 0xabce
     .data.b 0x00
-FH_TUERMODUL_CTRL__INREVERS1_copy:    # 0xc30f
+FH_TUERMODUL_CTRL__INREVERS1_copy:    # 0xabcf
     .data.b 0x00
-step:    # 0xc310
+step:    # 0xabd0
     .data.b 0x00
-FH_TUERMODUL__EKS_LEISTE_AKTIV:    # 0xc311
+FH_TUERMODUL__EKS_LEISTE_AKTIV:    # 0xabd1
     .data.b 0x00
-FH_TUERMODUL__EKS_LEISTE_AKTIV_old:    # 0xc312
+FH_TUERMODUL__EKS_LEISTE_AKTIV_old:    # 0xabd2
     .data.b 0x00
-FH_TUERMODUL__I_EIN:    # 0xc314
+FH_TUERMODUL__I_EIN:    # 0xabd4
     .data.b 0x00, 0x00, 0x00, 0x00
-FH_TUERMODUL__I_EIN_old:    # 0xc318
+FH_TUERMODUL__I_EIN_old:    # 0xabd8
     .data.b 0x00, 0x00, 0x00, 0x00
-FH_TUERMODUL__BLOCK_copy:    # 0xc31c
+FH_TUERMODUL__BLOCK_copy:    # 0xabdc
     .data.b 0x00
-BLOCK_ERKENNUNG_CTRL__I_EIN_MAX:    # 0xc320
+BLOCK_ERKENNUNG_CTRL__I_EIN_MAX:    # 0xabe0
     .data.b 0x00, 0x00, 0x00, 0x00
-FH_TUERMODUL__MFHA_old:    # 0xc324
+FH_TUERMODUL__MFHA_old:    # 0xabe4
     .data.b 0x00
-FH_TUERMODUL__MFHZ_old:    # 0xc325
+FH_TUERMODUL__MFHZ_old:    # 0xabe5
     .data.b 0x00
-FH_DU__MFHZ:    # 0xc326
+FH_DU__MFHZ:    # 0xabe6
     .data.b 0x00
-FH_DU__MFHZ_old:    # 0xc327
+FH_DU__MFHZ_old:    # 0xabe7
     .data.b 0x00
-FH_DU__MFH:    # 0xc328
+FH_DU__MFH:    # 0xabe8
     .data.b 0x00, 0x00, 0x00, 0x00
-FH_DU__MFHA:    # 0xc32c
+FH_DU__MFHA:    # 0xabec
     .data.b 0x00
-FH_DU__MFHA_old:    # 0xc32d
+FH_DU__MFHA_old:    # 0xabed
     .data.b 0x00
-FH_DU__S_FH_TMBFZUCAN:    # 0xc32e
+FH_DU__S_FH_TMBFZUCAN:    # 0xabee
     .data.b 0x00
-FH_DU__S_FH_TMBFZUCAN_old:    # 0xc32f
+FH_DU__S_FH_TMBFZUCAN_old:    # 0xabef
     .data.b 0x00
-FH_DU__DOOR_ID:    # 0xc330
+FH_DU__DOOR_ID:    # 0xabf0
     .data.b 0x00
-FH_DU__S_FH_FTZU:    # 0xc331
+FH_DU__S_FH_FTZU:    # 0xabf1
     .data.b 0x00
-FH_DU__S_FH_TMBFZUDISC:    # 0xc332
+FH_DU__S_FH_TMBFZUDISC:    # 0xabf2
     .data.b 0x00
-FH_DU__S_FH_TMBFZUDISC_old:    # 0xc333
+FH_DU__S_FH_TMBFZUDISC_old:    # 0xabf3
     .data.b 0x00
-FH_DU__S_FH_TMBFAUFCAN:    # 0xc334
+FH_DU__S_FH_TMBFAUFCAN:    # 0xabf4
     .data.b 0x00
-FH_DU__S_FH_TMBFAUFCAN_old:    # 0xc335
+FH_DU__S_FH_TMBFAUFCAN_old:    # 0xabf5
     .data.b 0x00
-FH_DU__S_FH_FTAUF:    # 0xc336
+FH_DU__S_FH_FTAUF:    # 0xabf6
     .data.b 0x00
-FH_DU__S_FH_TMBFAUFDISC:    # 0xc337
+FH_DU__S_FH_TMBFAUFDISC:    # 0xabf7
     .data.b 0x00
-FH_DU__S_FH_TMBFAUFDISC_old:    # 0xc338
+FH_DU__S_FH_TMBFAUFDISC_old:    # 0xabf8
     .data.b 0x00
-FH_DU__S_FH_AUFDISC:    # 0xc339
+FH_DU__S_FH_AUFDISC:    # 0xabf9
     .data.b 0x00
-FH_DU__S_FH_ZUDISC:    # 0xc33a
+FH_DU__S_FH_ZUDISC:    # 0xabfa
     .data.b 0x00
-FH_DU__I_EIN:    # 0xc33c
+FH_DU__I_EIN:    # 0xabfc
     .data.b 0x00, 0x00, 0x00, 0x00
-FH_DU__EKS_LEISTE_AKTIV:    # 0xc340
+FH_DU__EKS_LEISTE_AKTIV:    # 0xac00
     .data.b 0x00
-FH_DU__POSITION:    # 0xc344
+FH_DU__POSITION:    # 0xac04
     .data.b 0x00, 0x00, 0x00, 0x00
-FH_TUERMODUL__FT:    # 0xc348
+FH_TUERMODUL__FT:    # 0xac08
     .data.b 0x00
-FH_DU__FT:    # 0xc349
+FH_DU__FT:    # 0xac09
     .data.b 0x00
-FH_DU__KL_50:    # 0xc34a
+FH_DU__KL_50:    # 0xac0a
     .data.b 0x00
-FH_DU__BLOCK:    # 0xc34b
+FH_DU__BLOCK:    # 0xac0b
     .data.b 0x00
-FH_DU__MFH_copy:    # 0xc34c
+FH_DU__MFH_copy:    # 0xac0c
     .data.b 0x00, 0x00, 0x00, 0x00
-FH_DU__I_EIN_old:    # 0xc350
+FH_DU__I_EIN_old:    # 0xac10
     .data.b 0x00, 0x00, 0x00, 0x00
-FH_DU__EKS_LEISTE_AKTIV_old:    # 0xc354
+FH_DU__EKS_LEISTE_AKTIV_old:    # 0xac14
     .data.b 0x00
-FH_DU__BLOCK_copy:    # 0xc355
+FH_DU__BLOCK_copy:    # 0xac15
     .data.b 0x00
-FH_DU__BLOCK_old:    # 0xc356
+FH_DU__BLOCK_old:    # 0xac16
     .data.b 0x00
-FH_DU__MFHZ_copy:    # 0xc357
+FH_DU__MFHZ_copy:    # 0xac17
     .data.b 0x00
-FH_DU__MFHA_copy:    # 0xc358
+FH_DU__MFHA_copy:    # 0xac18
     .data.b 0x00

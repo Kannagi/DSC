@@ -1,11 +1,10 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x1a98, fin des donnees 0x1ab0
+# Disposition : code a 0x100, fin du code 0x19c0, fin des donnees 0x19d8
 
 _start:
     movei zero, 0
     movei sp, 32776
-    movei t4, 16
-    lsl sp, sp, t4
+    lsl sp, sp, 16
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -19,17 +18,14 @@ _start:
     st.l a0, 0[zero]
     break 0
 __dsc_write:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     movei t2, 16399
-    movei t4, 16
-    lsl t2, t2, t4
+    lsl t2, t2, 16
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
 __dsc_read:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     ldu.l a0, 0[t1]
     jump lr
 main:
@@ -94,27 +90,26 @@ mulul64:
     st.q t7, 104[sp]
     st.l t8, 112[sp]
     st.l s0, 116[sp]
-    movei t1, 32
-    lsr t7, t6, t1
+    lsr t7, t6, 32
     st.q t7, 128[sp]
     ldu.q t6, 96[sp]
-    st.q t6, 120[sp]
+    move t7, t6
+    st.q t7, 120[sp]
     ldu.q t6, 104[sp]
-    movei t1, 32
-    lsr t7, t6, t1
+    lsr t7, t6, 32
     st.q t7, 144[sp]
     ldu.q t6, 104[sp]
-    st.q t6, 136[sp]
+    move t7, t6
+    st.q t7, 136[sp]
     ldu.q t6, 120[sp]
-    ldu.q t7, 136[sp]
     mulu t6, t7
     getmd P, t8
     st.q t8, 160[sp]
+    move t7, t8
     ldu.l t1, 176[sp]
-    st.q t8, 0[t1]
+    st.q t7, 0[t1]
     ldu.q t6, 160[sp]
-    movei t1, 32
-    lsr t7, t6, t1
+    lsr t7, t6, 32
     st.q t7, 152[sp]
     ldu.q t6, 128[sp]
     ldu.q t7, 136[sp]
@@ -123,11 +118,11 @@ mulul64:
     ldu.q t6, 152[sp]
     add.q t7, t8, t6
     st.q t7, 160[sp]
+    move t7, t7
     ldu.l t1, 192[sp]
     st.q t7, 0[t1]
     ldu.q t6, 160[sp]
-    movei t1, 32
-    lsr t7, t6, t1
+    lsr t7, t6, 32
     ldu.l t1, 208[sp]
     st.q t7, 0[t1]
     ldu.q t6, 120[sp]
@@ -138,11 +133,10 @@ mulul64:
     ldu.q t6, 0[t0]
     add.q t7, t8, t6
     st.q t7, 160[sp]
-    movei t1, 32
-    lsr t7, t7, t1
+    lsr t7, t7, 32
     st.q t7, 152[sp]
     ldu.q t6, 160[sp]
-    lsl t7, t6, t1
+    lsl t7, t6, 32
     ldu.l t0, 176[sp]
     ldu.q t6, 0[t0]
     add.q t8, t7, t6
@@ -201,20 +195,16 @@ modul64:
     bra .L17
 .L13:
     ldu.q t6, 0[s0]
-    movei t1, 63
-    asr t7, t6, t1
+    asr t7, t6, 63
     st.q t7, 0[s4]
     ldu.q t6, 0[s0]
-    movei t1, 1
-    lsl t7, t6, t1
+    lsl t7, t6, 1
     ldu.q t6, 0[s1]
-    movei t1, 63
-    lsr t8, t6, t1
+    lsr t8, t6, 63
     or t6, t7, t8
     st.q t6, 0[s0]
     ldu.q t6, 0[s1]
-    movei t1, 1
-    lsl t7, t6, t1
+    lsl t7, t6, 1
     st.q t7, 0[s1]
     ldu.q t6, 0[s0]
     ldu.q t7, 0[s4]
@@ -284,8 +274,8 @@ montmul:
     st.q t7, 112[sp]
     st.q t8, 120[sp]
     st.q s0, 128[sp]
-    smove a0, t6
-    smove a1, t7
+    move a0, t6
+    move a1, t7
     smove a2, s5
     smove a3, s6
     call lr, mulul64
@@ -347,11 +337,10 @@ montmul:
     smove t6, t7
     movei t2, 1
     sub.q t2, zero, t2
-    movei t3, 16
-    lsr t2, t2, t3
-    lsr t2, t2, t3
-    lsl t2, t2, t3
-    lsl t2, t2, t3
+    lsr t2, t2, 16
+    lsr t2, t2, 16
+    lsl t2, t2, 16
+    lsl t2, t2, 16
     slts t3, t7, zero
     beq t3, zero, .L28
     or t6, t6, t2
@@ -380,11 +369,10 @@ montmul:
     smove s1, s0
     movei t2, 1
     sub.q t2, zero, t2
-    movei t3, 16
-    lsr t2, t2, t3
-    lsr t2, t2, t3
-    lsl t2, t2, t3
-    lsl t2, t2, t3
+    lsr t2, t2, 16
+    lsr t2, t2, 16
+    lsl t2, t2, 16
+    lsl t2, t2, 16
     slts t3, s0, zero
     beq t3, zero, .L30
     or s1, s1, t2
@@ -444,7 +432,7 @@ xbinGCD:
     movei t0, 0
     st.q t0, 128[sp]
     st.q t6, 104[sp]
-    smove t6, t7
+    move t6, t7
     st.q t7, 112[sp]
 .L34:
     ldu.q t6, 0[s1]
@@ -455,10 +443,10 @@ xbinGCD:
     bra .L39
 .L35:
     ldu.q t6, 0[s1]
-    movei t1, 1
-    lsr t7, t6, t1
+    lsr t7, t6, 1
     st.q t7, 0[s1]
     ldu.q t6, 0[s7]
+    movei t1, 1
     and t7, t6, t1
     movei t1, 0
     bne t7, t1, .L41
@@ -467,26 +455,24 @@ xbinGCD:
     bra .L37
 .L36:
     ldu.q t6, 0[s7]
-    movei t1, 1
-    lsr t7, t6, t1
+    lsr t7, t6, 1
     st.q t7, 0[s7]
     ldu.q t6, 0[s8]
-    lsr t7, t6, t1
+    lsr t7, t6, 1
     st.q t7, 0[s8]
     bra .L34
 .L37:
     ldu.q t6, 0[s7]
     ldu.q t7, 0[s6]
     xor t8, t6, t7
-    movei t1, 1
-    lsr t6, t8, t1
+    lsr t6, t8, 1
     ldu.q t7, 0[s7]
     ldu.q t8, 0[s6]
     and s0, t7, t8
     add.q t7, t6, s0
     st.q t7, 0[s7]
     ldu.q t6, 0[s8]
-    lsr t7, t6, t1
+    lsr t7, t6, 1
     ldu.q t6, 0[s5]
     add.q t8, t7, t6
     st.q t8, 0[s8]
@@ -593,26 +579,23 @@ benchmark_body:
     st.l zero, 0[s2]
     # in_m -> t0
     movei t0, (in_m) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (in_m) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (in_m) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.q t6, 0[t0]
     st.q t6, 0[s7]
     # in_b -> t0
     movei t0, (in_b) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (in_b) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (in_b) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.q t6, 0[t0]
     st.q t6, 0[s6]
     # in_a -> t0
     movei t0, (in_a) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (in_a) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (in_a) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.q t6, 0[t0]
     st.q t6, 0[s5]
     ldu.q a0, 0[s5]
@@ -658,8 +641,7 @@ benchmark_body:
     movei t4, 0
     st.l t4, 96[sp]
     movei t4, 32768
-    movei t5, 16
-    lsl t4, t4, t5
+    lsl t4, t4, 16
     movei t5, 0
     st.l t4, 100[sp]
     ldu.q t0, 96[sp]
@@ -804,64 +786,55 @@ benchmark:
 initialise_benchmark:
     add.l sp, sp, -8
     movei t4, 14632
-    movei t5, 16
-    lsl t4, t4, t5
+    lsl t4, t4, 16
     movei t5, 63647
     adds.l t4, t4, t5
     st.l t4, 0[sp]
     movei t4, 64232
-    movei t5, 16
-    lsl t4, t4, t5
+    lsl t4, t4, 16
     movei t5, 18727
     adds.l t4, t4, t5
     st.l t4, 4[sp]
     ldu.q t0, 0[sp]
     # in_m -> t1
     movei t1, (in_m) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (in_m) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (in_m) & 0xFFFF
+    adds.l t1, t1, t4
     st.q t0, 0[t1]
     movei t4, 47411
-    movei t5, 16
-    lsl t4, t4, t5
+    lsl t4, t4, 16
     movei t5, 1395
     adds.l t4, t4, t5
     st.l t4, 0[sp]
     movei t4, 5235
-    movei t5, 16
-    lsl t4, t4, t5
+    lsl t4, t4, 16
     movei t5, 28143
     adds.l t4, t4, t5
     st.l t4, 4[sp]
     ldu.q t0, 0[sp]
     # in_b -> t1
     movei t1, (in_b) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (in_b) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (in_b) & 0xFFFF
+    adds.l t1, t1, t4
     st.q t0, 0[t1]
     movei t4, 34595
-    movei t5, 16
-    lsl t4, t4, t5
+    lsl t4, t4, 16
     movei t5, 32751
     adds.l t4, t4, t5
     st.l t4, 0[sp]
     movei t4, 1353
-    movei t5, 16
-    lsl t4, t4, t5
+    lsl t4, t4, 16
     movei t5, 14113
     adds.l t4, t4, t5
     st.l t4, 4[sp]
     ldu.q t0, 0[sp]
     # in_a -> t1
     movei t1, (in_a) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (in_a) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (in_a) & 0xFFFF
+    adds.l t1, t1, t4
     st.q t0, 0[t1]
     add.l sp, sp, 8
     jump lr
@@ -879,9 +852,9 @@ verify_benchmark:
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-in_m:    # 0x1a98
+in_m:    # 0x19c0
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-in_b:    # 0x1aa0
+in_b:    # 0x19c8
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-in_a:    # 0x1aa8
+in_a:    # 0x19d0
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

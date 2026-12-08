@@ -1,11 +1,10 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x2c98, fin des donnees 0x508c
+# Disposition : code a 0x100, fin du code 0x2a08, fin des donnees 0x4dfc
 
 _start:
     movei zero, 0
     movei sp, 32776
-    movei t4, 16
-    lsl sp, sp, t4
+    lsl sp, sp, 16
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -19,17 +18,14 @@ _start:
     st.l a0, 0[zero]
     break 0
 __dsc_write:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     movei t2, 16399
-    movei t4, 16
-    lsl t2, t2, t4
+    lsl t2, t2, 16
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
 __dsc_read:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     ldu.l a0, 0[t1]
     jump lr
 main:
@@ -47,20 +43,18 @@ main:
 .L6:
     # test_data -> t7
     movei t7, (test_data) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (test_data) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (test_data) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t6
     ldu.b t8, 0[t7]
     movei t0, 255
     and t8, t8, t0
     # orig_data -> t7
     movei t7, (orig_data) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (orig_data) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (orig_data) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t6
     ldu.b s0, 0[t7]
     and s0, s0, t0
@@ -129,18 +123,16 @@ compdecomp:
 .L12:
     # heap_ptr -> t0
     movei t0, (heap_ptr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap_ptr) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap_ptr) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     adds.l t8, t7, t6
     # heap_requested -> t0
     movei t0, (heap_requested) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap_requested) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap_requested) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l s10, 0[t0]
     adds.l t2, s10, t6
     st.l t2, 7784[sp]
@@ -157,17 +149,15 @@ compdecomp:
     st.l t2, 7792[sp]
     # heap_requested -> t1
     movei t1, (heap_requested) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (heap_requested) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (heap_requested) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # heap_end -> t0
     movei t0, (heap_end) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap_end) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap_end) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 7792[sp]
     bgeu t6, t1, .L13
@@ -177,10 +167,9 @@ compdecomp:
     ldu.l t0, 7792[sp]
     # heap_ptr -> t1
     movei t1, (heap_ptr) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (heap_ptr) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (heap_ptr) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     smove s10, t7
 .L14:
@@ -286,8 +275,7 @@ compdecomp:
     and t2, t1, t0
     st.l t2, 7856[sp]
     ldu.l t1, 7856[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s2, t1
     st.l t2, 7860[sp]
     ldu.l t1, 0[t2]
@@ -322,8 +310,7 @@ compdecomp:
     bra .L32
 .L27:
     ldu.l t1, 7892[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s2, t1
     st.l t2, 7904[sp]
     ldu.l t1, 0[t2]
@@ -335,8 +322,7 @@ compdecomp:
     bra .L29
 .L28:
     ldu.l t1, 7900[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s3, t1
     st.l t2, 7916[sp]
     ldu.l t0, 7892[sp]
@@ -377,8 +363,7 @@ compdecomp:
     bra .L39
 .L32:
     ldu.l t1, 7952[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t6, t1
     st.l t2, 7956[sp]
     smove t0, t2
@@ -391,8 +376,7 @@ compdecomp:
     bra .L38
 .L33:
     ldu.l t1, 7960[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s2, t1
     st.l t2, 7968[sp]
     ldu.l t1, 0[t2]
@@ -401,8 +385,7 @@ compdecomp:
     st.l t0, 7980[sp]
 .L34:
     ldu.l t0, 7980[sp]
-    movei t1, 1
-    lsl t2, t0, t1
+    lsl t2, t0, 1
     st.l t2, 7984[sp]
     smove t0, t2
     ldu.l t1, 7928[sp]
@@ -414,14 +397,12 @@ compdecomp:
     bra .L36
 .L35:
     ldu.l t1, 7984[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t6, t1
     st.l t2, 7992[sp]
     ldu.l t1, 0[t2]
     st.l t1, 7996[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s2, t1
     st.l t2, 8000[sp]
     ldu.l t1, 0[t2]
@@ -430,14 +411,12 @@ compdecomp:
     or t2, t0, 1
     st.l t2, 8008[sp]
     ldu.l t1, 8008[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t6, t1
     st.l t2, 8012[sp]
     ldu.l t1, 0[t2]
     st.l t1, 8016[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s2, t1
     st.l t2, 8020[sp]
     ldu.l t1, 0[t2]
@@ -455,14 +434,12 @@ compdecomp:
     st.l t3, 8040[sp]
 .L36:
     ldu.l t1, 8040[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t6, t1
     st.l t2, 8044[sp]
     ldu.l t1, 0[t2]
     st.l t1, 8048[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s2, t1
     st.l t2, 8052[sp]
     ldu.l t1, 0[t2]
@@ -474,8 +451,7 @@ compdecomp:
     bra .L38
 .L37:
     ldu.l t1, 7980[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t6, t1
     st.l t2, 8064[sp]
     ldu.l t0, 8048[sp]
@@ -491,8 +467,7 @@ compdecomp:
     bra .L34
 .L38:
     ldu.l t1, 8076[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t6, t1
     st.l t2, 8080[sp]
     ldu.l t0, 7960[sp]
@@ -512,8 +487,7 @@ compdecomp:
     ldu.l t0, 8096[sp]
     add.l t6, t0, -1
     ldu.l t7, 0[t8]
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t1, t6, 2
     adds.l t2, s3, t1
     st.l t2, 8100[sp]
     ldu.l t1, 0[t2]
@@ -530,8 +504,7 @@ compdecomp:
     bra .L45
 .L40:
     ldu.l t1, 8104[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s2, t1
     st.l t2, 8116[sp]
     ldu.l t1, 0[t2]
@@ -540,8 +513,7 @@ compdecomp:
     st.l t0, 8128[sp]
 .L41:
     ldu.l t0, 8128[sp]
-    movei t1, 1
-    lsl t2, t0, t1
+    lsl t2, t0, 1
     st.l t2, 8132[sp]
     smove t0, t2
     bge t2, t6, .L109
@@ -553,14 +525,12 @@ compdecomp:
 .L42:
     ldu.l t2, 7944[sp]
     ldu.l t1, 8132[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 8140[sp]
     ldu.l t1, 0[t2]
     st.l t1, 8144[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s2, t1
     st.l t2, 8148[sp]
     ldu.l t1, 0[t2]
@@ -570,14 +540,12 @@ compdecomp:
     st.l t2, 8156[sp]
     ldu.l t2, 7944[sp]
     ldu.l t1, 8156[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 8160[sp]
     ldu.l t1, 0[t2]
     st.l t1, 8164[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s2, t1
     st.l t2, 8168[sp]
     ldu.l t1, 0[t2]
@@ -596,14 +564,12 @@ compdecomp:
 .L43:
     ldu.l t2, 7944[sp]
     ldu.l t1, 8188[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 8192[sp]
     ldu.l t1, 0[t2]
     st.l t1, 8196[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s2, t1
     st.l t2, 8200[sp]
     ldu.l t1, 0[t2]
@@ -616,8 +582,7 @@ compdecomp:
 .L44:
     ldu.l t2, 7944[sp]
     ldu.l t1, 8128[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 8212[sp]
     ldu.l t0, 8196[sp]
@@ -635,22 +600,19 @@ compdecomp:
 .L45:
     ldu.l t2, 7944[sp]
     ldu.l t1, 8224[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 8228[sp]
     ldu.l t0, 8104[sp]
     st.l t0, 0[t2]
     ldu.l t1, 0[t8]
     st.l t1, 8232[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s2, t1
     st.l t2, 8236[sp]
     ldu.l t1, 0[t2]
     st.l t1, 8240[sp]
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l t2, s2, t1
     st.l t2, 8244[sp]
     ldu.l t1, 0[t2]
@@ -663,14 +625,12 @@ compdecomp:
     add.l t2, t0, 255
     st.l t2, 8256[sp]
     ldu.l t1, 8256[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s2, t1
     st.l t2, 8260[sp]
     ldu.l t0, 8252[sp]
     st.l t0, 0[t2]
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l t2, s4, t1
     st.l t2, 8264[sp]
     ldu.l t0, 8256[sp]
@@ -679,8 +639,7 @@ compdecomp:
     ldu.l t1, 8096[sp]
     subs.l t7, t0, t1
     ldu.l t1, 8232[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s4, t1
     st.l t2, 8268[sp]
     st.l t7, 0[t2]
@@ -694,8 +653,7 @@ compdecomp:
 .L112:
     movei t7, 1
 .L46:
-    movei t1, 1
-    lsl t2, t7, t1
+    lsl t2, t7, 1
     st.l t2, 8276[sp]
     smove t0, t2
     bge t2, t6, .L113
@@ -707,14 +665,12 @@ compdecomp:
 .L47:
     ldu.l t2, 7944[sp]
     ldu.l t1, 8276[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 8284[sp]
     ldu.l t1, 0[t2]
     st.l t1, 8288[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s2, t1
     st.l t2, 8292[sp]
     ldu.l t1, 0[t2]
@@ -724,14 +680,12 @@ compdecomp:
     st.l t2, 8300[sp]
     ldu.l t2, 7944[sp]
     ldu.l t1, 8300[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 8304[sp]
     ldu.l t1, 0[t2]
     st.l t1, 8308[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s2, t1
     st.l t2, 8312[sp]
     ldu.l t1, 0[t2]
@@ -750,14 +704,12 @@ compdecomp:
 .L48:
     ldu.l t2, 7944[sp]
     ldu.l t1, 8332[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, t2, t1
     st.l t2, 8336[sp]
     ldu.l t1, 0[t2]
     st.l t1, 8340[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t2, s2, t1
     st.l t2, 8344[sp]
     ldu.l t1, 0[t2]
@@ -769,8 +721,7 @@ compdecomp:
     bra .L50
 .L49:
     ldu.l t2, 7944[sp]
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l t2, t2, t1
     st.l t2, 8356[sp]
     ldu.l t0, 8340[sp]
@@ -787,8 +738,7 @@ compdecomp:
 .L50:
     ldu.l t7, 7944[sp]
     ldu.l t1, 8368[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     ldu.l t0, 8256[sp]
     st.l t0, 0[t7]
@@ -801,16 +751,14 @@ compdecomp:
     movei t7, 1
 .L51:
     add.l t6, t7, 256
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t1, t6, 2
     adds.l t7, s4, t1
     st.l zero, 0[t7]
     movei t6, 0
     movei t7, 0
     movei t8, 0
 .L52:
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s3, s2, t1
     ldu.l t1, 0[s3]
     st.l t1, 8388[sp]
@@ -818,8 +766,7 @@ compdecomp:
     bne t1, zero, .L53
     bra .L54
 .L53:
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s3, s4, t1
     ldu.l t1, 0[s3]
     st.l t1, 8392[sp]
@@ -838,8 +785,7 @@ compdecomp:
     st.l t0, 8420[sp]
     bra .L55
 .L54:
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s3, s5, t1
     st.l zero, 0[s3]
     smove t1, t8
@@ -868,14 +814,12 @@ compdecomp:
     cmove.ne t3, t0, t1
     st.l t3, 8440[sp]
     ldu.l t0, 8420[sp]
-    movei t1, 1
-    lsl t2, t0, t1
+    lsl t2, t0, 1
     st.l t2, 8444[sp]
     ldu.l t0, 8412[sp]
     add.l t2, t0, 1
     st.l t2, 8448[sp]
-    movei t0, 2
-    lsl t1, t3, t0
+    lsl t1, t3, 2
     adds.l t2, s4, t1
     st.l t2, 8452[sp]
     ldu.l t1, 0[t2]
@@ -897,8 +841,7 @@ compdecomp:
     st.l t0, 8420[sp]
     bra .L55
 .L56:
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s3, s5, t1
     ldu.l t0, 8476[sp]
     st.l t0, 0[s3]
@@ -1022,10 +965,7 @@ compdecomp:
     add.l t2, t0, 1
     st.l t2, 8592[sp]
     ldu.l t0, 8560[sp]
-    movei t1, 1
-    lsl t2, t0, t1
-    movei t0, 255
-    and t2, t2, t0
+    lsl t2, t0, 1
     st.l t2, 8596[sp]
     ldu.l t0, 8568[sp]
     st.l t0, 8604[sp]
@@ -1038,8 +978,7 @@ compdecomp:
     and s4, s4, t0
     and t2, s4, t0
     st.l t2, 8624[sp]
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t1, t2, 2
     adds.l s4, s5, t1
     ldu.l t1, 0[s4]
     st.l t1, 8628[sp]
@@ -1058,8 +997,7 @@ compdecomp:
     and t2, t2, t0
     st.l t2, 8636[sp]
     ldu.l t0, 8584[sp]
-    movei t1, 1
-    lsr s4, t0, t1
+    lsr s4, t0, 1
     ldu.l t0, 8576[sp]
     add.l t2, t0, 1
     st.l t2, 8640[sp]
@@ -1147,14 +1085,12 @@ compdecomp:
     and t6, s4, t0
     st.b t6, 0[t8]
     add.l t6, t8, 1
-    movei t0, 2
-    lsl t1, s4, t0
+    lsl t1, s4, 2
     adds.l t7, s5, t1
     ldu.l t1, 0[t7]
     st.l t1, 8728[sp]
     adds.l t7, s6, s4
     ldu.b t1, 0[t7]
-    movei t0, 255
     and t1, t1, t0
     st.l t1, 8732[sp]
     movei t0, 255
@@ -1185,8 +1121,7 @@ compdecomp:
     st.l t0, 8776[sp]
 .L72:
     ldu.l t0, 8776[sp]
-    movei t1, 1
-    lsl t2, t0, t1
+    lsl t2, t0, 1
     st.l t2, 8780[sp]
     or t2, t2, 1
     st.l t2, 8784[sp]
@@ -1205,8 +1140,7 @@ compdecomp:
     cmove.ne t3, t0, t1
     st.l t3, 8800[sp]
     ldu.l t0, 8768[sp]
-    movei t1, 1
-    lsr t2, t0, t1
+    lsr t2, t0, 1
     st.l t2, 8804[sp]
     ldu.l t0, 8760[sp]
     add.l t2, t0, 1
@@ -1225,8 +1159,7 @@ compdecomp:
     st.l t0, 8776[sp]
     bra .L72
 .L73:
-    movei t0, 2
-    lsl t1, s4, t0
+    lsl t1, s4, 2
     adds.l t7, s7, t1
     ldu.l t0, 8820[sp]
     st.l t0, 0[t7]
@@ -1243,8 +1176,7 @@ compdecomp:
     bra .L69
 .L75:
     ldu.l t1, 8832[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t6, s7, t1
     ldu.l t7, 0[t6]
     ldu.l t1, 8832[sp]
@@ -1255,8 +1187,7 @@ compdecomp:
     ldu.l t6, 8832[sp]
 .L76:
     add.l s4, t6, -1
-    movei t0, 2
-    lsl t1, s4, t0
+    lsl t1, s4, 2
     adds.l s5, s7, t1
     ldu.l s6, 0[s5]
     bgeu t7, s6, .L133
@@ -1265,8 +1196,7 @@ compdecomp:
     smove s5, t6
     bra .L78
 .L77:
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t1, t6, 2
     adds.l s5, s7, t1
     st.l s6, 0[s5]
     adds.l s5, s8, s4
@@ -1283,8 +1213,7 @@ compdecomp:
     smove t6, s4
     bra .L76
 .L78:
-    movei t0, 2
-    lsl t1, s5, t0
+    lsl t1, s5, 2
     adds.l t6, s7, t1
     st.l t7, 0[t6]
     adds.l t6, s8, s5
@@ -1300,8 +1229,7 @@ compdecomp:
     st.l t6, 8832[sp]
     bra .L75
 .L79:
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l t6, s7, t1
     ldu.l t8, 0[t6]
     add.l s4, t7, 1
@@ -1319,8 +1247,7 @@ compdecomp:
     movei s4, 128
     movei t8, 0
 .L81:
-    movei t1, 1
-    lsl s0, t8, t1
+    lsl s0, t8, 1
     or s10, s0, 1
     ldu.b t1, 0[t6]
     movei t0, 255
@@ -1341,8 +1268,7 @@ compdecomp:
     cmove.ne s0, t0, s10
     smove s10, s9
 .L82:
-    movei t0, 2
-    lsl t1, s10, t0
+    lsl t1, s10, 2
     adds.l t2, s7, t1
     st.l t2, 8896[sp]
     ldu.l t1, 0[t2]
@@ -1386,7 +1312,7 @@ compdecomp:
 .L85:
     movei t1, 1
     sltu s0, t1, s4
-    lsr s10, s4, t1
+    lsr s10, s4, 1
     movei t2, 128
     smove t3, t2
     cmove.ne t3, s0, s10
@@ -1450,55 +1376,48 @@ benchmark_body:
 .L147:
     # heap -> t0
     movei t0, (heap) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap) & 0xFFFF
+    adds.l t0, t0, t4
     # heap_ptr -> t1
     movei t1, (heap_ptr) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (heap_ptr) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (heap_ptr) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     # heap + 8192 -> t0
     movei t0, (heap + 8192) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (heap + 8192) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (heap + 8192) & 0xFFFF
+    adds.l t0, t0, t4
     # heap_end -> t1
     movei t1, (heap_end) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (heap_end) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (heap_end) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     # heap_requested -> t1
     movei t1, (heap_requested) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (heap_requested) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (heap_requested) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     movei t6, 0
 .L148:
     # orig_data -> t7
     movei t7, (orig_data) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (orig_data) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (orig_data) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t6
     ldu.b t8, 0[t7]
     movei t0, 255
     and t8, t8, t0
     # test_data -> t7
     movei t7, (test_data) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (test_data) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (test_data) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t6
     st.b t8, 0[t7]
     add.l t7, t6, 1
@@ -1511,10 +1430,9 @@ benchmark_body:
 .L149:
     # test_data -> a0
     movei a0, (test_data) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (test_data) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (test_data) & 0xFFFF
+    adds.l a0, a0, t4
     movei a1, 500
     call lr, compdecomp
     add.l t6, s4, 1
@@ -1546,13 +1464,13 @@ benchmark:
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-heap_ptr:    # 0x2c98
+heap_ptr:    # 0x2a08
     .data.b 0x00, 0x00, 0x00, 0x00
-heap_end:    # 0x2c9c
+heap_end:    # 0x2a0c
     .data.b 0x00, 0x00, 0x00, 0x00
-heap_requested:    # 0x2ca0
+heap_requested:    # 0x2a10
     .data.b 0x00, 0x00, 0x00, 0x00
-test_data:    # 0x2ca4
+test_data:    # 0x2a14
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -1585,7 +1503,7 @@ test_data:    # 0x2ca4
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00
-orig_data:    # 0x2e98
+orig_data:    # 0x2c08
     .data.b 0x4a, 0x32, 0x4f, 0x5a, 0x46, 0x35, 0x30, 0x46, 0x59, 0x4c, 0x44, 0x35, 0x55, 0x54, 0x56, 0x59
     .data.b 0x59, 0x52, 0x4d, 0x54, 0x30, 0x56, 0x58, 0x4f, 0x30, 0x31, 0x56, 0x43, 0x35, 0x46, 0x4e, 0x49
     .data.b 0x42, 0x31, 0x43, 0x47, 0x31, 0x32, 0x4d, 0x54, 0x49, 0x50, 0x54, 0x32, 0x43, 0x49, 0x56, 0x30
@@ -1618,7 +1536,7 @@ orig_data:    # 0x2e98
     .data.b 0x35, 0x52, 0x44, 0x50, 0x35, 0x4d, 0x54, 0x48, 0x41, 0x30, 0x59, 0x4b, 0x30, 0x41, 0x49, 0x4c
     .data.b 0x43, 0x58, 0x4c, 0x48, 0x31, 0x4a, 0x43, 0x53, 0x50, 0x56, 0x43, 0x45, 0x4b, 0x42, 0x48, 0x4b
     .data.b 0x53, 0x4b, 0x5a, 0x52
-heap:    # 0x308c
+heap:    # 0x2dfc
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

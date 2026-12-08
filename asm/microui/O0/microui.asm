@@ -1,12 +1,10 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x10270, fin des donnees 0x1203e
+# Disposition : code a 0x100, fin du code 0x10cb0, fin des donnees 0x13dc4
 
 _start:
     movei zero, 0
     movei sp, 32776
-    movei t4, 16
-    lsl sp, sp, t4
-    smove fp, sp
+    lsl sp, sp, 16
     movei a0, 0
     movei a1, 0
     movei a2, 0
@@ -19,198 +17,149 @@ _start:
     st.l a0, 0[zero]
     break 0
 __dsc_write:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     movei t2, 16399
-    movei t4, 16
-    lsl t2, t2, t4
+    lsl t2, t2, 16
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
 __dsc_read:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     ldu.l a0, 0[t1]
     jump lr
 mu_vec2:
-    add.l sp, sp, -56
-    st.q s0, 0[sp]
-    st.q s1, 8[sp]
-    st.q s2, 16[sp]
-    st.q s3, 24[sp]
-    smove t8, a0
-    smove t6, a1
-    smove t7, a2
-    add.l s0, sp, 40
-    add.l s1, sp, 44
-    add.l s2, sp, 48
-    smove s3, t8
-    st.l t8, 40[sp]
-    st.l t6, 44[sp]
-    st.l t7, 48[sp]
-    st.l t6, 0[t8]
-    ldu.l t6, 48[sp]
-    add.l t7, t8, 4
-    st.l t6, 4[t8]
-    ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    ldu.q s3, 24[sp]
-    add.l sp, sp, 56
+    add.l sp, sp, -16
+    st.l a0, 0[sp]
+    st.l a1, 4[sp]
+    st.l a2, 8[sp]
+    st.l a1, 0[a0]
+    ldu.l t6, 8[sp]
+    st.l t6, 4[a0]
+    add.l sp, sp, 16
     jump lr
 mu_rect:
-    add.l sp, sp, -96
+    add.l sp, sp, -32
     st.q s0, 0[sp]
-    st.q s1, 8[sp]
-    st.q s2, 16[sp]
-    st.q s3, 24[sp]
-    st.q s4, 32[sp]
-    st.q s5, 40[sp]
-    st.q s6, 48[sp]
-    st.q s7, 56[sp]
-    smove s1, a0
-    smove t6, a1
-    smove t7, a2
-    smove t8, a3
-    smove s0, a4
-    add.l s2, sp, 72
-    add.l s3, sp, 76
-    add.l s4, sp, 80
-    add.l s5, sp, 84
-    add.l s6, sp, 88
-    smove s7, s1
-    st.l s1, 72[sp]
-    st.l t6, 76[sp]
-    st.l t7, 80[sp]
-    st.l t8, 84[sp]
-    st.l s0, 88[sp]
-    st.l t6, 0[s1]
-    ldu.l t6, 80[sp]
-    st.l t6, 4[s1]
-    ldu.l t6, 84[sp]
-    st.l t6, 8[s1]
-    ldu.l t6, 88[sp]
-    add.l t7, s1, 12
-    st.l t6, 12[s1]
+    st.l a0, 8[sp]
+    st.l a1, 12[sp]
+    st.l a2, 16[sp]
+    st.l a3, 20[sp]
+    st.l a4, 24[sp]
+    st.l a1, 0[a0]
+    ldu.l t6, 16[sp]
+    st.l t6, 4[a0]
+    ldu.l t6, 20[sp]
+    st.l t6, 8[a0]
+    ldu.l t6, 24[sp]
+    st.l t6, 12[a0]
     ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    ldu.q s3, 24[sp]
-    ldu.q s4, 32[sp]
-    ldu.q s5, 40[sp]
-    ldu.q s6, 48[sp]
-    ldu.q s7, 56[sp]
-    add.l sp, sp, 96
+    add.l sp, sp, 32
+    jump lr
+mu_color:
+    add.l sp, sp, -32
+    st.q s0, 0[sp]
+    movei t0, 255
+    and t7, a1, t0
+    st.l a0, 8[sp]
+    st.l a1, 12[sp]
+    st.l a2, 16[sp]
+    st.l a3, 20[sp]
+    st.l a4, 24[sp]
+    st.b t7, 0[a0]
+    ldu.l t6, 16[sp]
+    and t7, t6, t0
+    st.b t7, 1[a0]
+    ldu.l t6, 20[sp]
+    and t7, t6, t0
+    st.b t7, 2[a0]
+    ldu.l t6, 24[sp]
+    and t7, t6, t0
+    st.b t7, 3[a0]
+    ldu.q s0, 0[sp]
+    add.l sp, sp, 32
     jump lr
 mu_init:
-    add.l sp, sp, -32
+    add.l sp, sp, -24
     st.l lr, 0[sp]
     st.q s0, 8[sp]
-    smove t6, a0
-    add.l s0, sp, 24
-    st.l t6, 24[sp]
-    smove a0, t6
+    add.l s0, sp, 16
     movei a1, 0
-    movei a2, 6476
+    movei a2, 11276
+    st.l a0, 16[sp]
     call lr, memset
-    st.l a0, 28[sp]
+    st.l a0, 20[sp]
     ldu.l t6, 0[s0]
     # draw_frame -> t0
-    movei t0, (draw_frame) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (draw_frame) & 0xFFFF
-    adds.l t0, t0, t5
+    add.l t0, zero, 0x448
     st.l t0, 8[t6]
     ldu.l t6, 0[s0]
     add.l t7, t6, 12
     smove a0, t7
     smove t0, t7
     # default_style -> t1
-    movei t1, (default_style) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (default_style) & 0xFFFF
-    adds.l t1, t1, t5
+    add.l t1, zero, 0x80010cb0
     movei t2, 92
-.L12:
-    beq t2, zero, .L13
+.L15:
+    beq t2, zero, .L16
     ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
     add.l t1, t1, 1
+    st.b t3, 0[t0]
     add.l t0, t0, 1
     movei t4, 1
     subs.l t2, t2, t4
-    bra .L12
-.L13:
+    bra .L15
+.L16:
     ldu.l t6, 0[s0]
     add.l t7, t6, 12
     ldu.l t6, 0[s0]
-    add.l t8, t6, 104
     st.l t7, 104[t6]
-    ldu.l lr, 0[sp]
     ldu.q s0, 8[sp]
-    add.l sp, sp, 32
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 24
     jump lr
 draw_frame:
-    add.l sp, sp, -120
+    add.l sp, sp, -80
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
     st.q s2, 24[sp]
     st.q s3, 32[sp]
-    st.q s4, 40[sp]
-    st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    st.q s7, 64[sp]
-    smove s1, a0
-    smove t6, a1
-    smove t7, a2
-    smove t8, a3
-    smove s0, a4
-    smove s2, a5
-    add.l s3, sp, 80
-    add.l s4, sp, 96
-    add.l s5, sp, 100
-    add.l s6, sp, 104
-    smove s7, s3
-    st.l t6, 80[sp]
-    st.l t7, 84[sp]
-    st.l t8, 88[sp]
-    st.l s0, 92[sp]
-    st.l s1, 96[sp]
-    st.l s2, 100[sp]
-    smove a0, s1
-    ldu.l t7, 104[s1]
+    add.l s0, sp, 40
+    add.l s1, sp, 56
+    add.l s2, sp, 60
+    add.l s3, sp, 64
+    st.l a1, 40[sp]
+    st.l a2, 44[sp]
+    st.l a3, 48[sp]
+    st.l a4, 52[sp]
+    st.l a0, 56[sp]
+    st.l a5, 60[sp]
+    ldu.l t7, 56[sp]
+    ldu.l t7, 104[t7]
     add.l t8, t7, 36
-    movei t0, 2
-    lsl t1, s2, t0
-    adds.l a5, t8, t1
-    ldu.l a1, 80[sp]
-    ldu.l a2, 84[sp]
-    ldu.l a3, 88[sp]
-    add.l t7, s3, 12
-    smove a4, s0
+    smove t7, a5
+    add.l a5, t8, t7<<2
+    add.l t7, s0, 12
     call lr, mu_draw_rect
-    ldu.l t6, 0[s5]
+    ldu.l t6, 0[s2]
     movei t1, 12
-    bne t6, t1, .L17
-    bra .L15
-.L17:
-    ldu.l t6, 0[s5]
-    movei t1, 13
-    bne t6, t1, .L18
-    bra .L15
-.L18:
-    ldu.l t6, 0[s5]
-    movei t1, 3
-    bne t6, t1, .L25
-    bra .L15
-.L25:
-    bra .L20
-    bra .L15
+    bne t6, t1, .L20
+    bra .L18
 .L20:
-    ldu.l t6, 0[s4]
+    ldu.l t6, 0[s2]
+    movei t1, 13
+    bne t6, t1, .L21
+    bra .L18
+.L21:
+    ldu.l t6, 0[s2]
+    movei t1, 3
+    bne t6, t1, .L28
+    bra .L18
+.L28:
+    bra .L23
+    bra .L18
+.L23:
+    ldu.l t6, 0[s1]
     ldu.l t6, 104[t6]
     add.l t7, t6, 36
     add.l t6, t7, 4
@@ -218,1798 +167,39 @@ draw_frame:
     ldu.b t6, 3[t6]
     movei t0, 255
     and t6, t6, t0
-    beq t6, zero, .L26
-    bra .L21
-.L26:
-    bra .L15
-.L21:
-    ldu.l s0, 0[s4]
-    ldu.l a1, 0[s3]
-    ldu.l a2, 4[s3]
-    ldu.l a3, 8[s3]
-    ldu.l a4, 12[s3]
-    smove a0, s6
+    beq t6, zero, .L29
+    bra .L24
+.L29:
+    bra .L18
+.L24:
+    ldu.l a4, 12[s0]
+    ldu.l a3, 8[s0]
+    ldu.l a2, 4[s0]
+    ldu.l a1, 0[s0]
+    ldu.l s2, 0[s1]
+    smove a0, s3
     movei a5, 1
     call lr, expand_rect
-    ldu.l t6, 0[s4]
+    ldu.l a4, 12[s3]
+    ldu.l a3, 8[s3]
+    ldu.l a2, 4[s3]
+    ldu.l a1, 0[s3]
+    ldu.l t6, 0[s1]
     ldu.l t6, 104[t6]
     add.l t7, t6, 36
     add.l a5, t7, 4
-    ldu.l a1, 0[s6]
-    ldu.l a2, 4[s6]
-    ldu.l a3, 8[s6]
-    add.l t7, s6, 12
-    ldu.l a4, 12[s6]
-    smove a0, s0
-    call lr, mu_draw_box
-.L15:
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    add.l sp, sp, 120
-    jump lr
-mu_draw_rect:
-    add.l sp, sp, -120
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    st.q s4, 40[sp]
-    st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    st.q s7, 64[sp]
-    smove s2, a0
-    smove t6, a1
-    smove t7, a2
-    smove t8, a3
-    smove s1, a4
-    smove s0, a5
-    add.l s3, sp, 80
-    add.l s4, sp, 96
-    add.l s5, sp, 100
-    add.l s6, sp, 104
-    smove s7, s3
-    st.l t6, 80[sp]
-    st.l t7, 84[sp]
-    st.l t8, 88[sp]
-    st.l s1, 92[sp]
-    st.l s2, 96[sp]
-    smove a1, s2
-    smove a0, s6
-    call lr, mu_get_clip_rect
-    smove a0, s3
-    smove a1, s3
-    smove a2, s6
-    call lr, intersect_rects
-    add.l t6, s3, 8
-    ldu.l t7, 8[s3]
-    bge zero, t7, .L33
-    bra .L30
-.L33:
-    bra .L28
-.L30:
-    add.l t6, s3, 12
-    ldu.l t7, 12[s3]
-    bge zero, t7, .L34
-    bra .L31
-.L34:
-    bra .L28
-.L31:
-    ldu.l a0, 0[s4]
-    movei a1, 3
-    movei a2, 28
-    call lr, mu_push_command
-    st.l a0, 0[s5]
-    ldu.l t6, 0[s5]
-    smove t7, t6
-    add.l t6, t6, 8
-    smove a0, t6
-    smove a1, s3
-    smove t0, t6
-    smove t1, s3
-    movei t2, 16
-.L35:
-    beq t2, zero, .L36
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L35
-.L36:
-    ldu.l t6, 0[s5]
-    smove t7, t6
-    add.l t6, t6, 24
-    smove a0, t6
-    smove a1, s0
-    smove t0, t6
-    smove t1, s0
-    movei t2, 4
-.L37:
-    beq t2, zero, .L28
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L37
-.L28:
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    add.l sp, sp, 120
-    jump lr
-expand_rect:
-    add.l sp, sp, -88
-    st.q s0, 0[sp]
-    st.q s1, 8[sp]
-    st.q s2, 16[sp]
-    st.q s3, 24[sp]
-    st.q s4, 32[sp]
-    st.q s5, 40[sp]
-    st.q s6, 48[sp]
-    smove s2, a0
-    smove t6, a1
-    smove t7, a2
-    smove t8, a3
-    smove s0, a4
-    smove s1, a5
-    st.l s2, 64[sp]
-    st.l t6, 68[sp]
-    st.l t7, 72[sp]
-    st.l t8, 76[sp]
-    st.l s0, 80[sp]
-    st.l s1, 84[sp]
-    ldu.l t7, 68[sp]
-    subs.l t8, t7, s1
-    ldu.l t7, 72[sp]
-    subs.l s0, t7, s1
-    ldu.l t7, 76[sp]
-    movei t1, 2
-    mulu s1, t1
-    getmd P, s1
-    adds.l t6, t7, s1
-    ldu.l s1, 80[sp]
-    ldu.l t7, 84[sp]
-    mulu t7, t1
-    getmd P, s3
-    adds.l t7, s1, s3
+    add.l t7, s3, 12
     smove a0, s2
-    smove a1, t8
-    smove a2, s0
-    smove a3, t6
-    smove a4, t7
-    ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    ldu.q s3, 24[sp]
-    ldu.q s4, 32[sp]
-    ldu.q s5, 40[sp]
-    ldu.q s6, 48[sp]
-    add.l sp, sp, 88
-    jump mu_rect
-    ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    ldu.q s3, 24[sp]
-    ldu.q s4, 32[sp]
-    ldu.q s5, 40[sp]
-    ldu.q s6, 48[sp]
-    add.l sp, sp, 88
-    jump lr
-mu_draw_box:
-    add.l sp, sp, -184
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    st.q s4, 40[sp]
-    st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    st.q s7, 64[sp]
-    st.q s8, 72[sp]
-    st.q s9, 80[sp]
-    smove s2, a0
-    smove t6, a1
-    smove t7, a2
-    smove t8, a3
-    smove s1, a4
-    smove s0, a5
-    add.l s3, sp, 96
-    add.l s4, sp, 112
-    add.l s5, sp, 116
-    add.l s6, sp, 132
-    add.l s7, sp, 148
-    add.l s8, sp, 164
-    st.l t6, 96[sp]
-    st.l t7, 100[sp]
-    st.l t8, 104[sp]
-    st.l s1, 108[sp]
-    st.l s2, 112[sp]
-    smove s1, s2
-    ldu.l t7, 96[sp]
-    add.l a1, t7, 1
-    ldu.l a2, 100[sp]
-    add.l a3, t8, -2
-    smove a0, s5
-    movei a4, 1
-    call lr, mu_rect
-    ldu.l a1, 0[s5]
-    ldu.l a2, 4[s5]
-    ldu.l a3, 8[s5]
-    ldu.l a4, 12[s5]
-    smove a0, s1
-    smove a5, s0
-    call lr, mu_draw_rect
-    ldu.l s1, 0[s4]
-    ldu.l t7, 0[s3]
-    add.l a1, t7, 1
-    ldu.l t8, 4[s3]
-    ldu.l s2, 12[s3]
-    adds.l t7, t8, s2
-    add.l a2, t7, -1
-    ldu.l s2, 8[s3]
-    add.l a3, s2, -2
-    smove a0, s6
-    movei a4, 1
-    call lr, mu_rect
-    ldu.l a1, 0[s6]
-    ldu.l a2, 4[s6]
-    ldu.l a3, 8[s6]
-    ldu.l a4, 12[s6]
-    smove a0, s1
-    smove a5, s0
-    call lr, mu_draw_rect
-    ldu.l s1, 0[s4]
-    ldu.l a1, 0[s3]
-    ldu.l a2, 4[s3]
-    ldu.l a4, 12[s3]
-    smove a0, s7
-    movei a3, 1
-    call lr, mu_rect
-    ldu.l a1, 0[s7]
-    ldu.l a2, 4[s7]
-    ldu.l a3, 8[s7]
-    ldu.l a4, 12[s7]
-    smove a0, s1
-    smove a5, s0
-    call lr, mu_draw_rect
-    ldu.l s1, 0[s4]
-    ldu.l t7, 0[s3]
-    ldu.l t8, 8[s3]
-    adds.l t6, t7, t8
-    add.l a1, t6, -1
-    ldu.l a2, 4[s3]
-    ldu.l a4, 12[s3]
-    smove a0, s8
-    movei a3, 1
-    call lr, mu_rect
-    ldu.l t7, 0[s8]
-    ldu.l t8, 4[s8]
-    ldu.l s2, 8[s8]
-    ldu.l s3, 12[s8]
-    smove a0, s1
-    smove a1, t7
-    smove a2, t8
-    smove a3, s2
-    smove a4, s3
-    smove a5, s0
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
+    call lr, mu_draw_box
+.L18:
     ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
-    add.l sp, sp, 184
-    jump mu_draw_rect
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
     ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
-    add.l sp, sp, 184
-    jump lr
-mu_get_clip_rect:
-    add.l sp, sp, -48
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    smove s0, a0
-    smove t6, a1
-    add.l t7, sp, 32
-    add.l s1, sp, 36
-    smove t8, s0
-    st.l s0, 32[sp]
-    st.l t6, 36[sp]
-    ldu.l t6, 0[s1]
-    movei t0, 4464
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    bge zero, t7, .L49
-    bra .L51
-.L49:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 265
-    # .str.11 -> a4
-    movei a4, (.str.11) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.11) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 40[sp]
-    call lr, abort
-.L51:
-    ldu.l t6, 0[s1]
-    movei t0, 4464
-    adds.l t7, t6, t0
-    add.l t6, t7, 4
-    ldu.l t7, 0[s1]
-    adds.l t8, t7, t0
-    ldu.l t8, 0[t8]
-    add.l t7, t8, -1
-    movei t0, 4
-    lsl t1, t7, t0
-    adds.l t8, t6, t1
-    smove t6, s0
-    smove t7, t8
-    smove t0, s0
-    smove t1, t8
-    movei t2, 16
-.L53:
-    beq t2, zero, .L46
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L53
-.L46:
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
     ldu.q s1, 16[sp]
-    add.l sp, sp, 48
-    jump lr
-intersect_rects:
-    add.l sp, sp, -192
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    st.q s4, 40[sp]
-    st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    st.q s7, 64[sp]
-    st.q s8, 72[sp]
-    st.q s9, 80[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    add.l s0, sp, 96
-    add.l s1, sp, 100
-    add.l s2, sp, 104
-    add.l s3, sp, 108
-    add.l s4, sp, 124
-    add.l s5, sp, 140
-    add.l s6, sp, 144
-    add.l s7, sp, 148
-    add.l s8, sp, 152
-    add.l s9, sp, 156
-    st.l t6, 96[sp]
-    st.l t7, 100[sp]
-    st.l t8, 104[sp]
-    smove t6, t7
-    smove a0, s3
-    smove a1, t7
-    smove t0, s3
-    smove t1, t7
-    movei t2, 16
-.L74:
-    beq t2, zero, .L75
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L74
-.L75:
-    ldu.l t6, 0[s2]
-    smove a0, s4
-    smove a1, t6
-    smove t0, s4
-    smove t1, t6
-    movei t2, 16
-.L76:
-    beq t2, zero, .L77
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L76
-.L77:
-    ldu.l t7, 0[s3]
-    smove t6, s4
-    ldu.l t8, 0[s4]
-    bge t8, t7, .L78
-    bra .L58
-.L78:
-    bra .L59
-.L58:
-    ldu.l t7, 0[s3]
-    smove t6, t7
-    bra .L60
-.L59:
-    ldu.l t8, 0[s4]
-    smove t6, t8
-.L60:
-    st.l t6, 0[s5]
-    ldu.l t7, 4[s3]
-    add.l t6, s4, 4
-    ldu.l t8, 4[s4]
-    bge t8, t7, .L79
-    bra .L61
-.L79:
-    bra .L62
-.L61:
-    ldu.l t7, 4[s3]
-    smove t6, t7
-    bra .L63
-.L62:
-    ldu.l t8, 4[s4]
-    smove t6, t8
-.L63:
-    st.l t6, 0[s6]
-    ldu.l t7, 0[s3]
-    ldu.l t8, 8[s3]
-    adds.l t6, t7, t8
-    ldu.l t8, 0[s4]
-    ldu.l s1, 8[s4]
-    adds.l t7, t8, s1
-    bge t6, t7, .L80
-    bra .L64
-.L80:
-    bra .L65
-.L64:
-    ldu.l t7, 0[s3]
-    ldu.l t8, 8[s3]
-    adds.l t6, t7, t8
-    smove t8, t6
-    bra .L66
-.L65:
-    ldu.l t8, 0[s4]
-    ldu.l s1, 8[s4]
-    adds.l t7, t8, s1
-    smove t8, t7
-.L66:
-    st.l t8, 0[s7]
-    ldu.l t7, 4[s3]
-    ldu.l t8, 12[s3]
-    adds.l t6, t7, t8
-    ldu.l t8, 4[s4]
-    ldu.l s1, 12[s4]
-    adds.l t7, t8, s1
-    bge t6, t7, .L81
-    bra .L67
-.L81:
-    bra .L68
-.L67:
-    ldu.l t7, 4[s3]
-    ldu.l t8, 12[s3]
-    adds.l t6, t7, t8
-    smove t8, t6
-    bra .L69
-.L68:
-    ldu.l t8, 4[s4]
-    ldu.l s1, 12[s4]
-    adds.l t7, t8, s1
-    smove t8, t7
-.L69:
-    st.l t8, 0[s8]
-    ldu.l t6, 0[s7]
-    ldu.l t7, 0[s5]
-    bge t6, t7, .L82
-    bra .L70
-.L82:
-    bra .L71
-.L70:
-    ldu.l t6, 0[s5]
-    st.l t6, 0[s7]
-.L71:
-    ldu.l t6, 0[s8]
-    ldu.l t7, 0[s6]
-    bge t6, t7, .L83
-    bra .L72
-.L83:
-    bra .L73
-.L72:
-    ldu.l t6, 0[s6]
-    st.l t6, 0[s8]
-.L73:
-    ldu.l s1, 0[s0]
-    ldu.l a1, 0[s5]
-    ldu.l a2, 0[s6]
-    ldu.l t8, 0[s7]
-    ldu.l s0, 0[s5]
-    subs.l a3, t8, s0
-    ldu.l t8, 0[s8]
-    ldu.l s0, 0[s6]
-    subs.l a4, t8, s0
-    smove a0, s9
-    call lr, mu_rect
-    smove a0, s1
-    smove a1, s9
-    smove t0, s1
-    smove t1, s9
-    movei t2, 16
-.L84:
-    beq t2, zero, .L56
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L84
-.L56:
-    ldu.l lr, 0[sp]
     ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
-    add.l sp, sp, 192
-    jump lr
-mu_push_command:
-    add.l sp, sp, -72
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    add.l s0, sp, 48
-    add.l s1, sp, 52
-    add.l s2, sp, 56
-    add.l s3, sp, 60
-    st.l t6, 48[sp]
-    st.l t7, 52[sp]
-    st.l t8, 56[sp]
-    add.l t7, t6, 292
-    add.l t6, t7, 4
-    smove t7, t6
-    ldu.l t6, 48[sp]
-    ldu.l t8, 292[t6]
-    smove t1, t8
-    adds.l t6, t7, t8
-    smove t7, t6
-    st.l t6, 60[sp]
-    ldu.l t6, 0[s0]
-    ldu.l t7, 292[t6]
-    ldu.l t6, 0[s2]
-    adds.l t8, t7, t6
-    movei t1, 4096
-    bge t8, t1, .L90
-    bra .L92
-.L90:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 433
-    # .str.15 -> a4
-    movei a4, (.str.15) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.15) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 64[sp]
-    call lr, abort
-.L92:
-    ldu.l t6, 0[s1]
-    ldu.l t7, 0[s3]
-    st.l t6, 0[t7]
-    ldu.l t6, 0[s2]
-    ldu.l t7, 0[s3]
-    add.l t7, t7, 4
-    st.l t6, 0[t7]
-    ldu.l t6, 0[s2]
-    ldu.l t7, 0[s0]
-    add.l t8, t7, 292
-    smove t7, t8
-    ldu.l t8, 0[t8]
-    adds.l s0, t8, t6
-    st.l s0, 0[t7]
-    ldu.l a0, 0[s3]
     ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    add.l sp, sp, 72
-    jump lr
-mu_begin:
-    add.l sp, sp, -32
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    smove t6, a0
-    add.l s0, sp, 24
-    st.l t6, 24[sp]
-    ldu.l t6, 0[s0]
-    smove t7, t6
-    ldu.l t6, 0[t6]
-    beq t6, zero, .L102
-    bra .L98
-.L102:
-    bra .L99
-.L98:
-    ldu.l t6, 0[s0]
-    add.l t7, t6, 4
-    ldu.l t6, 4[t6]
-    beq t6, zero, .L99
-    bra .L101
-.L99:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 141
-    # .str.2 -> a4
-    movei a4, (.str.2) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.2) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 28[sp]
-    call lr, abort
-.L101:
-    ldu.l t6, 0[s0]
-    st.l zero, 292[t6]
-    ldu.l t6, 0[s0]
-    movei t0, 4392
-    adds.l t7, t6, t0
-    st.l zero, 0[t7]
-    ldu.l t6, 0[s0]
-    st.l zero, 156[t6]
-    ldu.l t6, 0[s0]
-    ldu.l t6, 152[t6]
-    ldu.l t7, 0[s0]
-    st.l t6, 148[t7]
-    ldu.l t6, 0[s0]
-    st.l zero, 152[t6]
-    ldu.l t6, 0[s0]
-    movei t0, 6396
-    adds.l t7, t6, t0
-    ldu.l t7, 0[t7]
-    ldu.l t6, 0[s0]
-    movei t0, 6404
-    adds.l t8, t6, t0
-    ldu.l t8, 0[t8]
-    subs.l t6, t7, t8
-    ldu.l t7, 0[s0]
-    movei t0, 6412
-    adds.l t8, t7, t0
-    st.l t6, 0[t8]
-    ldu.l t6, 0[s0]
-    movei t0, 6396
-    adds.l t7, t6, t0
-    ldu.l t7, 4[t7]
-    ldu.l t6, 0[s0]
-    movei t0, 6404
-    adds.l t8, t6, t0
-    ldu.l t8, 4[t8]
-    subs.l t6, t7, t8
-    ldu.l t7, 0[s0]
-    movei t0, 6412
-    adds.l t8, t7, t0
-    st.l t6, 4[t8]
-    ldu.l t6, 0[s0]
-    add.l t7, t6, 144
-    ldu.l t6, 144[t6]
-    add.l t8, t6, 1
-    st.l t8, 0[t7]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    add.l sp, sp, 32
-    jump lr
-mu_end:
-    add.l sp, sp, -128
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    st.q s4, 40[sp]
-    st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    st.q s7, 64[sp]
-    smove t6, a0
-    add.l s0, sp, 80
-    add.l s1, sp, 84
-    add.l s2, sp, 88
-    add.l s3, sp, 92
-    add.l s4, sp, 100
-    add.l s5, sp, 104
-    add.l s6, sp, 108
-    st.l t6, 80[sp]
-    ldu.l t6, 0[s0]
-    movei t0, 4428
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    bne t7, zero, .L108
-    bra .L111
-.L108:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 161
-    # .str.3 -> a4
-    movei a4, (.str.3) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.3) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 112[sp]
-    call lr, abort
-.L111:
-    ldu.l t6, 0[s0]
-    movei t0, 4464
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    bne t7, zero, .L112
-    bra .L115
-.L112:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 162
-    # .str.4 -> a4
-    movei a4, (.str.4) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.4) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 116[sp]
-    call lr, abort
-.L115:
-    ldu.l t6, 0[s0]
-    movei t0, 4596
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    bne t7, zero, .L116
-    bra .L119
-.L116:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 163
-    # .str.5 -> a4
-    movei a4, (.str.5) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.5) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 120[sp]
-    call lr, abort
-.L119:
-    ldu.l t6, 0[s0]
-    movei t0, 4632
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    bne t7, zero, .L120
-    bra .L122
-.L120:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 164
-    # .str.6 -> a4
-    movei a4, (.str.6) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.6) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 124[sp]
-    call lr, abort
-.L122:
-    ldu.l t6, 0[s0]
-    add.l t7, t6, 156
-    ldu.l t6, 156[t6]
-    beq t6, zero, .L145
-    bra .L123
-.L145:
-    bra .L124
-.L123:
-    ldu.l t6, 0[s0]
-    movei t0, 6420
-    adds.l t7, t6, t0
-    ldu.l t7, 0[t7]
-    ldu.l t6, 0[s0]
-    ldu.l t6, 156[t6]
-    add.l t8, t6, 48
-    smove t6, t8
-    ldu.l t8, 0[t8]
-    adds.l s7, t8, t7
-    st.l s7, 0[t6]
-    ldu.l t6, 0[s0]
-    adds.l t7, t6, t0
-    ldu.l t7, 4[t7]
-    ldu.l t6, 0[s0]
-    ldu.l t6, 156[t6]
-    add.l t8, t6, 48
-    add.l t6, t8, 4
-    ldu.l t8, 0[t6]
-    adds.l s7, t8, t7
-    st.l s7, 0[t6]
-.L124:
-    ldu.l t6, 0[s0]
-    add.l t7, t6, 140
-    ldu.l t6, 140[t6]
-    beq t6, zero, .L125
-    bra .L126
-.L125:
-    ldu.l t6, 0[s0]
-    add.l t7, t6, 112
-    st.l zero, 112[t6]
-.L126:
-    ldu.l t6, 0[s0]
-    st.l zero, 140[t6]
-    ldu.l t6, 0[s0]
-    movei t0, 6432
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
-    beq t6, zero, .L147
-    bra .L127
-.L147:
-    bra .L131
-.L127:
-    ldu.l t6, 0[s0]
-    add.l t7, t6, 152
-    ldu.l t6, 152[t6]
-    beq t6, zero, .L148
-    bra .L128
-.L148:
-    bra .L131
-.L128:
-    ldu.l t6, 0[s0]
-    ldu.l t6, 152[t6]
-    ldu.l t6, 56[t6]
-    ldu.l t7, 0[s0]
-    add.l t8, t7, 136
-    ldu.l t7, 136[t7]
-    bge t6, t7, .L149
-    bra .L129
-.L149:
-    bra .L131
-.L129:
-    ldu.l t6, 0[s0]
-    ldu.l t6, 152[t6]
-    add.l t7, t6, 56
-    ldu.l t6, 56[t6]
-    blt t6, zero, .L150
-    bra .L130
-.L150:
-    bra .L131
-.L130:
-    ldu.l a0, 0[s0]
-    ldu.l t7, 0[s0]
-    add.l t8, t7, 152
-    ldu.l a1, 152[t7]
-    call lr, mu_bring_to_front
-.L131:
-    ldu.l t6, 0[s0]
-    movei t0, 6440
-    adds.l t7, t6, t0
-    st.l zero, 0[t7]
-    ldu.l t6, 0[s0]
-    movei t0, 6444
-    adds.l t7, t6, t0
-    st.b zero, 0[t7]
-    ldu.l t6, 0[s0]
-    movei t0, 6432
-    adds.l t7, t6, t0
-    st.l zero, 0[t7]
-    ldu.l t6, 0[s0]
-    movei t0, 6420
-    adds.l s7, t6, t0
-    smove a0, s3
-    movei a1, 0
-    movei a2, 0
-    call lr, mu_vec2
-    smove a0, s7
-    smove a1, s3
-    smove t0, s7
-    smove t1, s3
-    movei t2, 8
-.L151:
-    beq t2, zero, .L152
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L151
-.L152:
-    ldu.l t6, 0[s0]
-    movei t0, 6404
-    adds.l t7, t6, t0
-    ldu.l t6, 0[s0]
-    movei t0, 6396
-    adds.l t8, t6, t0
-    smove a0, t7
-    smove a1, t8
-    smove t0, t7
-    smove t1, t8
-    movei t2, 8
-.L153:
-    beq t2, zero, .L154
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L153
-.L154:
-    ldu.l t6, 0[s0]
-    movei t0, 4392
-    adds.l t7, t6, t0
-    ldu.l t7, 0[t7]
-    st.l t7, 0[s2]
-    ldu.l t6, 0[s0]
-    adds.l t7, t6, t0
-    add.l t6, t7, 4
-    smove t7, t6
-    smove a0, t6
-    ldu.l a1, 0[s2]
-    movei a2, 4
-    # compare_zindex -> a3
-    movei a3, (compare_zindex) >> 16
-    movei t4, 16
-    lsl a3, a3, t4
-    movei t5, (compare_zindex) & 0xFFFF
-    adds.l a3, a3, t5
-    call lr, qsort
-    st.l zero, 0[s1]
-.L132:
-    ldu.l t6, 0[s1]
-    ldu.l t7, 0[s2]
-    bge t6, t7, .L155
-    bra .L133
-.L155:
-    bra .L105
-.L133:
-    ldu.l t6, 0[s0]
-    movei t0, 4392
-    adds.l t7, t6, t0
-    add.l t6, t7, 4
-    ldu.l t7, 0[s1]
-    movei t0, 2
-    lsl t1, t7, t0
-    adds.l t8, t6, t1
-    ldu.l t6, 0[t8]
-    st.l t6, 0[s4]
-    ldu.l t6, 0[s1]
-    bne t6, zero, .L156
-    bra .L134
-.L156:
-    bra .L135
-.L134:
-    ldu.l t6, 0[s0]
-    add.l t7, t6, 292
-    add.l t6, t7, 4
-    st.l t6, 0[s5]
-    ldu.l t6, 0[s4]
-    ldu.l t6, 0[t6]
-    add.l t6, t6, 12
-    ldu.l t7, 0[s5]
-    smove t8, t7
-    add.l t7, t7, 8
-    st.l t6, 0[t7]
-    bra .L136
-.L135:
-    ldu.l t6, 0[s0]
-    movei t0, 4392
-    adds.l t7, t6, t0
-    add.l t6, t7, 4
-    ldu.l t7, 0[s1]
-    add.l t8, t7, -1
-    movei t0, 2
-    lsl t1, t8, t0
-    adds.l t7, t6, t1
-    ldu.l t6, 0[t7]
-    st.l t6, 0[s6]
-    ldu.l t6, 0[s4]
-    ldu.l t6, 0[t6]
-    add.l t6, t6, 12
-    ldu.l t7, 0[s6]
-    ldu.l t7, 4[t7]
-    smove t8, t7
-    add.l t7, t7, 8
-    st.l t6, 0[t7]
-.L136:
-    ldu.l t6, 0[s1]
-    ldu.l t7, 0[s2]
-    add.l t8, t7, -1
-    bne t6, t8, .L157
-    bra .L137
-.L157:
-    bra .L139
-.L137:
-    ldu.l t6, 0[s0]
-    add.l t7, t6, 292
-    add.l t6, t7, 4
-    smove t7, t6
-    ldu.l t6, 0[s0]
-    ldu.l t8, 292[t6]
-    smove t1, t8
-    adds.l t6, t7, t8
-    ldu.l t7, 0[s4]
-    ldu.l t7, 4[t7]
-    smove t8, t7
-    add.l t7, t7, 8
-    st.l t6, 0[t7]
-.L139:
-    ldu.l t6, 0[s1]
-    add.l t7, t6, 1
-    st.l t7, 0[s1]
-    bra .L132
-.L105:
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    add.l sp, sp, 128
-    jump lr
-mu_bring_to_front:
-    add.l sp, sp, -24
-    st.q s0, 0[sp]
-    smove t6, a0
-    smove t7, a1
-    add.l s0, sp, 20
-    st.l t6, 16[sp]
-    st.l t7, 20[sp]
-    add.l t7, t6, 136
-    ldu.l t6, 136[t6]
-    add.l t8, t6, 1
-    st.l t8, 0[t7]
-    ldu.l t6, 20[sp]
-    add.l t7, t6, 56
-    st.l t8, 56[t6]
-    ldu.q s0, 0[sp]
-    add.l sp, sp, 24
-    jump lr
-compare_zindex:
-    add.l sp, sp, -24
-    st.q s0, 0[sp]
-    smove t6, a0
-    smove t7, a1
-    add.l s0, sp, 20
-    st.l t6, 16[sp]
-    st.l t7, 20[sp]
-    ldu.l t6, 0[t6]
-    ldu.l a0, 56[t6]
-    ldu.l t7, 20[sp]
-    ldu.l t7, 0[t7]
-    add.l t8, t7, 56
-    ldu.l t7, 56[t7]
-    subs.l a0, a0, t7
-    ldu.q s0, 0[sp]
-    add.l sp, sp, 24
-    jump lr
-mu_set_focus:
-    add.l sp, sp, -24
-    st.q s0, 0[sp]
-    smove t6, a0
-    smove t7, a1
-    add.l t8, sp, 16
-    st.l t6, 16[sp]
-    st.l t7, 20[sp]
-    smove t6, t7
-    ldu.l t7, 16[sp]
-    add.l s0, t7, 112
-    st.l t6, 112[t7]
-    ldu.l t6, 16[sp]
-    add.l t7, t6, 140
-    movei t0, 1
-    st.l t0, 140[t6]
-    ldu.q s0, 0[sp]
-    add.l sp, sp, 24
-    jump lr
-mu_get_id:
-    add.l sp, sp, -80
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    st.q s4, 40[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    add.l s0, sp, 56
-    add.l s1, sp, 60
-    add.l s2, sp, 64
-    add.l s3, sp, 68
-    add.l s4, sp, 72
-    st.l t6, 56[sp]
-    st.l t7, 60[sp]
-    st.l t8, 64[sp]
-    movei t0, 4596
-    adds.l t7, t6, t0
-    ldu.l t7, 0[t7]
-    st.l t7, 68[sp]
-    smove t6, t7
-    bge zero, t7, .L173
-    bra .L170
-.L173:
-    bra .L171
-.L170:
-    ldu.l t6, 0[s0]
-    movei t0, 4596
-    adds.l t7, t6, t0
-    add.l t6, t7, 4
-    ldu.l t7, 0[s3]
-    add.l t8, t7, -1
-    movei t0, 2
-    lsl t1, t8, t0
-    adds.l t7, t6, t1
-    ldu.l t6, 0[t7]
-    smove t7, t6
-    bra .L172
-.L171:
-    movei t7, 33052
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, 40389
-    adds.l t7, t7, t5
-.L172:
-    st.l t7, 0[s4]
-    ldu.l a1, 0[s1]
-    ldu.l a2, 0[s2]
-    smove a0, s4
-    call lr, hash
-    ldu.l t6, 0[s4]
-    ldu.l t7, 0[s0]
-    add.l t8, t7, 116
-    st.l t6, 116[t7]
-    ldu.l a0, 0[s4]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
     add.l sp, sp, 80
     jump lr
-hash:
-    add.l sp, sp, -56
-    st.q s0, 0[sp]
-    st.q s1, 8[sp]
-    st.q s2, 16[sp]
-    st.q s3, 24[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    add.l s0, sp, 40
-    add.l s1, sp, 44
-    add.l s2, sp, 48
-    add.l s3, sp, 52
-    st.l t6, 40[sp]
-    st.l t7, 44[sp]
-    st.l t8, 48[sp]
-    smove t6, t7
-    st.l t7, 52[sp]
-.L177:
-    ldu.l t6, 0[s2]
-    add.l t7, t6, -1
-    st.l t7, 0[s2]
-    beq t6, zero, .L180
-    bra .L178
-.L180:
-    bra .L175
-.L178:
-    ldu.l t6, 0[s0]
-    ldu.l t7, 0[t6]
-    ldu.l t6, 0[s3]
-    add.l t8, t6, 1
-    st.l t8, 0[s3]
-    ldu.b t8, 0[t6]
-    movei t0, 255
-    and t8, t8, t0
-    and t6, t8, t0
-    xor t8, t7, t6
-    movei t1, 256
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, 403
-    adds.l t1, t1, t5
-    mulu t8, t1
-    getmd P, t6
-    ldu.l t7, 0[s0]
-    st.l t6, 0[t7]
-    bra .L177
-.L175:
-    ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    ldu.q s3, 24[sp]
-    add.l sp, sp, 56
-    jump lr
-mu_pop_id:
-    add.l sp, sp, -32
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    smove t6, a0
-    add.l s0, sp, 24
-    st.l t6, 24[sp]
-    ldu.l t6, 0[s0]
-    movei t0, 4596
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    bge zero, t7, .L186
-    bra .L188
-.L186:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 247
-    # .str.8 -> a4
-    movei a4, (.str.8) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.8) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 28[sp]
-    call lr, abort
-.L188:
-    ldu.l t6, 0[s0]
-    movei t0, 4596
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    add.l t8, t7, -1
-    st.l t8, 0[t6]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    add.l sp, sp, 32
-    jump lr
-mu_push_clip_rect:
-    add.l sp, sp, -128
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    st.q s4, 40[sp]
-    st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    smove s1, a0
-    smove t6, a1
-    smove t7, a2
-    smove t8, a3
-    smove s0, a4
-    add.l s2, sp, 72
-    add.l s3, sp, 88
-    add.l s4, sp, 92
-    add.l s5, sp, 108
-    smove s6, s2
-    st.l t6, 72[sp]
-    st.l t7, 76[sp]
-    st.l t8, 80[sp]
-    add.l t6, s2, 12
-    st.l s0, 84[sp]
-    st.l s1, 88[sp]
-    smove a1, s1
-    smove a0, s4
-    call lr, mu_get_clip_rect
-    smove a0, s5
-    smove a1, s2
-    smove a2, s4
-    call lr, intersect_rects
-    ldu.l t6, 0[s3]
-    movei t0, 4464
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    movei t1, 8
-    bge t7, t1, .L196
-    bra .L198
-.L196:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 255
-    # .str.9 -> a4
-    movei a4, (.str.9) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.9) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 124[sp]
-    call lr, abort
-.L198:
-    ldu.l t6, 0[s3]
-    movei t0, 4464
-    adds.l t7, t6, t0
-    add.l t6, t7, 4
-    ldu.l t7, 0[s3]
-    adds.l t8, t7, t0
-    ldu.l t8, 0[t8]
-    movei t0, 4
-    lsl t1, t8, t0
-    adds.l t7, t6, t1
-    smove a0, t7
-    smove a1, s5
-    smove t0, t7
-    smove t1, s5
-    movei t2, 16
-.L201:
-    beq t2, zero, .L202
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L201
-.L202:
-    ldu.l t6, 0[s3]
-    movei t0, 4464
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    add.l t8, t7, 1
-    st.l t8, 0[t6]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    add.l sp, sp, 128
-    jump lr
-mu_pop_clip_rect:
-    add.l sp, sp, -32
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    smove t6, a0
-    add.l s0, sp, 24
-    st.l t6, 24[sp]
-    ldu.l t6, 0[s0]
-    movei t0, 4464
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    bge zero, t7, .L208
-    bra .L210
-.L208:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 260
-    # .str.10 -> a4
-    movei a4, (.str.10) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.10) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 28[sp]
-    call lr, abort
-.L210:
-    ldu.l t6, 0[s0]
-    movei t0, 4464
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    add.l t8, t7, -1
-    st.l t8, 0[t6]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    add.l sp, sp, 32
-    jump lr
-mu_check_clip:
-    add.l sp, sp, -112
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    st.q s4, 40[sp]
-    st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    smove s1, a0
-    smove t6, a1
-    smove t7, a2
-    smove t8, a3
-    smove s0, a4
-    add.l s2, sp, 72
-    add.l s3, sp, 76
-    add.l s4, sp, 92
-    add.l s5, sp, 96
-    smove s6, s3
-    st.l t6, 76[sp]
-    st.l t7, 80[sp]
-    st.l t8, 84[sp]
-    st.l s0, 88[sp]
-    st.l s1, 92[sp]
-    smove a1, s1
-    smove a0, s5
-    call lr, mu_get_clip_rect
-    ldu.l t7, 0[s3]
-    ldu.l t8, 0[s5]
-    ldu.l s0, 8[s5]
-    adds.l t6, t8, s0
-    bge t6, t7, .L216
-    bra .L219
-.L216:
-    ldu.l t7, 0[s3]
-    ldu.l t8, 8[s3]
-    adds.l t6, t7, t8
-    smove t7, s5
-    ldu.l t8, 0[s5]
-    bge t6, t8, .L217
-    bra .L219
-.L217:
-    ldu.l t7, 4[s3]
-    ldu.l t8, 4[s5]
-    ldu.l s0, 12[s5]
-    adds.l t6, t8, s0
-    bge t6, t7, .L218
-    bra .L219
-.L218:
-    ldu.l t7, 4[s3]
-    ldu.l t8, 12[s3]
-    adds.l t6, t7, t8
-    add.l t7, s5, 4
-    ldu.l t8, 4[s5]
-    bge t6, t8, .L230
-    bra .L219
-.L230:
-    bra .L220
-.L219:
-    movei t0, 2
-    st.l t0, 0[s2]
-    bra .L226
-.L220:
-    ldu.l t7, 0[s3]
-    smove t6, s5
-    ldu.l t8, 0[s5]
-    blt t7, t8, .L231
-    bra .L221
-.L231:
-    bra .L225
-.L221:
-    ldu.l t7, 0[s3]
-    ldu.l t8, 8[s3]
-    adds.l t6, t7, t8
-    ldu.l t8, 0[s5]
-    ldu.l s0, 8[s5]
-    adds.l t7, t8, s0
-    blt t7, t6, .L232
-    bra .L222
-.L232:
-    bra .L225
-.L222:
-    ldu.l t7, 4[s3]
-    add.l t6, s5, 4
-    ldu.l t8, 4[s5]
-    blt t7, t8, .L233
-    bra .L223
-.L233:
-    bra .L225
-.L223:
-    ldu.l t7, 4[s3]
-    ldu.l t8, 12[s3]
-    adds.l t6, t7, t8
-    ldu.l t8, 4[s5]
-    ldu.l s0, 12[s5]
-    adds.l t7, t8, s0
-    blt t7, t6, .L234
-    bra .L224
-.L234:
-    bra .L225
-.L224:
-    st.l zero, 0[s2]
-    bra .L226
-.L225:
-    movei t0, 1
-    st.l t0, 0[s2]
-.L226:
-    ldu.l a0, 0[s2]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    add.l sp, sp, 112
-    jump lr
-mu_get_current_container:
-    add.l sp, sp, -32
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    smove t6, a0
-    add.l s0, sp, 24
-    st.l t6, 24[sp]
-    ldu.l t6, 0[s0]
-    movei t0, 4428
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    bge zero, t7, .L239
-    bra .L241
-.L239:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 309
-    # .str.12 -> a4
-    movei a4, (.str.12) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.12) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 28[sp]
-    call lr, abort
-.L241:
-    ldu.l t6, 0[s0]
-    movei t0, 4428
-    adds.l t7, t6, t0
-    add.l t6, t7, 4
-    ldu.l t7, 0[s0]
-    adds.l t8, t7, t0
-    ldu.l t8, 0[t8]
-    add.l t7, t8, -1
-    movei t0, 2
-    lsl t1, t7, t0
-    adds.l a0, t6, t1
-    ldu.l a0, 0[a0]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    add.l sp, sp, 32
-    jump lr
-get_container:
+mu_draw_rect:
     add.l sp, sp, -104
     st.l lr, 0[sp]
     st.q s0, 8[sp]
@@ -2017,649 +207,134 @@ get_container:
     st.q s2, 24[sp]
     st.q s3, 32[sp]
     st.q s4, 40[sp]
-    st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    add.l s0, sp, 72
-    add.l s1, sp, 76
-    add.l s2, sp, 80
-    add.l s3, sp, 84
-    add.l s4, sp, 88
-    add.l s5, sp, 92
-    st.l t6, 76[sp]
-    st.l t7, 80[sp]
-    st.l t8, 84[sp]
-    smove a0, t6
-    smove t7, t6
-    movei t0, 5756
-    adds.l t8, t6, t0
-    smove a1, t8
-    ldu.l a3, 80[sp]
-    movei a2, 8
-    call lr, mu_pool_get
-    smove s6, a0
-    st.l a0, 0[s5]
-    ldu.l t6, 0[s5]
-    blt t6, zero, .L254
-    bra .L246
-.L254:
-    bra .L250
-.L246:
-    ldu.l t6, 0[s1]
-    movei t0, 5820
-    adds.l t7, t6, t0
-    ldu.l t6, 0[s5]
-    movei t0, 6
-    lsl t1, t6, t0
-    adds.l t8, t7, t1
-    add.l t6, t8, 60
-    ldu.l t7, 60[t8]
-    beq t7, zero, .L247
-    bra .L248
-.L247:
-    ldu.l t6, 0[s3]
-    movei t1, -1
-    xor t7, t6, t1
-    movei t1, 2048
-    and t6, t7, t1
-    beq t6, zero, .L256
-    bra .L248
-.L256:
-    bra .L249
-.L248:
-    ldu.l a0, 0[s1]
-    ldu.l t7, 0[s1]
-    movei t0, 5756
-    adds.l t8, t7, t0
-    smove a1, t8
-    ldu.l a2, 0[s5]
-    call lr, mu_pool_update
-.L249:
-    ldu.l t6, 0[s1]
-    movei t0, 5820
-    adds.l t7, t6, t0
-    ldu.l t6, 0[s5]
-    movei t0, 6
-    lsl t1, t6, t0
-    adds.l t8, t7, t1
-    st.l t8, 0[s0]
-    bra .L253
-.L250:
-    ldu.l t6, 0[s3]
-    movei t1, 2048
-    and t7, t6, t1
-    beq t7, zero, .L257
-    bra .L251
-.L257:
-    bra .L252
-.L251:
-    st.l zero, 0[s0]
-    bra .L253
-.L252:
-    ldu.l a0, 0[s1]
-    ldu.l t7, 0[s1]
-    movei t0, 5756
-    adds.l t8, t7, t0
-    smove a1, t8
-    ldu.l a3, 0[s2]
-    movei a2, 8
-    call lr, mu_pool_init
-    smove s2, a0
-    st.l a0, 0[s5]
-    ldu.l t6, 0[s1]
-    movei t0, 5820
-    adds.l t7, t6, t0
-    ldu.l t6, 0[s5]
-    movei t0, 6
-    lsl t1, t6, t0
-    adds.l t8, t7, t1
-    st.l t8, 0[s4]
-    ldu.l t6, 0[s4]
-    smove a0, t6
-    movei a1, 0
-    movei a2, 64
-    call lr, memset
-    st.l a0, 96[sp]
-    ldu.l t6, 0[s4]
-    add.l t7, t6, 60
-    movei t0, 1
-    st.l t0, 60[t6]
-    ldu.l a0, 0[s1]
-    ldu.l a1, 0[s4]
-    call lr, mu_bring_to_front
-    ldu.l t6, 0[s4]
-    st.l t6, 0[s0]
-.L253:
-    ldu.l a0, 0[s0]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    add.l sp, sp, 104
-    jump lr
-mu_pool_get:
-    add.l sp, sp, -96
-    st.q s0, 0[sp]
-    st.q s1, 8[sp]
-    st.q s2, 16[sp]
-    st.q s3, 24[sp]
-    st.q s4, 32[sp]
-    st.q s5, 40[sp]
-    st.q s6, 48[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    smove s0, a3
+    add.l s0, sp, 48
     add.l s1, sp, 64
     add.l s2, sp, 68
     add.l s3, sp, 72
-    add.l s4, sp, 76
-    add.l s5, sp, 80
-    add.l s6, sp, 84
-    st.l t6, 68[sp]
-    st.l t7, 72[sp]
-    st.l t8, 76[sp]
-    st.l s0, 80[sp]
-    smove t1, t6
-    st.l t6, 88[sp]
-    st.l zero, 84[sp]
-.L261:
-    ldu.l t6, 0[s6]
-    ldu.l t7, 0[s4]
-    bge t6, t7, .L268
-    bra .L262
-.L268:
-    bra .L266
-.L262:
-    ldu.l t6, 0[s3]
-    ldu.l t7, 0[s6]
-    movei t0, 3
-    lsl t1, t7, t0
-    adds.l t8, t6, t1
-    ldu.l t7, 0[t8]
-    ldu.l t6, 0[s5]
-    bne t7, t6, .L269
-    bra .L263
-.L269:
-    bra .L265
-.L263:
-    ldu.l t6, 0[s6]
-    st.l t6, 0[s1]
-    bra .L267
-.L265:
-    ldu.l t6, 0[s6]
-    add.l t7, t6, 1
-    st.l t7, 0[s6]
-    bra .L261
-.L266:
-    movei t0, -1
-    st.l t0, 0[s1]
-.L267:
-    ldu.l a0, 0[s1]
-    ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    ldu.q s3, 24[sp]
-    ldu.q s4, 32[sp]
-    ldu.q s5, 40[sp]
-    ldu.q s6, 48[sp]
-    add.l sp, sp, 96
-    jump lr
-mu_pool_update:
-    add.l sp, sp, -48
-    st.q s0, 0[sp]
-    st.q s1, 8[sp]
-    st.q s2, 16[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    add.l s1, sp, 36
-    add.l s2, sp, 40
-    st.l t6, 32[sp]
-    st.l t7, 36[sp]
-    st.l t8, 40[sp]
-    ldu.l t6, 144[t6]
-    ldu.l t7, 36[sp]
-    movei t0, 3
-    lsl t1, t8, t0
-    adds.l s0, t7, t1
-    add.l t7, s0, 4
-    st.l t6, 4[s0]
-    ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    add.l sp, sp, 48
-    jump lr
-mu_pool_init:
-    add.l sp, sp, -112
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    st.q s4, 40[sp]
-    st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    st.q s7, 64[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    smove s0, a3
-    add.l s1, sp, 80
-    add.l s2, sp, 84
-    add.l s3, sp, 88
-    add.l s4, sp, 92
-    add.l s5, sp, 96
-    add.l s6, sp, 100
-    add.l s7, sp, 104
-    st.l t6, 80[sp]
-    st.l t7, 84[sp]
-    st.l t8, 88[sp]
-    st.l s0, 92[sp]
-    movei t0, -1
-    st.l t0, 100[sp]
-    add.l t7, t6, 144
-    ldu.l t6, 144[t6]
-    st.l t6, 104[sp]
-    st.l zero, 96[sp]
-.L276:
-    ldu.l t6, 0[s5]
-    ldu.l t7, 0[s3]
-    bge t6, t7, .L286
-    bra .L277
-.L286:
-    bra .L282
-.L277:
-    ldu.l t6, 0[s2]
-    ldu.l t7, 0[s5]
-    movei t0, 3
-    lsl t1, t7, t0
-    adds.l t8, t6, t1
-    ldu.l t7, 4[t8]
-    ldu.l t6, 0[s7]
-    bge t7, t6, .L287
-    bra .L278
-.L287:
-    bra .L280
-.L278:
-    ldu.l t6, 0[s2]
-    ldu.l t7, 0[s5]
-    movei t0, 3
-    lsl t1, t7, t0
-    adds.l t8, t6, t1
-    ldu.l t7, 4[t8]
-    st.l t7, 0[s7]
-    ldu.l t6, 0[s5]
-    st.l t6, 0[s6]
-.L280:
-    ldu.l t6, 0[s5]
-    add.l t7, t6, 1
-    st.l t7, 0[s5]
-    bra .L276
-.L282:
-    ldu.l t6, 0[s6]
-    movei t0, -1
-    bge t0, t6, .L283
-    bra .L285
-.L283:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 358
-    # .str.13 -> a4
-    movei a4, (.str.13) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.13) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 108[sp]
-    call lr, abort
-.L285:
-    ldu.l t6, 0[s4]
-    ldu.l t7, 0[s2]
-    ldu.l t8, 0[s6]
-    movei t0, 3
-    lsl t1, t8, t0
-    adds.l s0, t7, t1
-    smove t7, s0
-    st.l t6, 0[s0]
-    ldu.l a0, 0[s1]
-    ldu.l a1, 0[s2]
-    ldu.l a2, 0[s6]
-    call lr, mu_pool_update
-    ldu.l a0, 0[s6]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    add.l sp, sp, 112
-    jump lr
-mu_set_clip:
-    add.l sp, sp, -88
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    st.q s4, 40[sp]
-    st.q s5, 48[sp]
-    smove s1, a0
-    smove t6, a1
-    smove t7, a2
-    smove t8, a3
-    smove s0, a4
-    add.l s2, sp, 64
-    add.l s3, sp, 80
-    add.l s4, sp, 84
-    smove s5, s2
-    st.l t6, 64[sp]
-    st.l t7, 68[sp]
-    st.l t8, 72[sp]
-    st.l s0, 76[sp]
-    st.l s1, 80[sp]
-    smove a0, s1
-    movei a1, 2
-    movei a2, 24
-    call lr, mu_push_command
-    st.l a0, 0[s4]
-    ldu.l t6, 0[s4]
-    smove t7, t6
-    add.l t6, t6, 8
-    smove a0, t6
-    smove a1, s2
-    smove t0, t6
-    smove t1, s2
-    movei t2, 16
-.L292:
-    beq t2, zero, .L290
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L292
-.L290:
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    add.l sp, sp, 88
-    jump lr
-mu_draw_text:
-    add.l sp, sp, -192
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    st.q s4, 40[sp]
-    st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    st.q s7, 64[sp]
-    st.q s8, 72[sp]
-    st.q s9, 80[sp]
-    st.q s10, 88[sp]
-    smove t8, a0
-    smove s1, a1
-    smove s2, a2
-    smove s3, a3
-    smove t6, a4
-    smove t7, a5
-    smove s0, a6
-    add.l s4, sp, 104
-    add.l s5, sp, 112
-    add.l s6, sp, 116
-    add.l s7, sp, 120
-    add.l s8, sp, 124
-    add.l s9, sp, 128
-    add.l s10, sp, 132
-    add.l t0, sp, 148
-    st.l t0, 152[sp]
-    add.l t0, sp, 156
-    st.l t0, 172[sp]
-    smove t2, s4
-    st.l s4, 176[sp]
-    st.l t6, 104[sp]
-    st.l t7, 108[sp]
-    st.l t8, 112[sp]
-    st.l s1, 116[sp]
-    st.l s2, 120[sp]
-    st.l s3, 124[sp]
-    ldu.l s1, 104[sp]
-    smove s2, t7
-    ldu.l t6, 0[t8]
-    ldu.l a0, 116[sp]
-    ldu.l a1, 120[sp]
-    smove a2, s3
-    callr lr, t6
-    st.l a0, 180[sp]
-    ldu.l t6, 0[s5]
-    ldu.l t6, 4[t6]
-    ldu.l a0, 0[s6]
-    callr lr, t6
-    smove a4, a0
-    smove a0, s10
-    smove a1, s1
-    smove a2, s2
-    ldu.l a3, 180[sp]
-    call lr, mu_rect
-    ldu.l a0, 0[s5]
-    ldu.l a1, 0[s10]
-    ldu.l a2, 4[s10]
-    ldu.l a3, 8[s10]
-    ldu.l a4, 12[s10]
-    call lr, mu_check_clip
-    smove t7, a0
-    ldu.l t1, 152[sp]
-    st.l a0, 0[t1]
-    ldu.l t0, 152[sp]
-    ldu.l t6, 0[t0]
-    movei t1, 2
-    bne t6, t1, .L305
-    bra .L295
-.L305:
-    bra .L298
-    bra .L295
-.L298:
-    ldu.l t0, 152[sp]
-    ldu.l t6, 0[t0]
-    movei t1, 1
-    bne t6, t1, .L306
-    bra .L299
-.L306:
-    bra .L300
-.L299:
-    ldu.l s1, 0[s5]
-    ldu.l a1, 0[s5]
-    ldu.l a0, 172[sp]
+    add.l s4, sp, 88
+    add.l t6, s0, 12
+    st.l a1, 48[sp]
+    smove a1, a0
+    st.l a2, 52[sp]
+    st.l a3, 56[sp]
+    st.l a4, 60[sp]
+    st.l a0, 64[sp]
+    smove a0, s3
     call lr, mu_get_clip_rect
-    ldu.l t6, 172[sp]
-    ldu.l a1, 0[t6]
-    ldu.l t6, 172[sp]
-    add.l t6, t6, 4
-    ldu.l a2, 0[t6]
-    ldu.l t6, 172[sp]
-    add.l t6, t6, 8
-    ldu.l a3, 0[t6]
-    ldu.l t6, 172[sp]
-    add.l t6, t6, 12
-    ldu.l a4, 0[t6]
-    smove a0, s1
-    call lr, mu_set_clip
-.L300:
-    ldu.l t6, 0[s8]
-    bge t6, zero, .L307
-    bra .L301
-.L307:
-    bra .L302
-.L301:
-    ldu.l a0, 0[s7]
-    call lr, strlen
-    smove t7, a0
-    st.l a0, 0[s8]
-.L302:
-    ldu.l a0, 0[s5]
-    ldu.l t7, 0[s8]
-    add.l a2, t7, 28
-    movei a1, 4
-    call lr, mu_push_command
-    st.l a0, 0[s9]
-    ldu.l t6, 0[s9]
-    add.l t6, t6, 24
-    smove a0, t6
-    ldu.l a1, 0[s7]
-    ldu.l a2, 0[s8]
-    call lr, memcpy
-    st.l a0, 184[sp]
-    ldu.l t6, 0[s9]
-    add.l t6, t6, 24
-    ldu.l t7, 0[s8]
-    adds.l t8, t6, t7
-    st.b zero, 0[t8]
-    ldu.l t6, 0[s9]
-    smove t7, t6
-    add.l t6, t6, 12
-    smove a0, t6
+    smove a0, s4
+    smove a1, s0
+    smove a2, s3
+    call lr, intersect_rects
+    smove a0, s0
     smove a1, s4
-    smove t0, t6
+    smove t0, s0
     smove t1, s4
-    movei t2, 8
-.L308:
-    beq t2, zero, .L309
+    movei t2, 16
+.L36:
+    beq t2, zero, .L37
     ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
     add.l t1, t1, 1
+    st.b t3, 0[t0]
     add.l t0, t0, 1
     movei t4, 1
     subs.l t2, t2, t4
-    bra .L308
-.L309:
-    ldu.l t6, 0[s9]
+    bra .L36
+.L37:
+    ldu.l t7, 8[s0]
+    add.l t6, s0, 8
+    bge zero, t7, .L38
+    bra .L33
+.L38:
+    bra .L31
+.L33:
+    ldu.l t7, 12[s0]
+    add.l t6, s0, 12
+    bge zero, t7, .L39
+    bra .L34
+.L39:
+    bra .L31
+.L34:
+    ldu.l a0, 0[s1]
+    movei a1, 3
+    movei a2, 28
+    call lr, mu_push_command
+    st.l a0, 0[s2]
+    ldu.l t6, 0[s2]
     smove t7, t6
-    add.l t6, t6, 20
+    add.l t6, t6, 8
     smove a0, t6
     smove a1, s0
     smove t0, t6
     smove t1, s0
-    movei t2, 4
-.L310:
-    beq t2, zero, .L311
+    movei t2, 16
+.L40:
+    beq t2, zero, .L41
     ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
     add.l t1, t1, 1
+    st.b t3, 0[t0]
     add.l t0, t0, 1
     movei t4, 1
     subs.l t2, t2, t4
-    bra .L310
-.L311:
-    ldu.l t6, 0[s6]
-    ldu.l t7, 0[s9]
-    smove t8, t7
-    add.l t7, t7, 8
-    st.l t6, 0[t7]
-    ldu.l t0, 152[sp]
-    ldu.l t6, 0[t0]
-    beq t6, zero, .L312
-    bra .L303
-.L312:
-    bra .L295
-.L303:
-    ldu.l t6, 0[s5]
-    # unclipped_rect -> t0
-    movei t0, (unclipped_rect) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (unclipped_rect) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l t7, 0[t0]
-    # unclipped_rect + 4 -> t0
-    movei t0, (unclipped_rect + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (unclipped_rect + 4) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l t8, 0[t0]
-    # unclipped_rect + 8 -> t0
-    movei t0, (unclipped_rect + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (unclipped_rect + 8) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l s0, 0[t0]
-    # unclipped_rect + 12 -> t0
-    movei t0, (unclipped_rect + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (unclipped_rect + 12) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l s1, 0[t0]
+    bra .L40
+.L41:
+    ldu.l t6, 0[s2]
+    smove t7, t6
+    add.l t6, t6, 24
     smove a0, t6
-    smove a1, t7
-    smove a2, t8
-    smove a3, s0
-    smove a4, s1
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
+    smove a1, a5
+    smove t0, t6
+    smove t1, a5
+    movei t2, 4
+.L42:
+    beq t2, zero, .L31
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L42
+.L31:
     ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
-    ldu.q s10, 88[sp]
-    add.l sp, sp, 192
-    jump mu_set_clip
-.L295:
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
     ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
-    ldu.q s10, 88[sp]
-    add.l sp, sp, 192
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 104
     jump lr
-mu_draw_icon:
+expand_rect:
+    add.l sp, sp, -40
+    st.q s0, 0[sp]
+    st.q s1, 8[sp]
+    subs.l fp, a1, a5
+    subs.l s0, a2, a5
+    movei t1, 2
+    st.l a0, 16[sp]
+    st.l a1, 20[sp]
+    st.l a2, 24[sp]
+    st.l a3, 28[sp]
+    st.l a4, 32[sp]
+    st.l a5, 36[sp]
+    mulu a5, t1
+    getmd P, s1
+    adds.l t6, a3, s1
+    mulu a5, t1
+    getmd P, t8
+    ldu.q s1, 8[sp]
+    adds.l r0, a4, t8
+    smove a1, fp
+    smove a2, s0
+    ldu.q s0, 0[sp]
+    smove a3, t6
+    smove a4, r0
+    add.l sp, sp, 40
+    jump mu_rect
+    ldu.q s1, 8[sp]
+    ldu.q s0, 0[sp]
+    add.l sp, sp, 40
+    jump lr
+mu_draw_box:
     add.l sp, sp, -152
     st.l lr, 0[sp]
     st.q s0, 8[sp]
@@ -2669,181 +344,482 @@ mu_draw_icon:
     st.q s4, 40[sp]
     st.q s5, 48[sp]
     st.q s6, 56[sp]
+    add.l s0, sp, 64
+    add.l s1, sp, 80
+    add.l s2, sp, 84
+    add.l s3, sp, 100
+    add.l s4, sp, 116
+    add.l s5, sp, 132
+    smove s6, a0
+    st.l a1, 64[sp]
+    add.l a1, a1, 1
+    st.l a2, 68[sp]
+    st.l a3, 72[sp]
+    add.l a3, a3, -2
+    st.l a4, 76[sp]
+    st.l a0, 80[sp]
+    smove a0, s2
+    movei a4, 1
+    call lr, mu_rect
+    ldu.l a4, 12[s2]
+    ldu.l a3, 8[s2]
+    ldu.l a2, 4[s2]
+    ldu.l a1, 0[s2]
+    smove a0, s6
+    call lr, mu_draw_rect
+    ldu.l r0, 12[s0]
+    ldu.l t8, 4[s0]
+    ldu.l t7, 0[s0]
+    ldu.l s2, 0[s1]
+    add.l a1, t7, 1
+    adds.l t7, t8, r0
+    ldu.l r0, 8[s0]
+    add.l a2, t7, -1
+    add.l a3, r0, -2
+    smove a0, s3
+    movei a4, 1
+    call lr, mu_rect
+    ldu.l a4, 12[s3]
+    ldu.l a3, 8[s3]
+    ldu.l a2, 4[s3]
+    ldu.l a1, 0[s3]
+    smove a0, s2
+    call lr, mu_draw_rect
+    ldu.l a4, 12[s0]
+    ldu.l a2, 4[s0]
+    ldu.l a1, 0[s0]
+    ldu.l s2, 0[s1]
+    smove a0, s4
+    movei a3, 1
+    call lr, mu_rect
+    ldu.l a4, 12[s4]
+    ldu.l a3, 8[s4]
+    ldu.l a2, 4[s4]
+    ldu.l a1, 0[s4]
+    smove a0, s2
+    call lr, mu_draw_rect
+    ldu.l a4, 12[s0]
+    ldu.l a2, 4[s0]
+    ldu.l t8, 8[s0]
+    ldu.l t7, 0[s0]
+    ldu.l s2, 0[s1]
+    adds.l t6, t7, t8
+    add.l a1, t6, -1
+    smove a0, s5
+    movei a3, 1
+    call lr, mu_rect
+    ldu.q s6, 56[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    ldu.l fp, 12[s5]
+    ldu.l r0, 8[s5]
+    ldu.l t8, 4[s5]
+    ldu.l t7, 0[s5]
+    ldu.q s5, 48[sp]
+    smove a0, s2
+    ldu.q s2, 24[sp]
+    smove a1, t7
+    smove a2, t8
+    smove a3, r0
+    smove a4, fp
+    add.l sp, sp, 152
+    jump mu_draw_rect
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 152
+    jump lr
+mu_get_clip_rect:
+    add.l sp, sp, -40
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    smove s0, a0
+    st.q s1, 16[sp]
+    add.l s1, sp, 28
+    st.l a0, 24[sp]
+    st.l a1, 28[sp]
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 4464
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    bge zero, t7, .L54
+    bra .L56
+.L54:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 262
+    # .str.11 -> a4
+    add.l a4, zero, 0x80010ece
+    call lr, fprintf
+    st.l a0, 32[sp]
+    call lr, abort
+.L56:
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 4464
+    add.l t6, t7, 4
+    ldu.l t7, 0[s1]
+    ldu.l t8, 4464[t7]
+    add.l t7, t8, -1
+    add.l t8, t6, t7<<4
+    smove t6, s0
+    smove t7, t8
+    smove t0, s0
+    smove t1, t8
+    movei t2, 16
+.L58:
+    beq t2, zero, .L51
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L58
+.L51:
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 40
+    jump lr
+intersect_rects:
+    add.l sp, sp, -136
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    smove s0, a0
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    st.q s4, 40[sp]
+    st.q s5, 48[sp]
+    st.q s6, 56[sp]
     st.q s7, 64[sp]
-    st.q s8, 72[sp]
-    st.q s9, 80[sp]
-    st.q s10, 88[sp]
-    smove s2, a0
-    smove s3, a1
-    smove t6, a2
-    smove t7, a3
-    smove t8, a4
-    smove s1, a5
-    smove s0, a6
-    add.l s4, sp, 104
+    add.l t7, sp, 76
+    add.l s1, sp, 80
+    add.l s2, sp, 84
+    add.l s3, sp, 100
+    add.l s4, sp, 116
     add.l s5, sp, 120
     add.l s6, sp, 124
     add.l s7, sp, 128
-    add.l s8, sp, 132
-    add.l s9, sp, 136
-    smove s10, s4
-    st.l t6, 104[sp]
-    st.l t7, 108[sp]
-    st.l t8, 112[sp]
-    st.l s1, 116[sp]
-    st.l s2, 120[sp]
-    st.l s3, 124[sp]
+    smove t8, a0
+    smove t6, a1
+    st.l a0, 72[sp]
     smove a0, s2
-    ldu.l a1, 104[sp]
-    ldu.l a2, 108[sp]
-    smove a3, t8
-    smove a4, s1
-    call lr, mu_check_clip
-    smove t7, a0
-    st.l a0, 0[s8]
-    ldu.l t6, 0[s8]
-    movei t1, 2
-    bne t6, t1, .L322
-    bra .L314
-.L322:
-    bra .L317
-    bra .L314
-.L317:
-    ldu.l t6, 0[s8]
-    movei t1, 1
-    bne t6, t1, .L323
-    bra .L318
-.L323:
-    bra .L319
-.L318:
-    ldu.l s1, 0[s5]
-    ldu.l a1, 0[s5]
-    smove a0, s9
-    call lr, mu_get_clip_rect
-    ldu.l a1, 0[s9]
-    ldu.l a2, 4[s9]
-    ldu.l a3, 8[s9]
-    add.l t6, s9, 12
-    ldu.l a4, 12[s9]
-    smove a0, s1
-    call lr, mu_set_clip
-.L319:
-    ldu.l a0, 0[s5]
-    movei a1, 5
-    movei a2, 32
-    call lr, mu_push_command
-    st.l a0, 0[s7]
-    ldu.l t6, 0[s6]
-    ldu.l t7, 0[s7]
-    smove t8, t7
-    add.l t7, t7, 24
-    st.l t6, 0[t7]
-    ldu.l t6, 0[s7]
-    smove t7, t6
-    add.l t6, t6, 8
-    smove a0, t6
-    smove a1, s4
-    smove t0, t6
-    smove t1, s4
+    smove t0, s2
+    smove t1, a1
     movei t2, 16
-.L324:
-    beq t2, zero, .L325
+    st.l a1, 76[sp]
+    st.l a2, 80[sp]
+.L79:
+    beq t2, zero, .L80
     ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
     add.l t1, t1, 1
+    st.b t3, 0[t0]
     add.l t0, t0, 1
     movei t4, 1
     subs.l t2, t2, t4
-    bra .L324
-.L325:
+    bra .L79
+.L80:
+    ldu.l t6, 0[s1]
+    smove a0, s3
+    smove a1, t6
+    smove t0, s3
+    smove t1, t6
+    movei t2, 16
+.L81:
+    beq t2, zero, .L82
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L81
+.L82:
+    ldu.l t8, 0[s3]
+    ldu.l t7, 0[s2]
+    smove t6, s3
+    bge t8, t7, .L83
+    bra .L63
+.L83:
+    bra .L64
+.L63:
+    ldu.l t7, 0[s2]
+    smove t6, s2
+    bra .L65
+.L64:
+    ldu.l t8, 0[s3]
+    smove t7, t8
+.L65:
+    st.l t7, 0[s4]
+    ldu.l t8, 4[s3]
+    ldu.l t7, 4[s2]
+    add.l t6, s3, 4
+    bge t8, t7, .L84
+    bra .L66
+.L84:
+    bra .L67
+.L66:
+    ldu.l t7, 4[s2]
+    add.l t6, s2, 4
+    bra .L68
+.L67:
+    ldu.l t8, 4[s3]
+    smove t7, t8
+.L68:
+    st.l t7, 0[s5]
+    ldu.l r0, 8[s3]
+    ldu.l t8, 8[s2]
+    ldu.l t7, 0[s2]
+    adds.l t6, t7, t8
+    ldu.l t8, 0[s3]
+    adds.l t7, t8, r0
+    bge t6, t7, .L85
+    bra .L69
+.L85:
+    bra .L70
+.L69:
+    ldu.l t8, 8[s2]
+    ldu.l t7, 0[s2]
+    adds.l t6, t7, t8
+    bra .L71
+.L70:
+    ldu.l r0, 8[s3]
+    ldu.l t8, 0[s3]
+    adds.l t7, t8, r0
+    smove t6, t7
+.L71:
+    st.l t6, 0[s6]
+    ldu.l r0, 12[s3]
+    ldu.l t8, 12[s2]
+    ldu.l t7, 4[s2]
+    adds.l t6, t7, t8
+    ldu.l t8, 4[s3]
+    adds.l t7, t8, r0
+    bge t6, t7, .L86
+    bra .L72
+.L86:
+    bra .L73
+.L72:
+    ldu.l t8, 12[s2]
+    ldu.l t7, 4[s2]
+    adds.l t6, t7, t8
+    bra .L74
+.L73:
+    ldu.l r0, 12[s3]
+    ldu.l t8, 4[s3]
+    adds.l t7, t8, r0
+    smove t6, t7
+.L74:
+    st.l t6, 0[s7]
+    ldu.l t7, 0[s4]
+    ldu.l t6, 0[s6]
+    bge t6, t7, .L87
+    bra .L75
+.L87:
+    bra .L76
+.L75:
+    ldu.l t6, 0[s4]
+    st.l t6, 0[s6]
+.L76:
+    ldu.l t7, 0[s5]
     ldu.l t6, 0[s7]
-    smove t7, t6
-    add.l t6, t6, 28
-    smove a0, t6
-    smove a1, s0
-    smove t0, t6
-    smove t1, s0
-    movei t2, 4
-.L326:
-    beq t2, zero, .L327
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L326
-.L327:
-    ldu.l t6, 0[s8]
-    beq t6, zero, .L328
-    bra .L320
-.L328:
-    bra .L314
-.L320:
+    bge t6, t7, .L88
+    bra .L77
+.L88:
+    bra .L78
+.L77:
     ldu.l t6, 0[s5]
-    # unclipped_rect -> t0
-    movei t0, (unclipped_rect) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (unclipped_rect) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l t7, 0[t0]
-    # unclipped_rect + 4 -> t0
-    movei t0, (unclipped_rect + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (unclipped_rect + 4) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l t8, 0[t0]
-    # unclipped_rect + 8 -> t0
-    movei t0, (unclipped_rect + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (unclipped_rect + 8) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l s0, 0[t0]
-    # unclipped_rect + 12 -> t0
-    movei t0, (unclipped_rect + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (unclipped_rect + 12) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l s1, 0[t0]
-    smove a0, t6
-    smove a1, t7
-    smove a2, t8
-    smove a3, s0
+    st.l t6, 0[s7]
+.L78:
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.l lr, 0[sp]
+    ldu.l r0, 0[s4]
+    ldu.l t8, 0[s6]
+    ldu.q s6, 56[sp]
+    ldu.l t7, 0[s5]
+    ldu.l t6, 0[s4]
+    ldu.q s4, 40[sp]
+    subs.l fp, t8, r0
+    ldu.l r0, 0[s5]
+    ldu.q s5, 48[sp]
+    ldu.l t8, 0[s7]
+    ldu.q s7, 64[sp]
+    subs.l s1, t8, r0
+    smove a0, s0
+    ldu.q s0, 8[sp]
+    smove a1, t6
+    smove a2, t7
+    smove a3, fp
     smove a4, s1
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
     ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
+    add.l sp, sp, 136
+    jump mu_rect
     ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
-    ldu.q s10, 88[sp]
-    add.l sp, sp, 152
-    jump mu_set_clip
-.L314:
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
     ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
-    ldu.q s10, 88[sp]
-    add.l sp, sp, 152
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 136
     jump lr
-mu_layout_next:
+mu_push_command:
+    add.l sp, sp, -64
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    add.l s0, sp, 40
+    add.l s1, sp, 44
+    add.l s2, sp, 48
+    add.l s3, sp, 52
+    st.l a0, 40[sp]
+    st.l a1, 44[sp]
+    st.l a2, 48[sp]
+    ldu.l t8, 292[a0]
+    add.l t7, a0, 292
+    add.l t6, t7, 4
+    smove t7, t6
+    adds.l t6, t7, t8
+    st.l t6, 52[sp]
+    ldu.l t6, 0[s0]
+    ldu.l t7, 292[t6]
+    ldu.l t6, 0[s2]
+    adds.l t8, t7, t6
+    movei t1, 3904
+    bge t8, t1, .L93
+    bra .L95
+.L93:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 430
+    # .str.15 -> a4
+    add.l a4, zero, 0x80010f0a
+    call lr, fprintf
+    st.l a0, 56[sp]
+    call lr, abort
+.L95:
+    ldu.l t7, 0[s3]
+    ldu.l t6, 0[s1]
+    st.l t6, 0[t7]
+    ldu.l t7, 0[s3]
+    ldu.l t6, 0[s2]
+    add.l t7, t7, 4
+    st.l t6, 0[t7]
+    ldu.l t7, 0[s0]
+    ldu.l t6, 0[s2]
+    add.l t8, t7, 292
+    smove t7, t8
+    ldu.l t8, 0[t8]
+    adds.l r0, t8, t6
+    st.l r0, 0[t7]
+    ldu.l a0, 0[s3]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 64
+    jump lr
+mu_begin:
+    add.l sp, sp, -24
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    add.l s0, sp, 16
+    st.l a0, 16[sp]
+    ldu.l t6, 0[s0]
+    smove t7, t6
+    ldu.l t6, 0[t6]
+    beq t6, zero, .L105
+    bra .L101
+.L105:
+    bra .L102
+.L101:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4
+    ldu.l t6, 4[t6]
+    beq t6, zero, .L102
+    bra .L104
+.L102:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 140
+    # .str.2 -> a4
+    add.l a4, zero, 0x80010d4f
+    call lr, fprintf
+    st.l a0, 20[sp]
+    call lr, abort
+.L104:
+    ldu.l t6, 0[s0]
+    st.l zero, 292[t6]
+    ldu.l t6, 0[s0]
+    st.l zero, 4200[t6]
+    ldu.l t6, 0[s0]
+    st.l zero, 156[t6]
+    ldu.l t7, 0[s0]
+    ldu.l t6, 0[s0]
+    ldu.l t6, 152[t6]
+    st.l t6, 148[t7]
+    ldu.l t6, 0[s0]
+    st.l zero, 152[t6]
+    ldu.l t6, 0[s0]
+    ldu.l t7, 11196[t6]
+    ldu.l t6, 0[s0]
+    ldu.l t8, 11204[t6]
+    subs.l t6, t7, t8
+    ldu.l t7, 0[s0]
+    st.l t6, 11212[t7]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11196
+    add.l t6, t7, 4
+    ldu.l t7, 0[t6]
+    ldu.l t6, 0[s0]
+    add.l t8, t6, 11204
+    add.l t6, t8, 4
+    ldu.l t8, 0[t6]
+    subs.l t6, t7, t8
+    ldu.l t7, 0[s0]
+    add.l t8, t7, 11212
+    add.l t7, t8, 4
+    st.l t6, 0[t7]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 144
+    ldu.l t6, 144[t6]
+    add.l t8, t6, 1
+    st.l t8, 0[t7]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 24
+    jump lr
+mu_end:
     add.l sp, sp, -120
     st.l lr, 0[sp]
     st.q s0, 8[sp]
@@ -2852,561 +828,819 @@ mu_layout_next:
     st.q s3, 32[sp]
     st.q s4, 40[sp]
     st.q s5, 48[sp]
-    smove s0, a0
-    smove t6, a1
-    add.l s1, sp, 68
-    add.l s2, sp, 72
-    add.l s3, sp, 76
-    add.l s4, sp, 80
+    st.q s6, 56[sp]
+    st.q s7, 64[sp]
+    add.l s0, sp, 72
+    add.l s1, sp, 76
+    add.l s2, sp, 80
+    add.l s3, sp, 84
+    add.l s4, sp, 92
     add.l s5, sp, 96
-    smove t8, s0
-    st.l s0, 64[sp]
-    st.l t6, 68[sp]
-    smove a0, t6
-    call lr, get_layout
-    st.l a0, 0[s2]
-    ldu.l t6, 0[s1]
-    ldu.l t6, 104[t6]
-    st.l t6, 0[s3]
-    ldu.l t6, 0[s2]
-    add.l t7, t6, 132
-    ldu.l t6, 132[t6]
-    beq t6, zero, .L360
-    bra .L332
-.L360:
-    bra .L335
-.L332:
-    ldu.l t6, 0[s2]
-    ldu.l t6, 132[t6]
-    st.l t6, 0[s5]
-    ldu.l t6, 0[s2]
-    st.l zero, 132[t6]
-    ldu.l t6, 0[s2]
-    add.l t7, t6, 16
-    smove a0, s4
-    smove a1, t7
-    smove t0, s4
-    smove t1, t7
-    movei t2, 16
-.L361:
-    beq t2, zero, .L362
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L361
-.L362:
-    ldu.l t6, 0[s5]
-    movei t1, 2
-    bne t6, t1, .L363
-    bra .L333
-.L363:
-    bra .L349
-.L333:
-    ldu.l t6, 0[s1]
-    add.l s5, t6, 120
-    smove a0, s5
-    smove a1, s4
-    smove t0, s5
-    smove t1, s4
-    movei t2, 16
-.L364:
-    beq t2, zero, .L365
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L364
-.L365:
-    smove t6, s0
-    smove t7, s5
-    smove t0, s0
-    smove t1, s5
-    movei t2, 16
-.L366:
-    beq t2, zero, .L367
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L366
-.L367:
-    bra .L330
-    bra .L349
-.L335:
-    ldu.l t6, 0[s2]
-    ldu.l t6, 124[t6]
-    ldu.l t7, 0[s2]
-    add.l t8, t7, 120
-    ldu.l t7, 120[t7]
-    bne t6, t7, .L368
-    bra .L336
-.L368:
-    bra .L337
-.L336:
-    ldu.l a0, 0[s1]
-    ldu.l t7, 0[s2]
-    ldu.l a1, 120[t7]
-    ldu.l t8, 0[s2]
-    add.l s5, t8, 40
-    add.l t8, s5, 4
-    ldu.l a3, 0[t8]
-    movei a2, 0
-    call lr, mu_layout_row
-.L337:
-    ldu.l t6, 0[s2]
-    ldu.l t7, 32[t6]
-    st.l t7, 0[s4]
-    ldu.l t6, 0[s2]
-    add.l t7, t6, 32
+    add.l s6, sp, 100
+    st.l a0, 72[sp]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4332
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    bne t7, zero, .L111
+    bra .L114
+.L111:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 160
+    # .str.3 -> a4
+    add.l a4, zero, 0x80010d73
+    call lr, fprintf
+    st.l a0, 104[sp]
+    call lr, abort
+.L114:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4464
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    bne t7, zero, .L115
+    bra .L118
+.L115:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 161
+    # .str.4 -> a4
+    add.l a4, zero, 0x80010d91
+    call lr, fprintf
+    st.l a0, 108[sp]
+    call lr, abort
+.L118:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4980
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    bne t7, zero, .L119
+    bra .L122
+.L119:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 162
+    # .str.5 -> a4
+    add.l a4, zero, 0x80010daa
+    call lr, fprintf
+    st.l a0, 112[sp]
+    call lr, abort
+.L122:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 5112
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    bne t7, zero, .L123
+    bra .L125
+.L123:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 163
+    # .str.6 -> a4
+    add.l a4, zero, 0x80010dc1
+    call lr, fprintf
+    st.l a0, 116[sp]
+    call lr, abort
+.L125:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 156
+    ldu.l t6, 156[t6]
+    beq t6, zero, .L148
+    bra .L126
+.L148:
+    bra .L127
+.L126:
+    ldu.l t6, 0[s0]
+    ldu.l t7, 11220[t6]
+    ldu.l t6, 0[s0]
+    ldu.l t6, 156[t6]
+    add.l t8, t6, 48
+    smove t6, t8
+    ldu.l t8, 0[t8]
+    adds.l r0, t8, t7
+    st.l r0, 0[t6]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11220
     add.l t6, t7, 4
     ldu.l t7, 0[t6]
-    st.l t7, 4[s4]
-    ldu.l t6, 0[s2]
-    add.l t7, t6, 120
-    ldu.l t6, 120[t6]
-    bge zero, t6, .L369
-    bra .L338
-.L369:
-    bra .L339
-.L338:
-    ldu.l t6, 0[s2]
+    ldu.l t6, 0[s0]
+    ldu.l t6, 156[t6]
+    add.l t8, t6, 48
+    add.l t6, t8, 4
+    ldu.l t8, 0[t6]
+    adds.l r0, t8, t7
+    st.l r0, 0[t6]
+.L127:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 140
+    ldu.l t6, 140[t6]
+    beq t6, zero, .L128
+    bra .L129
+.L128:
+    ldu.l t6, 0[s0]
+    st.l zero, 112[t6]
+.L129:
+    ldu.l t6, 0[s0]
+    st.l zero, 140[t6]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11232
+    ldu.l t6, 11232[t6]
+    beq t6, zero, .L150
+    bra .L130
+.L150:
+    bra .L134
+.L130:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 152
+    ldu.l t6, 152[t6]
+    beq t6, zero, .L151
+    bra .L131
+.L151:
+    bra .L134
+.L131:
+    ldu.l t7, 0[s0]
+    ldu.l t6, 0[s0]
+    ldu.l t6, 152[t6]
+    ldu.l t6, 56[t6]
+    add.l t8, t7, 136
+    ldu.l t7, 136[t7]
+    bge t6, t7, .L152
+    bra .L132
+.L152:
+    bra .L134
+.L132:
+    ldu.l t6, 0[s0]
+    ldu.l t6, 152[t6]
     add.l t7, t6, 56
-    ldu.l t6, 0[s2]
-    ldu.l t6, 124[t6]
-    movei t0, 2
-    lsl t1, t6, t0
-    adds.l t8, t7, t1
-    ldu.l t6, 0[t8]
-    smove t7, t6
-    bra .L340
-.L339:
+    ldu.l t6, 56[t6]
+    blt t6, zero, .L153
+    bra .L133
+.L153:
+    bra .L134
+.L133:
+    ldu.l t7, 0[s0]
+    ldu.l a1, 152[t7]
+    ldu.l a0, 0[s0]
+    add.l t8, t7, 152
+    call lr, mu_bring_to_front
+.L134:
+    ldu.l t6, 0[s0]
+    st.l zero, 11240[t6]
+    ldu.l t6, 0[s0]
+    st.b zero, 11244[t6]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11232
+    st.l zero, 11232[t6]
+    ldu.l t6, 0[s0]
+    add.l s7, t6, 11220
+    smove a0, s3
+    movei a1, 0
+    movei a2, 0
+    call lr, mu_vec2
+    smove a0, s7
+    smove a1, s3
+    smove t0, s7
+    smove t1, s3
+    movei t2, 8
+.L154:
+    beq t2, zero, .L155
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L154
+.L155:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11204
+    ldu.l t6, 0[s0]
+    add.l t8, t6, 11196
+    smove a0, t7
+    smove a1, t8
+    smove t0, t7
+    smove t1, t8
+    movei t2, 8
+.L156:
+    beq t2, zero, .L157
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L156
+.L157:
+    ldu.l t6, 0[s0]
+    ldu.l t7, 4200[t6]
+    st.l t7, 0[s2]
+    ldu.l a1, 0[s2]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4200
+    add.l t6, t7, 4
+    smove a0, t6
+    movei a2, 4
+    # compare_zindex -> a3
+    add.l a3, zero, 0x2110
+    call lr, qsort
+    st.l zero, 0[s1]
+.L135:
     ldu.l t7, 0[s2]
-    ldu.l t8, 40[t7]
-    smove t7, t8
-.L340:
-    st.l t7, 8[s4]
-    ldu.l t6, 0[s2]
-    add.l t7, t6, 40
-    add.l t6, t7, 4
-    ldu.l t7, 0[t6]
-    st.l t7, 12[s4]
-    add.l t6, s4, 8
-    ldu.l t7, 8[s4]
-    bne t7, zero, .L370
-    bra .L341
-.L370:
-    bra .L342
-.L341:
-    ldu.l t6, 0[s3]
-    ldu.l t7, 4[t6]
-    ldu.l t6, 0[s3]
-    ldu.l t6, 12[t6]
-    movei t1, 2
-    mulu t6, t1
-    getmd P, t8
-    adds.l t6, t7, t8
-    add.l t7, s4, 8
-    st.l t6, 8[s4]
-.L342:
-    add.l t6, s4, 12
-    ldu.l t7, 12[s4]
-    bne t7, zero, .L371
-    bra .L343
-.L371:
-    bra .L344
-.L343:
-    ldu.l t6, 0[s3]
-    add.l t7, t6, 4
-    add.l t6, t7, 4
-    ldu.l t7, 0[t6]
-    ldu.l t6, 0[s3]
-    ldu.l t6, 12[t6]
-    movei t1, 2
-    mulu t6, t1
-    getmd P, t8
-    adds.l t6, t7, t8
-    add.l t7, s4, 12
-    st.l t6, 12[s4]
-.L344:
-    add.l t6, s4, 8
-    ldu.l t7, 8[s4]
-    bge t7, zero, .L372
-    bra .L345
-.L372:
-    bra .L346
-.L345:
-    ldu.l t6, 0[s2]
-    add.l t6, t6, 8
-    ldu.l t7, 0[t6]
-    ldu.l t8, 0[s4]
-    subs.l t6, t7, t8
-    add.l t7, t6, 1
-    add.l t6, s4, 8
-    ldu.l t8, 8[s4]
-    adds.l s5, t8, t7
-    st.l s5, 8[s4]
-.L346:
-    add.l t6, s4, 12
-    ldu.l t7, 12[s4]
-    bge t7, zero, .L373
-    bra .L347
-.L373:
-    bra .L348
-.L347:
-    ldu.l t6, 0[s2]
-    add.l t6, t6, 12
-    ldu.l t7, 0[t6]
-    ldu.l t8, 4[s4]
-    subs.l t6, t7, t8
-    add.l t7, t6, 1
-    add.l t6, s4, 12
-    ldu.l t8, 12[s4]
-    adds.l s5, t8, t7
-    st.l s5, 12[s4]
-.L348:
-    ldu.l t6, 0[s2]
-    add.l t7, t6, 124
-    ldu.l t6, 124[t6]
-    add.l t8, t6, 1
-    st.l t8, 0[t7]
-.L349:
-    ldu.l t7, 8[s4]
-    ldu.l t6, 0[s3]
-    ldu.l t6, 16[t6]
-    adds.l t8, t7, t6
-    ldu.l t6, 0[s2]
-    add.l t7, t6, 32
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    adds.l s5, t7, t8
-    st.l s5, 0[t6]
-    ldu.l t6, 0[s2]
-    ldu.l t6, 128[t6]
-    ldu.l t8, 4[s4]
-    ldu.l s5, 12[s4]
-    adds.l t7, t8, s5
-    ldu.l t8, 0[s3]
-    ldu.l t8, 16[t8]
-    adds.l s5, t7, t8
-    bge s5, t6, .L374
-    bra .L350
-.L374:
-    bra .L351
-.L350:
-    ldu.l t6, 0[s2]
-    ldu.l t6, 128[t6]
-    smove t7, t6
-    bra .L352
-.L351:
-    ldu.l t8, 4[s4]
-    ldu.l s5, 12[s4]
-    adds.l t7, t8, s5
-    ldu.l t8, 0[s3]
-    ldu.l t8, 16[t8]
-    adds.l s3, t7, t8
-    smove t7, s3
-.L352:
-    ldu.l t6, 0[s2]
-    st.l t7, 128[t6]
-    ldu.l t6, 0[s2]
-    ldu.l t7, 0[t6]
-    ldu.l t8, 0[s4]
-    adds.l s3, t8, t7
-    st.l s3, 0[s4]
-    ldu.l t6, 0[s2]
-    add.l t6, t6, 4
-    ldu.l t7, 0[t6]
-    ldu.l t8, 4[s4]
-    adds.l s3, t8, t7
-    st.l s3, 4[s4]
-    ldu.l t6, 0[s2]
-    ldu.l t7, 48[t6]
-    ldu.l t8, 0[s4]
-    ldu.l s3, 8[s4]
-    adds.l t6, t8, s3
-    bge t6, t7, .L375
-    bra .L353
-.L375:
-    bra .L354
-.L353:
-    ldu.l t6, 0[s2]
-    add.l t7, t6, 48
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    smove t8, t7
-    bra .L355
-.L354:
-    ldu.l t8, 0[s4]
-    ldu.l s3, 8[s4]
-    adds.l t6, t8, s3
-    smove t8, t6
-.L355:
-    ldu.l t6, 0[s2]
-    st.l t8, 48[t6]
-    ldu.l t6, 0[s2]
-    add.l t7, t6, 48
-    add.l t6, t7, 4
-    ldu.l t7, 0[t6]
-    ldu.l t8, 4[s4]
-    ldu.l s3, 12[s4]
-    adds.l t6, t8, s3
-    bge t6, t7, .L376
-    bra .L356
-.L376:
-    bra .L357
-.L356:
-    ldu.l t6, 0[s2]
-    add.l t7, t6, 48
-    add.l t6, t7, 4
-    ldu.l t7, 0[t6]
-    smove t8, t7
-    bra .L358
-.L357:
-    ldu.l t8, 4[s4]
-    ldu.l s3, 12[s4]
-    adds.l t6, t8, s3
-    smove t8, t6
-.L358:
-    ldu.l t6, 0[s2]
-    add.l t7, t6, 48
-    add.l t6, t7, 4
-    st.l t8, 0[t6]
     ldu.l t6, 0[s1]
-    add.l s1, t6, 120
-    smove a0, s1
-    smove a1, s4
-    smove t0, s1
-    smove t1, s4
-    movei t2, 16
-.L377:
-    beq t2, zero, .L378
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L377
-.L378:
-    smove t6, s0
-    smove t7, s1
-    smove t0, s0
-    smove t1, s1
-    movei t2, 16
-.L379:
-    beq t2, zero, .L330
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L379
-.L330:
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
+    bge t6, t7, .L158
+    bra .L136
+.L158:
+    bra .L108
+.L136:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4200
+    add.l t6, t7, 4
+    ldu.l t7, 0[s1]
+    lsl t1, t7, 2
+    add.l t0, t6, t7<<2
+    ldu.l t6, 0[t0]
+    st.l t6, 0[s4]
+    ldu.l t6, 0[s1]
+    bne t6, zero, .L159
+    bra .L137
+.L159:
+    bra .L138
+.L137:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 292
+    add.l t6, t7, 4
+    st.l t6, 0[s5]
+    ldu.l t7, 0[s5]
+    ldu.l t6, 0[s4]
+    ldu.l t6, 0[t6]
+    add.l t6, t6, 12
+    smove t8, t7
+    add.l t7, t7, 8
+    st.l t6, 0[t7]
+    bra .L139
+.L138:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4200
+    add.l t6, t7, 4
+    ldu.l t7, 0[s1]
+    add.l t8, t7, -1
+    lsl t1, t8, 2
+    add.l t0, t6, t8<<2
+    ldu.l t6, 0[t0]
+    st.l t6, 0[s6]
+    ldu.l t7, 0[s6]
+    ldu.l t7, 4[t7]
+    ldu.l t6, 0[s4]
+    ldu.l t6, 0[t6]
+    add.l t6, t6, 12
+    add.l t7, t7, 8
+    st.l t6, 0[t7]
+.L139:
+    ldu.l t7, 0[s2]
+    ldu.l t6, 0[s1]
+    add.l t8, t7, -1
+    bne t6, t8, .L160
+    bra .L140
+.L160:
+    bra .L142
+.L140:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 292
+    add.l t6, t7, 4
+    smove t7, t6
+    ldu.l t6, 0[s0]
+    ldu.l t8, 292[t6]
+    smove t1, t8
+    adds.l t6, t7, t8
+    ldu.l t7, 0[s4]
+    ldu.l t7, 4[t7]
+    smove t8, t7
+    add.l t7, t7, 8
+    st.l t6, 0[t7]
+.L142:
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 1
+    st.l t7, 0[s1]
+    bra .L135
+.L108:
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
     ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
     add.l sp, sp, 120
     jump lr
-push_layout:
-    add.l sp, sp, -312
+mu_bring_to_front:
+    add.l sp, sp, -8
+    st.l a0, 0[sp]
+    st.l a1, 4[sp]
+    ldu.l t8, 0[sp]
+    add.l t6, t8, 136
+    ldu.l t8, 136[t8]
+    add.l r0, t8, 1
+    st.l r0, 0[t6]
+    ldu.l t6, 4[sp]
+    st.l r0, 56[t6]
+    add.l sp, sp, 8
+    jump lr
+compare_zindex:
+    add.l sp, sp, -8
+    st.l a0, 0[sp]
+    st.l a1, 4[sp]
+    ldu.l t6, 0[a1]
+    ldu.l t6, 56[t6]
+    ldu.l t8, 0[sp]
+    ldu.l t8, 0[t8]
+    ldu.l a0, 56[t8]
+    subs.l a0, a0, t6
+    add.l sp, sp, 8
+    jump lr
+mu_set_focus:
+    add.l sp, sp, -8
+    st.l a0, 0[sp]
+    st.l a1, 4[sp]
+    ldu.l t7, 0[sp]
+    st.l a1, 112[t7]
+    ldu.l t7, 0[sp]
+    movei t0, 1
+    st.l t0, 140[t7]
+    add.l sp, sp, 8
+    jump lr
+mu_get_id:
+    add.l sp, sp, -48
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    add.l s0, sp, 24
+    add.l t6, sp, 28
+    add.l t7, sp, 32
+    add.l t8, sp, 36
+    add.l s1, sp, 40
+    st.l a0, 24[sp]
+    st.l a1, 28[sp]
+    st.l a2, 32[sp]
+    ldu.l fp, 4980[a0]
+    smove r0, fp
+    st.l fp, 36[sp]
+    bge zero, fp, .L176
+    bra .L173
+.L176:
+    bra .L174
+.L173:
+    ldu.l r0, 0[s0]
+    add.l fp, r0, 4980
+    add.l r0, fp, 4
+    ldu.l fp, 0[t8]
+    add.l t8, fp, -1
+    lsl t1, t8, 2
+    add.l t0, r0, t8<<2
+    ldu.l t8, 0[t0]
+    bra .L175
+.L174:
+    movei t8, 33052
+    lsl t8, t8, 16
+    movei t4, 40389
+    adds.l t8, t8, t4
+.L175:
+    st.l t8, 0[s1]
+    ldu.l a2, 0[t7]
+    ldu.l a1, 0[t6]
+    smove a0, s1
+    call lr, hash
+    ldu.l t7, 0[s0]
+    ldu.l t6, 0[s1]
+    st.l t6, 116[t7]
+    ldu.l a0, 0[s1]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 48
+    jump lr
+hash:
+    add.l sp, sp, -24
+    st.q s0, 0[sp]
+    add.l t6, sp, 8
+    add.l t8, sp, 16
+    add.l r0, sp, 20
+    st.l a0, 8[sp]
+    st.l a1, 12[sp]
+    st.l a2, 16[sp]
+    st.l a1, 20[sp]
+.L180:
+    ldu.l t7, 0[t8]
+    add.l fp, t7, -1
+    st.l fp, 0[t8]
+    beq t7, zero, .L183
+    bra .L181
+.L183:
+    bra .L178
+.L181:
+    ldu.l t7, 0[t6]
+    ldu.l fp, 0[t7]
+    ldu.l t7, 0[r0]
+    add.l s0, t7, 1
+    st.l s0, 0[r0]
+    ldu.b s0, 0[t7]
+    movei t0, 255
+    and s0, s0, t0
+    and t7, s0, t0
+    xor s0, fp, t7
+    movei t1, 256
+    lsl t1, t1, 16
+    movei t4, 403
+    adds.l t1, t1, t4
+    mulu s0, t1
+    getmd P, t7
+    ldu.l fp, 0[t6]
+    st.l t7, 0[fp]
+    bra .L180
+.L178:
+    ldu.q s0, 0[sp]
+    add.l sp, sp, 24
+    jump lr
+mu_push_id:
+    add.l sp, sp, -48
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
     st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    st.q s4, 40[sp]
-    st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    st.q s7, 64[sp]
-    st.q s8, 72[sp]
-    st.q s9, 80[sp]
-    st.q s10, 88[sp]
-    smove s3, a0
-    smove t6, a1
-    smove t7, a2
-    smove t8, a3
-    smove s0, a4
-    smove s1, a5
-    smove s2, a6
-    add.l s4, sp, 104
-    add.l s5, sp, 120
-    add.l s6, sp, 128
-    add.l s7, sp, 132
-    add.l s8, sp, 272
-    add.l s9, sp, 276
-    add.l s10, sp, 292
-    st.l s4, 300[sp]
-    st.l t6, 104[sp]
-    st.l t7, 108[sp]
-    st.l t8, 112[sp]
-    st.l s0, 116[sp]
-    st.l s1, 120[sp]
-    st.l s2, 124[sp]
-    st.l s3, 128[sp]
-    st.l zero, 272[sp]
-    smove a0, s7
-    movei a1, 0
-    movei a2, 140
-    call lr, memset
-    st.l a0, 304[sp]
-    smove s0, s7
-    ldu.l t7, 0[s4]
-    smove t6, s5
-    ldu.l t8, 0[s5]
-    subs.l a1, t7, t8
-    ldu.l t8, 4[s4]
-    add.l t7, s5, 4
-    ldu.l s1, 4[s5]
-    subs.l a2, t8, s1
-    ldu.l a3, 8[s4]
-    add.l t8, s4, 12
-    ldu.l a4, 12[s4]
-    smove a0, s9
-    call lr, mu_rect
-    smove a0, s0
-    smove a1, s9
-    smove t0, s0
-    smove t1, s9
-    movei t2, 16
-.L390:
-    beq t2, zero, .L391
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L390
-.L391:
-    add.l s0, s7, 48
-    smove a0, s10
-    movei a1, 65280
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, 0
-    movei a2, 65280
-    lsl a2, a2, t4
-    call lr, mu_vec2
-    smove a0, s0
-    smove a1, s10
-    smove t0, s0
-    smove t1, s10
-    movei t2, 8
-.L392:
-    beq t2, zero, .L385
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L392
-.L385:
-    ldu.l t6, 0[s6]
-    movei t0, 4632
-    adds.l t7, t6, t0
+    add.l s0, sp, 32
+    add.l s1, sp, 36
+    add.l s2, sp, 40
+    st.l a0, 32[sp]
+    st.l a1, 36[sp]
+    st.l a2, 40[sp]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4980
     smove t6, t7
     ldu.l t7, 0[t7]
-    movei t1, 8
-    bge t7, t1, .L386
-    bra .L388
-.L386:
+    movei t1, 32
+    bge t7, t1, .L189
+    bra .L191
+.L189:
     # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
+    add.l t0, zero, 0x80011110
     ldu.l a0, 0[t0]
     # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
+    add.l a1, zero, 0x80010d0c
     # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 286
-    # .str.22 -> a4
-    movei a4, (.str.22) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.22) & 0xFFFF
-    adds.l a4, a4, t5
+    add.l a2, zero, 0x80010d37
+    movei a3, 241
+    # .str.7 -> a4
+    add.l a4, zero, 0x80010ddc
     call lr, fprintf
-    st.l a0, 308[sp]
+    st.l a0, 44[sp]
     call lr, abort
-.L388:
-    ldu.l t6, 0[s6]
-    movei t0, 4632
-    adds.l t7, t6, t0
+.L191:
+    ldu.l a2, 0[s2]
+    ldu.l a1, 0[s1]
+    ldu.l a0, 0[s0]
+    call lr, mu_get_id
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4980
     add.l t6, t7, 4
-    ldu.l t7, 0[s6]
-    adds.l t8, t7, t0
-    ldu.l t8, 0[t8]
-    movei t0, 140
-    mulu t8, t0
-    getmd P, t1
-    adds.l t7, t6, t1
-    smove a0, t7
-    smove a1, s7
-    smove t0, t7
-    smove t1, s7
-    movei t2, 140
-.L395:
-    beq t2, zero, .L396
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L395
-.L396:
-    ldu.l t6, 0[s6]
-    movei t0, 4632
-    adds.l t7, t6, t0
+    ldu.l t7, 0[s0]
+    ldu.l t8, 4980[t7]
+    add.l t7, t6, t8<<2
+    st.l a0, 0[t7]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4980
     smove t6, t7
     ldu.l t7, 0[t7]
     add.l t8, t7, 1
     st.l t8, 0[t6]
-    ldu.l a0, 0[s6]
-    movei a1, 1
-    smove a2, s8
-    movei a3, 0
-    call lr, mu_layout_row
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
     ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
-    ldu.q s10, 88[sp]
-    add.l sp, sp, 312
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 48
     jump lr
-mu_layout_row:
-    add.l sp, sp, -112
+mu_pop_id:
+    add.l sp, sp, -24
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    add.l s0, sp, 16
+    st.l a0, 16[sp]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4980
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    bge zero, t7, .L199
+    bra .L201
+.L199:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 246
+    # .str.8 -> a4
+    add.l a4, zero, 0x80010e39
+    call lr, fprintf
+    st.l a0, 20[sp]
+    call lr, abort
+.L201:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4980
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    add.l t8, t7, -1
+    st.l t8, 0[t6]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 24
+    jump lr
+mu_push_clip_rect:
+    add.l sp, sp, -104
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    st.q s4, 40[sp]
+    add.l s0, sp, 48
+    add.l s1, sp, 64
+    add.l s2, sp, 68
+    add.l s3, sp, 84
+    add.l t6, s0, 12
+    st.l a1, 48[sp]
+    smove a1, a0
+    st.l a2, 52[sp]
+    st.l a3, 56[sp]
+    st.l a4, 60[sp]
+    st.l a0, 64[sp]
+    smove a0, s2
+    call lr, mu_get_clip_rect
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 4464
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    movei t1, 32
+    bge t7, t1, .L209
+    bra .L211
+.L209:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 252
+    # .str.9 -> a4
+    add.l a4, zero, 0x80010e51
+    call lr, fprintf
+    st.l a0, 100[sp]
+    call lr, abort
+.L211:
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 4464
+    add.l t6, t7, 4
+    ldu.l t7, 0[s1]
+    add.l t8, t7, 4464
+    smove t7, t8
+    ldu.l t8, 0[t8]
+    add.l s4, t6, t8<<4
+    smove a0, s3
+    smove a1, s0
+    smove a2, s2
+    call lr, intersect_rects
+    smove a0, s4
+    smove a1, s3
+    smove t0, s4
+    smove t1, s3
+    movei t2, 16
+.L214:
+    beq t2, zero, .L215
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L214
+.L215:
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 4464
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    add.l t8, t7, 1
+    st.l t8, 0[t6]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 104
+    jump lr
+mu_pop_clip_rect:
+    add.l sp, sp, -24
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    add.l s0, sp, 16
+    st.l a0, 16[sp]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4464
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    bge zero, t7, .L221
+    bra .L223
+.L221:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 257
+    # .str.10 -> a4
+    add.l a4, zero, 0x80010eb4
+    call lr, fprintf
+    st.l a0, 20[sp]
+    call lr, abort
+.L223:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4464
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    add.l t8, t7, -1
+    st.l t8, 0[t6]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 24
+    jump lr
+mu_check_clip:
+    add.l sp, sp, -72
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    add.l s0, sp, 32
+    add.l s1, sp, 36
+    add.l s2, sp, 56
+    st.l a1, 36[sp]
+    smove a1, a0
+    st.l a2, 40[sp]
+    st.l a3, 44[sp]
+    st.l a4, 48[sp]
+    st.l a0, 52[sp]
+    smove a0, s2
+    call lr, mu_get_clip_rect
+    ldu.l r0, 8[s2]
+    ldu.l t8, 0[s2]
+    ldu.l t7, 0[s1]
+    adds.l t6, t8, r0
+    bge t6, t7, .L229
+    bra .L232
+.L229:
+    ldu.l t8, 8[s1]
+    ldu.l t7, 0[s1]
+    adds.l t6, t7, t8
+    ldu.l t8, 0[s2]
+    smove t7, s2
+    bge t6, t8, .L230
+    bra .L232
+.L230:
+    ldu.l r0, 12[s2]
+    ldu.l t8, 4[s2]
+    ldu.l t7, 4[s1]
+    adds.l t6, t8, r0
+    bge t6, t7, .L231
+    bra .L232
+.L231:
+    ldu.l t8, 12[s1]
+    ldu.l t7, 4[s1]
+    adds.l t6, t7, t8
+    ldu.l t8, 4[s2]
+    add.l t7, s2, 4
+    bge t6, t8, .L243
+    bra .L232
+.L243:
+    bra .L233
+.L232:
+    movei t0, 2
+    st.l t0, 0[s0]
+    bra .L239
+.L233:
+    ldu.l t8, 0[s2]
+    ldu.l t7, 0[s1]
+    smove t6, s2
+    blt t7, t8, .L244
+    bra .L234
+.L244:
+    bra .L238
+.L234:
+    ldu.l r0, 8[s2]
+    ldu.l t8, 8[s1]
+    ldu.l t7, 0[s1]
+    adds.l t6, t7, t8
+    ldu.l t8, 0[s2]
+    adds.l t7, t8, r0
+    blt t7, t6, .L245
+    bra .L235
+.L245:
+    bra .L238
+.L235:
+    ldu.l t8, 4[s2]
+    ldu.l t7, 4[s1]
+    add.l t6, s2, 4
+    blt t7, t8, .L246
+    bra .L236
+.L246:
+    bra .L238
+.L236:
+    ldu.l r0, 12[s2]
+    ldu.l t8, 12[s1]
+    ldu.l t7, 4[s1]
+    adds.l t6, t7, t8
+    ldu.l t8, 4[s2]
+    adds.l t7, t8, r0
+    blt t7, t6, .L247
+    bra .L237
+.L247:
+    bra .L238
+.L237:
+    st.l zero, 0[s0]
+    bra .L239
+.L238:
+    movei t0, 1
+    st.l t0, 0[s0]
+.L239:
+    ldu.l a0, 0[s0]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 72
+    jump lr
+mu_get_current_container:
+    add.l sp, sp, -24
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    add.l s0, sp, 16
+    st.l a0, 16[sp]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4332
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    bge zero, t7, .L252
+    bra .L254
+.L252:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 306
+    # .str.12 -> a4
+    add.l a4, zero, 0x80010ee6
+    call lr, fprintf
+    st.l a0, 20[sp]
+    call lr, abort
+.L254:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4332
+    add.l t6, t7, 4
+    ldu.l t7, 0[s0]
+    ldu.l t8, 4332[t7]
+    add.l t0, t6, t8<<2
+    ldu.l a0, -4[t0]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 24
+    jump lr
+get_container:
+    add.l sp, sp, -88
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
@@ -3414,252 +1648,311 @@ mu_layout_row:
     st.q s3, 32[sp]
     st.q s4, 40[sp]
     st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    smove s0, a3
-    add.l s1, sp, 72
-    add.l s2, sp, 76
-    add.l s3, sp, 80
-    add.l s4, sp, 84
-    add.l s5, sp, 88
-    add.l s6, sp, 92
-    st.l t6, 72[sp]
-    st.l t7, 76[sp]
-    st.l t8, 80[sp]
-    st.l s0, 84[sp]
-    smove a0, t6
-    call lr, get_layout
-    smove t7, a0
+    add.l s0, sp, 56
+    add.l s1, sp, 60
+    add.l s2, sp, 64
+    add.l s3, sp, 68
+    add.l s4, sp, 72
+    add.l s5, sp, 76
+    st.l a0, 60[sp]
+    st.l a1, 64[sp]
+    st.l a2, 68[sp]
+    ldu.l a3, 64[sp]
+    ldu.l t7, 60[sp]
+    add.l t8, t7, 7356
+    smove a1, t8
+    movei a2, 48
+    call lr, mu_pool_get
     st.l a0, 0[s5]
+    ldu.l t6, 0[s5]
+    blt t6, zero, .L267
+    bra .L259
+.L267:
+    bra .L263
+.L259:
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 7740
+    ldu.l t6, 0[s5]
+    lsl t1, t6, 6
+    add.l t8, t7, t6<<6
+    ldu.l t7, 60[t8]
+    add.l t6, t8, 60
+    beq t7, zero, .L260
+    bra .L261
+.L260:
     ldu.l t6, 0[s3]
-    beq t6, zero, .L406
-    bra .L401
-.L406:
-    bra .L405
-.L401:
-    ldu.l t6, 0[s2]
-    movei t0, 16
-    blt t0, t6, .L402
-    bra .L404
-.L402:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 556
-    # .str.17 -> a4
-    movei a4, (.str.17) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.17) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 100[sp]
-    call lr, abort
-.L404:
+    movei t1, -1
+    xor t7, t6, t1
+    movei t1, 2048
+    and t6, t7, t1
+    beq t6, zero, .L269
+    bra .L261
+.L269:
+    bra .L262
+.L261:
+    ldu.l a2, 0[s5]
+    ldu.l t7, 0[s1]
+    ldu.l a0, 0[s1]
+    add.l t8, t7, 7356
+    smove a1, t8
+    call lr, mu_pool_update
+.L262:
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 7740
     ldu.l t6, 0[s5]
-    add.l t7, t6, 56
-    smove a0, t7
+    lsl t1, t6, 6
+    add.l t8, t7, t6<<6
+    st.l t8, 0[s0]
+    bra .L266
+.L263:
     ldu.l t6, 0[s3]
-    smove a1, t6
-    ldu.l t6, 0[s2]
-    movei t1, 4
-    mulu t6, t1
-    getmd P, a2
-    call lr, memcpy
-    st.l a0, 104[sp]
-.L405:
-    ldu.l t6, 0[s2]
-    ldu.l t7, 0[s5]
-    st.l t6, 120[t7]
+    movei t1, 2048
+    and t7, t6, t1
+    beq t7, zero, .L270
+    bra .L264
+.L270:
+    bra .L265
+.L264:
+    st.l zero, 0[s0]
+    bra .L266
+.L265:
+    ldu.l a3, 0[s2]
+    ldu.l t7, 0[s1]
+    ldu.l a0, 0[s1]
+    add.l t8, t7, 7356
+    smove a1, t8
+    movei a2, 48
+    call lr, mu_pool_init
+    st.l a0, 0[s5]
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 7740
     ldu.l t6, 0[s5]
-    add.l s0, t6, 32
-    ldu.l t6, 0[s5]
-    ldu.l a1, 136[t6]
-    ldu.l t7, 0[s5]
-    add.l t8, t7, 128
-    ldu.l a2, 128[t7]
-    smove a0, s6
-    call lr, mu_vec2
-    smove a0, s0
-    smove a1, s6
-    smove t0, s0
-    smove t1, s6
-    movei t2, 8
-.L408:
-    beq t2, zero, .L409
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L408
-.L409:
+    add.l t8, t7, t6<<6
+    st.l t8, 0[s4]
     ldu.l t6, 0[s4]
-    ldu.l t7, 0[s5]
-    add.l t8, t7, 40
-    add.l t7, t8, 4
-    st.l t6, 0[t7]
-    ldu.l t6, 0[s5]
-    add.l t7, t6, 124
-    st.l zero, 124[t6]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
+    smove a0, t6
+    movei a1, 0
+    movei a2, 64
+    call lr, memset
+    st.l a0, 80[sp]
+    ldu.l t6, 0[s4]
+    movei t0, 1
+    st.l t0, 60[t6]
+    ldu.l a1, 0[s4]
+    ldu.l a0, 0[s1]
+    call lr, mu_bring_to_front
+    ldu.l t6, 0[s4]
+    st.l t6, 0[s0]
+.L266:
+    ldu.l a0, 0[s0]
     ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    add.l sp, sp, 112
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 88
     jump lr
-get_layout:
-    add.l sp, sp, -16
-    smove t6, a0
-    st.l t6, 8[sp]
-    movei t0, 4632
-    adds.l t8, t6, t0
-    add.l a0, t8, 4
-    ldu.l t8, 8[sp]
-    adds.l t7, t8, t0
-    ldu.l t7, 0[t7]
-    add.l t8, t7, -1
-    movei t0, 140
-    mulu t8, t0
-    getmd P, t1
-    adds.l a0, a0, t1
-    add.l sp, sp, 16
-    jump lr
-mu_draw_control_frame:
-    add.l sp, sp, -144
+mu_pool_get:
+    add.l sp, sp, -56
     st.q s0, 0[sp]
     st.q s1, 8[sp]
     st.q s2, 16[sp]
-    st.q s3, 24[sp]
-    st.q s4, 32[sp]
-    st.q s5, 40[sp]
-    st.q s6, 48[sp]
-    st.q s7, 56[sp]
-    st.q s8, 64[sp]
-    st.q s9, 72[sp]
-    st.q s10, 80[sp]
-    smove s1, a0
-    smove s2, a1
-    smove t6, a2
-    smove t7, a3
-    smove t8, a4
-    smove s0, a5
-    smove s3, a6
-    smove s4, a7
-    add.l s5, sp, 96
-    add.l s6, sp, 112
-    add.l s7, sp, 116
-    add.l s8, sp, 120
-    add.l s9, sp, 124
-    smove s10, s5
-    st.l t6, 96[sp]
-    st.l t7, 100[sp]
-    st.l t8, 104[sp]
-    st.l s0, 108[sp]
-    st.l s1, 112[sp]
-    st.l s2, 116[sp]
-    st.l s3, 120[sp]
-    st.l s4, 124[sp]
-    smove t6, s4
-    and t7, s4, 8
-    beq t7, zero, .L422
-    bra .L414
-.L422:
-    bra .L417
-    bra .L414
-.L417:
-    ldu.l t6, 0[s6]
-    ldu.l t6, 112[t6]
-    ldu.l t7, 0[s7]
-    bne t6, t7, .L423
-    bra .L418
-.L423:
-    bra .L419
-.L418:
-    movei t7, 2
-    bra .L420
-.L419:
-    ldu.l t6, 0[s6]
-    ldu.l t6, 108[t6]
-    ldu.l t7, 0[s7]
-    se t8, t6, t7
-    move t2, t8
-    movei t0, 1
-    and t2, t2, t0
-    st.q t2, 128[sp]
-    movei t1, 1
-    smove t6, zero
-    cmove.ne t6, t8, t1
-    smove t7, t6
-.L420:
-    ldu.l t6, 0[s8]
-    adds.l t8, t6, t7
-    st.l t8, 0[s8]
-    ldu.l t6, 0[s6]
-    ldu.l t6, 8[t6]
-    ldu.l t7, 0[s6]
-    ldu.l t8, 0[s8]
-    ldu.l s1, 0[s5]
-    ldu.l s2, 4[s5]
-    ldu.l s3, 8[s5]
-    ldu.l s4, 12[s5]
-    smove a0, t7
-    smove a1, s1
-    smove a2, s2
-    smove a3, s3
-    smove a4, s4
-    smove a5, t8
-    ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
+    add.l t6, sp, 24
+    add.l t8, sp, 32
+    add.l r0, sp, 36
+    add.l fp, sp, 40
+    add.l s0, sp, 44
+    smove t1, a0
+    st.l a0, 28[sp]
+    st.l a1, 32[sp]
+    st.l a2, 36[sp]
+    st.l a3, 40[sp]
+    st.l a0, 48[sp]
+    st.l zero, 44[sp]
+.L274:
+    ldu.l s1, 0[r0]
+    ldu.l t7, 0[s0]
+    bge t7, s1, .L281
+    bra .L275
+.L281:
+    bra .L279
+.L275:
+    ldu.l s1, 0[s0]
+    ldu.l t7, 0[t8]
+    lsl t1, s1, 3
+    add.l s2, t7, s1<<3
+    ldu.l t7, 0[fp]
+    ldu.l s1, 0[s2]
+    bne s1, t7, .L282
+    bra .L276
+.L282:
+    bra .L278
+.L276:
+    ldu.l t7, 0[s0]
+    st.l t7, 0[t6]
+    bra .L280
+.L278:
+    ldu.l t7, 0[s0]
+    add.l s1, t7, 1
+    st.l s1, 0[s0]
+    bra .L274
+.L279:
+    movei t0, -1
+    st.l t0, 0[t6]
+.L280:
+    ldu.l a0, 0[t6]
     ldu.q s2, 16[sp]
-    ldu.q s3, 24[sp]
-    ldu.q s4, 32[sp]
-    ldu.q s5, 40[sp]
-    ldu.q s6, 48[sp]
-    ldu.q s7, 56[sp]
-    ldu.q s8, 64[sp]
-    ldu.q s9, 72[sp]
-    ldu.q s10, 80[sp]
-    add.l sp, sp, 144
-    jump t6
-.L414:
-    ldu.q s0, 0[sp]
     ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    ldu.q s3, 24[sp]
-    ldu.q s4, 32[sp]
-    ldu.q s5, 40[sp]
-    ldu.q s6, 48[sp]
-    ldu.q s7, 56[sp]
-    ldu.q s8, 64[sp]
-    ldu.q s9, 72[sp]
-    ldu.q s10, 80[sp]
-    add.l sp, sp, 144
+    ldu.q s0, 0[sp]
+    add.l sp, sp, 56
     jump lr
-mu_draw_control_text:
+mu_pool_update:
+    add.l sp, sp, -16
+    st.l a0, 0[sp]
+    st.l a1, 4[sp]
+    st.l a2, 8[sp]
+    ldu.l r0, 0[sp]
+    ldu.l r0, 144[r0]
+    add.l t8, a1, a2<<3
+    st.l r0, 4[t8]
+    add.l sp, sp, 16
+    jump lr
+mu_pool_init:
+    add.l sp, sp, -80
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    st.q s4, 40[sp]
+    add.l s0, sp, 48
+    add.l s1, sp, 52
+    add.l t6, sp, 56
+    add.l s2, sp, 60
+    add.l t7, sp, 64
+    add.l s3, sp, 68
+    add.l t8, sp, 72
+    movei t0, -1
+    st.l a0, 48[sp]
+    st.l a1, 52[sp]
+    st.l a2, 56[sp]
+    st.l a3, 60[sp]
+    st.l t0, 68[sp]
+    ldu.l r0, 144[a0]
+    st.l r0, 72[sp]
+    st.l zero, 64[sp]
+.L289:
+    ldu.l fp, 0[t6]
+    ldu.l r0, 0[t7]
+    bge r0, fp, .L299
+    bra .L290
+.L299:
+    bra .L295
+.L290:
+    ldu.l fp, 0[t7]
+    ldu.l r0, 0[s1]
+    lsl t1, fp, 3
+    add.l s4, r0, fp<<3
+    ldu.l r0, 0[t8]
+    ldu.l fp, 4[s4]
+    bge fp, r0, .L300
+    bra .L291
+.L300:
+    bra .L293
+.L291:
+    ldu.l fp, 0[t7]
+    ldu.l r0, 0[s1]
+    lsl t1, fp, 3
+    add.l s4, r0, fp<<3
+    ldu.l fp, 4[s4]
+    st.l fp, 0[t8]
+    ldu.l r0, 0[t7]
+    st.l r0, 0[s3]
+.L293:
+    ldu.l r0, 0[t7]
+    add.l fp, r0, 1
+    st.l fp, 0[t7]
+    bra .L289
+.L295:
+    ldu.l t6, 0[s3]
+    movei t0, -1
+    bge t0, t6, .L296
+    bra .L298
+.L296:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 355
+    # .str.13 -> a4
+    add.l a4, zero, 0x80010f03
+    call lr, fprintf
+    st.l a0, 76[sp]
+    call lr, abort
+.L298:
+    ldu.l t8, 0[s3]
+    ldu.l t7, 0[s1]
+    ldu.l t6, 0[s2]
+    add.l r0, t7, t8<<3
+    st.l t6, 0[r0]
+    ldu.l a2, 0[s3]
+    ldu.l a1, 0[s1]
+    ldu.l a0, 0[s0]
+    call lr, mu_pool_update
+    ldu.l a0, 0[s3]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 80
+    jump lr
+mu_set_clip:
+    add.l sp, sp, -48
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    add.l s0, sp, 24
+    add.l s1, sp, 44
+    st.l a1, 24[sp]
+    movei a1, 2
+    st.l a2, 28[sp]
+    movei a2, 24
+    st.l a3, 32[sp]
+    st.l a4, 36[sp]
+    st.l a0, 40[sp]
+    call lr, mu_push_command
+    st.l a0, 0[s1]
+    ldu.l t6, 0[s1]
+    smove t7, t6
+    add.l t6, t6, 8
+    smove a0, t6
+    smove a1, s0
+    smove t0, t6
+    smove t1, s0
+    movei t2, 16
+.L305:
+    beq t2, zero, .L303
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L305
+.L303:
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 48
+    jump lr
+mu_draw_text:
     add.l sp, sp, -168
     st.l lr, 0[sp]
     st.q s0, 8[sp]
@@ -3673,164 +1966,198 @@ mu_draw_control_text:
     st.q s8, 72[sp]
     st.q s9, 80[sp]
     st.q s10, 88[sp]
-    smove s1, a0
-    smove s2, a1
-    smove t6, a2
-    smove t7, a3
-    smove t8, a4
-    smove s0, a5
-    smove s3, a6
-    smove s4, a7
-    add.l s5, sp, 104
-    add.l s6, sp, 120
-    add.l s7, sp, 124
-    add.l s8, sp, 128
-    add.l s9, sp, 132
-    add.l s10, sp, 136
-    add.l t0, sp, 144
-    st.l t0, 148[sp]
-    add.l t0, sp, 152
-    st.l t0, 156[sp]
-    smove t2, s5
-    st.l s5, 160[sp]
-    st.l t6, 104[sp]
-    st.l t7, 108[sp]
-    st.l t8, 112[sp]
-    st.l s0, 116[sp]
-    st.l s1, 120[sp]
-    st.l s2, 124[sp]
-    st.l s3, 128[sp]
-    st.l s4, 132[sp]
-    ldu.l t6, 104[s1]
-    ldu.l t6, 0[t6]
-    ldu.l t1, 148[sp]
-    st.l t6, 0[t1]
-    ldu.l t6, 120[sp]
-    ldu.l t6, 0[t6]
-    ldu.l t0, 148[sp]
-    ldu.l a0, 0[t0]
-    ldu.l a1, 124[sp]
-    movei a2, -1
+    add.l s0, sp, 96
+    add.l s1, sp, 104
+    add.l s2, sp, 108
+    add.l s3, sp, 112
+    add.l s4, sp, 116
+    add.l s5, sp, 120
+    add.l s6, sp, 124
+    add.l s7, sp, 140
+    add.l s8, sp, 144
+    st.l a4, 96[sp]
+    st.l a5, 100[sp]
+    st.l a0, 104[sp]
+    st.l a1, 108[sp]
+    st.l a2, 112[sp]
+    st.l a3, 116[sp]
+    ldu.l t6, 0[a0]
+    smove s9, a4
+    smove s10, a5
+    smove a0, a1
+    smove a1, a2
+    smove a2, a3
     callr lr, t6
-    ldu.l t1, 156[sp]
-    st.l a0, 0[t1]
-    ldu.l a0, 0[s6]
-    ldu.l a1, 0[s5]
-    ldu.l a2, 4[s5]
-    ldu.l a3, 8[s5]
-    ldu.l a4, 12[s5]
-    call lr, mu_push_clip_rect
-    ldu.l s0, 4[s5]
-    ldu.l s1, 12[s5]
-    ldu.l t6, 0[s6]
+    st.l a0, 160[sp]
+    ldu.l a0, 0[s2]
+    ldu.l t6, 0[s1]
     ldu.l t6, 4[t6]
-    ldu.l t0, 148[sp]
-    ldu.l a0, 0[t0]
-    smove t0, t6
     callr lr, t6
-    smove t8, a0
-    subs.l t6, s1, a0
+    ldu.l a3, 160[sp]
+    smove a4, a0
+    smove a0, s6
+    smove a1, s9
+    smove a2, s10
+    call lr, mu_rect
+    ldu.l a4, 12[s6]
+    ldu.l a3, 8[s6]
+    ldu.l a2, 4[s6]
+    ldu.l a1, 0[s6]
+    ldu.l a0, 0[s1]
+    add.l t7, s6, 12
+    call lr, mu_check_clip
+    st.l a0, 0[s7]
+    ldu.l t6, 0[s7]
     movei t1, 2
-    div t6, t1
-    getmd Q, t7
-    adds.l t6, s0, t7
-    st.l t6, 4[s10]
-    ldu.l t6, 0[s9]
-    and t7, t6, 1
-    beq t7, zero, .L433
-    bra .L427
-.L433:
-    bra .L428
-.L427:
-    ldu.l t7, 0[s5]
-    ldu.l t8, 8[s5]
-    ldu.l t0, 156[sp]
-    ldu.l t6, 0[t0]
-    subs.l s0, t8, t6
-    movei t1, 2
-    div s0, t1
-    getmd Q, t6
-    adds.l t8, t7, t6
-    smove t6, s10
-    st.l t8, 0[s10]
-    bra .L432
-.L428:
-    ldu.l t6, 0[s9]
-    and t7, t6, 2
-    beq t7, zero, .L434
-    bra .L429
-.L434:
-    bra .L430
-.L429:
-    ldu.l t7, 0[s5]
-    ldu.l t8, 8[s5]
-    adds.l t6, t7, t8
-    ldu.l t0, 156[sp]
-    ldu.l t7, 0[t0]
-    subs.l t8, t6, t7
-    ldu.l t6, 0[s6]
-    ldu.l t6, 104[t6]
-    ldu.l t6, 12[t6]
-    subs.l t7, t8, t6
-    smove t6, s10
-    st.l t7, 0[s10]
-    bra .L432
-.L430:
-    ldu.l t7, 0[s5]
-    ldu.l t6, 0[s6]
-    ldu.l t6, 104[t6]
-    ldu.l t6, 12[t6]
-    adds.l t8, t7, t6
-    smove t6, s10
-    st.l t8, 0[s10]
-.L432:
-    ldu.l a0, 0[s6]
-    ldu.l t0, 148[sp]
-    ldu.l a1, 0[t0]
-    ldu.l a2, 0[s7]
-    ldu.l s0, 0[s6]
-    ldu.l s0, 104[s0]
-    add.l s1, s0, 36
-    ldu.l s0, 0[s8]
-    movei t0, 2
-    lsl t1, s0, t0
-    adds.l a6, s1, t1
-    ldu.l a4, 0[s10]
-    ldu.l a5, 4[s10]
-    movei a3, -1
-    call lr, mu_draw_text
-    ldu.l t6, 0[s6]
+    bne t6, t1, .L318
+    bra .L308
+.L318:
+    bra .L311
+    bra .L308
+.L311:
+    ldu.l t6, 0[s7]
+    movei t1, 1
+    bne t6, t1, .L319
+    bra .L312
+.L319:
+    bra .L313
+.L312:
+    ldu.l a1, 0[s1]
+    ldu.l s6, 0[s1]
+    smove a0, s8
+    call lr, mu_get_clip_rect
+    ldu.l a4, 12[s8]
+    ldu.l a3, 8[s8]
+    ldu.l a2, 4[s8]
+    ldu.l a1, 0[s8]
+    add.l t6, s8, 12
+    smove a0, s6
+    call lr, mu_set_clip
+.L313:
+    ldu.l t6, 0[s4]
+    bge t6, zero, .L320
+    bra .L314
+.L320:
+    bra .L315
+.L314:
+    ldu.l a0, 0[s3]
+    call lr, strlen
+    st.l a0, 0[s4]
+.L315:
+    ldu.l t7, 0[s4]
+    ldu.l a0, 0[s1]
+    add.l a2, t7, 28
+    movei a1, 4
+    call lr, mu_push_command
+    st.l a0, 0[s5]
+    ldu.l a2, 0[s4]
+    ldu.l a1, 0[s3]
+    ldu.l t6, 0[s5]
+    add.l t6, t6, 24
     smove a0, t6
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
+    call lr, memcpy
+    st.l a0, 164[sp]
+    ldu.l t7, 0[s4]
+    ldu.l t6, 0[s5]
+    add.l t6, t6, 24
+    adds.l t8, t6, t7
+    st.b zero, 0[t8]
+    ldu.l t6, 0[s5]
+    smove t7, t6
+    add.l t6, t6, 12
+    smove a0, t6
+    smove a1, s0
+    smove t0, t6
+    smove t1, s0
+    movei t2, 8
+.L321:
+    beq t2, zero, .L322
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L321
+.L322:
+    ldu.l t6, 0[s5]
+    smove t7, t6
+    add.l t6, t6, 20
+    smove a0, t6
+    smove a1, a6
+    smove t0, t6
+    smove t1, a6
+    movei t2, 4
+.L323:
+    beq t2, zero, .L324
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L323
+.L324:
+    ldu.l t7, 0[s5]
+    ldu.l t6, 0[s2]
+    smove t8, t7
+    add.l t7, t7, 8
+    st.l t6, 0[t7]
+    ldu.l t6, 0[s7]
+    beq t6, zero, .L325
+    bra .L316
+.L325:
+    bra .L308
+.L316:
     ldu.q s10, 88[sp]
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    ldu.l t6, 0[s1]
+    ldu.q s1, 16[sp]
+    # unclipped_rect -> t0
+    add.l t0, zero, 0x80010f40
+    ldu.l t7, 0[t0]
+    # unclipped_rect + 4 -> t0
+    add.l t0, zero, 0x80010f44
+    ldu.l t8, 0[t0]
+    # unclipped_rect + 8 -> t0
+    add.l t0, zero, 0x80010f48
+    ldu.l r0, 0[t0]
+    # unclipped_rect + 12 -> t0
+    add.l t0, zero, 0x80010f4c
+    ldu.l fp, 0[t0]
+    smove a0, t6
+    smove a1, t7
+    smove a2, t8
+    smove a3, r0
+    smove a4, fp
     add.l sp, sp, 168
-    jump mu_pop_clip_rect
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
+    jump mu_set_clip
+.L308:
     ldu.q s10, 88[sp]
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
     add.l sp, sp, 168
     jump lr
-mu_mouse_over:
-    add.l sp, sp, -104
+mu_draw_icon:
+    add.l sp, sp, -112
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
@@ -3838,212 +2165,1805 @@ mu_mouse_over:
     st.q s3, 32[sp]
     st.q s4, 40[sp]
     st.q s5, 48[sp]
-    smove s1, a0
-    smove t6, a1
-    smove t7, a2
-    smove t8, a3
-    smove s0, a4
-    add.l s2, sp, 64
-    add.l s3, sp, 80
-    add.l s4, sp, 84
-    smove s5, s2
-    st.l t6, 64[sp]
-    st.l t7, 68[sp]
-    st.l t8, 72[sp]
-    st.l s0, 76[sp]
-    st.l s1, 80[sp]
-    movei t0, 6396
-    adds.l t7, s1, t0
-    ldu.l a0, 64[sp]
-    ldu.l a1, 68[sp]
-    smove a2, t8
-    smove a3, s0
-    ldu.l a4, 0[t7]
-    ldu.l a5, 4[t7]
-    call lr, rect_overlaps_vec2
-    smove t6, a0
-    beq a0, zero, .L441
-    bra .L438
-.L441:
-    movei t7, 0
-    bra .L440
-.L438:
-    ldu.l a1, 0[s3]
-    smove a0, s4
+    st.q s6, 56[sp]
+    add.l s0, sp, 64
+    add.l s1, sp, 80
+    add.l s2, sp, 84
+    add.l s3, sp, 88
+    add.l s4, sp, 92
+    add.l s5, sp, 96
+    st.l a2, 64[sp]
+    st.l a3, 68[sp]
+    st.l a4, 72[sp]
+    st.l a5, 76[sp]
+    st.l a0, 80[sp]
+    st.l a1, 84[sp]
+    smove a1, a2
+    smove a2, a3
+    smove a3, a4
+    add.l t7, s0, 12
+    smove a4, a5
+    call lr, mu_check_clip
+    st.l a0, 0[s4]
+    ldu.l t6, 0[s4]
+    movei t1, 2
+    bne t6, t1, .L335
+    bra .L327
+.L335:
+    bra .L330
+    bra .L327
+.L330:
+    ldu.l t6, 0[s4]
+    movei t1, 1
+    bne t6, t1, .L336
+    bra .L331
+.L336:
+    bra .L332
+.L331:
+    ldu.l a1, 0[s1]
+    ldu.l s6, 0[s1]
+    smove a0, s5
     call lr, mu_get_clip_rect
+    ldu.l a4, 12[s5]
+    ldu.l a3, 8[s5]
+    ldu.l a2, 4[s5]
+    ldu.l a1, 0[s5]
+    add.l t6, s5, 12
+    smove a0, s6
+    call lr, mu_set_clip
+.L332:
+    ldu.l a0, 0[s1]
+    movei a1, 5
+    movei a2, 32
+    call lr, mu_push_command
+    st.l a0, 0[s3]
+    ldu.l t7, 0[s3]
+    ldu.l t6, 0[s2]
+    smove t8, t7
+    add.l t7, t7, 24
+    st.l t6, 0[t7]
     ldu.l t6, 0[s3]
-    movei t0, 6396
-    adds.l t7, t6, t0
-    ldu.l a0, 0[s4]
-    ldu.l a1, 4[s4]
-    ldu.l a2, 8[s4]
-    ldu.l a3, 12[s4]
-    ldu.l a4, 0[t7]
-    ldu.l a5, 4[t7]
-    call lr, rect_overlaps_vec2
-    smove t6, a0
-    beq a0, zero, .L442
+    smove t7, t6
+    add.l t6, t6, 8
+    smove a0, t6
+    smove a1, s0
+    smove t0, t6
+    smove t1, s0
+    movei t2, 16
+.L337:
+    beq t2, zero, .L338
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L337
+.L338:
+    ldu.l t6, 0[s3]
+    smove t7, t6
+    add.l t6, t6, 28
+    smove a0, t6
+    smove a1, a6
+    smove t0, t6
+    smove t1, a6
+    movei t2, 4
+.L339:
+    beq t2, zero, .L340
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L339
+.L340:
+    ldu.l t6, 0[s4]
+    beq t6, zero, .L341
+    bra .L333
+.L341:
+    bra .L327
+.L333:
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    ldu.l t6, 0[s1]
+    ldu.q s1, 16[sp]
+    # unclipped_rect -> t0
+    add.l t0, zero, 0x80010f40
+    ldu.l t7, 0[t0]
+    # unclipped_rect + 4 -> t0
+    add.l t0, zero, 0x80010f44
+    ldu.l t8, 0[t0]
+    # unclipped_rect + 8 -> t0
+    add.l t0, zero, 0x80010f48
+    ldu.l r0, 0[t0]
+    # unclipped_rect + 12 -> t0
+    add.l t0, zero, 0x80010f4c
+    ldu.l fp, 0[t0]
+    smove a0, t6
+    smove a1, t7
+    smove a2, t8
+    smove a3, r0
+    smove a4, fp
+    add.l sp, sp, 112
+    jump mu_set_clip
+.L327:
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 112
+    jump lr
+mu_layout_begin_column:
+    add.l sp, sp, -64
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    add.l s0, sp, 36
+    add.l s1, sp, 52
+    smove s2, a0
+    smove a1, a0
+    st.l a0, 32[sp]
+    smove a0, s0
+    call lr, mu_layout_next
+    smove a0, s1
+    movei a1, 0
+    movei a2, 0
+    call lr, mu_vec2
+    ldu.l lr, 0[sp]
+    ldu.l fp, 12[s0]
+    ldu.l r0, 8[s0]
+    ldu.l t8, 4[s0]
+    ldu.l t7, 0[s0]
+    ldu.l s0, 0[s1]
+    ldu.l s1, 4[s1]
+    smove a0, s2
+    ldu.q s2, 24[sp]
+    smove a1, t7
+    smove a2, t8
+    smove a3, r0
+    smove a4, fp
+    smove a5, s0
+    ldu.q s0, 8[sp]
+    smove a6, s1
+    ldu.q s1, 16[sp]
+    add.l sp, sp, 64
+    jump push_layout
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 64
+    jump lr
+mu_layout_next:
+    add.l sp, sp, -96
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    smove s0, a0
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    st.q s4, 40[sp]
+    st.q s5, 48[sp]
+    add.l s1, sp, 60
+    add.l s2, sp, 64
+    add.l s3, sp, 68
+    add.l s4, sp, 72
+    add.l s5, sp, 88
+    st.l a0, 56[sp]
+    smove a0, a1
+    st.l a1, 60[sp]
+    call lr, get_layout
+    st.l a0, 0[s2]
+    ldu.l t6, 0[s1]
+    ldu.l t6, 104[t6]
+    st.l t6, 0[s3]
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 132
+    ldu.l t6, 132[t6]
+    beq t6, zero, .L376
+    bra .L348
+.L376:
+    bra .L351
+.L348:
+    ldu.l t6, 0[s2]
+    ldu.l t6, 132[t6]
+    st.l t6, 0[s5]
+    ldu.l t6, 0[s2]
+    st.l zero, 132[t6]
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 16
+    smove a0, s4
+    smove a1, t7
+    smove t0, s4
+    smove t1, t7
+    movei t2, 16
+.L377:
+    beq t2, zero, .L378
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L377
+.L378:
+    ldu.l t6, 0[s5]
+    movei t1, 2
+    bne t6, t1, .L379
+    bra .L349
+.L379:
+    bra .L365
+.L349:
+    ldu.l t6, 0[s1]
+    add.l s5, t6, 120
+    smove a0, s5
+    smove a1, s4
+    smove t0, s5
+    smove t1, s4
+    movei t2, 16
+.L380:
+    beq t2, zero, .L381
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L380
+.L381:
+    smove t6, s0
+    smove t7, s5
+    smove t0, s0
+    smove t1, s5
+    movei t2, 16
+.L382:
+    beq t2, zero, .L383
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L382
+.L383:
+    bra .L346
+    bra .L365
+.L351:
+    ldu.l t7, 0[s2]
+    ldu.l t6, 0[s2]
+    ldu.l t6, 124[t6]
+    add.l t8, t7, 120
+    ldu.l t7, 120[t7]
+    bne t6, t7, .L384
+    bra .L352
+.L384:
+    bra .L353
+.L352:
+    ldu.l t8, 0[s2]
+    ldu.l t7, 0[s2]
+    ldu.l a1, 120[t7]
+    ldu.l a0, 0[s1]
+    add.l r0, t8, 40
+    add.l t8, r0, 4
+    ldu.l a3, 0[t8]
+    movei a2, 0
+    call lr, mu_layout_row
+.L353:
+    ldu.l t6, 0[s2]
+    ldu.l t7, 32[t6]
+    st.l t7, 0[s4]
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 32
+    add.l t6, t7, 4
+    ldu.l t7, 0[t6]
+    st.l t7, 4[s4]
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 120
+    ldu.l t6, 120[t6]
+    bge zero, t6, .L385
+    bra .L354
+.L385:
+    bra .L355
+.L354:
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 56
+    ldu.l t6, 0[s2]
+    add.l t8, t6, 124
+    ldu.l t6, 124[t6]
+    lsl t1, t6, 2
+    add.l t0, t7, t6<<2
+    ldu.l t6, 0[t0]
+    bra .L356
+.L355:
+    ldu.l t7, 0[s2]
+    ldu.l t8, 40[t7]
+    smove t6, t8
+.L356:
+    st.l t6, 8[s4]
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 40
+    add.l t6, t7, 4
+    ldu.l t7, 0[t6]
+    st.l t7, 12[s4]
+    ldu.l t7, 8[s4]
+    add.l t6, s4, 8
+    bne t7, zero, .L386
+    bra .L357
+.L386:
+    bra .L358
+.L357:
+    ldu.l t6, 0[s3]
+    ldu.l t7, 4[t6]
+    ldu.l t6, 0[s3]
+    ldu.l t6, 12[t6]
+    movei t1, 2
+    mulu t6, t1
+    getmd P, t8
+    adds.l t6, t7, t8
+    st.l t6, 8[s4]
+.L358:
+    ldu.l t7, 12[s4]
+    add.l t6, s4, 12
+    bne t7, zero, .L387
+    bra .L359
+.L387:
+    bra .L360
+.L359:
+    ldu.l t6, 0[s3]
+    add.l t7, t6, 4
+    add.l t6, t7, 4
+    ldu.l t7, 0[t6]
+    ldu.l t6, 0[s3]
+    ldu.l t6, 12[t6]
+    movei t1, 2
+    mulu t6, t1
+    getmd P, t8
+    adds.l t6, t7, t8
+    st.l t6, 12[s4]
+.L360:
+    ldu.l t7, 8[s4]
+    add.l t6, s4, 8
+    bge t7, zero, .L388
+    bra .L361
+.L388:
+    bra .L362
+.L361:
+    ldu.l t8, 0[s4]
+    ldu.l t6, 0[s2]
+    add.l t6, t6, 8
+    ldu.l t7, 0[t6]
+    subs.l t6, t7, t8
+    ldu.l t8, 8[s4]
+    add.l t7, t6, 1
+    adds.l r0, t8, t7
+    st.l r0, 8[s4]
+.L362:
+    ldu.l t7, 12[s4]
+    add.l t6, s4, 12
+    bge t7, zero, .L389
+    bra .L363
+.L389:
+    bra .L364
+.L363:
+    ldu.l t8, 4[s4]
+    ldu.l t6, 0[s2]
+    add.l t6, t6, 12
+    ldu.l t7, 0[t6]
+    subs.l t6, t7, t8
+    ldu.l t8, 12[s4]
+    add.l t7, t6, 1
+    adds.l r0, t8, t7
+    st.l r0, 12[s4]
+.L364:
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 124
+    ldu.l t6, 124[t6]
+    add.l t8, t6, 1
+    st.l t8, 0[t7]
+.L365:
+    ldu.l t6, 0[s3]
+    ldu.l t6, 16[t6]
+    ldu.l t7, 8[s4]
+    adds.l t8, t7, t6
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 32
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    adds.l r0, t7, t8
+    st.l r0, 0[t6]
+    ldu.l r0, 12[s4]
+    ldu.l t8, 4[s4]
+    ldu.l t6, 0[s2]
+    ldu.l t6, 128[t6]
+    adds.l t7, t8, r0
+    ldu.l t8, 0[s3]
+    ldu.l t8, 16[t8]
+    adds.l r0, t7, t8
+    bge r0, t6, .L390
+    bra .L366
+.L390:
+    bra .L367
+.L366:
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 128
+    ldu.l t6, 128[t6]
+    bra .L368
+.L367:
+    ldu.l r0, 12[s4]
+    ldu.l t8, 4[s4]
+    adds.l t7, t8, r0
+    ldu.l t8, 0[s3]
+    ldu.l t8, 16[t8]
+    adds.l r0, t7, t8
+    smove t6, r0
+.L368:
+    ldu.l t7, 0[s2]
+    st.l t6, 128[t7]
+    ldu.l t8, 0[s4]
+    ldu.l t6, 0[s2]
+    ldu.l t7, 0[t6]
+    adds.l r0, t8, t7
+    st.l r0, 0[s4]
+    ldu.l t8, 4[s4]
+    ldu.l t6, 0[s2]
+    add.l t6, t6, 4
+    ldu.l t7, 0[t6]
+    adds.l r0, t8, t7
+    st.l r0, 4[s4]
+    ldu.l r0, 8[s4]
+    ldu.l t8, 0[s4]
+    ldu.l t6, 0[s2]
+    ldu.l t7, 48[t6]
+    adds.l t6, t8, r0
+    bge t6, t7, .L391
+    bra .L369
+.L391:
+    bra .L370
+.L369:
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 48
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    bra .L371
+.L370:
+    ldu.l r0, 8[s4]
+    ldu.l t8, 0[s4]
+    adds.l t6, t8, r0
+    smove t7, t6
+.L371:
+    ldu.l t6, 0[s2]
+    st.l t7, 48[t6]
+    ldu.l r0, 12[s4]
+    ldu.l t8, 4[s4]
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 48
+    add.l t6, t7, 4
+    ldu.l t7, 0[t6]
+    adds.l t6, t8, r0
+    bge t6, t7, .L392
+    bra .L372
+.L392:
+    bra .L373
+.L372:
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 48
+    add.l t6, t7, 4
+    ldu.l t7, 0[t6]
+    bra .L374
+.L373:
+    ldu.l r0, 12[s4]
+    ldu.l t8, 4[s4]
+    adds.l t6, t8, r0
+    smove t7, t6
+.L374:
+    ldu.l t6, 0[s2]
+    add.l t8, t6, 48
+    add.l t6, t8, 4
+    st.l t7, 0[t6]
+    ldu.l t6, 0[s1]
+    add.l s1, t6, 120
+    smove a0, s1
+    smove a1, s4
+    smove t0, s1
+    smove t1, s4
+    movei t2, 16
+.L393:
+    beq t2, zero, .L394
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L393
+.L394:
+    smove t6, s0
+    smove t7, s1
+    smove t0, s0
+    smove t1, s1
+    movei t2, 16
+.L395:
+    beq t2, zero, .L346
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L395
+.L346:
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 96
+    jump lr
+push_layout:
+    add.l sp, sp, -280
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    st.q s4, 40[sp]
+    st.q s5, 48[sp]
+    st.q s6, 56[sp]
+    st.q s7, 64[sp]
+    add.l s0, sp, 72
+    add.l s1, sp, 88
+    add.l s2, sp, 96
+    add.l s3, sp, 100
+    add.l s4, sp, 240
+    add.l s5, sp, 244
+    add.l s6, sp, 260
+    st.l a1, 72[sp]
+    st.l a2, 76[sp]
+    st.l a3, 80[sp]
+    st.l a4, 84[sp]
+    st.l a5, 88[sp]
+    st.l a6, 92[sp]
+    st.l a0, 96[sp]
+    smove a0, s3
+    movei a1, 0
+    movei a2, 140
+    st.l zero, 240[sp]
+    call lr, memset
+    st.l a0, 268[sp]
+    ldu.l a4, 12[s0]
+    ldu.l a3, 8[s0]
+    ldu.l r0, 4[s1]
+    ldu.l t8, 0[s1]
+    ldu.l t7, 0[s0]
+    smove s7, s3
+    smove t6, s1
+    subs.l a1, t7, t8
+    ldu.l t8, 4[s0]
+    add.l t7, s1, 4
+    subs.l a2, t8, r0
+    add.l t8, s0, 12
+    smove a0, s5
+    call lr, mu_rect
+    smove a0, s7
+    smove a1, s5
+    smove t0, s7
+    smove t1, s5
+    movei t2, 16
+.L406:
+    beq t2, zero, .L407
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L406
+.L407:
+    add.l s0, s3, 48
+    smove a0, s6
+    movei a1, 65280
+    lsl a1, a1, 16
+    movei t4, 0
+    movei a2, 65280
+    lsl a2, a2, 16
+    call lr, mu_vec2
+    smove a0, s0
+    smove a1, s6
+    smove t0, s0
+    smove t1, s6
+    movei t2, 8
+.L408:
+    beq t2, zero, .L401
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L408
+.L401:
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 5112
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    movei t1, 16
+    bge t7, t1, .L402
+    bra .L404
+.L402:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 283
+    # .str.22 -> a4
+    add.l a4, zero, 0x8001100b
+    call lr, fprintf
+    st.l a0, 272[sp]
+    call lr, abort
+.L404:
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 5112
+    add.l t6, t7, 4
+    ldu.l t7, 0[s2]
+    ldu.l t8, 5112[t7]
+    movei t0, 140
+    mulu t8, t0
+    getmd P, t1
+    adds.l t7, t6, t1
+    smove a0, t7
+    smove a1, s3
+    smove t0, t7
+    smove t1, s3
+    movei t2, 140
+.L411:
+    beq t2, zero, .L412
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L411
+.L412:
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 5112
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    add.l t8, t7, 1
+    st.l t8, 0[t6]
+    ldu.l a0, 0[s2]
+    movei a1, 1
+    smove a2, s4
+    movei a3, 0
+    call lr, mu_layout_row
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 280
+    jump lr
+mu_layout_row:
+    add.l sp, sp, -88
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    st.q s4, 40[sp]
+    add.l s0, sp, 52
+    add.l s1, sp, 56
+    add.l s2, sp, 60
+    add.l s3, sp, 64
+    add.l s4, sp, 68
+    st.l a0, 48[sp]
+    st.l a1, 52[sp]
+    st.l a2, 56[sp]
+    st.l a3, 60[sp]
+    call lr, get_layout
+    st.l a0, 0[s3]
+    ldu.l t6, 0[s1]
+    beq t6, zero, .L422
+    bra .L417
+.L422:
+    bra .L421
+.L417:
+    ldu.l t6, 0[s0]
+    movei t0, 16
+    blt t0, t6, .L418
+    bra .L420
+.L418:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 553
+    # .str.17 -> a4
+    add.l a4, zero, 0x80010f6c
+    call lr, fprintf
+    st.l a0, 76[sp]
+    call lr, abort
+.L420:
+    ldu.l t6, 0[s3]
+    add.l t7, t6, 56
+    ldu.l t6, 0[s1]
+    smove a0, t7
+    smove a1, t6
+    ldu.l t6, 0[s0]
+    movei t1, 4
+    mulu t6, t1
+    getmd P, a2
+    call lr, memcpy
+    st.l a0, 80[sp]
+.L421:
+    ldu.l t7, 0[s3]
+    ldu.l t6, 0[s0]
+    st.l t6, 120[t7]
+    ldu.l t7, 0[s3]
+    ldu.l a2, 128[t7]
+    ldu.l t6, 0[s3]
+    add.l s0, t6, 32
+    ldu.l t6, 0[s3]
+    ldu.l a1, 136[t6]
+    add.l t8, t7, 128
+    smove a0, s4
+    call lr, mu_vec2
+    smove a0, s0
+    smove a1, s4
+    smove t0, s0
+    smove t1, s4
+    movei t2, 8
+.L424:
+    beq t2, zero, .L425
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L424
+.L425:
+    ldu.l t7, 0[s3]
+    ldu.l t6, 0[s2]
+    add.l t8, t7, 40
+    add.l t7, t8, 4
+    st.l t6, 0[t7]
+    ldu.l t6, 0[s3]
+    st.l zero, 124[t6]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 88
+    jump lr
+get_layout:
+    add.l sp, sp, -8
+    st.l a0, 0[sp]
+    ldu.l t7, 0[sp]
+    add.l t8, t7, 5112
+    add.l a0, t8, 4
+    ldu.l t8, 0[sp]
+    ldu.l t6, 5112[t8]
+    add.l t8, t6, -1
+    movei t0, 140
+    mulu t8, t0
+    getmd P, t1
+    adds.l a0, a0, t1
+    add.l sp, sp, 8
+    jump lr
+mu_layout_end_column:
+    add.l sp, sp, -48
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    add.l s0, sp, 32
+    add.l s1, sp, 36
+    add.l s2, sp, 40
+    st.l a0, 32[sp]
+    call lr, get_layout
+    st.l a0, 0[s2]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 5112
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    bge zero, t7, .L434
+    bra .L436
+.L434:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 540
+    # .str.16 -> a4
+    add.l a4, zero, 0x80010f50
+    call lr, fprintf
+    st.l a0, 44[sp]
+    call lr, abort
+.L436:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 5112
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    add.l t8, t7, -1
+    st.l t8, 0[t6]
+    ldu.l a0, 0[s0]
+    call lr, get_layout
+    st.l a0, 0[s1]
+    ldu.l t6, 0[s1]
+    ldu.l t7, 32[t6]
+    ldu.l t6, 0[s2]
+    ldu.l t8, 32[t6]
+    ldu.l t6, 0[s2]
+    ldu.l r0, 0[t6]
+    adds.l t6, t8, r0
+    ldu.l t8, 0[s1]
+    ldu.l r0, 0[t8]
+    subs.l t8, t6, r0
+    bge t8, t7, .L451
+    bra .L438
+.L451:
     bra .L439
-.L442:
-    movei t7, 0
+.L438:
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 32
+    smove t6, t7
+    ldu.l t7, 0[t7]
     bra .L440
 .L439:
-    ldu.l a0, 0[s3]
-    call lr, in_hover_root
-    sen t6, a0, zero
-    smove t7, t6
+    ldu.l t6, 0[s2]
+    ldu.l t8, 32[t6]
+    ldu.l t6, 0[s2]
+    ldu.l r0, 0[t6]
+    adds.l t6, t8, r0
+    ldu.l t8, 0[s1]
+    ldu.l r0, 0[t8]
+    subs.l t8, t6, r0
+    smove t7, t8
 .L440:
-    movei t0, 1
-    and a0, t7, t0
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
+    ldu.l t6, 0[s1]
+    st.l t7, 32[t6]
+    ldu.l t8, 0[s2]
+    ldu.l t7, 0[s2]
+    ldu.l t7, 128[t7]
+    ldu.l t6, 0[s1]
+    ldu.l t6, 128[t6]
+    add.l t8, t8, 4
+    ldu.l r0, 0[t8]
+    adds.l t8, t7, r0
+    ldu.l t7, 0[s1]
+    add.l t7, t7, 4
+    ldu.l r0, 0[t7]
+    subs.l t7, t8, r0
+    bge t7, t6, .L452
+    bra .L441
+.L452:
+    bra .L442
+.L441:
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 128
+    ldu.l t6, 128[t6]
+    bra .L443
+.L442:
+    ldu.l t8, 0[s2]
+    ldu.l t7, 0[s2]
+    ldu.l t7, 128[t7]
+    add.l t8, t8, 4
+    ldu.l r0, 0[t8]
+    adds.l t8, t7, r0
+    ldu.l t7, 0[s1]
+    add.l t7, t7, 4
+    ldu.l r0, 0[t7]
+    subs.l t7, t8, r0
+    smove t6, t7
+.L443:
+    ldu.l t7, 0[s1]
+    st.l t6, 128[t7]
+    ldu.l t6, 0[s1]
+    ldu.l t7, 48[t6]
+    ldu.l t6, 0[s2]
+    add.l t8, t6, 48
+    smove t6, t8
+    ldu.l t8, 0[t8]
+    bge t8, t7, .L453
+    bra .L444
+.L453:
+    bra .L445
+.L444:
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 48
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    bra .L446
+.L445:
+    ldu.l t6, 0[s2]
+    ldu.l t8, 48[t6]
+    smove t7, t8
+.L446:
+    ldu.l t6, 0[s1]
+    st.l t7, 48[t6]
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 48
+    add.l t6, t7, 4
+    ldu.l t7, 0[t6]
+    ldu.l t6, 0[s2]
+    add.l t8, t6, 48
+    add.l t6, t8, 4
+    ldu.l t8, 0[t6]
+    bge t8, t7, .L454
+    bra .L447
+.L454:
+    bra .L448
+.L447:
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 48
+    add.l t6, t7, 4
+    ldu.l t7, 0[t6]
+    bra .L449
+.L448:
+    ldu.l t6, 0[s2]
+    add.l t8, t6, 48
+    add.l t6, t8, 4
+    ldu.l t8, 0[t6]
+    smove t7, t8
+.L449:
+    ldu.l t6, 0[s1]
+    add.l t8, t6, 48
+    add.l t6, t8, 4
+    st.l t7, 0[t6]
     ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    add.l sp, sp, 104
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 48
     jump lr
-rect_overlaps_vec2:
-    add.l sp, sp, -88
+mu_draw_control_frame:
+    add.l sp, sp, -72
     st.q s0, 0[sp]
     st.q s1, 8[sp]
     st.q s2, 16[sp]
-    st.q s3, 24[sp]
-    st.q s4, 32[sp]
-    st.q s5, 40[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    smove s0, a3
-    smove s1, a4
-    smove s2, a5
-    add.l s3, sp, 56
-    add.l s4, sp, 72
-    smove s5, s3
-    st.l t6, 56[sp]
-    st.l t7, 60[sp]
-    st.l t8, 64[sp]
-    st.l s0, 68[sp]
-    st.l s1, 72[sp]
-    st.l s2, 76[sp]
-    smove t7, s1
-    smove t6, s3
-    ldu.l t8, 56[sp]
-    blt s1, t8, .L450
-    bra .L446
-.L450:
+    add.l t6, sp, 32
+    add.l t7, sp, 48
+    add.l t8, sp, 52
+    add.l r0, sp, 56
+    smove s0, a7
+    and fp, a7, 8
+    st.l a2, 32[sp]
+    st.l a3, 36[sp]
+    st.l a4, 40[sp]
+    st.l a5, 44[sp]
+    st.l a0, 48[sp]
+    st.l a1, 52[sp]
+    st.l a6, 56[sp]
+    st.l a7, 60[sp]
+    beq fp, zero, .L464
+    bra .L456
+.L464:
+    bra .L459
+    bra .L456
+.L459:
+    ldu.l s0, 0[t8]
+    ldu.l fp, 0[t7]
+    ldu.l fp, 112[fp]
+    bne fp, s0, .L465
+    bra .L460
+.L465:
+    bra .L461
+.L460:
+    movei fp, 2
+    bra .L462
+.L461:
+    ldu.l s0, 0[t8]
+    ldu.l fp, 0[t7]
+    ldu.l fp, 108[fp]
+    se t8, fp, s0
+    move t2, t8
+    movei t0, 1
+    and t2, t2, t0
+    movei t1, 1
+    smove fp, zero
+    cmove.ne fp, t8, t1
+    st.q t2, 64[sp]
+.L462:
+    ldu.l t8, 0[r0]
+    adds.l s0, t8, fp
+    st.l s0, 0[r0]
+    ldu.l s2, 8[t6]
+    ldu.l s1, 4[t6]
+    ldu.l s0, 0[t6]
+    ldu.l t6, 12[t6]
+    ldu.l fp, 0[t7]
+    ldu.l t8, 0[t7]
+    ldu.l t7, 0[r0]
+    ldu.l t8, 8[t8]
+    smove a0, fp
+    smove a1, s0
+    ldu.q s0, 0[sp]
+    smove a2, s1
+    ldu.q s1, 8[sp]
+    smove a3, s2
+    ldu.q s2, 16[sp]
+    smove a4, t6
+    smove a5, t7
+    add.l sp, sp, 72
+    jump t8
+.L456:
+    ldu.q s2, 16[sp]
+    ldu.q s1, 8[sp]
+    ldu.q s0, 0[sp]
+    add.l sp, sp, 72
+    jump lr
+mu_draw_control_text:
+    add.l sp, sp, -136
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    st.q s4, 40[sp]
+    st.q s5, 48[sp]
+    st.q s6, 56[sp]
+    st.q s7, 64[sp]
+    st.q s8, 72[sp]
+    st.q s9, 80[sp]
+    add.l s0, sp, 88
+    add.l s1, sp, 104
+    add.l s2, sp, 108
+    add.l s3, sp, 112
+    add.l s4, sp, 116
+    add.l s5, sp, 120
+    add.l s6, sp, 128
+    add.l s7, sp, 132
+    st.l a2, 88[sp]
+    st.l a3, 92[sp]
+    st.l a4, 96[sp]
+    st.l a5, 100[sp]
+    st.l a0, 104[sp]
+    st.l a1, 108[sp]
+    st.l a6, 112[sp]
+    st.l a7, 116[sp]
+    ldu.l t6, 104[a0]
+    ldu.l t6, 0[t6]
+    st.l t6, 128[sp]
+    ldu.l t6, 0[a0]
+    ldu.l a0, 128[sp]
+    movei a2, -1
+    callr lr, t6
+    st.l a0, 0[s7]
+    ldu.l a4, 12[s0]
+    ldu.l a3, 8[s0]
+    ldu.l a2, 4[s0]
+    ldu.l a1, 0[s0]
+    ldu.l a0, 0[s1]
+    call lr, mu_push_clip_rect
+    ldu.l a0, 0[s6]
+    ldu.l t6, 0[s1]
+    ldu.l t6, 4[t6]
+    ldu.l s9, 12[s0]
+    ldu.l s8, 4[s0]
+    callr lr, t6
+    subs.l t6, s9, a0
+    movei t1, 2
+    div t6, t1
+    getmd Q, t7
+    adds.l t6, s8, t7
+    st.l t6, 4[s5]
+    ldu.l t6, 0[s4]
+    and t7, t6, 1
+    beq t7, zero, .L475
+    bra .L469
+.L475:
+    bra .L470
+.L469:
+    ldu.l t6, 0[s7]
+    ldu.l t8, 8[s0]
+    ldu.l t7, 0[s0]
+    subs.l r0, t8, t6
+    movei t1, 2
+    div r0, t1
+    getmd Q, t6
+    adds.l t8, t7, t6
+    smove t6, s5
+    st.l t8, 0[s5]
+    bra .L474
+.L470:
+    ldu.l t6, 0[s4]
+    and t7, t6, 2
+    beq t7, zero, .L476
+    bra .L471
+.L476:
+    bra .L472
+.L471:
+    ldu.l t8, 8[s0]
+    ldu.l t7, 0[s0]
+    adds.l t6, t7, t8
+    ldu.l t7, 0[s7]
+    subs.l t8, t6, t7
+    ldu.l t6, 0[s1]
+    ldu.l t6, 104[t6]
+    ldu.l t6, 12[t6]
+    subs.l t7, t8, t6
+    smove t6, s5
+    st.l t7, 0[s5]
+    bra .L474
+.L472:
+    ldu.l t6, 0[s1]
+    ldu.l t6, 104[t6]
+    ldu.l t6, 12[t6]
+    ldu.l t7, 0[s0]
+    adds.l t8, t7, t6
+    st.l t8, 0[s5]
+.L474:
+    ldu.l a5, 4[s5]
+    ldu.l a4, 0[s5]
+    ldu.l r0, 0[s1]
+    ldu.l r0, 104[r0]
+    ldu.l a2, 0[s2]
+    ldu.l a1, 0[s6]
+    ldu.l a0, 0[s1]
+    add.l fp, r0, 36
+    ldu.l r0, 0[s3]
+    add.l a6, fp, r0<<2
+    movei a3, -1
+    call lr, mu_draw_text
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    ldu.l t6, 0[s1]
+    ldu.q s1, 16[sp]
+    smove a0, t6
+    add.l sp, sp, 136
+    jump mu_pop_clip_rect
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 136
+    jump lr
+mu_mouse_over:
+    add.l sp, sp, -64
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    add.l t6, sp, 24
+    add.l s0, sp, 40
+    add.l s1, sp, 44
+    add.l t8, a0, 11196
+    st.l a1, 24[sp]
+    st.l a2, 28[sp]
+    st.l a3, 32[sp]
+    st.l a4, 36[sp]
+    st.l a0, 40[sp]
+    ldu.l a5, 4[t8]
+    smove a0, a1
+    smove a1, a2
+    smove a2, a3
+    smove a3, a4
+    ldu.l a4, 0[t8]
+    add.l t7, t8, 4
+    call lr, rect_overlaps_vec2
+    beq a0, zero, .L483
+    bra .L480
+.L483:
     movei t6, 0
-    bra .L449
-.L446:
-    ldu.l t7, 0[s4]
-    ldu.l t8, 0[s3]
-    ldu.l s0, 8[s3]
-    adds.l t6, t8, s0
-    bge t7, t6, .L451
-    bra .L447
-.L451:
+    bra .L482
+.L480:
+    ldu.l a1, 0[s0]
+    smove a0, s1
+    call lr, mu_get_clip_rect
+    ldu.l a3, 12[s1]
+    ldu.l a2, 8[s1]
+    ldu.l a1, 4[s1]
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11196
+    ldu.l a5, 4[t7]
+    ldu.l a4, 0[t7]
+    add.l t6, t7, 4
+    call lr, rect_overlaps_vec2
+    beq a0, zero, .L484
+    bra .L481
+.L484:
     movei t6, 0
-    bra .L449
-.L447:
-    ldu.l t7, 4[s4]
-    add.l t6, s3, 4
-    ldu.l t8, 4[s3]
-    blt t7, t8, .L452
-    bra .L448
-.L452:
+    bra .L482
+.L481:
+    ldu.l a0, 0[s0]
+    call lr, in_hover_root
+    sen t6, a0, zero
+.L482:
+    movei t0, 1
+    and a0, t6, t0
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 64
+    jump lr
+rect_overlaps_vec2:
+    add.l sp, sp, -32
+    st.q s0, 0[sp]
+    add.l t6, sp, 8
+    add.l t7, sp, 24
+    smove r0, a4
+    smove t8, t6
+    smove fp, a0
+    st.l a0, 8[sp]
+    st.l a1, 12[sp]
+    st.l a2, 16[sp]
+    st.l a3, 20[sp]
+    st.l a4, 24[sp]
+    st.l a5, 28[sp]
+    blt a4, a0, .L492
+    bra .L488
+.L492:
     movei t6, 0
-    bra .L449
-.L448:
-    ldu.l t7, 4[s4]
-    ldu.l t8, 4[s3]
-    ldu.l s0, 12[s3]
-    adds.l t6, t8, s0
-    slts t8, t7, t6
-    smove t6, t8
-.L449:
+    bra .L491
+.L488:
+    ldu.l s0, 8[t6]
+    ldu.l fp, 0[t6]
+    ldu.l r0, 0[t7]
+    adds.l t8, fp, s0
+    bge r0, t8, .L493
+    bra .L489
+.L493:
+    movei t6, 0
+    bra .L491
+.L489:
+    ldu.l fp, 4[t6]
+    ldu.l r0, 4[t7]
+    add.l t8, t6, 4
+    blt r0, fp, .L494
+    bra .L490
+.L494:
+    movei t6, 0
+    bra .L491
+.L490:
+    ldu.l r0, 4[t6]
+    ldu.l t6, 12[t6]
+    ldu.l t7, 4[t7]
+    adds.l t8, r0, t6
+    slts t6, t7, t8
+.L491:
     movei t0, 1
     and a0, t6, t0
     ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    ldu.q s3, 24[sp]
-    ldu.q s4, 32[sp]
-    ldu.q s5, 40[sp]
-    add.l sp, sp, 88
+    add.l sp, sp, 32
     jump lr
 in_hover_root:
-    add.l sp, sp, -48
+    add.l sp, sp, -24
     st.q s0, 0[sp]
-    st.q s1, 8[sp]
-    st.q s2, 16[sp]
-    smove t6, a0
-    add.l t7, sp, 32
-    add.l t8, sp, 36
-    add.l s0, sp, 40
-    st.l t6, 36[sp]
-    movei t0, 4428
-    adds.l s1, t6, t0
-    smove t6, s1
-    ldu.l s1, 0[s1]
-    st.l s1, 40[sp]
-.L456:
-    ldu.l t6, 0[s0]
-    add.l s1, t6, -1
-    st.l s1, 0[s0]
-    beq t6, zero, .L464
-    bra .L457
-.L464:
-    bra .L462
-.L457:
-    ldu.l t6, 0[t8]
-    movei t0, 4428
-    adds.l s1, t6, t0
-    add.l t6, s1, 4
-    ldu.l s1, 0[s0]
-    movei t0, 2
-    lsl t1, s1, t0
-    adds.l s2, t6, t1
-    ldu.l t6, 0[s2]
-    ldu.l s1, 0[t8]
-    add.l s2, s1, 148
-    ldu.l s1, 148[s1]
-    bne t6, s1, .L465
-    bra .L458
-.L465:
-    bra .L459
-.L458:
+    add.l t6, sp, 8
+    add.l t7, sp, 12
+    add.l t8, sp, 16
+    st.l a0, 12[sp]
+    ldu.l fp, 4332[a0]
+    st.l fp, 16[sp]
+.L498:
+    ldu.l r0, 0[t8]
+    add.l fp, r0, -1
+    st.l fp, 0[t8]
+    beq r0, zero, .L506
+    bra .L499
+.L506:
+    bra .L504
+.L499:
+    ldu.l r0, 0[t7]
+    add.l fp, r0, 4332
+    add.l r0, fp, 4
+    ldu.l fp, 0[t8]
+    lsl t1, fp, 2
+    add.l t0, r0, fp<<2
+    ldu.l fp, 0[t7]
+    ldu.l r0, 0[t0]
+    add.l s0, fp, 148
+    ldu.l fp, 148[fp]
+    bne r0, fp, .L507
+    bra .L500
+.L507:
+    bra .L501
+.L500:
     movei t0, 1
-    st.l t0, 0[t7]
-    bra .L463
-.L459:
-    ldu.l t6, 0[t8]
-    movei t0, 4428
-    adds.l s1, t6, t0
-    add.l t6, s1, 4
-    ldu.l s1, 0[s0]
-    movei t0, 2
-    lsl t1, s1, t0
-    adds.l s2, t6, t1
-    ldu.l t6, 0[s2]
-    smove s1, t6
-    ldu.l t6, 0[t6]
-    beq t6, zero, .L466
-    bra .L462
-.L466:
-    bra .L456
-    bra .L462
-    bra .L456
-.L462:
-    st.l zero, 0[t7]
-.L463:
-    ldu.l a0, 0[t7]
+    st.l t0, 0[t6]
+    bra .L505
+.L501:
+    ldu.l r0, 0[t7]
+    add.l fp, r0, 4332
+    add.l r0, fp, 4
+    ldu.l fp, 0[t8]
+    lsl t1, fp, 2
+    add.l t0, r0, fp<<2
+    ldu.l r0, 0[t0]
+    smove fp, r0
+    ldu.l r0, 0[r0]
+    beq r0, zero, .L508
+    bra .L504
+.L508:
+    bra .L498
+    bra .L504
+    bra .L498
+.L504:
+    st.l zero, 0[t6]
+.L505:
+    ldu.l a0, 0[t6]
     ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    add.l sp, sp, 48
+    add.l sp, sp, 24
     jump lr
 mu_update_control:
+    add.l sp, sp, -72
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    add.l t6, sp, 40
+    add.l s0, sp, 56
+    add.l s1, sp, 60
+    add.l s2, sp, 64
+    add.l s3, sp, 68
+    st.l a2, 40[sp]
+    st.l a3, 44[sp]
+    st.l a4, 48[sp]
+    st.l a5, 52[sp]
+    st.l a0, 56[sp]
+    st.l a1, 60[sp]
+    smove a1, a2
+    smove a2, a3
+    smove a3, a4
+    add.l t8, t6, 12
+    smove a4, a5
+    st.l a6, 64[sp]
+    call lr, mu_mouse_over
+    st.l a0, 0[s3]
+    ldu.l t7, 0[s1]
+    ldu.l t6, 0[s0]
+    ldu.l t6, 112[t6]
+    bne t6, t7, .L534
+    bra .L512
+.L534:
+    bra .L513
+.L512:
+    ldu.l t6, 0[s0]
+    movei t0, 1
+    st.l t0, 140[t6]
+.L513:
+    ldu.l t6, 0[s2]
+    and t7, t6, 4
+    beq t7, zero, .L535
+    bra .L510
+.L535:
+    bra .L515
+    bra .L510
+.L515:
+    ldu.l t6, 0[s3]
+    beq t6, zero, .L536
+    bra .L516
+.L536:
+    bra .L518
+.L516:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11228
+    ldu.l t6, 11228[t6]
+    beq t6, zero, .L517
+    bra .L518
+.L517:
+    ldu.l t7, 0[s0]
+    ldu.l t6, 0[s1]
+    add.l t8, t7, 108
+    st.l t6, 108[t7]
+.L518:
+    ldu.l t7, 0[s1]
+    ldu.l t6, 0[s0]
+    ldu.l t6, 112[t6]
+    bne t6, t7, .L538
+    bra .L519
+.L538:
+    bra .L526
+.L519:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11232
+    ldu.l t6, 11232[t6]
+    beq t6, zero, .L539
+    bra .L520
+.L539:
+    bra .L522
+.L520:
+    ldu.l t6, 0[s3]
+    beq t6, zero, .L521
+    bra .L522
+.L521:
+    ldu.l a0, 0[s0]
+    movei a1, 0
+    call lr, mu_set_focus
+.L522:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11228
+    ldu.l t6, 11228[t6]
+    beq t6, zero, .L523
+    bra .L526
+.L523:
+    ldu.l t6, 0[s2]
+    movei t1, -1
+    xor t7, t6, t1
+    and t6, t7, 256
+    beq t6, zero, .L542
+    bra .L524
+.L542:
+    bra .L526
+.L524:
+    ldu.l a0, 0[s0]
+    movei a1, 0
+    call lr, mu_set_focus
+.L526:
+    ldu.l t7, 0[s1]
+    ldu.l t6, 0[s0]
+    ldu.l t6, 108[t6]
+    bne t6, t7, .L543
+    bra .L527
+.L543:
+    bra .L510
+.L527:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11232
+    ldu.l t6, 11232[t6]
+    beq t6, zero, .L544
+    bra .L528
+.L544:
+    bra .L529
+.L528:
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.l lr, 0[sp]
+    ldu.l t7, 0[s1]
+    ldu.q s1, 16[sp]
+    ldu.l t6, 0[s0]
+    ldu.q s0, 8[sp]
+    smove a0, t6
+    smove a1, t7
+    add.l sp, sp, 72
+    jump mu_set_focus
+    bra .L510
+.L529:
+    ldu.l t6, 0[s3]
+    beq t6, zero, .L530
+    bra .L510
+.L530:
+    ldu.l t6, 0[s0]
+    st.l zero, 108[t6]
+.L510:
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 72
+    jump lr
+mu_text:
+    add.l sp, sp, -176
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    st.q s4, 40[sp]
+    st.q s5, 48[sp]
+    st.q s6, 56[sp]
+    st.q s7, 64[sp]
+    st.q s8, 72[sp]
+    st.q s9, 80[sp]
+    st.q s10, 88[sp]
+    add.l s0, sp, 96
+    add.l s1, sp, 104
+    add.l s2, sp, 108
+    add.l s3, sp, 112
+    add.l s4, sp, 116
+    add.l s5, sp, 120
+    add.l s6, sp, 124
+    add.l s7, sp, 128
+    add.l s8, sp, 144
+    add.l s9, sp, 148
+    add.l s10, sp, 152
+    movei t0, -1
+    st.l a0, 96[sp]
+    st.l a1, 100[sp]
+    st.l a1, 112[sp]
+    st.l t0, 116[sp]
+    ldu.l t6, 104[a0]
+    ldu.l t6, 0[t6]
+    st.l t6, 120[sp]
+    ldu.l t6, 104[a0]
+    add.l t7, t6, 36
+    smove t6, t7
+    smove a0, s6
+    smove a1, t7
+    smove t0, s6
+    smove t1, t7
+    movei t2, 4
+.L566:
+    beq t2, zero, .L567
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L566
+.L567:
+    ldu.l a0, 0[s0]
+    call lr, mu_layout_begin_column
+    ldu.l t1, 0[s0]
+    st.l t1, 160[sp]
+    ldu.l a0, 0[s5]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4
+    ldu.l t6, 4[t6]
+    smove t1, t6
+    callr lr, t6
+    smove a3, a0
+    ldu.l a0, 160[sp]
+    movei a1, 1
+    smove a2, s4
+    call lr, mu_layout_row
+.L549:
+    ldu.l a1, 0[s0]
+    smove a0, s7
+    call lr, mu_layout_next
+    st.l zero, 0[s8]
+    ldu.l t6, 0[s3]
+    st.l t6, 0[s2]
+    st.l t6, 0[s1]
+.L550:
+    ldu.l t6, 0[s3]
+    st.l t6, 0[s9]
+.L551:
+    ldu.l t6, 0[s3]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    beq t7, zero, .L568
+    bra .L552
+.L568:
+    movei t7, 0
+    bra .L554
+.L552:
+    ldu.l t6, 0[s3]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    movei t1, 32
+    beq t7, t1, .L569
+    bra .L553
+.L569:
+    movei t7, 0
+    bra .L554
+.L553:
+    ldu.l t6, 0[s3]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    movei t1, 10
+    sen t7, t7, t1
+.L554:
+    beq t7, zero, .L570
+    bra .L555
+.L570:
+    bra .L556
+.L555:
+    ldu.l t6, 0[s3]
+    add.l t7, t6, 1
+    st.l t7, 0[s3]
+    bra .L551
+.L556:
+    ldu.l fp, 0[s9]
+    ldu.l r0, 0[s3]
+    ldu.l a1, 0[s9]
+    ldu.l a0, 0[s5]
+    ldu.l t6, 0[s0]
+    ldu.l t6, 0[t6]
+    smove s4, r0
+    smove r0, fp
+    subs.l a2, s4, fp
+    smove t1, t6
+    callr lr, t6
+    ldu.l t6, 0[s8]
+    adds.l t7, t6, a0
+    st.l t7, 0[s8]
+    ldu.l t8, 8[s7]
+    ldu.l t6, 0[s8]
+    add.l t7, s7, 8
+    bge t8, t6, .L571
+    bra .L557
+.L571:
+    bra .L559
+.L557:
+    ldu.l t7, 0[s1]
+    ldu.l t6, 0[s2]
+    beq t6, t7, .L572
+    bra .L563
+.L572:
+    bra .L559
+    bra .L563
+.L559:
+    ldu.l a1, 0[s3]
+    ldu.l a0, 0[s5]
+    ldu.l t6, 0[s0]
+    ldu.l t6, 0[t6]
+    smove t1, t6
+    movei a2, 1
+    callr lr, t6
+    ldu.l t6, 0[s8]
+    adds.l t7, t6, a0
+    st.l t7, 0[s8]
+    ldu.l t6, 0[s3]
+    add.l t7, t6, 1
+    st.l t7, 0[s3]
+    st.l t6, 0[s2]
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    beq t7, zero, .L573
+    bra .L561
+.L573:
+    movei t7, 0
+    bra .L562
+.L561:
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    movei t1, 10
+    sen t7, t7, t1
+.L562:
+    beq t7, zero, .L563
+    bra .L550
+.L563:
+    ldu.l t1, 0[s5]
+    ldu.l s4, 0[s0]
+    st.l t1, 164[sp]
+    ldu.l t1, 0[s1]
+    st.l t1, 168[sp]
+    ldu.l t7, 0[s1]
+    ldu.l t6, 0[s2]
+    smove t8, t6
+    subs.l t2, t8, t7
+    st.l t2, 172[sp]
+    ldu.l a2, 4[s7]
+    ldu.l a1, 0[s7]
+    smove a0, s10
+    call lr, mu_vec2
+    ldu.l a3, 172[sp]
+    ldu.l a2, 168[sp]
+    ldu.l a1, 164[sp]
+    ldu.l a5, 4[s10]
+    ldu.l a4, 0[s10]
+    smove a0, s4
+    smove a6, s6
+    call lr, mu_draw_text
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 1
+    st.l t7, 0[s3]
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    beq t7, zero, .L565
+    bra .L549
+.L565:
+    ldu.q s10, 88[sp]
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.l lr, 0[sp]
+    ldu.l t6, 0[s0]
+    ldu.q s0, 8[sp]
+    smove a0, t6
+    add.l sp, sp, 176
+    jump mu_layout_end_column
+    ldu.q s10, 88[sp]
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 176
+    jump lr
+mu_label:
+    add.l sp, sp, -56
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    add.l s0, sp, 40
+    smove s1, a0
+    smove s2, a1
+    st.l a0, 32[sp]
+    st.l a1, 36[sp]
+    smove a1, a0
+    smove a0, s0
+    call lr, mu_layout_next
+    ldu.l lr, 0[sp]
+    ldu.l fp, 12[s0]
+    ldu.l r0, 8[s0]
+    ldu.l t8, 4[s0]
+    ldu.l t7, 0[s0]
+    ldu.q s0, 8[sp]
+    smove a0, s1
+    ldu.q s1, 16[sp]
+    smove a1, s2
+    ldu.q s2, 24[sp]
+    smove a2, t7
+    smove a3, t8
+    smove a4, r0
+    smove a5, fp
+    movei a6, 0
+    movei a7, 0
+    add.l sp, sp, 56
+    jump mu_draw_control_text
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 56
+    jump lr
+mu_button_ex:
     add.l sp, sp, -128
     st.l lr, 0[sp]
     st.q s0, 8[sp]
@@ -4056,218 +3976,136 @@ mu_update_control:
     st.q s7, 64[sp]
     st.q s8, 72[sp]
     st.q s9, 80[sp]
-    smove s1, a0
-    smove s2, a1
-    smove t6, a2
-    smove t7, a3
-    smove t8, a4
-    smove s0, a5
-    smove s3, a6
-    add.l s4, sp, 96
-    add.l s5, sp, 112
-    add.l s6, sp, 116
-    add.l s7, sp, 120
-    add.l s8, sp, 124
-    smove s9, s4
-    st.l t6, 96[sp]
-    st.l t7, 100[sp]
-    st.l t8, 104[sp]
-    st.l s0, 108[sp]
-    st.l s1, 112[sp]
-    st.l s2, 116[sp]
-    st.l s3, 120[sp]
-    smove a0, s1
-    ldu.l a1, 96[sp]
-    ldu.l a2, 100[sp]
-    smove a3, t8
-    smove a4, s0
-    call lr, mu_mouse_over
-    st.l a0, 0[s8]
-    ldu.l t6, 0[s5]
-    ldu.l t6, 112[t6]
-    ldu.l t7, 0[s6]
-    bne t6, t7, .L492
-    bra .L470
-.L492:
-    bra .L471
-.L470:
-    ldu.l t6, 0[s5]
-    add.l t7, t6, 140
-    movei t0, 1
-    st.l t0, 140[t6]
-.L471:
-    ldu.l t6, 0[s7]
-    and t7, t6, 4
-    beq t7, zero, .L493
-    bra .L468
-.L493:
-    bra .L473
-    bra .L468
-.L473:
-    ldu.l t6, 0[s8]
-    beq t6, zero, .L494
-    bra .L474
-.L494:
-    bra .L476
-.L474:
-    ldu.l t6, 0[s5]
-    movei t0, 6428
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
-    beq t6, zero, .L475
-    bra .L476
-.L475:
-    ldu.l t6, 0[s6]
-    ldu.l t7, 0[s5]
-    add.l t8, t7, 108
-    st.l t6, 108[t7]
-.L476:
-    ldu.l t6, 0[s5]
-    ldu.l t6, 112[t6]
-    ldu.l t7, 0[s6]
-    bne t6, t7, .L496
-    bra .L477
-.L496:
-    bra .L484
-.L477:
-    ldu.l t6, 0[s5]
-    movei t0, 6432
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
-    beq t6, zero, .L497
-    bra .L478
-.L497:
-    bra .L480
-.L478:
-    ldu.l t6, 0[s8]
-    beq t6, zero, .L479
-    bra .L480
-.L479:
-    ldu.l a0, 0[s5]
-    movei a1, 0
-    call lr, mu_set_focus
-.L480:
-    ldu.l t6, 0[s5]
-    movei t0, 6428
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
-    beq t6, zero, .L481
-    bra .L484
-.L481:
-    ldu.l t6, 0[s7]
-    movei t1, -1
-    xor t7, t6, t1
-    and t6, t7, 256
-    beq t6, zero, .L500
-    bra .L482
-.L500:
-    bra .L484
-.L482:
-    ldu.l a0, 0[s5]
-    movei a1, 0
-    call lr, mu_set_focus
-.L484:
-    ldu.l t6, 0[s5]
-    ldu.l t6, 108[t6]
-    ldu.l t7, 0[s6]
-    bne t6, t7, .L501
-    bra .L485
-.L501:
-    bra .L468
-.L485:
-    ldu.l t6, 0[s5]
-    movei t0, 6432
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
-    beq t6, zero, .L502
-    bra .L486
-.L502:
-    bra .L487
-.L486:
-    ldu.l t6, 0[s5]
-    ldu.l t7, 0[s6]
-    smove a0, t6
-    smove a1, t7
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
-    add.l sp, sp, 128
-    jump mu_set_focus
-    bra .L468
-.L487:
-    ldu.l t6, 0[s8]
-    beq t6, zero, .L488
-    bra .L468
-.L488:
-    ldu.l t6, 0[s5]
-    add.l t7, t6, 108
-    st.l zero, 108[t6]
-.L468:
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
-    add.l sp, sp, 128
-    jump lr
-mu_label:
-    add.l sp, sp, -72
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    smove t6, a0
-    smove t7, a1
-    add.l s1, sp, 56
-    st.l t6, 48[sp]
-    st.l t7, 52[sp]
-    smove s2, t6
-    smove s3, t7
-    smove a1, t6
-    smove a0, s1
+    add.l s0, sp, 88
+    add.l s1, sp, 92
+    add.l s2, sp, 96
+    add.l s3, sp, 100
+    add.l s4, sp, 104
+    add.l s5, sp, 108
+    add.l s6, sp, 112
+    smove t6, a1
+    st.l a0, 88[sp]
+    st.l a1, 92[sp]
+    st.l a2, 96[sp]
+    st.l a3, 100[sp]
+    st.l zero, 104[sp]
+    beq a1, zero, .L592
+    bra .L582
+.L592:
+    bra .L583
+.L582:
+    ldu.l a0, 0[s1]
+    ldu.l s8, 0[s1]
+    ldu.l s7, 0[s0]
+    call lr, strlen
+    smove a2, a0
+    smove a0, s7
+    smove a1, s8
+    call lr, mu_get_id
+    smove s9, a0
+    bra .L584
+.L583:
+    ldu.l a0, 0[s0]
+    smove a1, s2
+    movei a2, 4
+    call lr, mu_get_id
+    smove s9, a0
+.L584:
+    st.l s9, 0[s5]
+    ldu.l a1, 0[s0]
+    smove a0, s6
     call lr, mu_layout_next
-    ldu.l t7, 0[s1]
-    ldu.l t8, 4[s1]
-    ldu.l s0, 8[s1]
-    ldu.l s1, 12[s1]
-    smove a0, s2
-    smove a1, s3
-    smove a2, t7
-    smove a3, t8
-    smove a4, s0
-    smove a5, s1
+    ldu.l a5, 12[s6]
+    ldu.l a4, 8[s6]
+    ldu.l a3, 4[s6]
+    ldu.l a2, 0[s6]
+    ldu.l a6, 0[s3]
+    ldu.l a1, 0[s5]
+    ldu.l a0, 0[s0]
+    add.l r0, s6, 12
+    call lr, mu_update_control
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11232
+    ldu.l t6, 11232[t6]
+    movei t1, 1
+    bne t6, t1, .L593
+    bra .L585
+.L593:
+    bra .L587
+.L585:
+    ldu.l t7, 0[s5]
+    ldu.l t6, 0[s0]
+    ldu.l t6, 112[t6]
+    bne t6, t7, .L594
+    bra .L586
+.L594:
+    bra .L587
+.L586:
+    ldu.l t6, 0[s4]
+    or t7, t6, 2
+    st.l t7, 0[s4]
+.L587:
+    ldu.l a5, 12[s6]
+    ldu.l a4, 8[s6]
+    ldu.l a3, 4[s6]
+    ldu.l a2, 0[s6]
+    ldu.l a7, 0[s3]
+    ldu.l a1, 0[s5]
+    ldu.l a0, 0[s0]
+    add.l r0, s6, 12
+    movei a6, 6
+    call lr, mu_draw_control_frame
+    ldu.l t6, 0[s1]
+    beq t6, zero, .L595
+    bra .L588
+.L595:
+    bra .L589
+.L588:
+    ldu.l a5, 12[s6]
+    ldu.l a4, 8[s6]
+    ldu.l a3, 4[s6]
+    ldu.l a2, 0[s6]
+    ldu.l a7, 0[s3]
+    ldu.l a1, 0[s1]
+    ldu.l a0, 0[s0]
+    add.l r0, s6, 12
     movei a6, 0
-    movei a7, 0
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
+    call lr, mu_draw_control_text
+.L589:
+    ldu.l t6, 0[s2]
+    beq t6, zero, .L596
+    bra .L590
+.L596:
+    bra .L591
+.L590:
+    ldu.l a5, 12[s6]
+    ldu.l a4, 8[s6]
+    ldu.l a3, 4[s6]
+    ldu.l a2, 0[s6]
+    ldu.l t8, 0[s0]
+    ldu.l t8, 104[t8]
+    ldu.l a1, 0[s2]
+    ldu.l a0, 0[s0]
+    add.l r0, t8, 36
+    smove a6, r0
+    add.l r0, s6, 12
+    call lr, mu_draw_icon
+.L591:
+    ldu.l a0, 0[s4]
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
     ldu.q s3, 32[sp]
-    add.l sp, sp, 72
-    jump mu_draw_control_text
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
     ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    add.l sp, sp, 72
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 128
     jump lr
-mu_button_ex:
+mu_checkbox:
     add.l sp, sp, -144
     st.l lr, 0[sp]
     st.q s0, 8[sp]
@@ -4278,211 +4116,57 @@ mu_button_ex:
     st.q s5, 48[sp]
     st.q s6, 56[sp]
     st.q s7, 64[sp]
-    st.q s8, 72[sp]
-    st.q s9, 80[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    smove s0, a3
-    add.l s1, sp, 96
-    add.l s2, sp, 100
-    add.l s3, sp, 104
-    add.l s4, sp, 108
-    add.l s5, sp, 112
-    add.l s6, sp, 116
-    add.l s7, sp, 120
-    st.l t6, 96[sp]
-    st.l t7, 100[sp]
-    st.l t8, 104[sp]
-    st.l s0, 108[sp]
-    st.l zero, 112[sp]
-    smove t6, t7
-    beq t7, zero, .L520
-    bra .L510
-.L520:
-    bra .L511
-.L510:
-    ldu.l s0, 0[s1]
-    ldu.l s8, 0[s2]
-    ldu.l a0, 0[s2]
-    call lr, strlen
-    smove a2, a0
-    smove a0, s0
-    smove a1, s8
-    call lr, mu_get_id
-    smove s9, a0
-    smove t6, a0
-    bra .L512
-.L511:
-    ldu.l a0, 0[s1]
-    smove a1, s3
-    movei a2, 4
-    call lr, mu_get_id
-    smove t8, a0
-    smove t6, a0
-.L512:
-    st.l t6, 0[s6]
-    ldu.l a1, 0[s1]
-    smove a0, s7
-    call lr, mu_layout_next
-    ldu.l a0, 0[s1]
-    ldu.l a1, 0[s6]
-    ldu.l a6, 0[s4]
-    ldu.l a2, 0[s7]
-    ldu.l a3, 4[s7]
-    ldu.l a4, 8[s7]
-    add.l s0, s7, 12
-    ldu.l a5, 12[s7]
-    call lr, mu_update_control
-    ldu.l t6, 0[s1]
-    movei t0, 6432
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
-    movei t1, 1
-    bne t6, t1, .L521
-    bra .L513
-.L521:
-    bra .L515
-.L513:
-    ldu.l t6, 0[s1]
-    ldu.l t6, 112[t6]
-    ldu.l t7, 0[s6]
-    bne t6, t7, .L522
-    bra .L514
-.L522:
-    bra .L515
-.L514:
-    ldu.l t6, 0[s5]
-    or t7, t6, 2
-    st.l t7, 0[s5]
-.L515:
-    ldu.l a0, 0[s1]
-    ldu.l a1, 0[s6]
-    ldu.l a7, 0[s4]
-    ldu.l a2, 0[s7]
-    ldu.l a3, 4[s7]
-    ldu.l a4, 8[s7]
-    add.l s0, s7, 12
-    ldu.l a5, 12[s7]
-    movei a6, 6
-    call lr, mu_draw_control_frame
-    ldu.l t6, 0[s2]
-    beq t6, zero, .L523
-    bra .L516
-.L523:
-    bra .L517
-.L516:
-    ldu.l a0, 0[s1]
-    ldu.l a1, 0[s2]
-    ldu.l a7, 0[s4]
-    ldu.l a2, 0[s7]
-    ldu.l a3, 4[s7]
-    ldu.l a4, 8[s7]
-    add.l s0, s7, 12
-    ldu.l a5, 12[s7]
-    movei a6, 0
-    call lr, mu_draw_control_text
-.L517:
-    ldu.l t6, 0[s3]
-    beq t6, zero, .L524
-    bra .L518
-.L524:
-    bra .L519
-.L518:
-    ldu.l a0, 0[s1]
-    ldu.l a1, 0[s3]
-    ldu.l t8, 0[s1]
-    ldu.l t8, 104[t8]
-    add.l s0, t8, 36
-    smove a6, s0
-    ldu.l a2, 0[s7]
-    ldu.l a3, 4[s7]
-    ldu.l a4, 8[s7]
-    add.l s0, s7, 12
-    ldu.l a5, 12[s7]
-    call lr, mu_draw_icon
-.L519:
-    ldu.l a0, 0[s5]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
-    add.l sp, sp, 144
-    jump lr
-mu_checkbox:
-    add.l sp, sp, -152
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    st.q s4, 40[sp]
-    st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    st.q s7, 64[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    add.l s0, sp, 80
-    add.l s1, sp, 84
-    add.l s2, sp, 88
-    add.l s3, sp, 92
-    add.l s4, sp, 96
-    add.l s5, sp, 100
-    add.l s6, sp, 116
-    add.l s7, sp, 132
-    st.l t6, 80[sp]
-    st.l t7, 84[sp]
-    st.l t8, 88[sp]
-    st.l zero, 92[sp]
-    smove a0, t6
+    add.l s0, sp, 72
+    add.l s1, sp, 76
+    add.l s2, sp, 80
+    add.l s3, sp, 84
+    add.l s4, sp, 88
+    add.l s5, sp, 92
+    add.l s6, sp, 108
+    add.l s7, sp, 124
+    st.l a0, 72[sp]
+    st.l a1, 76[sp]
     smove a1, s2
+    st.l a2, 80[sp]
     movei a2, 4
+    st.l zero, 84[sp]
     call lr, mu_get_id
     st.l a0, 0[s4]
     ldu.l a1, 0[s0]
     smove a0, s5
     call lr, mu_layout_next
-    ldu.l a1, 0[s5]
-    ldu.l a2, 4[s5]
-    ldu.l a3, 12[s5]
     ldu.l a4, 12[s5]
+    ldu.l a3, 12[s5]
+    ldu.l a2, 4[s5]
+    ldu.l a1, 0[s5]
     smove a0, s6
     call lr, mu_rect
-    ldu.l a0, 0[s0]
-    ldu.l a1, 0[s4]
-    ldu.l a2, 0[s5]
-    ldu.l a3, 4[s5]
-    ldu.l a4, 8[s5]
-    add.l t8, s5, 12
     ldu.l a5, 12[s5]
+    ldu.l a4, 8[s5]
+    ldu.l a3, 4[s5]
+    ldu.l a2, 0[s5]
+    ldu.l a1, 0[s4]
+    ldu.l a0, 0[s0]
+    add.l t8, s5, 12
     movei a6, 0
     call lr, mu_update_control
     ldu.l t6, 0[s0]
-    movei t0, 6432
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
+    add.l t7, t6, 11232
+    ldu.l t6, 11232[t6]
     movei t1, 1
-    bne t6, t1, .L533
-    bra .L528
-.L533:
-    bra .L530
-.L528:
+    bne t6, t1, .L605
+    bra .L600
+.L605:
+    bra .L602
+.L600:
+    ldu.l t7, 0[s4]
     ldu.l t6, 0[s0]
     ldu.l t6, 112[t6]
-    ldu.l t7, 0[s4]
-    bne t6, t7, .L534
-    bra .L529
-.L534:
-    bra .L530
-.L529:
+    bne t6, t7, .L606
+    bra .L601
+.L606:
+    bra .L602
+.L601:
     ldu.l t6, 0[s3]
     or t7, t6, 4
     st.l t7, 0[s3]
@@ -4496,48 +4180,48 @@ mu_checkbox:
     and t6, t7, t0
     ldu.l t7, 0[s2]
     st.l t6, 0[t7]
-.L530:
-    ldu.l a0, 0[s0]
-    ldu.l a1, 0[s4]
-    ldu.l a2, 0[s6]
-    ldu.l a3, 4[s6]
-    ldu.l a4, 8[s6]
-    add.l t8, s6, 12
+.L602:
     ldu.l a5, 12[s6]
+    ldu.l a4, 8[s6]
+    ldu.l a3, 4[s6]
+    ldu.l a2, 0[s6]
+    ldu.l a1, 0[s4]
+    ldu.l a0, 0[s0]
+    add.l t8, s6, 12
     movei a6, 9
     movei a7, 0
     call lr, mu_draw_control_frame
     ldu.l t6, 0[s2]
     ldu.l t7, 0[t6]
-    beq t7, zero, .L535
-    bra .L531
-.L535:
-    bra .L532
-.L531:
-    ldu.l a0, 0[s0]
+    beq t7, zero, .L607
+    bra .L603
+.L607:
+    bra .L604
+.L603:
+    ldu.l a5, 12[s6]
+    ldu.l a4, 8[s6]
+    ldu.l a3, 4[s6]
+    ldu.l a2, 0[s6]
     ldu.l t7, 0[s0]
     ldu.l t7, 104[t7]
+    ldu.l a0, 0[s0]
     add.l t8, t7, 36
     smove a6, t8
-    ldu.l a2, 0[s6]
-    ldu.l a3, 4[s6]
-    ldu.l a4, 8[s6]
     add.l t8, s6, 12
-    ldu.l a5, 12[s6]
     movei a1, 2
     call lr, mu_draw_icon
-.L532:
+.L604:
+    ldu.l a4, 12[s5]
+    ldu.l fp, 8[s6]
+    ldu.l r0, 8[s5]
+    ldu.l a2, 4[s5]
+    ldu.l t8, 8[s6]
     ldu.l t7, 0[s5]
     add.l t6, s6, 8
-    ldu.l t8, 8[s6]
     adds.l a1, t7, t8
-    ldu.l a2, 4[s5]
-    ldu.l s2, 8[s5]
     add.l t7, s6, 8
-    ldu.l s4, 8[s6]
-    subs.l a3, s2, s4
-    add.l s2, s5, 12
-    ldu.l a4, 12[s5]
+    subs.l a3, r0, fp
+    add.l r0, s5, 12
     smove a0, s7
     call lr, mu_rect
     smove a0, s5
@@ -4545,40 +4229,39 @@ mu_checkbox:
     smove t0, s5
     smove t1, s7
     movei t2, 16
-.L536:
-    beq t2, zero, .L537
+.L608:
+    beq t2, zero, .L609
     ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
     add.l t1, t1, 1
+    st.b t3, 0[t0]
     add.l t0, t0, 1
     movei t4, 1
     subs.l t2, t2, t4
-    bra .L536
-.L537:
-    ldu.l a0, 0[s0]
-    ldu.l a1, 0[s1]
-    ldu.l a2, 0[s5]
-    ldu.l a3, 4[s5]
-    ldu.l a4, 8[s5]
-    add.l t8, s5, 12
+    bra .L608
+.L609:
     ldu.l a5, 12[s5]
+    ldu.l a4, 8[s5]
+    ldu.l a3, 4[s5]
+    ldu.l a2, 0[s5]
+    ldu.l a1, 0[s1]
+    ldu.l a0, 0[s0]
     movei a6, 0
     movei a7, 0
     call lr, mu_draw_control_text
     ldu.l a0, 0[s3]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
     ldu.q s7, 64[sp]
-    add.l sp, sp, 152
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 144
     jump lr
 mu_textbox_raw:
-    add.l sp, sp, -272
+    add.l sp, sp, -240
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
@@ -4591,22 +4274,18 @@ mu_textbox_raw:
     st.q s8, 72[sp]
     st.q s9, 80[sp]
     st.q s10, 88[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    smove s0, a3
-    smove s1, a4
-    smove s2, a5
-    add.l s3, sp, 104
-    add.l s4, sp, 108
-    add.l s5, sp, 112
-    add.l s6, sp, 116
-    add.l s7, sp, 120
-    add.l s8, sp, 124
-    add.l s9, sp, 128
-    add.l s10, sp, 144
-    add.l t0, sp, 148
-    st.l t0, 152[sp]
+    add.l s0, sp, 96
+    add.l s1, sp, 100
+    add.l s2, sp, 104
+    add.l s3, sp, 108
+    add.l t6, sp, 112
+    add.l s4, sp, 116
+    add.l s5, sp, 120
+    add.l s6, sp, 136
+    add.l s7, sp, 140
+    add.l s8, sp, 144
+    add.l s9, sp, 148
+    add.l s10, sp, 152
     add.l t0, sp, 156
     st.l t0, 160[sp]
     add.l t0, sp, 164
@@ -4618,395 +4297,359 @@ mu_textbox_raw:
     add.l t0, sp, 188
     st.l t0, 192[sp]
     add.l t0, sp, 196
-    st.l t0, 200[sp]
-    add.l t0, sp, 204
-    st.l t0, 208[sp]
-    add.l t0, sp, 212
-    st.l t0, 216[sp]
-    add.l t0, sp, 220
-    st.l t0, 228[sp]
-    add.l t0, sp, 232
-    st.l t0, 248[sp]
-    st.l t6, 104[sp]
-    st.l t7, 108[sp]
-    st.l t8, 112[sp]
-    st.l s0, 116[sp]
-    st.l s1, 120[sp]
-    st.l s2, 124[sp]
-    smove t6, s1
-    smove a0, s9
-    smove a1, s1
-    smove t0, s9
-    smove t1, s1
+    st.l t0, 204[sp]
+    add.l t0, sp, 208
+    smove t7, a4
+    st.l t0, 224[sp]
+    st.l a0, 96[sp]
+    smove a0, s5
+    st.l a1, 100[sp]
+    smove a1, a4
+    smove t0, s5
+    smove t1, a4
     movei t2, 16
-.L564:
-    beq t2, zero, .L565
+    st.l a2, 104[sp]
+    st.l a3, 108[sp]
+    st.l a4, 112[sp]
+    st.l a5, 116[sp]
+.L636:
+    beq t2, zero, .L637
     ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
     add.l t1, t1, 1
+    st.b t3, 0[t0]
     add.l t0, t0, 1
     movei t4, 1
     subs.l t2, t2, t4
-    bra .L564
-.L565:
-    st.l zero, 0[s10]
-    ldu.l a0, 0[s3]
-    ldu.l a1, 0[s6]
-    ldu.l t8, 0[s8]
+    bra .L636
+.L637:
+    st.l zero, 0[s6]
+    ldu.l a5, 12[s5]
+    ldu.l a4, 8[s5]
+    ldu.l a3, 4[s5]
+    ldu.l a2, 0[s5]
+    ldu.l t8, 0[s4]
+    ldu.l a1, 0[s3]
+    ldu.l a0, 0[s0]
     or a6, t8, 256
-    ldu.l a2, 0[s9]
-    ldu.l a3, 4[s9]
-    ldu.l a4, 8[s9]
-    add.l t8, s9, 12
-    ldu.l a5, 12[s9]
+    add.l t8, s5, 12
     call lr, mu_update_control
-    ldu.l t6, 0[s3]
+    ldu.l t7, 0[s3]
+    ldu.l t6, 0[s0]
     ldu.l t6, 112[t6]
-    ldu.l t7, 0[s6]
-    bne t6, t7, .L566
-    bra .L541
-.L566:
-    bra .L557
-.L541:
-    ldu.l a0, 0[s4]
+    bne t6, t7, .L638
+    bra .L613
+.L638:
+    bra .L629
+.L613:
+    ldu.l a0, 0[s1]
     call lr, strlen
-    ldu.l t1, 152[sp]
-    st.l a0, 0[t1]
-    ldu.l t6, 0[s5]
-    ldu.l t0, 152[sp]
-    ldu.l t7, 0[t0]
+    st.l a0, 0[s7]
+    ldu.l t7, 0[s7]
+    ldu.l t6, 0[s2]
     subs.l t8, t6, t7
-    add.l s0, t8, -1
-    ldu.l t6, 0[s3]
-    movei t0, 6444
-    adds.l t7, t6, t0
+    add.l t2, t8, -1
+    st.l t2, 228[sp]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11244
     smove a0, t7
     call lr, strlen
-    smove t7, a0
-    bge s0, a0, .L567
-    bra .L542
-.L567:
-    bra .L543
-.L542:
-    ldu.l t6, 0[s5]
-    ldu.l t0, 152[sp]
-    ldu.l t7, 0[t0]
+    ldu.l t0, 228[sp]
+    bge t0, a0, .L639
+    bra .L614
+.L639:
+    bra .L615
+.L614:
+    ldu.l t7, 0[s7]
+    ldu.l t6, 0[s2]
     subs.l t8, t6, t7
-    add.l s0, t8, -1
-    smove t6, s0
-    bra .L544
-.L543:
-    ldu.l t6, 0[s3]
-    movei t0, 6444
-    adds.l t7, t6, t0
+    add.l s2, t8, -1
+    bra .L616
+.L615:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11244
     smove a0, t7
     call lr, strlen
-    smove t7, a0
-    smove t6, a0
-.L544:
-    ldu.l t1, 160[sp]
-    st.l t6, 0[t1]
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    bge zero, t6, .L568
-    bra .L545
-.L568:
-    bra .L546
-.L545:
-    ldu.l t6, 0[s4]
-    ldu.l t0, 152[sp]
-    ldu.l t7, 0[t0]
+    smove s2, a0
+.L616:
+    st.l s2, 0[s8]
+    ldu.l t6, 0[s8]
+    bge zero, t6, .L640
+    bra .L617
+.L640:
+    bra .L618
+.L617:
+    ldu.l a2, 0[s8]
+    ldu.l t7, 0[s7]
+    ldu.l t6, 0[s1]
     adds.l a0, t6, t7
-    ldu.l t6, 0[s3]
-    movei t0, 6444
-    adds.l t7, t6, t0
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11244
     smove a1, t7
-    ldu.l t0, 160[sp]
-    ldu.l a2, 0[t0]
     call lr, memcpy
-    st.l a0, 256[sp]
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    ldu.l t0, 152[sp]
-    ldu.l t7, 0[t0]
+    st.l a0, 232[sp]
+    ldu.l t7, 0[s7]
+    ldu.l t6, 0[s8]
     adds.l t8, t7, t6
-    ldu.l t1, 152[sp]
-    st.l t8, 0[t1]
-    ldu.l t6, 0[s4]
-    ldu.l t0, 152[sp]
-    ldu.l t7, 0[t0]
+    st.l t8, 0[s7]
+    ldu.l t7, 0[s7]
+    ldu.l t6, 0[s1]
     smove t1, t7
     adds.l t8, t6, t7
     st.b zero, 0[t8]
-    ldu.l t6, 0[s10]
+    ldu.l t6, 0[s6]
     or t7, t6, 4
-    st.l t7, 0[s10]
-.L546:
-    ldu.l t6, 0[s3]
-    movei t0, 6440
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
+    st.l t7, 0[s6]
+.L618:
+    ldu.l t6, 0[s0]
+    ldu.l t6, 11240[t6]
     and t7, t6, 8
-    beq t7, zero, .L569
-    bra .L547
-.L569:
-    bra .L554
-.L547:
-    ldu.l t0, 152[sp]
-    ldu.l t6, 0[t0]
-    bge zero, t6, .L570
-    bra .L549
-.L570:
-    bra .L554
-.L549:
-    ldu.l t6, 0[s4]
-    ldu.l t0, 152[sp]
-    ldu.l t7, 0[t0]
+    beq t7, zero, .L641
+    bra .L619
+.L641:
+    bra .L626
+.L619:
+    ldu.l t6, 0[s7]
+    bge zero, t6, .L642
+    bra .L621
+.L642:
+    bra .L626
+.L621:
+    ldu.l t7, 0[s7]
+    ldu.l t6, 0[s1]
     add.l t8, t7, -1
-    ldu.l t1, 152[sp]
-    st.l t8, 0[t1]
-    adds.l t7, t6, t8
-    ldu.b t6, 0[t7]
+    adds.l t0, t6, t8
+    st.l t8, 0[s7]
+    ldu.b t6, 0[t0]
     movei t0, 255
     and t6, t6, t0
     smove t7, t6
     and t6, t6, 192
     movei t1, 128
-    bne t6, t1, .L571
-    bra .L550
-.L571:
-    movei t6, 0
-    bra .L551
-.L550:
-    ldu.l t0, 152[sp]
-    ldu.l t6, 0[t0]
+    bne t6, t1, .L643
+    bra .L622
+.L643:
+    movei t7, 0
+    bra .L623
+.L622:
+    ldu.l t6, 0[s7]
     slts t7, zero, t6
-    smove t6, t7
-.L551:
-    beq t6, zero, .L572
-    bra .L549
-.L572:
-    bra .L553
-    bra .L549
-.L553:
-    ldu.l t6, 0[s4]
-    ldu.l t0, 152[sp]
-    ldu.l t7, 0[t0]
+.L623:
+    beq t7, zero, .L644
+    bra .L621
+.L644:
+    bra .L625
+    bra .L621
+.L625:
+    ldu.l t7, 0[s7]
+    ldu.l t6, 0[s1]
     smove t1, t7
     adds.l t8, t6, t7
     st.b zero, 0[t8]
-    ldu.l t6, 0[s10]
+    ldu.l t6, 0[s6]
     or t7, t6, 4
-    st.l t7, 0[s10]
-.L554:
-    ldu.l t6, 0[s3]
-    movei t0, 6440
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
+    st.l t7, 0[s6]
+.L626:
+    ldu.l t6, 0[s0]
+    ldu.l t6, 11240[t6]
     and t7, t6, 16
-    beq t7, zero, .L573
-    bra .L555
-.L573:
-    bra .L557
-.L555:
-    ldu.l a0, 0[s3]
+    beq t7, zero, .L645
+    bra .L627
+.L645:
+    bra .L629
+.L627:
+    ldu.l a0, 0[s0]
     movei a1, 0
     call lr, mu_set_focus
-    ldu.l t6, 0[s10]
+    ldu.l t6, 0[s6]
     or t7, t6, 2
-    st.l t7, 0[s10]
-.L557:
-    ldu.l a0, 0[s3]
-    ldu.l a1, 0[s6]
-    ldu.l a7, 0[s8]
-    ldu.l a2, 0[s9]
-    ldu.l a3, 4[s9]
-    ldu.l a4, 8[s9]
-    add.l s0, s9, 12
-    ldu.l a5, 12[s9]
+    st.l t7, 0[s6]
+.L629:
+    ldu.l a5, 12[s5]
+    ldu.l a4, 8[s5]
+    ldu.l a3, 4[s5]
+    ldu.l a2, 0[s5]
+    ldu.l a7, 0[s4]
+    ldu.l a1, 0[s3]
+    ldu.l a0, 0[s0]
+    add.l r0, s5, 12
     movei a6, 9
     call lr, mu_draw_control_frame
-    ldu.l t6, 0[s3]
+    ldu.l t7, 0[s3]
+    ldu.l t6, 0[s0]
     ldu.l t6, 112[t6]
-    ldu.l t7, 0[s6]
-    bne t6, t7, .L574
-    bra .L558
-.L574:
-    bra .L562
-.L558:
-    ldu.l t6, 0[s3]
+    bne t6, t7, .L646
+    bra .L630
+.L646:
+    bra .L634
+.L630:
+    ldu.l t6, 0[s0]
     ldu.l t6, 104[t6]
     add.l t7, t6, 36
     smove t6, t7
-    ldu.l t0, 168[sp]
-    smove a0, t0
+    smove a0, s9
     smove a1, t7
+    smove t0, s9
     smove t1, t7
     movei t2, 4
-.L575:
-    beq t2, zero, .L576
+.L647:
+    beq t2, zero, .L648
     ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
     add.l t1, t1, 1
+    st.b t3, 0[t0]
     add.l t0, t0, 1
     movei t4, 1
     subs.l t2, t2, t4
-    bra .L575
-.L576:
-    ldu.l t6, 0[s3]
+    bra .L647
+.L648:
+    ldu.l t6, 0[s0]
     ldu.l t6, 104[t6]
     ldu.l t6, 0[t6]
-    ldu.l t1, 176[sp]
-    st.l t6, 0[t1]
-    ldu.l t6, 0[s3]
+    st.l t6, 0[s10]
+    ldu.l a1, 0[s1]
+    ldu.l a0, 0[s10]
+    ldu.l t6, 0[s0]
     ldu.l t6, 0[t6]
-    ldu.l t0, 176[sp]
-    ldu.l a0, 0[t0]
-    ldu.l a1, 0[s4]
     movei a2, -1
     callr lr, t6
-    ldu.l t1, 184[sp]
+    ldu.l t1, 160[sp]
     st.l a0, 0[t1]
-    ldu.l t6, 0[s3]
+    ldu.l a0, 0[s10]
+    ldu.l t6, 0[s0]
     ldu.l t6, 4[t6]
-    ldu.l t0, 176[sp]
-    ldu.l a0, 0[t0]
     callr lr, t6
-    ldu.l t1, 192[sp]
+    ldu.l t1, 168[sp]
     st.l a0, 0[t1]
-    ldu.l t7, 8[s9]
-    ldu.l t6, 0[s3]
+    ldu.l t1, 176[sp]
+    ldu.l t0, 160[sp]
+    ldu.l t6, 0[s0]
     ldu.l t6, 104[t6]
     ldu.l t6, 12[t6]
+    ldu.l t7, 8[s5]
     subs.l t8, t7, t6
-    ldu.l t0, 184[sp]
     ldu.l t6, 0[t0]
     subs.l t7, t8, t6
     add.l t6, t7, -1
-    ldu.l t1, 200[sp]
     st.l t6, 0[t1]
-    ldu.l t7, 0[s9]
-    ldu.l t0, 200[sp]
-    ldu.l t6, 0[t0]
-    ldu.l t8, 0[s3]
+    ldu.l t8, 0[s0]
     ldu.l t8, 104[t8]
-    add.l s0, t8, 12
-    ldu.l t8, 12[t8]
-    bge t6, t8, .L577
-    bra .L559
-.L577:
-    bra .L560
-.L559:
-    ldu.l t0, 200[sp]
-    ldu.l t6, 0[t0]
-    smove s0, t6
-    bra .L561
-.L560:
-    ldu.l t8, 0[s3]
-    ldu.l t8, 104[t8]
-    ldu.l t8, 12[t8]
-    smove s0, t8
-.L561:
-    adds.l t6, t7, s0
-    ldu.l t1, 208[sp]
-    st.l t6, 0[t1]
-    ldu.l t7, 4[s9]
-    ldu.l t8, 12[s9]
-    ldu.l t0, 192[sp]
-    ldu.l t6, 0[t0]
-    subs.l s0, t8, t6
-    movei t1, 2
-    div s0, t1
-    getmd Q, t6
-    adds.l t8, t7, t6
-    ldu.l t1, 216[sp]
-    st.l t8, 0[t1]
-    ldu.l a0, 0[s3]
-    ldu.l a1, 0[s9]
-    ldu.l a2, 4[s9]
-    ldu.l a3, 8[s9]
-    ldu.l a4, 12[s9]
-    call lr, mu_push_clip_rect
-    ldu.l s0, 0[s3]
     ldu.l t0, 176[sp]
-    ldu.l s1, 0[t0]
-    ldu.l s2, 0[s4]
-    ldu.l t0, 208[sp]
+    ldu.l t6, 0[t0]
+    ldu.l t7, 0[s5]
+    add.l r0, t8, 12
+    ldu.l t8, 12[t8]
+    bge t6, t8, .L649
+    bra .L631
+.L649:
+    bra .L632
+.L631:
+    ldu.l t0, 176[sp]
+    ldu.l t6, 0[t0]
+    bra .L633
+.L632:
+    ldu.l t8, 0[s0]
+    ldu.l t8, 104[t8]
+    ldu.l t8, 12[t8]
+    smove t6, t8
+.L633:
+    ldu.l t1, 184[sp]
+    adds.l t8, t7, t6
+    st.l t8, 0[t1]
+    ldu.l t0, 168[sp]
+    ldu.l t6, 0[t0]
+    ldu.l t8, 12[s5]
+    ldu.l t7, 4[s5]
+    subs.l r0, t8, t6
+    movei t1, 2
+    div r0, t1
+    getmd Q, t6
+    ldu.l t1, 192[sp]
+    adds.l t8, t7, t6
+    st.l t8, 0[t1]
+    ldu.l a4, 12[s5]
+    ldu.l a3, 8[s5]
+    ldu.l a2, 4[s5]
+    ldu.l a1, 0[s5]
+    ldu.l a0, 0[s0]
+    call lr, mu_push_clip_rect
+    ldu.l a0, 204[sp]
+    ldu.l t0, 184[sp]
     ldu.l a1, 0[t0]
-    ldu.l t0, 216[sp]
+    ldu.l t0, 192[sp]
     ldu.l a2, 0[t0]
-    ldu.l a0, 228[sp]
+    ldu.l s7, 0[s1]
+    ldu.l s3, 0[s10]
+    ldu.l s2, 0[s0]
     call lr, mu_vec2
-    ldu.l t6, 228[sp]
+    ldu.l t6, 204[sp]
     ldu.l a4, 0[t6]
-    ldu.l t6, 228[sp]
+    ldu.l t6, 204[sp]
     add.l t6, t6, 4
     ldu.l a5, 0[t6]
-    smove a0, s0
-    smove a1, s1
-    smove a2, s2
+    smove a0, s2
+    smove a1, s3
+    smove a2, s7
     movei a3, -1
-    ldu.l a6, 168[sp]
+    smove a6, s9
     call lr, mu_draw_text
-    ldu.l s0, 0[s3]
-    ldu.l t0, 208[sp]
-    ldu.l t6, 0[t0]
+    ldu.l a0, 224[sp]
     ldu.l t0, 184[sp]
+    ldu.l t6, 0[t0]
+    ldu.l t0, 160[sp]
     ldu.l t7, 0[t0]
-    adds.l a1, t6, t7
-    ldu.l t0, 216[sp]
-    ldu.l a2, 0[t0]
     ldu.l t0, 192[sp]
+    ldu.l a2, 0[t0]
+    ldu.l t0, 168[sp]
     ldu.l a4, 0[t0]
-    ldu.l a0, 248[sp]
+    ldu.l s2, 0[s0]
+    adds.l a1, t6, t7
     movei a3, 1
     call lr, mu_rect
-    ldu.l t6, 248[sp]
+    ldu.l t6, 224[sp]
     ldu.l a1, 0[t6]
-    ldu.l t6, 248[sp]
+    ldu.l t6, 224[sp]
     add.l t6, t6, 4
     ldu.l a2, 0[t6]
-    ldu.l t6, 248[sp]
+    ldu.l t6, 224[sp]
     add.l t6, t6, 8
     ldu.l a3, 0[t6]
-    ldu.l t6, 248[sp]
+    ldu.l t6, 224[sp]
     add.l t6, t6, 12
     ldu.l a4, 0[t6]
-    smove a0, s0
-    ldu.l a5, 168[sp]
+    smove a0, s2
+    smove a5, s9
     call lr, mu_draw_rect
-    ldu.l a0, 0[s3]
+    ldu.l a0, 0[s0]
     call lr, mu_pop_clip_rect
-    bra .L563
-.L562:
-    ldu.l a0, 0[s3]
-    ldu.l a1, 0[s4]
-    ldu.l a7, 0[s8]
-    ldu.l a2, 0[s9]
-    ldu.l a3, 4[s9]
-    ldu.l a4, 8[s9]
-    add.l s0, s9, 12
-    ldu.l a5, 12[s9]
+    bra .L635
+.L634:
+    ldu.l a5, 12[s5]
+    ldu.l a4, 8[s5]
+    ldu.l a3, 4[s5]
+    ldu.l a2, 0[s5]
+    ldu.l a7, 0[s4]
+    ldu.l a1, 0[s1]
+    ldu.l a0, 0[s0]
+    add.l r0, s5, 12
     movei a6, 0
     call lr, mu_draw_control_text
-.L563:
-    ldu.l a0, 0[s10]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
+.L635:
+    ldu.l a0, 0[s6]
     ldu.q s10, 88[sp]
-    add.l sp, sp, 272
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 240
     jump lr
 mu_textbox_ex:
-    add.l sp, sp, -112
+    add.l sp, sp, -96
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
@@ -5014,49 +4657,44 @@ mu_textbox_ex:
     st.q s3, 32[sp]
     st.q s4, 40[sp]
     st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    smove s0, a3
-    add.l s1, sp, 72
-    add.l s2, sp, 76
-    add.l s3, sp, 80
-    add.l s4, sp, 84
-    add.l s5, sp, 88
-    add.l s6, sp, 92
-    st.l t6, 72[sp]
-    st.l t7, 76[sp]
-    st.l t8, 80[sp]
-    st.l s0, 84[sp]
-    smove a0, t6
-    smove a1, s2
+    add.l s0, sp, 56
+    add.l s1, sp, 60
+    add.l s2, sp, 64
+    add.l s3, sp, 68
+    add.l s4, sp, 72
+    add.l s5, sp, 76
+    st.l a0, 56[sp]
+    st.l a1, 60[sp]
+    smove a1, s1
+    st.l a2, 64[sp]
     movei a2, 4
+    st.l a3, 68[sp]
     call lr, mu_get_id
-    smove t8, a0
-    st.l a0, 0[s5]
-    ldu.l a1, 0[s1]
-    smove a0, s6
+    st.l a0, 0[s4]
+    ldu.l a1, 0[s0]
+    smove a0, s5
     call lr, mu_layout_next
-    ldu.l a0, 0[s1]
-    ldu.l a1, 0[s2]
-    ldu.l a2, 0[s3]
-    ldu.l a3, 0[s5]
-    ldu.l a5, 0[s4]
-    smove a4, s6
+    ldu.l a5, 0[s3]
+    ldu.l a3, 0[s4]
+    ldu.l a2, 0[s2]
+    ldu.l a1, 0[s1]
+    ldu.l a0, 0[s0]
+    smove a4, s5
     call lr, mu_textbox_raw
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
     ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    add.l sp, sp, 112
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 96
     jump lr
 mu_slider_ex:
-    add.l sp, sp, -400
+    add.l sp, sp, -368
+    fmove vt0, va0
+    fmove vt1, va1
+    fmove vt2, va2
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
@@ -5069,25 +4707,18 @@ mu_slider_ex:
     st.q s8, 72[sp]
     st.q s9, 80[sp]
     st.q s10, 88[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    smove s0, a3
-    smove s1, a4
-    smove s2, a5
-    smove s3, a6
-    add.l s4, sp, 104
-    add.l s5, sp, 108
-    add.l s6, sp, 112
-    add.l s7, sp, 116
-    add.l s8, sp, 120
-    add.l s9, sp, 124
-    add.l s10, sp, 128
-    add.l t0, sp, 132
-    st.l t0, 136[sp]
-    add.l t0, sp, 140
-    st.l t0, 268[sp]
-    add.l t0, sp, 272
+    add.l s0, sp, 104
+    add.l s1, sp, 108
+    add.l s2, sp, 112
+    add.l s3, sp, 116
+    add.l s4, sp, 120
+    add.l s5, sp, 124
+    add.l s6, sp, 128
+    add.l s7, sp, 132
+    add.l s8, sp, 136
+    add.l s9, sp, 264
+    add.l s10, sp, 280
+    add.l t0, sp, 284
     st.l t0, 288[sp]
     add.l t0, sp, 292
     st.l t0, 296[sp]
@@ -5098,350 +4729,411 @@ mu_slider_ex:
     add.l t0, sp, 316
     st.l t0, 320[sp]
     add.l t0, sp, 324
-    st.l t0, 328[sp]
-    add.l t0, sp, 332
-    st.l t0, 336[sp]
-    add.l t0, sp, 340
-    st.l t0, 356[sp]
-    add.l t0, sp, 360
-    st.l t0, 376[sp]
-    st.l t6, 108[sp]
-    st.l t7, 112[sp]
-    st.l t8, 116[sp]
-    st.l s0, 120[sp]
-    st.l s1, 124[sp]
-    st.l s2, 128[sp]
-    ldu.l t1, 136[sp]
-    st.l s3, 0[t1]
-    ldu.l t1, 312[sp]
+    st.l t0, 340[sp]
+    add.l t0, sp, 344
+    fmove va0, vt0
+    st.l t0, 360[sp]
+    st.l a0, 108[sp]
+    st.l a1, 112[sp]
+    fst va0, 0[s3]
+    fmove va0, vt1
+    fst va0, 0[s4]
+    fmove va0, vt2
+    fst va0, 0[s5]
+    st.l a2, 0[s6]
+    st.l a3, 0[s7]
+    ldu.l t1, 296[sp]
     st.l zero, 0[t1]
-    ldu.l t6, 112[sp]
-    ldu.l t7, 0[t6]
-    ldu.l t1, 320[sp]
-    st.l t7, 0[t1]
-    ldu.l t0, 320[sp]
-    ldu.l t6, 0[t0]
-    ldu.l t1, 328[sp]
-    st.l t6, 0[t1]
-    ldu.l a0, 108[sp]
-    smove a1, s6
+    ldu.l t1, 304[sp]
+    ldu.l t6, 0[s2]
+    fld vt0, 0[t6]
+    fmove va0, vt0
+    fst va0, 0[t1]
+    ldu.l t1, 312[sp]
+    ldu.l t0, 304[sp]
+    fld vt0, 0[t0]
+    fmove va0, vt0
+    fst va0, 0[t1]
+    ldu.l a0, 0[s1]
+    smove a1, s2
     movei a2, 4
     call lr, mu_get_id
-    ldu.l t1, 336[sp]
+    ldu.l t1, 320[sp]
     st.l a0, 0[t1]
-    ldu.l a1, 0[s5]
-    ldu.l a0, 356[sp]
+    ldu.l a0, 340[sp]
+    ldu.l a1, 0[s1]
     call lr, mu_layout_next
-    ldu.l a0, 0[s5]
-    ldu.l t0, 336[sp]
-    ldu.l a6, 0[t0]
-    ldu.l t8, 356[sp]
+    ldu.l a1, 312[sp]
+    ldu.l t8, 340[sp]
     ldu.l a2, 0[t8]
-    ldu.l t8, 356[sp]
+    ldu.l t8, 340[sp]
+    ldu.l t0, 320[sp]
+    ldu.l a6, 0[t0]
+    ldu.l a0, 0[s1]
     add.l t8, t8, 4
     ldu.l a3, 0[t8]
-    ldu.l t8, 356[sp]
+    ldu.l t8, 340[sp]
     add.l t8, t8, 8
     ldu.l a4, 0[t8]
-    ldu.l t8, 356[sp]
+    ldu.l t8, 340[sp]
     add.l t8, t8, 12
     ldu.l a5, 0[t8]
-    ldu.l a1, 328[sp]
     call lr, number_textbox
-    smove t8, a0
-    beq a0, zero, .L603
-    bra .L584
-.L603:
-    bra .L585
-.L584:
-    ldu.l t0, 312[sp]
-    ldu.l t6, 0[t0]
-    st.l t6, 0[s4]
-    bra .L602
-.L585:
-    ldu.l a0, 0[s5]
-    ldu.l t0, 336[sp]
-    ldu.l a1, 0[t0]
-    ldu.l t0, 136[sp]
-    ldu.l a6, 0[t0]
-    ldu.l s0, 356[sp]
-    ldu.l a2, 0[s0]
-    ldu.l s0, 356[sp]
-    add.l s0, s0, 4
-    ldu.l a3, 0[s0]
-    ldu.l s0, 356[sp]
-    add.l s0, s0, 8
-    ldu.l a4, 0[s0]
-    ldu.l s0, 356[sp]
-    add.l s0, s0, 12
-    ldu.l a5, 0[s0]
-    call lr, mu_update_control
-    ldu.l t6, 0[s5]
-    ldu.l t6, 112[t6]
-    ldu.l t0, 336[sp]
-    ldu.l t7, 0[t0]
-    bne t6, t7, .L604
-    bra .L586
-.L604:
-    bra .L590
-.L586:
-    ldu.l t6, 0[s5]
-    movei t0, 6428
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
-    ldu.l t7, 0[s5]
-    movei t0, 6432
-    adds.l t8, t7, t0
-    ldu.l t7, 0[t8]
-    or t8, t6, t7
-    movei t1, 1
-    bne t8, t1, .L605
-    bra .L587
-.L605:
-    bra .L590
-.L587:
-    ldu.l t6, 0[s7]
-    ldu.l t7, 0[s5]
-    movei t0, 6396
-    adds.l t8, t7, t0
-    ldu.l t8, 0[t8]
-    ldu.l t7, 356[sp]
-    ldu.l s0, 0[t7]
-    subs.l t7, t8, s0
-    ldu.l t8, 0[s8]
-    ldu.l s0, 0[s7]
-    subs.l s1, t8, s0
-    mulu t7, s1
-    getmd P, t8
-    ldu.l t7, 356[sp]
-    add.l t7, t7, 8
-    ldu.l s0, 0[t7]
-    div t8, s0
-    getmd Q, t7
-    adds.l t8, t6, t7
-    ldu.l t1, 328[sp]
-    st.l t8, 0[t1]
-    ldu.l t6, 0[s9]
-    beq t6, zero, .L606
-    bra .L588
-.L606:
-    bra .L590
-.L588:
-    ldu.l t0, 328[sp]
-    ldu.l t6, 0[t0]
-    ldu.l t7, 0[s9]
-    movei t1, 2
-    div t7, t1
-    getmd Q, t8
-    adds.l t7, t6, t8
-    ldu.l t6, 0[s9]
-    div t7, t6
-    getmd Q, t8
-    ldu.l t6, 0[s9]
-    mulu t8, t6
-    getmd P, t7
-    ldu.l t1, 328[sp]
-    st.l t7, 0[t1]
-.L590:
-    ldu.l t6, 0[s8]
-    ldu.l t7, 0[s7]
-    ldu.l t0, 328[sp]
-    ldu.l t8, 0[t0]
-    bge t8, t7, .L607
-    bra .L591
-.L607:
-    bra .L592
-.L591:
-    ldu.l t7, 0[s7]
-    smove s0, t7
-    bra .L593
-.L592:
-    ldu.l t0, 328[sp]
-    ldu.l t8, 0[t0]
-    smove s0, t8
-.L593:
-    bge t6, s0, .L608
-    bra .L594
-.L608:
-    bra .L595
-.L594:
-    ldu.l t6, 0[s8]
-    smove t7, t6
-    bra .L599
-.L595:
-    ldu.l t7, 0[s7]
-    ldu.l t0, 328[sp]
-    ldu.l t8, 0[t0]
-    bge t8, t7, .L609
-    bra .L596
-.L609:
-    bra .L597
-.L596:
-    ldu.l t7, 0[s7]
-    smove s0, t7
-    bra .L598
-.L597:
-    ldu.l t0, 328[sp]
-    ldu.l t8, 0[t0]
-    smove s0, t8
-.L598:
-    smove t7, s0
-.L599:
-    ldu.l t1, 328[sp]
-    st.l t7, 0[t1]
-    ldu.l t6, 0[s6]
-    st.l t7, 0[t6]
-    ldu.l t0, 320[sp]
-    ldu.l t6, 0[t0]
-    ldu.l t0, 328[sp]
-    ldu.l t7, 0[t0]
-    beq t6, t7, .L610
-    bra .L600
-.L610:
-    bra .L601
-.L600:
-    ldu.l t0, 312[sp]
-    ldu.l t6, 0[t0]
-    or t7, t6, 4
-    ldu.l t1, 312[sp]
-    st.l t7, 0[t1]
-.L601:
-    ldu.l a0, 0[s5]
-    ldu.l t0, 336[sp]
-    ldu.l a1, 0[t0]
-    ldu.l t0, 136[sp]
-    ldu.l a7, 0[t0]
-    ldu.l s0, 356[sp]
-    ldu.l a2, 0[s0]
-    ldu.l s0, 356[sp]
-    add.l s0, s0, 4
-    ldu.l a3, 0[s0]
-    ldu.l s0, 356[sp]
-    add.l s0, s0, 8
-    ldu.l a4, 0[s0]
-    ldu.l s0, 356[sp]
-    add.l s0, s0, 12
-    ldu.l a5, 0[s0]
-    movei a6, 9
-    call lr, mu_draw_control_frame
-    ldu.l t6, 0[s5]
-    ldu.l t6, 104[t6]
-    ldu.l t6, 32[t6]
-    ldu.l t1, 304[sp]
-    st.l t6, 0[t1]
-    ldu.l t0, 328[sp]
-    ldu.l t6, 0[t0]
-    ldu.l t7, 0[s7]
-    subs.l t8, t6, t7
-    ldu.l t6, 356[sp]
-    add.l t6, t6, 8
-    ldu.l t7, 0[t6]
-    ldu.l t0, 304[sp]
-    ldu.l t6, 0[t0]
-    subs.l s0, t7, t6
-    mulu t8, s0
-    getmd P, t6
-    ldu.l t7, 0[s8]
-    ldu.l t8, 0[s7]
-    subs.l s0, t7, t8
-    div t6, s0
-    getmd Q, t7
-    ldu.l t1, 296[sp]
-    st.l t7, 0[t1]
-    ldu.l t6, 356[sp]
-    ldu.l t7, 0[t6]
+    beq a0, zero, .L675
+    bra .L656
+.L675:
+    bra .L657
+.L656:
     ldu.l t0, 296[sp]
     ldu.l t6, 0[t0]
+    st.l t6, 0[s0]
+    bra .L674
+.L657:
+    ldu.l r0, 340[sp]
+    ldu.l a2, 0[r0]
+    ldu.l r0, 340[sp]
+    ldu.l a6, 0[s7]
+    ldu.l t0, 320[sp]
+    ldu.l a1, 0[t0]
+    ldu.l a0, 0[s1]
+    add.l r0, r0, 4
+    ldu.l a3, 0[r0]
+    ldu.l r0, 340[sp]
+    add.l r0, r0, 8
+    ldu.l a4, 0[r0]
+    ldu.l r0, 340[sp]
+    add.l r0, r0, 12
+    ldu.l a5, 0[r0]
+    call lr, mu_update_control
+    ldu.l t0, 320[sp]
+    ldu.l t7, 0[t0]
+    ldu.l t6, 0[s1]
+    ldu.l t6, 112[t6]
+    bne t6, t7, .L676
+    bra .L658
+.L676:
+    bra .L662
+.L658:
+    ldu.l t7, 0[s1]
+    ldu.l t7, 11232[t7]
+    ldu.l t6, 0[s1]
+    ldu.l t6, 11228[t6]
+    or t8, t6, t7
+    movei t1, 1
+    bne t8, t1, .L677
+    bra .L659
+.L677:
+    bra .L662
+.L659:
+    fld vt3, 0[s3]
+    fld vt2, 0[s4]
+    ldu.l t6, 0[s1]
+    ldu.l t7, 11196[t6]
+    ldu.l t6, 340[sp]
+    ldu.l t8, 0[t6]
+    fld vt0, 0[s3]
+    subs.l t6, t7, t8
+    itof va0, t6
+    ldu.l t6, 340[sp]
+    fmove vt1, va0
+    fmove va0, vt2
+    fmove va1, vt3
+    fsub va0, va0, va1
+    fmove vt4, va0
+    fmove va0, vt1
+    fmove va1, vt4
+    fmul va0, va0, va1
+    fmove vt2, va0
+    add.l t6, t6, 8
+    ldu.l t7, 0[t6]
+    itof va0, t7
+    fmove vt1, va0
+    fmove va0, vt2
+    fmove va1, vt1
+    fdiv va0, va1
+    setef va0
+    ldu.l t1, 312[sp]
+    fmove vt3, va0
+    fmove va0, vt0
+    fmove va1, vt3
+    fadd va0, va0, va1
+    fmove vt1, va0
+    fmove va0, vt1
+    fst va0, 0[t1]
+    fld vt0, 0[s5]
+    fmove va0, vt0
+    movei t0, 0
+    st.l t0, 96[sp]
+    fld va1, 96[sp]
+    feq t2, va0, va1
+    xor t2, t2, 1
+    smove t6, t2
+    beq t2, zero, .L678
+    bra .L660
+.L678:
+    bra .L662
+.L660:
+    fld vt1, 0[s5]
+    ldu.l t0, 312[sp]
+    fld vt0, 0[t0]
+    fmove va0, vt1
+    movei t0, 16384
+    lsl t0, t0, 16
+    movei t4, 0
+    st.l t0, 96[sp]
+    fld va1, 96[sp]
+    fdiv va0, va1
+    setef va0
+    fmove vt2, va0
+    fmove va0, vt0
+    fld vt0, 0[s5]
+    fmove va1, vt2
+    fadd va0, va0, va1
+    fmove vt1, va0
+    fmove va0, vt1
+    fmove va1, vt0
+    fdiv va0, va1
+    setef va0
+    ldu.l t1, 312[sp]
+    fld vt1, 0[s5]
+    fmove vt2, va0
+    fmove va0, vt2
+    ftoi t6, va0
+    itof va0, t6
+    fmove vt0, va0
+    fmove va0, vt0
+    fmove va1, vt1
+    fmul va0, va0, va1
+    fmove vt2, va0
+    fmove va0, vt2
+    fst va0, 0[t1]
+.L662:
+    ldu.l t0, 312[sp]
+    fld vt2, 0[t0]
+    fld vt1, 0[s3]
+    fld vt0, 0[s4]
+    fmove va0, vt1
+    fmove va1, vt2
+    flt t2, va1, va0
+    smove t6, t2
+    beq t2, zero, .L679
+    bra .L663
+.L679:
+    bra .L664
+.L663:
+    fld vt1, 0[s3]
+    fmove vt3, vt1
+    bra .L665
+.L664:
+    ldu.l t0, 312[sp]
+    fld vt2, 0[t0]
+    fmove vt3, vt2
+.L665:
+    fmove va0, vt0
+    fmove va1, vt3
+    flt t2, va0, va1
+    smove t6, t2
+    beq t2, zero, .L680
+    bra .L666
+.L680:
+    bra .L667
+.L666:
+    fld vt0, 0[s4]
+    fmove vt1, vt0
+    bra .L671
+.L667:
+    ldu.l t0, 312[sp]
+    fld vt2, 0[t0]
+    fld vt1, 0[s3]
+    fmove va0, vt1
+    fmove va1, vt2
+    flt t2, va1, va0
+    smove t6, t2
+    beq t2, zero, .L681
+    bra .L668
+.L681:
+    bra .L669
+.L668:
+    fld vt1, 0[s3]
+    fmove vt3, vt1
+    bra .L670
+.L669:
+    ldu.l t0, 312[sp]
+    fld vt2, 0[t0]
+    fmove vt3, vt2
+.L670:
+    fmove vt1, vt3
+.L671:
+    ldu.l t1, 312[sp]
+    fmove va0, vt1
+    fst va0, 0[t1]
+    ldu.l t6, 0[s2]
+    fmove va0, vt1
+    fst va0, 0[t6]
+    ldu.l t0, 304[sp]
+    fld vt0, 0[t0]
+    ldu.l t0, 312[sp]
+    fld vt1, 0[t0]
+    fmove va0, vt0
+    fmove va1, vt1
+    feq t2, va0, va1
+    xor t2, t2, 1
+    smove t6, t2
+    beq t2, zero, .L682
+    bra .L672
+.L682:
+    bra .L673
+.L672:
+    ldu.l t1, 296[sp]
+    ldu.l t0, 296[sp]
+    ldu.l t6, 0[t0]
+    or t7, t6, 4
+    st.l t7, 0[t1]
+.L673:
+    ldu.l r0, 340[sp]
+    ldu.l a2, 0[r0]
+    ldu.l r0, 340[sp]
+    ldu.l a7, 0[s7]
+    ldu.l t0, 320[sp]
+    ldu.l a1, 0[t0]
+    ldu.l a0, 0[s1]
+    add.l r0, r0, 4
+    ldu.l a3, 0[r0]
+    ldu.l r0, 340[sp]
+    add.l r0, r0, 8
+    ldu.l a4, 0[r0]
+    ldu.l r0, 340[sp]
+    add.l r0, r0, 12
+    ldu.l a5, 0[r0]
+    movei a6, 9
+    call lr, mu_draw_control_frame
+    ldu.l t1, 288[sp]
+    ldu.l t6, 0[s1]
+    ldu.l t6, 104[t6]
+    add.l t7, t6, 32
+    ldu.l t6, 32[t6]
+    st.l t6, 0[t1]
+    ldu.l t6, 340[sp]
+    fld vt1, 0[s3]
+    ldu.l t0, 312[sp]
+    fld vt0, 0[t0]
+    ldu.l t0, 288[sp]
+    fmove va0, vt0
+    fmove va1, vt1
+    fsub va0, va0, va1
+    fmove vt2, va0
+    add.l t6, t6, 8
+    ldu.l t7, 0[t6]
+    ldu.l t6, 0[t0]
+    subs.l t8, t7, t6
+    itof va0, t8
+    fmove vt0, va0
+    fmove va0, vt2
+    fld vt2, 0[s3]
+    fmove va1, vt0
+    fld vt0, 0[s4]
+    fmul va0, va0, va1
+    fmove vt1, va0
+    fmove va0, vt0
+    fmove va1, vt2
+    fsub va0, va0, va1
+    fmove vt3, va0
+    fmove va0, vt1
+    fmove va1, vt3
+    fdiv va0, va1
+    setef va0
+    fmove vt0, va0
+    fmove va0, vt0
+    ftoi t6, va0
+    st.l t6, 0[s10]
+    ldu.l a0, 360[sp]
+    ldu.l r0, 340[sp]
+    ldu.l t0, 288[sp]
+    ldu.l a3, 0[t0]
+    ldu.l t6, 340[sp]
+    ldu.l t7, 0[t6]
+    ldu.l t6, 0[s10]
     adds.l a1, t7, t6
-    ldu.l t6, 356[sp]
+    ldu.l t6, 340[sp]
     add.l t6, t6, 4
     ldu.l a2, 0[t6]
-    ldu.l t0, 304[sp]
-    ldu.l a3, 0[t0]
-    ldu.l s0, 356[sp]
-    add.l s0, s0, 12
-    ldu.l a4, 0[s0]
-    ldu.l a0, 376[sp]
+    add.l r0, r0, 12
+    ldu.l a4, 0[r0]
     call lr, mu_rect
-    ldu.l t0, 288[sp]
-    smove a0, t0
-    ldu.l t0, 376[sp]
+    ldu.l t0, 360[sp]
+    smove a0, s9
     smove a1, t0
-    smove t0, a0
+    smove t0, s9
     smove t1, a1
     movei t2, 16
-.L611:
-    beq t2, zero, .L612
+.L683:
+    beq t2, zero, .L684
     ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
     add.l t1, t1, 1
+    st.b t3, 0[t0]
     add.l t0, t0, 1
     movei t4, 1
     subs.l t2, t2, t4
-    bra .L611
-.L612:
-    ldu.l a0, 0[s5]
-    ldu.l t0, 336[sp]
+    bra .L683
+.L684:
+    ldu.l a5, 12[s9]
+    ldu.l a4, 8[s9]
+    ldu.l a3, 4[s9]
+    ldu.l a2, 0[s9]
+    ldu.l a7, 0[s7]
+    ldu.l t0, 320[sp]
     ldu.l a1, 0[t0]
-    ldu.l t0, 136[sp]
-    ldu.l a7, 0[t0]
-    ldu.l s0, 288[sp]
-    ldu.l a2, 0[s0]
-    ldu.l s0, 288[sp]
-    add.l s0, s0, 4
-    ldu.l a3, 0[s0]
-    ldu.l s0, 288[sp]
-    add.l s0, s0, 8
-    ldu.l a4, 0[s0]
-    ldu.l s0, 288[sp]
-    add.l s0, s0, 12
-    ldu.l a5, 0[s0]
+    ldu.l a0, 0[s1]
+    add.l r0, s9, 12
     movei a6, 6
     call lr, mu_draw_control_frame
-    ldu.l a0, 268[sp]
-    ldu.l a1, 0[s10]
-    ldu.l t0, 328[sp]
-    ldu.l a2, 0[t0]
-    call lr, sprintf
-    st.l a0, 392[sp]
-    ldu.l a0, 0[s5]
-    ldu.l a1, 268[sp]
-    ldu.l t0, 136[sp]
-    ldu.l a7, 0[t0]
-    ldu.l s0, 356[sp]
-    ldu.l a2, 0[s0]
-    ldu.l s0, 356[sp]
-    add.l s0, s0, 4
-    ldu.l a3, 0[s0]
-    ldu.l s0, 356[sp]
-    add.l s0, s0, 8
-    ldu.l a4, 0[s0]
-    ldu.l s0, 356[sp]
-    add.l s0, s0, 12
-    ldu.l a5, 0[s0]
+    ldu.l t0, 312[sp]
+    fld vt0, 0[t0]
+    ldu.l a1, 0[s6]
+    smove a0, s8
+    fmove va0, vt0
+    ftoi a2, va0
+    # sprintf -> t1
+    add.l t1, zero, 0x10328
+    callr lr, t1
+    st.l a0, 364[sp]
+    ldu.l r0, 340[sp]
+    ldu.l a2, 0[r0]
+    ldu.l r0, 340[sp]
+    ldu.l a7, 0[s7]
+    ldu.l a0, 0[s1]
+    smove a1, s8
+    add.l r0, r0, 4
+    ldu.l a3, 0[r0]
+    ldu.l r0, 340[sp]
+    add.l r0, r0, 8
+    ldu.l a4, 0[r0]
+    ldu.l r0, 340[sp]
+    add.l r0, r0, 12
+    ldu.l a5, 0[r0]
     movei a6, 0
     call lr, mu_draw_control_text
-    ldu.l t0, 312[sp]
+    ldu.l t0, 296[sp]
     ldu.l t6, 0[t0]
-    st.l t6, 0[s4]
-.L602:
-    ldu.l a0, 0[s4]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
+    st.l t6, 0[s0]
+.L674:
+    ldu.l a0, 0[s0]
     ldu.q s10, 88[sp]
-    add.l sp, sp, 400
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 368
     jump lr
 number_textbox:
-    add.l sp, sp, -144
+    add.l sp, sp, -104
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
@@ -5449,145 +5141,125 @@ number_textbox:
     st.q s3, 32[sp]
     st.q s4, 40[sp]
     st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    st.q s7, 64[sp]
-    st.q s8, 72[sp]
-    st.q s9, 80[sp]
-    st.q s10, 88[sp]
-    smove s1, a0
-    smove s2, a1
-    smove t6, a2
-    smove t7, a3
-    smove t8, a4
-    smove s0, a5
-    smove s3, a6
-    add.l s4, sp, 104
-    add.l s5, sp, 108
-    add.l s6, sp, 124
-    add.l s7, sp, 128
-    add.l s8, sp, 132
-    add.l s9, sp, 136
-    smove s10, s5
-    st.l t6, 108[sp]
-    st.l t7, 112[sp]
-    st.l t8, 116[sp]
-    st.l s0, 120[sp]
-    st.l s1, 124[sp]
-    st.l s2, 128[sp]
-    st.l s3, 132[sp]
-    movei t0, 6432
-    adds.l t7, s1, t0
-    ldu.l t6, 0[t7]
+    add.l s0, sp, 64
+    add.l s1, sp, 68
+    add.l s2, sp, 84
+    add.l s3, sp, 88
+    add.l s4, sp, 92
+    add.l s5, sp, 96
+    st.l a2, 68[sp]
+    st.l a3, 72[sp]
+    st.l a4, 76[sp]
+    st.l a5, 80[sp]
+    st.l a0, 84[sp]
+    st.l a1, 88[sp]
+    st.l a6, 92[sp]
+    ldu.l t6, 11232[a0]
+    add.l t7, a0, 11232
     movei t1, 1
-    bne t6, t1, .L627
-    bra .L616
-.L627:
-    bra .L619
-.L616:
-    ldu.l t6, 0[s6]
-    movei t0, 6436
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
+    bne t6, t1, .L699
+    bra .L688
+.L699:
+    bra .L691
+.L688:
+    ldu.l t6, 0[s2]
+    ldu.l t6, 11236[t6]
     and t7, t6, 1
-    beq t7, zero, .L628
-    bra .L617
-.L628:
-    bra .L619
-.L617:
-    ldu.l t6, 0[s6]
+    beq t7, zero, .L700
+    bra .L689
+.L700:
+    bra .L691
+.L689:
+    ldu.l t7, 0[s4]
+    ldu.l t6, 0[s2]
     ldu.l t6, 108[t6]
-    ldu.l t7, 0[s8]
-    bne t6, t7, .L629
-    bra .L618
-.L629:
-    bra .L619
-.L618:
-    ldu.l t6, 0[s8]
-    ldu.l t7, 0[s6]
+    bne t6, t7, .L701
+    bra .L690
+.L701:
+    bra .L691
+.L690:
+    ldu.l t7, 0[s2]
+    ldu.l t6, 0[s4]
     add.l t8, t7, 288
     st.l t6, 288[t7]
-    ldu.l t6, 0[s6]
+    ldu.l t6, 0[s2]
     add.l t7, t6, 160
     smove a0, t7
-    ldu.l t7, 0[s7]
-    ldu.l a2, 0[t7]
+    ldu.l t7, 0[s3]
+    fld vt0, 0[t7]
+    fmove va0, vt0
+    ftoi a2, va0
+    # sprintf -> t1
+    add.l t1, zero, 0x10328
     # .str.23 -> a1
-    movei a1, (.str.23) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str.23) & 0xFFFF
-    adds.l a1, a1, t5
-    call lr, sprintf
-    st.l a0, 140[sp]
-.L619:
-    ldu.l t6, 0[s6]
+    add.l a1, zero, 0x80011074
+    callr lr, t1
+    st.l a0, 100[sp]
+.L691:
+    ldu.l t7, 0[s4]
+    ldu.l t6, 0[s2]
     ldu.l t6, 288[t6]
-    ldu.l t7, 0[s8]
-    bne t6, t7, .L630
-    bra .L620
-.L630:
-    bra .L625
-.L620:
-    ldu.l a0, 0[s6]
-    ldu.l t7, 0[s6]
+    bne t6, t7, .L702
+    bra .L692
+.L702:
+    bra .L697
+.L692:
+    ldu.l a3, 0[s4]
+    ldu.l t7, 0[s2]
+    ldu.l a0, 0[s2]
     add.l t8, t7, 160
     smove a1, t8
-    ldu.l a3, 0[s8]
     movei a2, 127
-    smove a4, s5
+    smove a4, s1
     movei a5, 0
     call lr, mu_textbox_raw
-    smove s0, a0
-    st.l a0, 0[s9]
-    ldu.l t6, 0[s9]
+    st.l a0, 0[s5]
+    ldu.l t6, 0[s5]
     and t7, t6, 2
-    beq t7, zero, .L621
-    bra .L622
-.L621:
-    ldu.l t6, 0[s6]
+    beq t7, zero, .L693
+    bra .L694
+.L693:
+    ldu.l t7, 0[s4]
+    ldu.l t6, 0[s2]
     ldu.l t6, 112[t6]
-    ldu.l t7, 0[s8]
-    beq t6, t7, .L632
-    bra .L622
-.L632:
-    bra .L623
-.L622:
-    ldu.l t6, 0[s6]
+    beq t6, t7, .L704
+    bra .L694
+.L704:
+    bra .L695
+.L694:
+    ldu.l t6, 0[s2]
     add.l t7, t6, 160
     smove a0, t7
-    movei a1, 0
-    movei a2, 10
-    call lr, strtol
-    ldu.l t6, 0[s7]
-    st.l a0, 0[t6]
-    ldu.l t6, 0[s6]
+    call lr, atoi
+    ldu.l t6, 0[s3]
+    itof va0, a0
+    fmove vt0, va0
+    fmove va0, vt0
+    fst va0, 0[t6]
+    ldu.l t6, 0[s2]
     add.l t7, t6, 288
     st.l zero, 288[t6]
-    bra .L625
-.L623:
+    bra .L697
+.L695:
     movei t0, 1
-    st.l t0, 0[s4]
-    bra .L626
-.L625:
-    st.l zero, 0[s4]
-.L626:
-    ldu.l a0, 0[s4]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
+    st.l t0, 0[s0]
+    bra .L698
+.L697:
+    st.l zero, 0[s0]
+.L698:
+    ldu.l a0, 0[s0]
     ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
-    ldu.q s10, 88[sp]
-    add.l sp, sp, 144
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 104
     jump lr
 mu_number_ex:
-    add.l sp, sp, -296
+    add.l sp, sp, -288
+    fmove vt0, va0
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
@@ -5600,184 +5272,180 @@ mu_number_ex:
     st.q s8, 72[sp]
     st.q s9, 80[sp]
     st.q s10, 88[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    smove s0, a3
-    smove s1, a4
-    add.l s2, sp, 104
-    add.l s3, sp, 108
-    add.l s4, sp, 112
-    add.l s5, sp, 116
-    add.l s6, sp, 120
-    add.l s7, sp, 124
-    add.l s8, sp, 128
-    add.l s9, sp, 256
-    add.l s10, sp, 260
-    add.l t0, sp, 264
-    st.l t0, 280[sp]
-    add.l t0, sp, 284
-    st.l t0, 288[sp]
-    st.l t6, 108[sp]
-    st.l t7, 112[sp]
-    st.l t8, 116[sp]
-    st.l s0, 120[sp]
-    st.l s1, 124[sp]
-    st.l zero, 256[sp]
-    smove a0, t6
-    smove a1, s4
+    add.l s0, sp, 104
+    add.l s1, sp, 108
+    add.l s2, sp, 112
+    add.l s3, sp, 116
+    add.l s4, sp, 120
+    add.l s5, sp, 124
+    add.l s6, sp, 128
+    add.l s7, sp, 256
+    add.l s8, sp, 260
+    add.l s9, sp, 264
+    add.l s10, sp, 280
+    fmove va0, vt0
+    st.l a0, 108[sp]
+    st.l a1, 112[sp]
+    fst va0, 0[s3]
+    st.l a2, 0[s4]
+    st.l a3, 0[s5]
+    st.l zero, 0[s7]
+    ldu.l a0, 0[s1]
+    smove a1, s2
     movei a2, 4
     call lr, mu_get_id
-    smove t8, a0
-    st.l a0, 0[s10]
-    ldu.l a1, 0[s3]
-    ldu.l a0, 280[sp]
+    st.l a0, 0[s8]
+    ldu.l a1, 0[s1]
+    smove a0, s9
     call lr, mu_layout_next
-    ldu.l t6, 0[s4]
-    ldu.l t7, 0[t6]
-    ldu.l t1, 288[sp]
-    st.l t7, 0[t1]
-    ldu.l a0, 0[s3]
-    ldu.l a1, 0[s4]
-    ldu.l a6, 0[s10]
-    ldu.l s0, 280[sp]
-    ldu.l a2, 0[s0]
-    ldu.l s0, 280[sp]
-    add.l s0, s0, 4
-    ldu.l a3, 0[s0]
-    ldu.l s0, 280[sp]
-    add.l s0, s0, 8
-    ldu.l a4, 0[s0]
-    ldu.l s0, 280[sp]
-    add.l s0, s0, 12
-    ldu.l a5, 0[s0]
+    ldu.l t6, 0[s2]
+    fld vt0, 0[t6]
+    fmove va0, vt0
+    fst va0, 0[s10]
+    ldu.l a5, 12[s9]
+    ldu.l a4, 8[s9]
+    ldu.l a3, 4[s9]
+    ldu.l a2, 0[s9]
+    ldu.l a6, 0[s8]
+    ldu.l a1, 0[s2]
+    ldu.l a0, 0[s1]
+    add.l r0, s9, 12
     call lr, number_textbox
-    smove s0, a0
-    beq a0, zero, .L644
-    bra .L636
-.L644:
-    bra .L637
-.L636:
-    ldu.l t6, 0[s9]
-    st.l t6, 0[s2]
-    bra .L643
-.L637:
-    ldu.l a0, 0[s3]
-    ldu.l a1, 0[s10]
-    ldu.l a6, 0[s7]
-    ldu.l s0, 280[sp]
-    ldu.l a2, 0[s0]
-    ldu.l s0, 280[sp]
-    add.l s0, s0, 4
-    ldu.l a3, 0[s0]
-    ldu.l s0, 280[sp]
-    add.l s0, s0, 8
-    ldu.l a4, 0[s0]
-    ldu.l s0, 280[sp]
-    add.l s0, s0, 12
-    ldu.l a5, 0[s0]
+    beq a0, zero, .L716
+    bra .L708
+.L716:
+    bra .L709
+.L708:
+    ldu.l t6, 0[s7]
+    st.l t6, 0[s0]
+    bra .L715
+.L709:
+    ldu.l a5, 12[s9]
+    ldu.l a4, 8[s9]
+    ldu.l a3, 4[s9]
+    ldu.l a2, 0[s9]
+    ldu.l a6, 0[s5]
+    ldu.l a1, 0[s8]
+    ldu.l a0, 0[s1]
+    add.l r0, s9, 12
     call lr, mu_update_control
-    ldu.l t6, 0[s3]
+    ldu.l t7, 0[s8]
+    ldu.l t6, 0[s1]
     ldu.l t6, 112[t6]
-    ldu.l t7, 0[s10]
-    bne t6, t7, .L645
-    bra .L638
-.L645:
-    bra .L640
-.L638:
-    ldu.l t6, 0[s3]
-    movei t0, 6428
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
+    bne t6, t7, .L717
+    bra .L710
+.L717:
+    bra .L712
+.L710:
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 11228
+    ldu.l t6, 11228[t6]
     movei t1, 1
-    bne t6, t1, .L646
-    bra .L639
-.L646:
-    bra .L640
-.L639:
-    ldu.l t6, 0[s3]
-    movei t0, 6412
-    adds.l t7, t6, t0
+    bne t6, t1, .L718
+    bra .L711
+.L718:
+    bra .L712
+.L711:
+    fld vt1, 0[s3]
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 11212
+    smove t6, t7
+    ldu.l t6, 0[s2]
     ldu.l t7, 0[t7]
-    ldu.l t6, 0[s5]
-    mulu t7, t6
-    getmd P, t8
-    ldu.l t6, 0[s4]
-    ldu.l t7, 0[t6]
-    adds.l s0, t7, t8
-    st.l s0, 0[t6]
-.L640:
-    ldu.l t6, 0[s4]
-    ldu.l t7, 0[t6]
-    ldu.l t0, 288[sp]
-    ldu.l t6, 0[t0]
-    beq t7, t6, .L647
-    bra .L641
-.L647:
-    bra .L642
-.L641:
-    ldu.l t6, 0[s9]
+    itof va0, t7
+    fmove vt0, va0
+    fmove va0, vt0
+    fld vt0, 0[t6]
+    fmove va1, vt1
+    fmul va0, va0, va1
+    fmove vt2, va0
+    fmove va0, vt0
+    fmove va1, vt2
+    fadd va0, va0, va1
+    fmove vt1, va0
+    fmove va0, vt1
+    fst va0, 0[t6]
+.L712:
+    fld vt1, 0[s10]
+    ldu.l t6, 0[s2]
+    fld vt0, 0[t6]
+    fmove va0, vt0
+    fmove va1, vt1
+    feq t2, va0, va1
+    xor t2, t2, 1
+    smove t6, t2
+    beq t2, zero, .L719
+    bra .L713
+.L719:
+    bra .L714
+.L713:
+    ldu.l t6, 0[s7]
     or t7, t6, 4
-    st.l t7, 0[s9]
-.L642:
-    ldu.l a0, 0[s3]
-    ldu.l a1, 0[s10]
-    ldu.l a7, 0[s7]
-    ldu.l s0, 280[sp]
-    ldu.l a2, 0[s0]
-    ldu.l s0, 280[sp]
-    add.l s0, s0, 4
-    ldu.l a3, 0[s0]
-    ldu.l s0, 280[sp]
-    add.l s0, s0, 8
-    ldu.l a4, 0[s0]
-    ldu.l s0, 280[sp]
-    add.l s0, s0, 12
-    ldu.l a5, 0[s0]
+    st.l t7, 0[s7]
+.L714:
+    ldu.l a5, 12[s9]
+    ldu.l a4, 8[s9]
+    ldu.l a3, 4[s9]
+    ldu.l a2, 0[s9]
+    ldu.l a7, 0[s5]
+    ldu.l a1, 0[s8]
+    ldu.l a0, 0[s1]
+    add.l r0, s9, 12
     movei a6, 9
     call lr, mu_draw_control_frame
-    smove a0, s8
-    ldu.l a1, 0[s6]
-    ldu.l t8, 0[s4]
-    ldu.l a2, 0[t8]
-    call lr, sprintf
-    st.l a0, 292[sp]
-    ldu.l a0, 0[s3]
-    smove a1, s8
-    ldu.l a7, 0[s7]
-    ldu.l s0, 280[sp]
-    ldu.l a2, 0[s0]
-    ldu.l s0, 280[sp]
-    add.l s0, s0, 4
-    ldu.l a3, 0[s0]
-    ldu.l s0, 280[sp]
-    add.l s0, s0, 8
-    ldu.l a4, 0[s0]
-    ldu.l s0, 280[sp]
-    add.l s0, s0, 12
-    ldu.l a5, 0[s0]
+    ldu.l t8, 0[s2]
+    fld vt0, 0[t8]
+    ldu.l a1, 0[s4]
+    smove a0, s6
+    fmove va0, vt0
+    ftoi a2, va0
+    # sprintf -> t1
+    add.l t1, zero, 0x10328
+    callr lr, t1
+    st.l a0, 284[sp]
+    ldu.l a5, 12[s9]
+    ldu.l a4, 8[s9]
+    ldu.l a3, 4[s9]
+    ldu.l a2, 0[s9]
+    ldu.l a7, 0[s5]
+    ldu.l a0, 0[s1]
+    smove a1, s6
     movei a6, 0
     call lr, mu_draw_control_text
-    ldu.l t6, 0[s9]
-    st.l t6, 0[s2]
-.L643:
-    ldu.l a0, 0[s2]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
+    ldu.l t6, 0[s7]
+    st.l t6, 0[s0]
+.L715:
+    ldu.l a0, 0[s0]
     ldu.q s10, 88[sp]
-    add.l sp, sp, 296
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 288
+    jump lr
+mu_header_ex:
+    add.l sp, sp, -16
+    st.l a0, 0[sp]
+    st.l a1, 4[sp]
+    st.l a2, 8[sp]
+    ldu.l r0, 0[sp]
+    smove t7, a2
+    smove a0, r0
+    movei a2, 0
+    smove a3, t7
+    add.l sp, sp, 16
+    jump header
+    add.l sp, sp, 16
     jump lr
 header:
-    add.l sp, sp, -232
+    add.l sp, sp, -224
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
@@ -5790,1579 +5458,391 @@ header:
     st.q s8, 72[sp]
     st.q s9, 80[sp]
     st.q s10, 88[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    smove s0, a3
-    add.l s1, sp, 104
-    add.l s2, sp, 108
-    add.l s3, sp, 112
-    add.l s4, sp, 116
-    add.l s5, sp, 120
-    add.l s6, sp, 136
-    add.l s7, sp, 140
-    add.l s8, sp, 144
-    add.l s9, sp, 148
-    add.l s10, sp, 152
-    add.l t0, sp, 156
-    st.l t0, 172[sp]
-    add.l t0, sp, 176
-    st.l t0, 192[sp]
-    st.l t6, 104[sp]
-    st.l t7, 108[sp]
-    st.l t8, 112[sp]
-    st.l s0, 116[sp]
-    smove s0, t6
-    st.l t7, 196[sp]
-    smove a0, t7
+    add.l s0, sp, 104
+    add.l s1, sp, 108
+    add.l s2, sp, 112
+    add.l s3, sp, 116
+    add.l s4, sp, 120
+    add.l s5, sp, 136
+    add.l s6, sp, 140
+    add.l s7, sp, 144
+    add.l s8, sp, 148
+    add.l s9, sp, 152
+    add.l s10, sp, 156
+    add.l t0, sp, 172
+    st.l t0, 188[sp]
+    st.l a0, 104[sp]
+    st.l a1, 108[sp]
+    st.l a2, 112[sp]
+    st.l a3, 116[sp]
+    st.l a0, 192[sp]
+    smove a0, a1
+    st.l a1, 196[sp]
     call lr, strlen
-    smove a2, a0
-    smove a0, s0
     ldu.l a1, 196[sp]
+    smove a2, a0
+    ldu.l a0, 192[sp]
     call lr, mu_get_id
-    st.l a0, 0[s8]
-    ldu.l a0, 0[s1]
-    ldu.l t7, 0[s1]
-    movei t0, 6332
-    adds.l t8, t7, t0
+    st.l a0, 0[s7]
+    ldu.l a3, 0[s7]
+    ldu.l t7, 0[s0]
+    ldu.l a0, 0[s0]
+    add.l t8, t7, 10812
     smove a1, t8
-    ldu.l a3, 0[s8]
-    movei a2, 8
+    movei a2, 48
     call lr, mu_pool_get
-    smove s0, a0
-    st.l a0, 0[s9]
     movei t0, -1
-    st.l t0, 0[s10]
-    ldu.l a0, 0[s1]
+    st.l a0, 0[s8]
+    st.l t0, 0[s9]
+    ldu.l a0, 0[s0]
     movei a1, 1
-    smove a2, s10
+    smove a2, s9
     movei a3, 0
     call lr, mu_layout_row
-    ldu.l t6, 0[s9]
+    ldu.l t6, 0[s8]
     slts t7, t6, zero
     se t7, t7, zero
     movei t0, 1
     and t6, t7, t0
-    st.l t6, 0[s6]
-    ldu.l t6, 0[s4]
+    st.l t6, 0[s5]
+    ldu.l t6, 0[s3]
     movei t1, 4096
     and t7, t6, t1
-    beq t7, zero, .L669
-    bra .L651
-.L669:
-    bra .L652
-.L651:
-    ldu.l t6, 0[s6]
+    beq t7, zero, .L744
+    bra .L726
+.L744:
+    bra .L727
+.L726:
+    ldu.l t6, 0[s5]
     sen t7, t6, zero
     movei t1, 1
     xor t6, t7, t1
     movei t0, 1
     and t6, t6, t0
     and t7, t6, t0
-    smove t8, t7
-    bra .L653
-.L652:
-    ldu.l t6, 0[s6]
-    smove t8, t6
-.L653:
-    st.l t8, 0[s7]
-    ldu.l a1, 0[s1]
-    ldu.l a0, 172[sp]
+    bra .L728
+.L727:
+    ldu.l t6, 0[s5]
+    smove t7, t6
+.L728:
+    st.l t7, 0[s6]
+    ldu.l a1, 0[s0]
+    smove a0, s10
     call lr, mu_layout_next
-    smove a0, s5
-    ldu.l t0, 172[sp]
-    smove a1, t0
-    smove t0, s5
-    smove t1, a1
+    smove a0, s4
+    smove a1, s10
+    smove t0, s4
+    smove t1, s10
     movei t2, 16
-.L670:
-    beq t2, zero, .L671
+.L745:
+    beq t2, zero, .L746
     ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
     add.l t1, t1, 1
+    st.b t3, 0[t0]
     add.l t0, t0, 1
     movei t4, 1
     subs.l t2, t2, t4
-    bra .L670
-.L671:
-    ldu.l a0, 0[s1]
-    ldu.l a1, 0[s8]
-    ldu.l a2, 0[s5]
-    ldu.l a3, 4[s5]
-    ldu.l a4, 8[s5]
-    add.l t8, s5, 12
-    ldu.l a5, 12[s5]
+    bra .L745
+.L746:
+    ldu.l a5, 12[s4]
+    ldu.l a4, 8[s4]
+    ldu.l a3, 4[s4]
+    ldu.l a2, 0[s4]
+    ldu.l a1, 0[s7]
+    ldu.l a0, 0[s0]
+    add.l t8, s4, 12
     movei a6, 0
     call lr, mu_update_control
-    ldu.l t6, 0[s1]
-    movei t0, 6432
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11232
+    ldu.l t6, 11232[t6]
     movei t1, 1
-    bne t6, t1, .L672
-    bra .L654
-.L672:
-    movei t6, 0
-    bra .L655
-.L654:
-    ldu.l t6, 0[s1]
+    bne t6, t1, .L747
+    bra .L729
+.L747:
+    movei t8, 0
+    bra .L730
+.L729:
+    ldu.l t7, 0[s7]
+    ldu.l t6, 0[s0]
     ldu.l t6, 112[t6]
-    ldu.l t7, 0[s8]
     se t8, t6, t7
-    smove t6, t8
-.L655:
+.L730:
+    ldu.l t7, 0[s5]
     movei t0, 1
-    and t7, t6, t0
-    ldu.l t6, 0[s6]
-    xor t8, t6, t7
-    st.l t8, 0[s6]
-    ldu.l t6, 0[s9]
-    blt t6, zero, .L673
-    bra .L656
-.L673:
-    bra .L660
-.L656:
-    ldu.l t6, 0[s6]
-    beq t6, zero, .L674
-    bra .L657
-.L674:
-    bra .L658
-.L657:
-    ldu.l a0, 0[s1]
-    ldu.l t7, 0[s1]
-    movei t0, 6332
-    adds.l t8, t7, t0
+    and t6, t8, t0
+    xor t8, t7, t6
+    st.l t8, 0[s5]
+    ldu.l t6, 0[s8]
+    blt t6, zero, .L748
+    bra .L731
+.L748:
+    bra .L735
+.L731:
+    ldu.l t6, 0[s5]
+    beq t6, zero, .L749
+    bra .L732
+.L749:
+    bra .L733
+.L732:
+    ldu.l a2, 0[s8]
+    ldu.l t7, 0[s0]
+    ldu.l a0, 0[s0]
+    add.l t8, t7, 10812
     smove a1, t8
-    ldu.l a2, 0[s9]
     call lr, mu_pool_update
-    bra .L663
-.L658:
-    ldu.l t6, 0[s1]
-    movei t0, 6332
-    adds.l t7, t6, t0
-    ldu.l t6, 0[s9]
-    movei t0, 3
-    lsl t1, t6, t0
-    adds.l t8, t7, t1
+    bra .L738
+.L733:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 10812
+    ldu.l t6, 0[s8]
+    lsl t1, t6, 3
+    add.l t8, t7, t6<<3
     smove a0, t8
     movei a1, 0
     movei a2, 8
     call lr, memset
-    st.l a0, 208[sp]
-    bra .L663
-.L660:
-    ldu.l t6, 0[s6]
-    beq t6, zero, .L675
-    bra .L661
-.L675:
-    bra .L663
-.L661:
-    ldu.l a0, 0[s1]
-    ldu.l t7, 0[s1]
-    movei t0, 6332
-    adds.l t8, t7, t0
+    st.l a0, 200[sp]
+    bra .L738
+.L735:
+    ldu.l t6, 0[s5]
+    beq t6, zero, .L750
+    bra .L736
+.L750:
+    bra .L738
+.L736:
+    ldu.l a3, 0[s7]
+    ldu.l t7, 0[s0]
+    ldu.l a0, 0[s0]
+    add.l t8, t7, 10812
     smove a1, t8
-    ldu.l a3, 0[s8]
-    movei a2, 8
+    movei a2, 48
     call lr, mu_pool_init
-    st.l a0, 212[sp]
-.L663:
-    ldu.l t6, 0[s3]
-    beq t6, zero, .L676
-    bra .L664
-.L676:
-    bra .L667
-.L664:
-    ldu.l t6, 0[s1]
+    st.l a0, 204[sp]
+.L738:
+    ldu.l t6, 0[s2]
+    beq t6, zero, .L751
+    bra .L739
+.L751:
+    bra .L742
+.L739:
+    ldu.l t7, 0[s7]
+    ldu.l t6, 0[s0]
     ldu.l t6, 108[t6]
-    ldu.l t7, 0[s8]
-    bne t6, t7, .L677
-    bra .L665
-.L677:
-    bra .L668
-.L665:
-    ldu.l t6, 0[s1]
+    bne t6, t7, .L752
+    bra .L740
+.L752:
+    bra .L743
+.L740:
+    ldu.l a4, 12[s4]
+    ldu.l a3, 8[s4]
+    ldu.l a2, 4[s4]
+    ldu.l a1, 0[s4]
+    ldu.l a0, 0[s0]
+    ldu.l t6, 0[s0]
     add.l t7, t6, 8
     ldu.l t6, 8[t6]
-    ldu.l a0, 0[s1]
-    ldu.l a1, 0[s5]
-    ldu.l a2, 4[s5]
-    ldu.l a3, 8[s5]
-    add.l t8, s5, 12
-    ldu.l a4, 12[s5]
+    add.l t8, s4, 12
+    smove t1, t6
     movei a5, 7
-    smove t0, t6
     callr lr, t6
-    bra .L668
-.L667:
-    ldu.l a0, 0[s1]
-    ldu.l a1, 0[s8]
-    ldu.l a2, 0[s5]
-    ldu.l a3, 4[s5]
-    ldu.l a4, 8[s5]
-    add.l t8, s5, 12
-    ldu.l a5, 12[s5]
+    bra .L743
+.L742:
+    ldu.l a5, 12[s4]
+    ldu.l a4, 8[s4]
+    ldu.l a3, 4[s4]
+    ldu.l a2, 0[s4]
+    ldu.l a1, 0[s7]
+    ldu.l a0, 0[s0]
+    add.l t8, s4, 12
     movei a6, 6
     movei a7, 0
     call lr, mu_draw_control_frame
-.L668:
-    ldu.l s0, 0[s1]
-    ldu.l t6, 0[s7]
+.L743:
+    ldu.l t6, 0[s6]
+    ldu.l s2, 0[s0]
     sen t7, t6, zero
     move t2, t7
     movei t0, 1
     and t2, t2, t0
-    st.q t2, 216[sp]
+    st.q t2, 208[sp]
+    ldu.l a0, 188[sp]
+    ldu.l a4, 12[s4]
+    ldu.l a3, 12[s4]
+    ldu.l a2, 4[s4]
+    ldu.l a1, 0[s4]
     movei t1, 4
     movei t2, 3
     smove s3, t2
     cmove.ne s3, t7, t1
-    ldu.l a1, 0[s5]
-    ldu.l a2, 4[s5]
-    ldu.l a3, 12[s5]
-    ldu.l a4, 12[s5]
-    ldu.l a0, 192[sp]
     call lr, mu_rect
-    ldu.l t6, 0[s1]
+    ldu.l t6, 0[s0]
     ldu.l t6, 104[t6]
     add.l t7, t6, 36
     smove a6, t7
-    ldu.l t7, 192[sp]
+    ldu.l t7, 188[sp]
     ldu.l a2, 0[t7]
-    ldu.l t7, 192[sp]
+    ldu.l t7, 188[sp]
     add.l t7, t7, 4
     ldu.l a3, 0[t7]
-    ldu.l t7, 192[sp]
+    ldu.l t7, 188[sp]
     add.l t7, t7, 8
     ldu.l a4, 0[t7]
-    ldu.l t7, 192[sp]
+    ldu.l t7, 188[sp]
     add.l t7, t7, 12
     ldu.l a5, 0[t7]
-    smove a0, s0
+    smove a0, s2
     smove a1, s3
     call lr, mu_draw_icon
-    ldu.l t7, 12[s5]
-    ldu.l t6, 0[s1]
+    ldu.l t6, 0[s0]
     ldu.l t6, 104[t6]
     ldu.l t6, 12[t6]
+    ldu.l t7, 12[s4]
     subs.l t8, t7, t6
-    ldu.l t7, 0[s5]
-    adds.l s0, t7, t8
-    st.l s0, 0[s5]
-    ldu.l t7, 12[s5]
-    ldu.l t6, 0[s1]
+    ldu.l t7, 0[s4]
+    adds.l r0, t7, t8
+    st.l r0, 0[s4]
+    ldu.l t6, 0[s0]
     ldu.l t6, 104[t6]
     ldu.l t6, 12[t6]
+    ldu.l t7, 12[s4]
     subs.l t8, t7, t6
-    ldu.l t7, 8[s5]
-    subs.l s0, t7, t8
-    st.l s0, 8[s5]
-    ldu.l a0, 0[s1]
-    ldu.l a1, 0[s2]
-    ldu.l a2, 0[s5]
-    ldu.l a3, 4[s5]
-    ldu.l a4, 8[s5]
-    add.l t8, s5, 12
-    ldu.l a5, 12[s5]
+    ldu.l t7, 8[s4]
+    subs.l r0, t7, t8
+    st.l r0, 8[s4]
+    ldu.l a5, 12[s4]
+    ldu.l a4, 8[s4]
+    ldu.l a3, 4[s4]
+    ldu.l a2, 0[s4]
+    ldu.l a1, 0[s1]
+    ldu.l a0, 0[s0]
     movei a6, 0
     movei a7, 0
     call lr, mu_draw_control_text
-    ldu.l t6, 0[s7]
+    ldu.l t6, 0[s6]
     sen t7, t6, zero
     move t2, t7
     movei t0, 1
     and t2, t2, t0
-    st.q t2, 224[sp]
     movei t1, 1
     smove a0, zero
     cmove.ne a0, t7, t1
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
+    st.q t2, 216[sp]
     ldu.q s10, 88[sp]
-    add.l sp, sp, 232
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 224
     jump lr
 mu_begin_treenode_ex:
-    add.l sp, sp, -72
+    add.l sp, sp, -56
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
     st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    add.l s0, sp, 48
-    add.l s2, sp, 56
-    add.l s3, sp, 60
-    st.l t6, 48[sp]
-    st.l t7, 52[sp]
-    st.l t8, 56[sp]
-    smove a0, t6
-    smove a1, t7
-    smove a3, t8
+    add.l s0, sp, 32
+    add.l s1, sp, 44
+    smove a3, a2
+    st.l a0, 32[sp]
+    st.l a1, 36[sp]
+    st.l a2, 40[sp]
     movei a2, 1
     call lr, header
-    smove s1, a0
-    st.l a0, 0[s3]
-    ldu.l t6, 0[s3]
+    st.l a0, 0[s1]
+    ldu.l t6, 0[s1]
     and t7, t6, 1
-    beq t7, zero, .L689
-    bra .L681
-.L689:
-    bra .L688
-.L681:
+    beq t7, zero, .L764
+    bra .L756
+.L764:
+    bra .L763
+.L756:
+    ldu.l a0, 0[s0]
     ldu.l t6, 0[s0]
     ldu.l t6, 104[t6]
-    ldu.l s1, 20[t6]
-    ldu.l a0, 0[s0]
+    ldu.l s2, 20[t6]
     call lr, get_layout
-    add.l t6, a0, 136
     ldu.l t7, 136[a0]
-    adds.l t8, t7, s1
+    adds.l t8, t7, s2
     st.l t8, 136[a0]
     ldu.l t6, 0[s0]
-    movei t0, 4596
-    adds.l t7, t6, t0
+    add.l t7, t6, 4980
     smove t6, t7
     ldu.l t7, 0[t7]
-    movei t1, 8
-    bge t7, t1, .L684
-    bra .L686
-.L684:
+    movei t1, 32
+    bge t7, t1, .L759
+    bra .L761
+.L759:
     # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
+    add.l t0, zero, 0x80011110
     ldu.l a0, 0[t0]
     # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
+    add.l a1, zero, 0x80010d0c
     # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 982
+    add.l a2, zero, 0x80010d37
+    movei a3, 979
     # .str.7 -> a4
-    movei a4, (.str.7) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.7) & 0xFFFF
-    adds.l a4, a4, t5
+    add.l a4, zero, 0x80010ddc
     call lr, fprintf
-    st.l a0, 64[sp]
+    st.l a0, 48[sp]
     call lr, abort
-.L686:
+.L761:
+    ldu.l t7, 0[s0]
     ldu.l t6, 0[s0]
     ldu.l t6, 116[t6]
-    ldu.l t7, 0[s0]
-    movei t0, 4596
-    adds.l t8, t7, t0
+    add.l t8, t7, 4980
     add.l t7, t8, 4
     ldu.l t8, 0[s0]
-    adds.l s1, t8, t0
-    ldu.l s1, 0[s1]
-    movei t0, 2
-    lsl t1, s1, t0
-    adds.l t8, t7, t1
+    ldu.l r0, 4980[t8]
+    add.l t8, t7, r0<<2
     st.l t6, 0[t8]
     ldu.l t6, 0[s0]
-    movei t0, 4596
-    adds.l t7, t6, t0
+    add.l t7, t6, 4980
     smove t6, t7
     ldu.l t7, 0[t7]
     add.l t8, t7, 1
     st.l t8, 0[t6]
-.L688:
-    ldu.l a0, 0[s3]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
+.L763:
+    ldu.l a0, 0[s1]
     ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    add.l sp, sp, 72
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 56
     jump lr
 mu_end_treenode:
-    add.l sp, sp, -40
+    add.l sp, sp, -32
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
-    smove t6, a0
-    add.l s0, sp, 32
-    st.l t6, 32[sp]
-    ldu.l t6, 104[t6]
+    add.l s0, sp, 24
+    st.l a0, 24[sp]
+    ldu.l t6, 104[a0]
     ldu.l s1, 20[t6]
-    ldu.l a0, 32[sp]
     call lr, get_layout
     ldu.l t7, 136[a0]
     subs.l t8, t7, s1
     st.l t8, 136[a0]
+    ldu.q s1, 16[sp]
+    ldu.l lr, 0[sp]
     ldu.l t6, 0[s0]
+    ldu.q s0, 8[sp]
     smove a0, t6
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    add.l sp, sp, 40
+    add.l sp, sp, 32
     jump mu_pop_id
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
     ldu.q s1, 16[sp]
-    add.l sp, sp, 40
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 32
     jump lr
 mu_begin_window_ex:
-    add.l sp, sp, -296
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    st.q s4, 40[sp]
-    st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    st.q s7, 64[sp]
-    st.q s8, 72[sp]
-    st.q s9, 80[sp]
-    st.q s10, 88[sp]
-    smove s1, a0
-    smove s2, a1
-    smove t6, a2
-    smove t7, a3
-    smove t8, a4
-    smove s0, a5
-    smove s3, a6
-    add.l s4, sp, 104
-    add.l s5, sp, 108
-    add.l s6, sp, 124
-    add.l s7, sp, 128
-    add.l s8, sp, 132
-    add.l s9, sp, 136
-    add.l s10, sp, 152
-    add.l t0, sp, 156
-    st.l t0, 160[sp]
-    add.l t0, sp, 164
-    st.l t0, 180[sp]
-    add.l t0, sp, 184
-    st.l t0, 188[sp]
-    add.l t0, sp, 192
-    st.l t0, 196[sp]
-    add.l t0, sp, 200
-    st.l t0, 216[sp]
-    add.l t0, sp, 220
-    st.l t0, 224[sp]
-    add.l t0, sp, 228
-    st.l t0, 232[sp]
-    add.l t0, sp, 236
-    st.l t0, 252[sp]
-    add.l t0, sp, 256
-    st.l t0, 272[sp]
-    smove t2, s5
-    st.l s5, 276[sp]
-    st.l t6, 108[sp]
-    st.l t7, 112[sp]
-    st.l t8, 116[sp]
-    st.l s0, 120[sp]
-    st.l s1, 124[sp]
-    st.l s2, 128[sp]
-    st.l s3, 132[sp]
-    smove s0, s1
-    smove s1, s2
-    smove a0, s2
-    call lr, strlen
-    smove a2, a0
-    smove a0, s0
-    smove a1, s1
-    call lr, mu_get_id
-    st.l a0, 0[s10]
-    ldu.l a0, 0[s6]
-    ldu.l a1, 0[s10]
-    ldu.l a2, 0[s8]
-    call lr, get_container
-    smove s0, a0
-    ldu.l t1, 160[sp]
-    st.l a0, 0[t1]
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    beq t6, zero, .L740
-    bra .L697
-.L740:
-    bra .L698
-.L697:
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t7, t6, 60
-    ldu.l t6, 60[t6]
-    beq t6, zero, .L698
-    bra .L701
-.L698:
-    st.l zero, 0[s4]
-    bra .L739
-.L701:
-    ldu.l t6, 0[s6]
-    movei t0, 4596
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    movei t1, 8
-    bge t7, t1, .L702
-    bra .L704
-.L702:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 1094
-    # .str.7 -> a4
-    movei a4, (.str.7) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.7) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 280[sp]
-    call lr, abort
-.L704:
-    ldu.l t6, 0[s10]
-    ldu.l t7, 0[s6]
-    movei t0, 4596
-    adds.l t8, t7, t0
-    add.l t7, t8, 4
-    ldu.l t8, 0[s6]
-    adds.l s0, t8, t0
-    ldu.l s0, 0[s0]
-    movei t0, 2
-    lsl t1, s0, t0
-    adds.l t8, t7, t1
-    st.l t6, 0[t8]
-    ldu.l t6, 0[s6]
-    movei t0, 4596
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    add.l t8, t7, 1
-    st.l t8, 0[t6]
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t7, t6, 8
-    add.l t6, t7, 8
-    ldu.l t7, 0[t6]
-    bne t7, zero, .L743
-    bra .L706
-.L743:
-    bra .L707
-.L706:
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t7, t6, 8
-    smove a0, t7
-    smove a1, s5
-    smove t0, t7
-    smove t1, s5
-    movei t2, 16
-.L744:
-    beq t2, zero, .L707
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L744
-.L707:
-    ldu.l a0, 0[s6]
-    ldu.l t0, 160[sp]
-    ldu.l a1, 0[t0]
-    call lr, begin_root_container
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t7, t6, 8
-    smove a0, s9
-    smove a1, t7
-    smove t0, s9
-    smove t1, t7
-    movei t2, 16
-.L746:
-    beq t2, zero, .L747
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L746
-.L747:
-    smove a0, s5
-    smove a1, s9
-    smove t0, s5
-    smove t1, s9
-    movei t2, 16
-.L748:
-    beq t2, zero, .L749
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L748
-.L749:
-    ldu.l t6, 0[s8]
-    movei t1, -1
-    xor t7, t6, t1
-    and t6, t7, 8
-    beq t6, zero, .L750
-    bra .L708
-.L750:
-    bra .L709
-.L708:
-    ldu.l t6, 0[s6]
-    add.l t7, t6, 8
-    ldu.l t6, 8[t6]
-    ldu.l a0, 0[s6]
-    ldu.l a1, 0[s5]
-    ldu.l a2, 4[s5]
-    ldu.l a3, 8[s5]
-    add.l t8, s5, 12
-    ldu.l a4, 12[s5]
-    movei a5, 2
-    smove t0, t6
-    callr lr, t6
-.L709:
-    ldu.l t6, 0[s8]
-    movei t1, -1
-    xor t7, t6, t1
-    and t6, t7, 128
-    beq t6, zero, .L751
-    bra .L710
-.L751:
-    bra .L721
-.L710:
-    ldu.l t0, 180[sp]
-    smove a0, t0
-    smove a1, s5
-    smove t1, s5
-    movei t2, 16
-.L752:
-    beq t2, zero, .L753
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L752
-.L753:
-    ldu.l t6, 0[s6]
-    ldu.l t6, 104[t6]
-    ldu.l t6, 24[t6]
-    ldu.l t7, 180[sp]
-    add.l t7, t7, 12
-    st.l t6, 0[t7]
-    ldu.l t6, 0[s6]
-    ldu.l t6, 8[t6]
-    ldu.l a0, 0[s6]
-    ldu.l t8, 180[sp]
-    ldu.l a1, 0[t8]
-    ldu.l t8, 180[sp]
-    add.l t8, t8, 4
-    ldu.l a2, 0[t8]
-    ldu.l t8, 180[sp]
-    add.l t8, t8, 8
-    ldu.l a3, 0[t8]
-    ldu.l t8, 180[sp]
-    add.l t8, t8, 12
-    ldu.l a4, 0[t8]
-    movei a5, 3
-    smove t0, t6
-    callr lr, t6
-    ldu.l t6, 0[s8]
-    movei t1, -1
-    xor t7, t6, t1
-    and t6, t7, 128
-    beq t6, zero, .L754
-    bra .L711
-.L754:
-    bra .L715
-.L711:
-    ldu.l a0, 0[s6]
-    # .str.18 -> a1
-    movei a1, (.str.18) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str.18) & 0xFFFF
-    adds.l a1, a1, t5
-    movei a2, 6
-    call lr, mu_get_id
-    ldu.l t1, 188[sp]
-    st.l a0, 0[t1]
-    ldu.l a0, 0[s6]
-    ldu.l t0, 188[sp]
-    ldu.l a1, 0[t0]
-    ldu.l a6, 0[s8]
-    ldu.l s0, 180[sp]
-    ldu.l a2, 0[s0]
-    ldu.l s0, 180[sp]
-    add.l s0, s0, 4
-    ldu.l a3, 0[s0]
-    ldu.l s0, 180[sp]
-    add.l s0, s0, 8
-    ldu.l a4, 0[s0]
-    ldu.l s0, 180[sp]
-    add.l s0, s0, 12
-    ldu.l a5, 0[s0]
-    call lr, mu_update_control
-    ldu.l a0, 0[s6]
-    ldu.l a1, 0[s7]
-    ldu.l a7, 0[s8]
-    ldu.l s0, 180[sp]
-    ldu.l a2, 0[s0]
-    ldu.l s0, 180[sp]
-    add.l s0, s0, 4
-    ldu.l a3, 0[s0]
-    ldu.l s0, 180[sp]
-    add.l s0, s0, 8
-    ldu.l a4, 0[s0]
-    ldu.l s0, 180[sp]
-    add.l s0, s0, 12
-    ldu.l a5, 0[s0]
-    movei a6, 4
-    call lr, mu_draw_control_text
-    ldu.l t0, 188[sp]
-    ldu.l t6, 0[t0]
-    ldu.l t7, 0[s6]
-    add.l t8, t7, 112
-    ldu.l t7, 112[t7]
-    bne t6, t7, .L755
-    bra .L712
-.L755:
-    bra .L714
-.L712:
-    ldu.l t6, 0[s6]
-    movei t0, 6428
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
-    movei t1, 1
-    bne t6, t1, .L756
-    bra .L713
-.L756:
-    bra .L714
-.L713:
-    ldu.l t6, 0[s6]
-    movei t0, 6412
-    adds.l t7, t6, t0
-    ldu.l t7, 0[t7]
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t8, t6, 8
-    smove t6, t8
-    ldu.l t8, 0[t8]
-    adds.l s0, t8, t7
-    st.l s0, 0[t6]
-    ldu.l t6, 0[s6]
-    movei t0, 6412
-    adds.l t7, t6, t0
-    ldu.l t7, 4[t7]
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t8, t6, 8
-    add.l t6, t8, 4
-    ldu.l t8, 0[t6]
-    adds.l s0, t8, t7
-    st.l s0, 0[t6]
-.L714:
-    ldu.l t6, 180[sp]
-    add.l t6, t6, 12
-    ldu.l t7, 0[t6]
-    ldu.l t8, 4[s9]
-    adds.l s0, t8, t7
-    st.l s0, 4[s9]
-    ldu.l t6, 180[sp]
-    add.l t6, t6, 12
-    ldu.l t7, 0[t6]
-    add.l t6, s9, 12
-    ldu.l t8, 12[s9]
-    subs.l s0, t8, t7
-    st.l s0, 12[s9]
-.L715:
-    ldu.l t6, 0[s8]
-    movei t1, -1
-    xor t7, t6, t1
-    and t6, t7, 64
-    beq t6, zero, .L757
-    bra .L716
-.L757:
-    bra .L721
-.L716:
-    ldu.l a0, 0[s6]
-    # .str.19 -> a1
-    movei a1, (.str.19) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str.19) & 0xFFFF
-    adds.l a1, a1, t5
-    movei a2, 6
-    call lr, mu_get_id
-    ldu.l t1, 196[sp]
-    st.l a0, 0[t1]
-    ldu.l t6, 180[sp]
-    ldu.l t7, 0[t6]
-    ldu.l t6, 180[sp]
-    add.l t6, t6, 8
-    ldu.l t8, 0[t6]
-    adds.l t6, t7, t8
-    ldu.l t7, 180[sp]
-    add.l t7, t7, 12
-    ldu.l t8, 0[t7]
-    subs.l a1, t6, t8
-    ldu.l t6, 180[sp]
-    add.l t6, t6, 4
-    ldu.l a2, 0[t6]
-    ldu.l t6, 180[sp]
-    add.l t6, t6, 12
-    ldu.l a3, 0[t6]
-    ldu.l t6, 180[sp]
-    add.l t6, t6, 12
-    ldu.l a4, 0[t6]
-    ldu.l a0, 216[sp]
-    call lr, mu_rect
-    ldu.l t6, 216[sp]
-    add.l t6, t6, 8
-    ldu.l t7, 0[t6]
-    ldu.l t6, 180[sp]
-    add.l t6, t6, 8
-    ldu.l t8, 0[t6]
-    subs.l s0, t8, t7
-    st.l s0, 0[t6]
-    ldu.l a0, 0[s6]
-    ldu.l t7, 0[s6]
-    ldu.l t7, 104[t7]
-    add.l t8, t7, 36
-    add.l a6, t8, 16
-    ldu.l t8, 216[sp]
-    ldu.l a2, 0[t8]
-    ldu.l t8, 216[sp]
-    add.l t8, t8, 4
-    ldu.l a3, 0[t8]
-    ldu.l t8, 216[sp]
-    add.l t8, t8, 8
-    ldu.l a4, 0[t8]
-    ldu.l t8, 216[sp]
-    add.l t8, t8, 12
-    ldu.l a5, 0[t8]
-    movei a1, 1
-    call lr, mu_draw_icon
-    ldu.l a0, 0[s6]
-    ldu.l t0, 196[sp]
-    ldu.l a1, 0[t0]
-    ldu.l a6, 0[s8]
-    ldu.l s0, 216[sp]
-    ldu.l a2, 0[s0]
-    ldu.l s0, 216[sp]
-    add.l s0, s0, 4
-    ldu.l a3, 0[s0]
-    ldu.l s0, 216[sp]
-    add.l s0, s0, 8
-    ldu.l a4, 0[s0]
-    ldu.l s0, 216[sp]
-    add.l s0, s0, 12
-    ldu.l a5, 0[s0]
-    call lr, mu_update_control
-    ldu.l t6, 0[s6]
-    movei t0, 6432
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
-    movei t1, 1
-    bne t6, t1, .L758
-    bra .L717
-.L758:
-    bra .L721
-.L717:
-    ldu.l t0, 196[sp]
-    ldu.l t6, 0[t0]
-    ldu.l t7, 0[s6]
-    add.l t8, t7, 112
-    ldu.l t7, 112[t7]
-    bne t6, t7, .L759
-    bra .L718
-.L759:
-    bra .L721
-.L718:
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t7, t6, 60
-    st.l zero, 60[t6]
-.L721:
-    ldu.l a0, 0[s6]
-    ldu.l t0, 160[sp]
-    ldu.l a1, 0[t0]
-    ldu.l a6, 0[s8]
-    ldu.l a2, 0[s9]
-    ldu.l a3, 4[s9]
-    ldu.l a4, 8[s9]
-    add.l s0, s9, 12
-    ldu.l a5, 12[s9]
-    call lr, push_container_body
-    ldu.l t6, 0[s8]
-    movei t1, -1
-    xor t7, t6, t1
-    and t6, t7, 16
-    beq t6, zero, .L760
-    bra .L722
-.L760:
-    bra .L732
-.L722:
-    ldu.l t6, 0[s6]
-    ldu.l t6, 104[t6]
-    ldu.l t6, 24[t6]
-    ldu.l t1, 224[sp]
-    st.l t6, 0[t1]
-    ldu.l a0, 0[s6]
-    # .str.20 -> a1
-    movei a1, (.str.20) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str.20) & 0xFFFF
-    adds.l a1, a1, t5
-    movei a2, 7
-    call lr, mu_get_id
-    ldu.l t1, 232[sp]
-    st.l a0, 0[t1]
-    ldu.l t7, 0[s5]
-    ldu.l t8, 8[s5]
-    adds.l t6, t7, t8
-    ldu.l t0, 224[sp]
-    ldu.l t7, 0[t0]
-    subs.l a1, t6, t7
-    ldu.l t7, 4[s5]
-    ldu.l s0, 12[s5]
-    adds.l t6, t7, s0
-    ldu.l t0, 224[sp]
-    ldu.l t7, 0[t0]
-    subs.l a2, t6, t7
-    ldu.l t0, 224[sp]
-    ldu.l a3, 0[t0]
-    ldu.l t0, 224[sp]
-    ldu.l a4, 0[t0]
-    ldu.l a0, 252[sp]
-    call lr, mu_rect
-    ldu.l a0, 0[s6]
-    ldu.l t0, 232[sp]
-    ldu.l a1, 0[t0]
-    ldu.l a6, 0[s8]
-    ldu.l s0, 252[sp]
-    ldu.l a2, 0[s0]
-    ldu.l s0, 252[sp]
-    add.l s0, s0, 4
-    ldu.l a3, 0[s0]
-    ldu.l s0, 252[sp]
-    add.l s0, s0, 8
-    ldu.l a4, 0[s0]
-    ldu.l s0, 252[sp]
-    add.l s0, s0, 12
-    ldu.l a5, 0[s0]
-    call lr, mu_update_control
-    ldu.l t0, 232[sp]
-    ldu.l t6, 0[t0]
-    ldu.l t7, 0[s6]
-    add.l t8, t7, 112
-    ldu.l t7, 112[t7]
-    bne t6, t7, .L761
-    bra .L723
-.L761:
-    bra .L732
-.L723:
-    ldu.l t6, 0[s6]
-    movei t0, 6428
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
-    movei t1, 1
-    bne t6, t1, .L762
-    bra .L724
-.L762:
-    bra .L732
-.L724:
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t7, t6, 8
-    add.l t6, t7, 8
-    ldu.l t7, 0[t6]
-    ldu.l t6, 0[s6]
-    movei t0, 6412
-    adds.l t8, t6, t0
-    ldu.l t8, 0[t8]
-    adds.l t6, t7, t8
-    movei t1, 96
-    bge t6, t1, .L763
-    bra .L725
-.L763:
-    bra .L726
-.L725:
-    movei t7, 96
-    bra .L727
-.L726:
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t7, t6, 8
-    add.l t6, t7, 8
-    ldu.l t7, 0[t6]
-    ldu.l t6, 0[s6]
-    movei t0, 6412
-    adds.l t8, t6, t0
-    ldu.l t8, 0[t8]
-    adds.l t6, t7, t8
-    smove t7, t6
-.L727:
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t8, t6, 8
-    add.l t6, t8, 8
-    st.l t7, 0[t6]
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t7, t6, 8
-    add.l t6, t7, 12
-    ldu.l t7, 0[t6]
-    ldu.l t6, 0[s6]
-    movei t0, 6412
-    adds.l t8, t6, t0
-    ldu.l t8, 4[t8]
-    adds.l t6, t7, t8
-    movei t1, 64
-    bge t6, t1, .L764
-    bra .L728
-.L764:
-    bra .L729
-.L728:
-    movei t7, 64
-    bra .L730
-.L729:
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t7, t6, 8
-    add.l t6, t7, 12
-    ldu.l t7, 0[t6]
-    ldu.l t6, 0[s6]
-    movei t0, 6412
-    adds.l t8, t6, t0
-    ldu.l t8, 4[t8]
-    adds.l t6, t7, t8
-    smove t7, t6
-.L730:
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t8, t6, 8
-    add.l t6, t8, 12
-    st.l t7, 0[t6]
-.L732:
-    ldu.l t6, 0[s8]
-    movei t1, 512
-    and t7, t6, t1
-    beq t7, zero, .L765
-    bra .L733
-.L765:
-    bra .L734
-.L733:
-    ldu.l a0, 0[s6]
-    call lr, get_layout
-    smove t7, a0
-    smove t6, a0
-    ldu.l t0, 272[sp]
-    smove a0, t0
-    smove a1, t6
-    smove t1, t6
-    movei t2, 16
-.L766:
-    beq t2, zero, .L767
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L766
-.L767:
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    ldu.l t7, 40[t6]
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t8, t6, 8
-    add.l t6, t8, 8
-    ldu.l t8, 0[t6]
-    ldu.l t6, 272[sp]
-    add.l t6, t6, 8
-    ldu.l s0, 0[t6]
-    subs.l t6, t8, s0
-    adds.l t8, t7, t6
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t7, t6, 8
-    add.l t6, t7, 8
-    st.l t8, 0[t6]
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t7, t6, 40
-    add.l t6, t7, 4
-    ldu.l t7, 0[t6]
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t8, t6, 8
-    add.l t6, t8, 12
-    ldu.l t8, 0[t6]
-    ldu.l t6, 272[sp]
-    add.l t6, t6, 12
-    ldu.l s0, 0[t6]
-    subs.l t6, t8, s0
-    adds.l t8, t7, t6
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t7, t6, 8
-    add.l t6, t7, 12
-    st.l t8, 0[t6]
-.L734:
-    ldu.l t6, 0[s8]
-    movei t1, 1024
-    and t7, t6, t1
-    beq t7, zero, .L768
-    bra .L735
-.L768:
-    bra .L738
-.L735:
-    ldu.l t6, 0[s6]
-    movei t0, 6432
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
-    beq t6, zero, .L769
-    bra .L736
-.L769:
-    bra .L738
-.L736:
-    ldu.l t6, 0[s6]
-    ldu.l t6, 148[t6]
-    ldu.l t0, 160[sp]
-    ldu.l t7, 0[t0]
-    beq t6, t7, .L770
-    bra .L737
-.L770:
-    bra .L738
-.L737:
-    ldu.l t0, 160[sp]
-    ldu.l t6, 0[t0]
-    add.l t7, t6, 60
-    st.l zero, 60[t6]
-.L738:
-    ldu.l a0, 0[s6]
-    ldu.l t0, 160[sp]
-    ldu.l t7, 0[t0]
-    add.l t8, t7, 24
-    ldu.l a1, 24[t7]
-    add.l t7, t8, 4
-    ldu.l a2, 0[t7]
-    ldu.l a3, 8[t8]
-    add.l t7, t8, 12
-    ldu.l a4, 12[t8]
-    call lr, mu_push_clip_rect
-    movei t0, 1
-    st.l t0, 0[s4]
-.L739:
-    ldu.l a0, 0[s4]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
-    ldu.q s10, 88[sp]
-    add.l sp, sp, 296
-    jump lr
-begin_root_container:
-    add.l sp, sp, -64
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    smove t6, a0
-    smove t7, a1
-    add.l s0, sp, 40
-    add.l s1, sp, 44
-    st.l t6, 40[sp]
-    st.l t7, 44[sp]
-    ldu.l t6, 0[s0]
-    movei t0, 4428
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    movei t1, 8
-    bge t7, t1, .L776
-    bra .L778
-.L776:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 1059
-    # .str.21 -> a4
-    movei a4, (.str.21) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.21) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 48[sp]
-    call lr, abort
-.L778:
-    ldu.l t6, 0[s1]
-    ldu.l t7, 0[s0]
-    movei t0, 4428
-    adds.l t8, t7, t0
-    add.l t7, t8, 4
-    ldu.l t8, 0[s0]
-    adds.l s2, t8, t0
-    ldu.l s2, 0[s2]
-    movei t0, 2
-    lsl t1, s2, t0
-    adds.l t8, t7, t1
-    st.l t6, 0[t8]
-    ldu.l t6, 0[s0]
-    movei t0, 4428
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    add.l t8, t7, 1
-    st.l t8, 0[t6]
-    ldu.l t6, 0[s0]
-    movei t0, 4392
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    movei t1, 8
-    bge t7, t1, .L782
-    bra .L784
-.L782:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 1061
-    # .str.24 -> a4
-    movei a4, (.str.24) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.24) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 52[sp]
-    call lr, abort
-.L784:
-    ldu.l t6, 0[s1]
-    ldu.l t7, 0[s0]
-    movei t0, 4392
-    adds.l t8, t7, t0
-    add.l t7, t8, 4
-    ldu.l t8, 0[s0]
-    adds.l s2, t8, t0
-    ldu.l s2, 0[s2]
-    movei t0, 2
-    lsl t1, s2, t0
-    adds.l t8, t7, t1
-    st.l t6, 0[t8]
-    ldu.l t6, 0[s0]
-    movei t0, 4392
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    add.l t8, t7, 1
-    st.l t8, 0[t6]
-    ldu.l a0, 0[s0]
-    movei a1, 0
-    call lr, push_jump
-    ldu.l t6, 0[s1]
-    st.l a0, 0[t6]
-    ldu.l t6, 0[s1]
-    add.l t7, t6, 8
-    ldu.l t6, 0[s0]
-    movei t0, 6396
-    adds.l t8, t6, t0
-    ldu.l a0, 0[t7]
-    ldu.l a1, 4[t7]
-    ldu.l a2, 8[t7]
-    ldu.l a3, 12[t7]
-    ldu.l a4, 0[t8]
-    ldu.l a5, 4[t8]
-    call lr, rect_overlaps_vec2
-    smove t6, a0
-    beq a0, zero, .L798
-    bra .L786
-.L798:
-    bra .L791
-.L786:
-    ldu.l t6, 0[s0]
-    add.l t7, t6, 152
-    ldu.l t6, 152[t6]
-    beq t6, zero, .L799
-    bra .L787
-.L799:
-    bra .L788
-.L787:
-    ldu.l t6, 0[s1]
-    ldu.l t6, 56[t6]
-    ldu.l t7, 0[s0]
-    ldu.l t7, 152[t7]
-    add.l t8, t7, 56
-    ldu.l t7, 56[t7]
-    bge t7, t6, .L800
-    bra .L788
-.L800:
-    bra .L791
-.L788:
-    ldu.l t6, 0[s1]
-    ldu.l t7, 0[s0]
-    add.l t8, t7, 152
-    st.l t6, 152[t7]
-.L791:
-    ldu.l t6, 0[s0]
-    movei t0, 4464
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    movei t1, 8
-    bge t7, t1, .L792
-    bra .L794
-.L792:
-    # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
-    # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 1073
-    # .str.9 -> a4
-    movei a4, (.str.9) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.9) & 0xFFFF
-    adds.l a4, a4, t5
-    call lr, fprintf
-    st.l a0, 56[sp]
-    call lr, abort
-.L794:
-    ldu.l t6, 0[s0]
-    movei t0, 4464
-    adds.l t7, t6, t0
-    add.l t6, t7, 4
-    ldu.l t7, 0[s0]
-    adds.l t8, t7, t0
-    ldu.l t8, 0[t8]
-    movei t0, 4
-    lsl t1, t8, t0
-    adds.l t7, t6, t1
-    smove a0, t7
-    smove t0, t7
-    # unclipped_rect -> t1
-    movei t1, (unclipped_rect) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (unclipped_rect) & 0xFFFF
-    adds.l t1, t1, t5
-    movei t2, 16
-.L802:
-    beq t2, zero, .L803
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L802
-.L803:
-    ldu.l t6, 0[s0]
-    movei t0, 4464
-    adds.l t7, t6, t0
-    smove t6, t7
-    ldu.l t7, 0[t7]
-    add.l t8, t7, 1
-    st.l t8, 0[t6]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    add.l sp, sp, 64
-    jump lr
-push_container_body:
-    add.l sp, sp, -144
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
-    st.q s1, 16[sp]
-    st.q s2, 24[sp]
-    st.q s3, 32[sp]
-    st.q s4, 40[sp]
-    st.q s5, 48[sp]
-    st.q s6, 56[sp]
-    st.q s7, 64[sp]
-    st.q s8, 72[sp]
-    st.q s9, 80[sp]
-    smove s1, a0
-    smove s2, a1
-    smove t6, a2
-    smove t7, a3
-    smove t8, a4
-    smove s0, a5
-    smove s3, a6
-    add.l s4, sp, 96
-    add.l s5, sp, 112
-    add.l s6, sp, 116
-    add.l s7, sp, 120
-    add.l s8, sp, 124
-    smove s9, s4
-    st.l t6, 96[sp]
-    st.l t7, 100[sp]
-    st.l t8, 104[sp]
-    st.l s0, 108[sp]
-    st.l s1, 112[sp]
-    st.l s2, 116[sp]
-    st.l s3, 120[sp]
-    movei t1, -1
-    xor t7, s3, t1
-    and t6, t7, 32
-    beq t6, zero, .L809
-    bra .L807
-.L809:
-    bra .L808
-.L807:
-    ldu.l a0, 0[s5]
-    ldu.l a1, 0[s6]
-    smove a2, s4
-    call lr, scrollbars
-.L808:
-    ldu.l s0, 0[s5]
-    ldu.l t6, 0[s5]
-    ldu.l t6, 104[t6]
-    ldu.l t6, 12[t6]
-    subs.l a5, zero, t6
-    ldu.l a1, 0[s4]
-    ldu.l a2, 4[s4]
-    ldu.l a3, 8[s4]
-    ldu.l a4, 12[s4]
-    smove a0, s8
-    call lr, expand_rect
-    ldu.l t6, 0[s6]
-    add.l t7, t6, 48
-    ldu.l a1, 0[s8]
-    ldu.l a2, 4[s8]
-    ldu.l a3, 8[s8]
-    ldu.l a4, 12[s8]
-    ldu.l a5, 0[t7]
-    ldu.l a6, 4[t7]
-    smove a0, s0
-    call lr, push_layout
-    ldu.l t6, 0[s6]
-    add.l t7, t6, 24
-    smove a0, t7
-    smove a1, s4
-    smove t0, t7
-    smove t1, s4
-    movei t2, 16
-.L810:
-    beq t2, zero, .L805
-    ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
-    add.l t1, t1, 1
-    add.l t0, t0, 1
-    movei t4, 1
-    subs.l t2, t2, t4
-    bra .L810
-.L805:
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
-    add.l sp, sp, 144
-    jump lr
-scrollbars:
     add.l sp, sp, -264
     st.l lr, 0[sp]
     st.q s0, 8[sp]
@@ -7376,47 +5856,955 @@ scrollbars:
     st.q s8, 72[sp]
     st.q s9, 80[sp]
     st.q s10, 88[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    add.l s0, sp, 104
-    add.l s1, sp, 108
-    add.l s2, sp, 112
-    add.l s3, sp, 116
-    add.l s4, sp, 120
+    add.l s0, sp, 96
+    add.l s1, sp, 100
+    add.l s2, sp, 116
+    add.l s3, sp, 120
+    add.l s4, sp, 124
     add.l s5, sp, 128
-    add.l s6, sp, 132
+    add.l s6, sp, 144
     add.l s7, sp, 148
-    add.l s8, sp, 164
+    add.l s8, sp, 152
     add.l s9, sp, 168
     add.l s10, sp, 172
-    add.l t0, sp, 188
-    st.l t0, 204[sp]
-    add.l t0, sp, 208
-    st.l t0, 212[sp]
-    st.l t6, 104[sp]
-    st.l t7, 108[sp]
-    st.l t8, 112[sp]
+    add.l t0, sp, 176
+    st.l t0, 192[sp]
+    add.l t0, sp, 196
+    st.l t0, 200[sp]
+    add.l t0, sp, 204
+    st.l t0, 208[sp]
+    add.l t0, sp, 212
+    st.l t0, 228[sp]
+    add.l t0, sp, 232
+    smove t1, a1
+    st.l t0, 248[sp]
+    st.l a2, 100[sp]
+    st.l a3, 104[sp]
+    st.l a4, 108[sp]
+    st.l a5, 112[sp]
+    st.l a0, 116[sp]
+    st.l a1, 120[sp]
+    st.l a6, 124[sp]
+    st.l a0, 252[sp]
+    smove a0, a1
+    st.l a1, 256[sp]
+    call lr, strlen
+    ldu.l a1, 256[sp]
+    smove a2, a0
+    ldu.l a0, 252[sp]
+    call lr, mu_get_id
+    st.l a0, 0[s6]
+    ldu.l a2, 0[s4]
+    ldu.l a1, 0[s6]
+    ldu.l a0, 0[s2]
+    call lr, get_container
+    st.l a0, 0[s7]
+    ldu.l t6, 0[s7]
+    beq t6, zero, .L815
+    bra .L772
+.L815:
+    bra .L773
+.L772:
+    ldu.l t6, 0[s7]
+    add.l t7, t6, 60
+    ldu.l t6, 60[t6]
+    beq t6, zero, .L773
+    bra .L776
+.L773:
+    st.l zero, 0[s0]
+    bra .L814
+.L776:
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 4980
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    movei t1, 32
+    bge t7, t1, .L777
+    bra .L779
+.L777:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 1091
+    # .str.7 -> a4
+    add.l a4, zero, 0x80010ddc
+    call lr, fprintf
+    st.l a0, 260[sp]
+    call lr, abort
+.L779:
+    ldu.l t7, 0[s2]
+    ldu.l t6, 0[s6]
+    add.l t8, t7, 4980
+    add.l t7, t8, 4
+    ldu.l t8, 0[s2]
+    ldu.l r0, 4980[t8]
+    lsl t1, r0, 2
+    add.l t8, t7, r0<<2
+    st.l t6, 0[t8]
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 4980
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    add.l t8, t7, 1
+    st.l t8, 0[t6]
+    ldu.l t6, 0[s7]
+    add.l t7, t6, 8
+    add.l t6, t7, 8
+    ldu.l t7, 0[t6]
+    bne t7, zero, .L818
+    bra .L781
+.L818:
+    bra .L782
+.L781:
+    ldu.l t6, 0[s7]
+    add.l t7, t6, 8
+    smove a0, t7
+    smove a1, s1
+    smove t0, t7
+    smove t1, s1
+    movei t2, 16
+.L819:
+    beq t2, zero, .L782
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L819
+.L782:
+    ldu.l a1, 0[s7]
+    ldu.l a0, 0[s2]
+    call lr, begin_root_container
+    ldu.l t6, 0[s7]
+    add.l t7, t6, 8
+    smove a0, s5
+    smove a1, t7
+    smove t0, s5
+    smove t1, t7
+    movei t2, 16
+.L821:
+    beq t2, zero, .L822
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L821
+.L822:
+    smove a0, s1
+    smove a1, s5
+    smove t0, s1
+    smove t1, s5
+    movei t2, 16
+.L823:
+    beq t2, zero, .L824
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L823
+.L824:
+    ldu.l t6, 0[s4]
+    movei t1, -1
+    xor t7, t6, t1
+    and t6, t7, 8
+    beq t6, zero, .L825
+    bra .L783
+.L825:
+    bra .L784
+.L783:
+    ldu.l a4, 12[s1]
+    ldu.l a3, 8[s1]
+    ldu.l a2, 4[s1]
+    ldu.l a1, 0[s1]
+    ldu.l a0, 0[s2]
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 8
+    ldu.l t6, 8[t6]
+    add.l t8, s1, 12
+    smove t1, t6
+    movei a5, 2
+    callr lr, t6
+.L784:
+    ldu.l t6, 0[s4]
+    movei t1, -1
+    xor t7, t6, t1
+    and t6, t7, 128
+    beq t6, zero, .L826
+    bra .L785
+.L826:
+    bra .L796
+.L785:
+    smove a0, s8
+    smove a1, s1
+    smove t0, s8
+    smove t1, s1
+    movei t2, 16
+.L827:
+    beq t2, zero, .L828
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L827
+.L828:
+    ldu.l t6, 0[s2]
     ldu.l t6, 104[t6]
-    ldu.l t6, 28[t6]
-    st.l t6, 116[sp]
-    ldu.l t6, 108[sp]
+    ldu.l t6, 24[t6]
+    st.l t6, 12[s8]
+    ldu.l a4, 12[s8]
+    ldu.l a3, 8[s8]
+    ldu.l a2, 4[s8]
+    ldu.l a1, 0[s8]
+    ldu.l a0, 0[s2]
+    ldu.l t6, 0[s2]
+    ldu.l t6, 8[t6]
+    add.l t8, s8, 12
+    movei a5, 3
+    callr lr, t6
+    ldu.l t6, 0[s4]
+    movei t1, -1
+    xor t7, t6, t1
+    and t6, t7, 128
+    beq t6, zero, .L829
+    bra .L786
+.L829:
+    bra .L790
+.L786:
+    ldu.l a0, 0[s2]
+    # .str.18 -> a1
+    add.l a1, zero, 0x80010f83
+    movei a2, 6
+    call lr, mu_get_id
+    st.l a0, 0[s9]
+    ldu.l a5, 12[s8]
+    ldu.l a4, 8[s8]
+    ldu.l a3, 4[s8]
+    ldu.l a2, 0[s8]
+    ldu.l a6, 0[s4]
+    ldu.l a1, 0[s9]
+    ldu.l a0, 0[s2]
+    call lr, mu_update_control
+    ldu.l a5, 12[s8]
+    ldu.l a4, 8[s8]
+    ldu.l a3, 4[s8]
+    ldu.l a2, 0[s8]
+    ldu.l a7, 0[s4]
+    ldu.l a1, 0[s3]
+    ldu.l a0, 0[s2]
+    add.l r0, s8, 12
+    movei a6, 4
+    call lr, mu_draw_control_text
+    ldu.l t7, 0[s2]
+    ldu.l t6, 0[s9]
+    add.l t8, t7, 112
+    ldu.l t7, 112[t7]
+    bne t6, t7, .L830
+    bra .L787
+.L830:
+    bra .L789
+.L787:
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 11228
+    ldu.l t6, 11228[t6]
+    movei t1, 1
+    bne t6, t1, .L831
+    bra .L788
+.L831:
+    bra .L789
+.L788:
+    ldu.l t6, 0[s2]
+    ldu.l t7, 11212[t6]
+    ldu.l t6, 0[s7]
+    add.l t8, t6, 8
+    smove t6, t8
+    ldu.l t8, 0[t8]
+    adds.l r0, t8, t7
+    st.l r0, 0[t6]
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 11212
+    add.l t6, t7, 4
+    ldu.l t7, 0[t6]
+    ldu.l t6, 0[s7]
+    add.l t8, t6, 8
+    add.l t6, t8, 4
+    ldu.l t8, 0[t6]
+    adds.l r0, t8, t7
+    st.l r0, 0[t6]
+.L789:
+    ldu.l t8, 4[s5]
+    ldu.l t7, 12[s8]
+    adds.l r0, t8, t7
+    st.l r0, 4[s5]
+    ldu.l t8, 12[s5]
+    ldu.l t7, 12[s8]
+    subs.l r0, t8, t7
+    st.l r0, 12[s5]
+.L790:
+    ldu.l t6, 0[s4]
+    movei t1, -1
+    xor t7, t6, t1
+    and t6, t7, 64
+    beq t6, zero, .L832
+    bra .L791
+.L832:
+    bra .L796
+.L791:
+    ldu.l a0, 0[s2]
+    # .str.19 -> a1
+    add.l a1, zero, 0x80010f8a
+    movei a2, 6
+    call lr, mu_get_id
+    st.l a0, 0[s10]
+    ldu.l a0, 192[sp]
+    ldu.l a4, 12[s8]
+    ldu.l a3, 12[s8]
+    ldu.l a2, 4[s8]
+    ldu.l t8, 8[s8]
+    ldu.l t7, 0[s8]
+    adds.l t6, t7, t8
+    ldu.l t8, 12[s8]
+    subs.l a1, t6, t8
+    call lr, mu_rect
+    ldu.l t8, 8[s8]
+    ldu.l t6, 192[sp]
+    add.l t6, t6, 8
+    ldu.l t7, 0[t6]
+    subs.l r0, t8, t7
+    st.l r0, 8[s8]
+    ldu.l t7, 0[s2]
+    ldu.l t7, 104[t7]
+    ldu.l a0, 0[s2]
+    add.l t8, t7, 36
+    add.l a6, t8, 16
+    ldu.l t8, 192[sp]
+    ldu.l a2, 0[t8]
+    ldu.l t8, 192[sp]
+    add.l t8, t8, 4
+    ldu.l a3, 0[t8]
+    ldu.l t8, 192[sp]
+    add.l t8, t8, 8
+    ldu.l a4, 0[t8]
+    ldu.l t8, 192[sp]
+    add.l t8, t8, 12
+    ldu.l a5, 0[t8]
+    movei a1, 1
+    call lr, mu_draw_icon
+    ldu.l r0, 192[sp]
+    ldu.l a2, 0[r0]
+    ldu.l r0, 192[sp]
+    ldu.l a6, 0[s4]
+    ldu.l a1, 0[s10]
+    ldu.l a0, 0[s2]
+    add.l r0, r0, 4
+    ldu.l a3, 0[r0]
+    ldu.l r0, 192[sp]
+    add.l r0, r0, 8
+    ldu.l a4, 0[r0]
+    ldu.l r0, 192[sp]
+    add.l r0, r0, 12
+    ldu.l a5, 0[r0]
+    call lr, mu_update_control
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 11232
+    ldu.l t6, 11232[t6]
+    movei t1, 1
+    bne t6, t1, .L833
+    bra .L792
+.L833:
+    bra .L796
+.L792:
+    ldu.l t7, 0[s2]
+    ldu.l t6, 0[s10]
+    add.l t8, t7, 112
+    ldu.l t7, 112[t7]
+    bne t6, t7, .L834
+    bra .L793
+.L834:
+    bra .L796
+.L793:
+    ldu.l t6, 0[s7]
+    st.l zero, 60[t6]
+.L796:
+    ldu.l a5, 12[s5]
+    ldu.l a4, 8[s5]
+    ldu.l a3, 4[s5]
+    ldu.l a2, 0[s5]
+    ldu.l a6, 0[s4]
+    ldu.l a1, 0[s7]
+    ldu.l a0, 0[s2]
+    add.l r0, s5, 12
+    call lr, push_container_body
+    ldu.l t6, 0[s4]
+    movei t1, -1
+    xor t7, t6, t1
+    and t6, t7, 16
+    beq t6, zero, .L835
+    bra .L797
+.L835:
+    bra .L807
+.L797:
+    ldu.l t1, 200[sp]
+    ldu.l t6, 0[s2]
+    ldu.l t6, 104[t6]
+    ldu.l t6, 24[t6]
+    st.l t6, 0[t1]
+    ldu.l a0, 0[s2]
+    # .str.20 -> a1
+    add.l a1, zero, 0x80010f91
+    movei a2, 7
+    call lr, mu_get_id
+    ldu.l t1, 208[sp]
+    st.l a0, 0[t1]
+    ldu.l a0, 228[sp]
+    ldu.l r0, 12[s1]
+    ldu.l t0, 200[sp]
+    ldu.l t8, 8[s1]
+    ldu.l t7, 0[s1]
+    adds.l t6, t7, t8
+    ldu.l t7, 0[t0]
+    ldu.l t0, 200[sp]
+    subs.l a1, t6, t7
+    ldu.l t7, 4[s1]
+    adds.l t6, t7, r0
+    ldu.l t7, 0[t0]
+    ldu.l t0, 200[sp]
+    ldu.l a3, 0[t0]
+    ldu.l t0, 200[sp]
+    ldu.l a4, 0[t0]
+    subs.l a2, t6, t7
+    call lr, mu_rect
+    ldu.l r0, 228[sp]
+    ldu.l a2, 0[r0]
+    ldu.l r0, 228[sp]
+    ldu.l a6, 0[s4]
+    ldu.l t0, 208[sp]
+    ldu.l a1, 0[t0]
+    ldu.l a0, 0[s2]
+    add.l r0, r0, 4
+    ldu.l a3, 0[r0]
+    ldu.l r0, 228[sp]
+    add.l r0, r0, 8
+    ldu.l a4, 0[r0]
+    ldu.l r0, 228[sp]
+    add.l r0, r0, 12
+    ldu.l a5, 0[r0]
+    call lr, mu_update_control
+    ldu.l t7, 0[s2]
+    ldu.l t0, 208[sp]
+    ldu.l t6, 0[t0]
+    add.l t8, t7, 112
+    ldu.l t7, 112[t7]
+    bne t6, t7, .L836
+    bra .L798
+.L836:
+    bra .L807
+.L798:
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 11228
+    ldu.l t6, 11228[t6]
+    movei t1, 1
+    bne t6, t1, .L837
+    bra .L799
+.L837:
+    bra .L807
+.L799:
+    ldu.l t6, 0[s7]
+    add.l t7, t6, 8
+    add.l t6, t7, 8
+    ldu.l t7, 0[t6]
+    ldu.l t6, 0[s2]
+    ldu.l t8, 11212[t6]
+    adds.l t6, t7, t8
+    movei t1, 96
+    bge t6, t1, .L838
+    bra .L800
+.L838:
+    bra .L801
+.L800:
+    movei t6, 96
+    bra .L802
+.L801:
+    ldu.l t6, 0[s7]
+    add.l t7, t6, 8
+    add.l t6, t7, 8
+    ldu.l t7, 0[t6]
+    ldu.l t6, 0[s2]
+    ldu.l t8, 11212[t6]
+    adds.l t6, t7, t8
+.L802:
+    ldu.l t7, 0[s7]
+    add.l t8, t7, 8
+    add.l t7, t8, 8
+    st.l t6, 0[t7]
+    ldu.l t6, 0[s7]
+    add.l t7, t6, 8
+    add.l t6, t7, 12
+    ldu.l t7, 0[t6]
+    ldu.l t6, 0[s2]
+    add.l t8, t6, 11212
+    add.l t6, t8, 4
+    ldu.l t8, 0[t6]
+    adds.l t6, t7, t8
+    movei t1, 64
+    bge t6, t1, .L839
+    bra .L803
+.L839:
+    bra .L804
+.L803:
+    movei t6, 64
+    bra .L805
+.L804:
+    ldu.l t6, 0[s7]
+    add.l t7, t6, 8
+    add.l t6, t7, 12
+    ldu.l t7, 0[t6]
+    ldu.l t6, 0[s2]
+    add.l t8, t6, 11212
+    add.l t6, t8, 4
+    ldu.l t8, 0[t6]
+    adds.l t6, t7, t8
+.L805:
+    ldu.l t7, 0[s7]
+    add.l t8, t7, 8
+    add.l t7, t8, 12
+    st.l t6, 0[t7]
+.L807:
+    ldu.l t6, 0[s4]
+    movei t1, 512
+    and t7, t6, t1
+    beq t7, zero, .L840
+    bra .L808
+.L840:
+    bra .L809
+.L808:
+    ldu.l a0, 0[s2]
+    call lr, get_layout
+    ldu.l t0, 248[sp]
+    smove t6, a0
+    smove a0, t0
+    smove a1, t6
+    smove t1, t6
+    movei t2, 16
+.L841:
+    beq t2, zero, .L842
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L841
+.L842:
+    ldu.l t6, 0[s7]
+    ldu.l t7, 40[t6]
+    ldu.l t6, 0[s7]
+    add.l t8, t6, 8
+    add.l t6, t8, 8
+    ldu.l t8, 0[t6]
+    ldu.l t6, 248[sp]
+    add.l t6, t6, 8
+    ldu.l r0, 0[t6]
+    subs.l t6, t8, r0
+    adds.l t8, t7, t6
+    ldu.l t6, 0[s7]
+    add.l t7, t6, 8
+    add.l t6, t7, 8
+    st.l t8, 0[t6]
+    ldu.l t6, 0[s7]
     add.l t7, t6, 40
+    add.l t6, t7, 4
+    ldu.l t7, 0[t6]
+    ldu.l t6, 0[s7]
+    add.l t8, t6, 8
+    add.l t6, t8, 12
+    ldu.l t8, 0[t6]
+    ldu.l t6, 248[sp]
+    add.l t6, t6, 12
+    ldu.l r0, 0[t6]
+    subs.l t6, t8, r0
+    adds.l t8, t7, t6
+    ldu.l t6, 0[s7]
+    add.l t7, t6, 8
+    add.l t6, t7, 12
+    st.l t8, 0[t6]
+.L809:
+    ldu.l t6, 0[s4]
+    movei t1, 1024
+    and t7, t6, t1
+    beq t7, zero, .L843
+    bra .L810
+.L843:
+    bra .L813
+.L810:
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 11232
+    ldu.l t6, 11232[t6]
+    beq t6, zero, .L844
+    bra .L811
+.L844:
+    bra .L813
+.L811:
+    ldu.l t7, 0[s7]
+    ldu.l t6, 0[s2]
+    ldu.l t6, 148[t6]
+    beq t6, t7, .L845
+    bra .L812
+.L845:
+    bra .L813
+.L812:
+    ldu.l t6, 0[s7]
+    st.l zero, 60[t6]
+.L813:
+    ldu.l t7, 0[s7]
+    ldu.l a1, 24[t7]
+    ldu.l a0, 0[s2]
+    add.l t8, t7, 24
+    ldu.l a4, 12[t8]
+    ldu.l a3, 8[t8]
+    add.l t7, t8, 4
+    ldu.l a2, 0[t7]
+    call lr, mu_push_clip_rect
+    movei t0, 1
+    st.l t0, 0[s0]
+.L814:
+    ldu.l a0, 0[s0]
+    ldu.q s10, 88[sp]
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 264
+    jump lr
+begin_root_container:
+    add.l sp, sp, -48
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    add.l s0, sp, 24
+    add.l s1, sp, 28
+    st.l a0, 24[sp]
+    st.l a1, 28[sp]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4332
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    movei t1, 32
+    bge t7, t1, .L851
+    bra .L853
+.L851:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 1056
+    # .str.21 -> a4
+    add.l a4, zero, 0x80010f99
+    call lr, fprintf
+    st.l a0, 32[sp]
+    call lr, abort
+.L853:
+    ldu.l t7, 0[s0]
+    ldu.l t6, 0[s1]
+    add.l t8, t7, 4332
+    add.l t7, t8, 4
+    ldu.l t8, 0[s0]
+    ldu.l r0, 4332[t8]
+    add.l t8, t7, r0<<2
+    st.l t6, 0[t8]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4332
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    add.l t8, t7, 1
+    st.l t8, 0[t6]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4200
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    movei t1, 32
+    bge t7, t1, .L857
+    bra .L859
+.L857:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 1058
+    # .str.24 -> a4
+    add.l a4, zero, 0x80011079
+    call lr, fprintf
+    st.l a0, 36[sp]
+    call lr, abort
+.L859:
+    ldu.l t7, 0[s0]
+    ldu.l t6, 0[s1]
+    add.l t8, t7, 4200
+    add.l t7, t8, 4
+    ldu.l t8, 0[s0]
+    ldu.l r0, 4200[t8]
+    lsl t1, r0, 2
+    add.l t8, t7, r0<<2
+    st.l t6, 0[t8]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4200
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    add.l t8, t7, 1
+    st.l t8, 0[t6]
+    ldu.l a0, 0[s0]
+    movei a1, 0
+    call lr, push_jump
+    ldu.l t6, 0[s1]
+    st.l a0, 0[t6]
+    ldu.l t6, 0[s1]
+    add.l t7, t6, 8
+    ldu.l a3, 12[t7]
+    ldu.l a2, 8[t7]
+    ldu.l a1, 4[t7]
+    ldu.l a0, 0[t7]
+    ldu.l t6, 0[s0]
+    add.l t8, t6, 11196
+    ldu.l a5, 4[t8]
+    ldu.l a4, 0[t8]
+    add.l t6, t8, 4
+    call lr, rect_overlaps_vec2
+    beq a0, zero, .L873
+    bra .L861
+.L873:
+    bra .L866
+.L861:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 152
+    ldu.l t6, 152[t6]
+    beq t6, zero, .L874
+    bra .L862
+.L874:
+    bra .L863
+.L862:
+    ldu.l t7, 0[s0]
+    ldu.l t7, 152[t7]
+    ldu.l t6, 0[s1]
+    ldu.l t6, 56[t6]
+    add.l t8, t7, 56
+    ldu.l t7, 56[t7]
+    bge t7, t6, .L875
+    bra .L863
+.L875:
+    bra .L866
+.L863:
+    ldu.l t7, 0[s0]
+    ldu.l t6, 0[s1]
+    add.l t8, t7, 152
+    st.l t6, 152[t7]
+.L866:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4464
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    movei t1, 32
+    bge t7, t1, .L867
+    bra .L869
+.L867:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 1070
+    # .str.9 -> a4
+    add.l a4, zero, 0x80010e51
+    call lr, fprintf
+    st.l a0, 40[sp]
+    call lr, abort
+.L869:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4464
+    add.l t6, t7, 4
+    ldu.l t7, 0[s0]
+    ldu.l t8, 4464[t7]
+    add.l t7, t6, t8<<4
+    smove a0, t7
+    smove t0, t7
+    # unclipped_rect -> t1
+    add.l t1, zero, 0x80010f40
+    movei t2, 16
+.L877:
+    beq t2, zero, .L878
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L877
+.L878:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4464
+    smove t6, t7
+    ldu.l t7, 0[t7]
+    add.l t8, t7, 1
+    st.l t8, 0[t6]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 48
+    jump lr
+push_container_body:
+    add.l sp, sp, -96
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    st.q s4, 40[sp]
+    add.l s0, sp, 48
+    add.l s1, sp, 64
+    add.l s2, sp, 68
+    add.l s3, sp, 76
+    movei t1, -1
+    xor t6, a6, t1
+    and t7, t6, 32
+    st.l a2, 48[sp]
+    st.l a3, 52[sp]
+    st.l a4, 56[sp]
+    st.l a5, 60[sp]
+    st.l a0, 64[sp]
+    st.l a1, 68[sp]
+    st.l a6, 72[sp]
+    beq t7, zero, .L884
+    bra .L882
+.L884:
+    bra .L883
+.L882:
+    ldu.l a1, 0[s2]
+    ldu.l a0, 0[s1]
+    smove a2, s0
+    call lr, scrollbars
+.L883:
+    ldu.l a4, 12[s0]
+    ldu.l a3, 8[s0]
+    ldu.l a2, 4[s0]
+    ldu.l a1, 0[s0]
+    ldu.l t6, 0[s1]
+    ldu.l t6, 104[t6]
+    ldu.l t6, 12[t6]
+    ldu.l s4, 0[s1]
+    subs.l a5, zero, t6
+    smove a0, s3
+    call lr, expand_rect
+    ldu.l a4, 12[s3]
+    ldu.l a3, 8[s3]
+    ldu.l a2, 4[s3]
+    ldu.l a1, 0[s3]
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 48
+    ldu.l a6, 4[t7]
+    ldu.l a5, 0[t7]
+    smove a0, s4
+    call lr, push_layout
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 24
+    smove a0, t7
+    smove a1, s0
+    smove t0, t7
+    smove t1, s0
+    movei t2, 16
+.L885:
+    beq t2, zero, .L880
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L885
+.L880:
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 96
+    jump lr
+scrollbars:
+    add.l sp, sp, -208
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    st.q s4, 40[sp]
+    st.q s5, 48[sp]
+    st.q s6, 56[sp]
+    st.q s7, 64[sp]
+    st.q s8, 72[sp]
+    st.q s9, 80[sp]
+    st.q s10, 88[sp]
+    add.l s0, sp, 96
+    add.l s1, sp, 100
+    add.l s2, sp, 104
+    add.l s3, sp, 108
+    add.l s4, sp, 112
+    add.l s5, sp, 120
+    add.l s6, sp, 124
+    add.l s7, sp, 140
+    add.l s8, sp, 156
+    add.l s9, sp, 160
+    add.l s10, sp, 164
+    add.l t0, sp, 180
+    st.l t0, 196[sp]
+    add.l t0, sp, 200
+    st.l t0, 204[sp]
+    st.l a0, 96[sp]
+    st.l a1, 100[sp]
+    st.l a2, 104[sp]
+    ldu.l t6, 104[a0]
+    ldu.l t6, 28[t6]
+    st.l t6, 108[sp]
+    smove t6, a1
+    add.l t7, a1, 40
     smove a0, s4
     smove a1, t7
     smove t0, s4
     smove t1, t7
     movei t2, 8
-.L865:
-    beq t2, zero, .L866
+.L940:
+    beq t2, zero, .L941
     ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
     add.l t1, t1, 1
+    st.b t3, 0[t0]
     add.l t0, t0, 1
     movei t4, 1
     subs.l t2, t2, t4
-    bra .L865
-.L866:
+    bra .L940
+.L941:
     ldu.l t6, 0[s0]
     ldu.l t6, 104[t6]
     ldu.l t6, 12[t6]
@@ -7424,91 +6812,81 @@ scrollbars:
     mulu t6, t1
     getmd P, t7
     ldu.l t8, 0[s4]
-    adds.l t2, t8, t7
-    st.l t2, 216[sp]
-    st.l t2, 0[s4]
+    adds.l r0, t8, t7
+    st.l r0, 0[s4]
     ldu.l t6, 0[s0]
     ldu.l t6, 104[t6]
     ldu.l t6, 12[t6]
     mulu t6, t1
     getmd P, t7
     ldu.l t8, 4[s4]
-    adds.l t2, t8, t7
-    st.l t2, 220[sp]
-    smove t0, t2
-    st.l t2, 4[s4]
-    ldu.l a0, 0[s0]
+    adds.l r0, t8, t7
+    st.l r0, 4[s4]
     ldu.l t7, 0[s2]
-    ldu.l a1, 0[t7]
-    ldu.l a2, 4[t7]
-    ldu.l a3, 8[t7]
     ldu.l a4, 12[t7]
+    ldu.l a3, 8[t7]
+    ldu.l a2, 4[t7]
+    ldu.l a1, 0[t7]
+    ldu.l a0, 0[s0]
     call lr, mu_push_clip_rect
-    ldu.l t7, 4[s4]
     ldu.l t6, 0[s1]
+    ldu.l t7, 4[s4]
     add.l t8, t6, 24
     add.l t6, t8, 12
     ldu.l t8, 0[t6]
-    bge t8, t7, .L867
-    bra .L815
-.L867:
-    bra .L816
-.L815:
-    ldu.l t6, 0[s3]
+    bge t8, t7, .L942
+    bra .L890
+.L942:
+    bra .L891
+.L890:
     ldu.l t7, 0[s2]
+    ldu.l t6, 0[s3]
     add.l t8, t7, 8
     ldu.l t7, 8[t7]
-    subs.l t2, t7, t6
-    st.l t2, 224[sp]
-    smove t0, t2
-    st.l t2, 0[t8]
-.L816:
-    ldu.l t7, 0[s4]
+    subs.l r0, t7, t6
+    st.l r0, 0[t8]
+.L891:
     ldu.l t6, 0[s1]
+    ldu.l t7, 0[s4]
     add.l t8, t6, 24
     add.l t6, t8, 8
     ldu.l t8, 0[t6]
-    bge t8, t7, .L868
-    bra .L817
-.L868:
-    bra .L819
-.L817:
-    ldu.l t6, 0[s3]
+    bge t8, t7, .L943
+    bra .L892
+.L943:
+    bra .L894
+.L892:
     ldu.l t7, 0[s2]
+    ldu.l t6, 0[s3]
     add.l t8, t7, 12
     ldu.l t7, 12[t7]
-    subs.l s3, t7, t6
-    st.l s3, 0[t8]
-.L819:
-    ldu.l t7, 4[s4]
+    subs.l r0, t7, t6
+    st.l r0, 0[t8]
+.L894:
     ldu.l t6, 0[s2]
     ldu.l t6, 12[t6]
+    ldu.l t7, 4[s4]
     subs.l t8, t7, t6
     st.l t8, 0[s5]
     ldu.l t6, 0[s5]
-    bge zero, t6, .L869
-    bra .L820
-.L869:
-    bra .L839
-.L820:
+    bge zero, t6, .L944
+    bra .L895
+.L944:
+    bra .L914
+.L895:
     ldu.l t6, 0[s2]
     add.l t7, t6, 12
     ldu.l t6, 12[t6]
-    bge zero, t6, .L870
-    bra .L821
-.L870:
-    bra .L839
-.L821:
+    bge zero, t6, .L945
+    bra .L896
+.L945:
+    bra .L914
+.L896:
     ldu.l a0, 0[s0]
     # .str.25 -> a1
-    movei a1, (.str.25) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str.25) & 0xFFFF
-    adds.l a1, a1, t5
+    add.l a1, zero, 0x800110d9
     movei a2, 11
     call lr, mu_get_id
-    smove t7, a0
     st.l a0, 0[s8]
     ldu.l t6, 0[s2]
     smove a0, s6
@@ -7516,58 +6894,57 @@ scrollbars:
     smove t0, s6
     smove t1, t6
     movei t2, 16
-.L871:
-    beq t2, zero, .L872
+.L946:
+    beq t2, zero, .L947
     ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
     add.l t1, t1, 1
+    st.b t3, 0[t0]
     add.l t0, t0, 1
     movei t4, 1
     subs.l t2, t2, t4
-    bra .L871
-.L872:
-    ldu.l t6, 0[s2]
-    ldu.l t6, 0[t6]
+    bra .L946
+.L947:
     ldu.l t7, 0[s2]
     ldu.l t7, 8[t7]
+    ldu.l t6, 0[s2]
+    ldu.l t6, 0[t6]
     adds.l t8, t6, t7
     st.l t8, 0[s6]
     ldu.l t6, 0[s0]
     ldu.l t6, 104[t6]
     ldu.l t6, 28[t6]
     st.l t6, 8[s6]
-    ldu.l a0, 0[s0]
-    ldu.l a1, 0[s8]
-    ldu.l a2, 0[s6]
-    ldu.l a3, 4[s6]
-    ldu.l a4, 8[s6]
-    add.l t8, s6, 12
     ldu.l a5, 12[s6]
+    ldu.l a4, 8[s6]
+    ldu.l a3, 4[s6]
+    ldu.l a2, 0[s6]
+    ldu.l a1, 0[s8]
+    ldu.l a0, 0[s0]
+    add.l t8, s6, 12
     movei a6, 0
     call lr, mu_update_control
+    ldu.l t7, 0[s8]
     ldu.l t6, 0[s0]
     ldu.l t6, 112[t6]
-    ldu.l t7, 0[s8]
-    bne t6, t7, .L873
-    bra .L822
-.L873:
-    bra .L824
-.L822:
+    bne t6, t7, .L948
+    bra .L897
+.L948:
+    bra .L899
+.L897:
     ldu.l t6, 0[s0]
-    movei t0, 6428
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
+    add.l t7, t6, 11228
+    ldu.l t6, 11228[t6]
     movei t1, 1
-    bne t6, t1, .L874
-    bra .L823
-.L874:
-    bra .L824
-.L823:
-    ldu.l t6, 0[s0]
-    movei t0, 6412
-    adds.l t7, t6, t0
-    ldu.l t7, 4[t7]
+    bne t6, t1, .L949
+    bra .L898
+.L949:
+    bra .L899
+.L898:
     ldu.l t8, 4[s4]
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 11212
+    add.l t6, t7, 4
+    ldu.l t7, 0[t6]
     mulu t7, t8
     getmd P, t6
     ldu.l t8, 12[s6]
@@ -7577,70 +6954,67 @@ scrollbars:
     add.l t8, t6, 48
     add.l t6, t8, 4
     ldu.l t8, 0[t6]
-    adds.l s3, t8, t7
-    st.l s3, 0[t6]
-.L824:
+    adds.l r0, t8, t7
+    st.l r0, 0[t6]
+.L899:
+    ldu.l t7, 0[s1]
     ldu.l t6, 0[s5]
+    add.l t8, t7, 48
+    add.l t7, t8, 4
+    ldu.l t8, 0[t7]
+    bge t8, zero, .L950
+    bra .L900
+.L950:
+    bra .L901
+.L900:
+    movei t8, 0
+    bra .L902
+.L901:
     ldu.l t7, 0[s1]
     add.l t8, t7, 48
     add.l t7, t8, 4
     ldu.l t8, 0[t7]
-    bge t8, zero, .L875
-    bra .L825
-.L875:
-    bra .L826
-.L825:
-    movei t7, 0
-    bra .L827
-.L826:
-    ldu.l t7, 0[s1]
-    add.l t8, t7, 48
-    add.l t7, t8, 4
-    ldu.l t8, 0[t7]
-    smove t7, t8
-.L827:
-    bge t6, t7, .L876
-    bra .L828
-.L876:
-    bra .L829
-.L828:
+.L902:
+    bge t6, t8, .L951
+    bra .L903
+.L951:
+    bra .L904
+.L903:
     ldu.l t6, 0[s5]
-    smove t8, t6
-    bra .L833
-.L829:
+    bra .L908
+.L904:
     ldu.l t7, 0[s1]
     add.l t8, t7, 48
     add.l t7, t8, 4
     ldu.l t8, 0[t7]
-    bge t8, zero, .L877
-    bra .L830
-.L877:
-    bra .L831
-.L830:
-    movei t7, 0
-    bra .L832
-.L831:
+    bge t8, zero, .L952
+    bra .L905
+.L952:
+    bra .L906
+.L905:
+    movei t8, 0
+    bra .L907
+.L906:
     ldu.l t7, 0[s1]
     add.l t8, t7, 48
     add.l t7, t8, 4
     ldu.l t8, 0[t7]
-    smove t7, t8
-.L832:
-    smove t8, t7
-.L833:
-    ldu.l t6, 0[s1]
-    add.l t7, t6, 48
-    add.l t6, t7, 4
-    st.l t8, 0[t6]
+.L907:
+    smove t6, t8
+.L908:
+    ldu.l t7, 0[s1]
+    add.l t8, t7, 48
+    add.l t7, t8, 4
+    st.l t6, 0[t7]
+    ldu.l a4, 12[s6]
+    ldu.l a3, 8[s6]
+    ldu.l a2, 4[s6]
+    ldu.l a1, 0[s6]
+    ldu.l a0, 0[s0]
     ldu.l t6, 0[s0]
     add.l t7, t6, 8
     ldu.l t6, 8[t6]
-    ldu.l a0, 0[s0]
-    ldu.l a1, 0[s6]
-    ldu.l a2, 4[s6]
-    ldu.l a3, 8[s6]
     add.l t8, s6, 12
-    ldu.l a4, 12[s6]
     movei a5, 12
     callr lr, t6
     smove a0, s7
@@ -7648,129 +7022,123 @@ scrollbars:
     smove t0, s7
     smove t1, s6
     movei t2, 16
-.L878:
-    beq t2, zero, .L879
+.L953:
+    beq t2, zero, .L954
     ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
     add.l t1, t1, 1
+    st.b t3, 0[t0]
     add.l t0, t0, 1
     movei t4, 1
     subs.l t2, t2, t4
-    bra .L878
-.L879:
+    bra .L953
+.L954:
+    ldu.l t7, 0[s2]
+    ldu.l t7, 12[t7]
+    ldu.l t8, 12[s6]
     ldu.l t6, 0[s0]
     ldu.l t6, 104[t6]
     ldu.l t6, 32[t6]
-    ldu.l t8, 12[s6]
-    ldu.l t7, 0[s2]
-    ldu.l t7, 12[t7]
     mulu t8, t7
-    getmd P, s3
+    getmd P, r0
     ldu.l t8, 4[s4]
-    div s3, t8
+    div r0, t8
     getmd Q, t7
-    bge t7, t6, .L880
-    bra .L834
-.L880:
-    bra .L835
-.L834:
+    bge t7, t6, .L955
+    bra .L909
+.L955:
+    bra .L910
+.L909:
     ldu.l t6, 0[s0]
     ldu.l t6, 104[t6]
     add.l t7, t6, 32
     ldu.l t6, 32[t6]
-    smove t8, t6
-    bra .L836
-.L835:
-    ldu.l t8, 12[s6]
+    bra .L911
+.L910:
     ldu.l t7, 0[s2]
     ldu.l t7, 12[t7]
+    ldu.l t8, 12[s6]
     mulu t8, t7
-    getmd P, s3
+    getmd P, r0
     ldu.l t8, 4[s4]
-    div s3, t8
+    div r0, t8
     getmd Q, t7
-    smove t8, t7
-.L836:
-    st.l t8, 12[s7]
+    smove t6, t7
+.L911:
+    st.l t6, 12[s7]
+    ldu.l r0, 12[s7]
+    ldu.l t8, 12[s6]
     ldu.l t6, 0[s1]
     add.l t7, t6, 48
     add.l t6, t7, 4
     ldu.l t7, 0[t6]
-    ldu.l t8, 12[s6]
-    ldu.l s3, 12[s7]
-    subs.l t6, t8, s3
+    subs.l t6, t8, r0
     mulu t7, t6
     getmd P, t8
     ldu.l t6, 0[s5]
     div t8, t6
     getmd Q, t7
     ldu.l t8, 4[s7]
-    adds.l s3, t8, t7
-    st.l s3, 4[s7]
+    adds.l r0, t8, t7
+    st.l r0, 4[s7]
+    ldu.l a4, 12[s7]
+    ldu.l a3, 8[s7]
+    ldu.l a2, 4[s7]
+    ldu.l a1, 0[s7]
+    ldu.l a0, 0[s0]
     ldu.l t6, 0[s0]
     ldu.l t6, 8[t6]
-    ldu.l a0, 0[s0]
-    ldu.l a1, 0[s7]
-    ldu.l a2, 4[s7]
-    ldu.l a3, 8[s7]
-    ldu.l a4, 12[s7]
+    smove t1, t6
     movei a5, 13
-    smove t0, t6
     callr lr, t6
-    ldu.l a0, 0[s0]
     ldu.l t7, 0[s2]
-    ldu.l a1, 0[t7]
-    ldu.l a2, 4[t7]
-    ldu.l a3, 8[t7]
     ldu.l a4, 12[t7]
+    ldu.l a3, 8[t7]
+    ldu.l a2, 4[t7]
+    ldu.l a1, 0[t7]
+    ldu.l a0, 0[s0]
+    add.l t8, t7, 12
     call lr, mu_mouse_over
-    smove t8, a0
-    beq a0, zero, .L881
-    bra .L837
-.L881:
-    bra .L842
-.L837:
-    ldu.l t6, 0[s1]
+    beq a0, zero, .L956
+    bra .L912
+.L956:
+    bra .L917
+.L912:
     ldu.l t7, 0[s0]
+    ldu.l t6, 0[s1]
     add.l t8, t7, 156
     st.l t6, 156[t7]
-    bra .L842
-.L839:
+    bra .L917
+.L914:
     ldu.l t6, 0[s1]
     add.l t7, t6, 48
     add.l t6, t7, 4
     st.l zero, 0[t6]
-.L842:
-    ldu.l t7, 0[s4]
+.L917:
     ldu.l t6, 0[s2]
     ldu.l t6, 8[t6]
+    ldu.l t7, 0[s4]
     subs.l t8, t7, t6
     st.l t8, 0[s9]
     ldu.l t6, 0[s9]
-    bge zero, t6, .L882
-    bra .L843
-.L882:
-    bra .L862
-.L843:
+    bge zero, t6, .L957
+    bra .L918
+.L957:
+    bra .L937
+.L918:
     ldu.l t6, 0[s2]
     add.l t7, t6, 8
     ldu.l t6, 8[t6]
-    bge zero, t6, .L883
-    bra .L844
-.L883:
-    bra .L862
-.L844:
+    bge zero, t6, .L958
+    bra .L919
+.L958:
+    bra .L937
+.L919:
     ldu.l a0, 0[s0]
     # .str.26 -> a1
-    movei a1, (.str.26) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str.26) & 0xFFFF
-    adds.l a1, a1, t5
+    add.l a1, zero, 0x800110e5
     movei a2, 11
     call lr, mu_get_id
-    smove t7, a0
-    ldu.l t1, 212[sp]
+    ldu.l t1, 204[sp]
     st.l a0, 0[t1]
     ldu.l t6, 0[s2]
     smove a0, s10
@@ -7778,60 +7146,57 @@ scrollbars:
     smove t0, s10
     smove t1, t6
     movei t2, 16
-.L884:
-    beq t2, zero, .L885
+.L959:
+    beq t2, zero, .L960
     ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
     add.l t1, t1, 1
+    st.b t3, 0[t0]
     add.l t0, t0, 1
     movei t4, 1
     subs.l t2, t2, t4
-    bra .L884
-.L885:
-    ldu.l t6, 0[s2]
-    ldu.l t6, 4[t6]
+    bra .L959
+.L960:
     ldu.l t7, 0[s2]
     ldu.l t7, 12[t7]
+    ldu.l t6, 0[s2]
+    ldu.l t6, 4[t6]
     adds.l t8, t6, t7
     st.l t8, 4[s10]
     ldu.l t6, 0[s0]
     ldu.l t6, 104[t6]
     ldu.l t6, 28[t6]
     st.l t6, 12[s10]
-    ldu.l a0, 0[s0]
-    ldu.l t0, 212[sp]
-    ldu.l a1, 0[t0]
-    ldu.l a2, 0[s10]
-    ldu.l a3, 4[s10]
-    ldu.l a4, 8[s10]
-    add.l t8, s10, 12
     ldu.l a5, 12[s10]
+    ldu.l a4, 8[s10]
+    ldu.l a3, 4[s10]
+    ldu.l a2, 0[s10]
+    ldu.l t0, 204[sp]
+    ldu.l a1, 0[t0]
+    ldu.l a0, 0[s0]
+    add.l t8, s10, 12
     movei a6, 0
     call lr, mu_update_control
+    ldu.l t0, 204[sp]
+    ldu.l t7, 0[t0]
     ldu.l t6, 0[s0]
     ldu.l t6, 112[t6]
-    ldu.l t0, 212[sp]
-    ldu.l t7, 0[t0]
-    bne t6, t7, .L886
-    bra .L845
-.L886:
-    bra .L847
-.L845:
+    bne t6, t7, .L961
+    bra .L920
+.L961:
+    bra .L922
+.L920:
     ldu.l t6, 0[s0]
-    movei t0, 6428
-    adds.l t7, t6, t0
-    ldu.l t6, 0[t7]
+    add.l t7, t6, 11228
+    ldu.l t6, 11228[t6]
     movei t1, 1
-    bne t6, t1, .L887
-    bra .L846
-.L887:
-    bra .L847
-.L846:
-    ldu.l t6, 0[s0]
-    movei t0, 6412
-    adds.l t7, t6, t0
-    ldu.l t7, 0[t7]
+    bne t6, t1, .L962
+    bra .L921
+.L962:
+    bra .L922
+.L921:
     ldu.l t8, 0[s4]
+    ldu.l t6, 0[s0]
+    ldu.l t7, 11212[t6]
     mulu t7, t8
     getmd P, t6
     ldu.l t8, 8[s10]
@@ -7841,216 +7206,209 @@ scrollbars:
     add.l t8, t6, 48
     smove t6, t8
     ldu.l t8, 0[t8]
-    adds.l s3, t8, t7
-    st.l s3, 0[t6]
-.L847:
+    adds.l r0, t8, t7
+    st.l r0, 0[t6]
+.L922:
+    ldu.l t7, 0[s1]
     ldu.l t6, 0[s9]
+    add.l t8, t7, 48
+    smove t7, t8
+    ldu.l t8, 0[t8]
+    bge t8, zero, .L963
+    bra .L923
+.L963:
+    bra .L924
+.L923:
+    movei t8, 0
+    bra .L925
+.L924:
     ldu.l t7, 0[s1]
     add.l t8, t7, 48
     smove t7, t8
     ldu.l t8, 0[t8]
-    bge t8, zero, .L888
-    bra .L848
-.L888:
-    bra .L849
-.L848:
-    movei t7, 0
-    bra .L850
-.L849:
-    ldu.l t7, 0[s1]
-    ldu.l t8, 48[t7]
-    smove t7, t8
-.L850:
-    bge t6, t7, .L889
-    bra .L851
-.L889:
-    bra .L852
-.L851:
+.L925:
+    bge t6, t8, .L964
+    bra .L926
+.L964:
+    bra .L927
+.L926:
     ldu.l t6, 0[s9]
-    smove t8, t6
-    bra .L856
-.L852:
+    bra .L931
+.L927:
     ldu.l t7, 0[s1]
     add.l t8, t7, 48
     smove t7, t8
     ldu.l t8, 0[t8]
-    bge t8, zero, .L890
-    bra .L853
-.L890:
-    bra .L854
-.L853:
-    movei t7, 0
-    bra .L855
-.L854:
+    bge t8, zero, .L965
+    bra .L928
+.L965:
+    bra .L929
+.L928:
+    movei t8, 0
+    bra .L930
+.L929:
     ldu.l t7, 0[s1]
     ldu.l t8, 48[t7]
-    smove t7, t8
-.L855:
-    smove t8, t7
-.L856:
-    ldu.l t6, 0[s1]
-    st.l t8, 48[t6]
+.L930:
+    smove t6, t8
+.L931:
+    ldu.l t7, 0[s1]
+    st.l t6, 48[t7]
+    ldu.l a4, 12[s10]
+    ldu.l a3, 8[s10]
+    ldu.l a2, 4[s10]
+    ldu.l a1, 0[s10]
+    ldu.l a0, 0[s0]
     ldu.l t6, 0[s0]
     add.l t7, t6, 8
     ldu.l t6, 8[t6]
-    ldu.l a0, 0[s0]
-    ldu.l a1, 0[s10]
-    ldu.l a2, 4[s10]
-    ldu.l a3, 8[s10]
     add.l t8, s10, 12
-    ldu.l a4, 12[s10]
     movei a5, 12
     callr lr, t6
-    ldu.l t0, 204[sp]
+    ldu.l t0, 196[sp]
     smove a0, t0
     smove a1, s10
     smove t1, s10
     movei t2, 16
-.L891:
-    beq t2, zero, .L892
+.L966:
+    beq t2, zero, .L967
     ldu.b t3, 0[t1]
-    st.b t3, 0[t0]
     add.l t1, t1, 1
+    st.b t3, 0[t0]
     add.l t0, t0, 1
     movei t4, 1
     subs.l t2, t2, t4
-    bra .L891
-.L892:
+    bra .L966
+.L967:
+    ldu.l t7, 0[s2]
+    ldu.l t7, 8[t7]
+    ldu.l t8, 8[s10]
     ldu.l t6, 0[s0]
     ldu.l t6, 104[t6]
     ldu.l t6, 32[t6]
-    ldu.l t8, 8[s10]
-    ldu.l t7, 0[s2]
-    ldu.l t7, 8[t7]
     mulu t8, t7
-    getmd P, s3
+    getmd P, r0
     ldu.l t8, 0[s4]
-    div s3, t8
+    div r0, t8
     getmd Q, t7
-    bge t7, t6, .L893
-    bra .L857
-.L893:
-    bra .L858
-.L857:
+    bge t7, t6, .L968
+    bra .L932
+.L968:
+    bra .L933
+.L932:
     ldu.l t6, 0[s0]
     ldu.l t6, 104[t6]
     add.l t7, t6, 32
     ldu.l t6, 32[t6]
-    smove t8, t6
-    bra .L859
-.L858:
-    ldu.l t8, 8[s10]
+    bra .L934
+.L933:
     ldu.l t7, 0[s2]
     ldu.l t7, 8[t7]
+    ldu.l t8, 8[s10]
     mulu t8, t7
-    getmd P, s3
+    getmd P, r0
     ldu.l t8, 0[s4]
-    div s3, t8
+    div r0, t8
     getmd Q, t7
-    smove t8, t7
-.L859:
-    ldu.l t6, 204[sp]
-    add.l t6, t6, 8
-    st.l t8, 0[t6]
+    smove t6, t7
+.L934:
+    ldu.l t7, 196[sp]
+    add.l t7, t7, 8
+    st.l t6, 0[t7]
+    ldu.l t8, 8[s10]
     ldu.l t6, 0[s1]
     ldu.l t7, 48[t6]
-    ldu.l t8, 8[s10]
-    ldu.l t6, 204[sp]
+    ldu.l t6, 196[sp]
     add.l t6, t6, 8
-    ldu.l s3, 0[t6]
-    subs.l t6, t8, s3
+    ldu.l r0, 0[t6]
+    subs.l t6, t8, r0
     mulu t7, t6
     getmd P, t8
     ldu.l t6, 0[s9]
     div t8, t6
     getmd Q, t7
-    ldu.l t6, 204[sp]
+    ldu.l t6, 196[sp]
     ldu.l t8, 0[t6]
-    adds.l s3, t8, t7
-    st.l s3, 0[t6]
+    adds.l r0, t8, t7
+    st.l r0, 0[t6]
+    ldu.l t8, 196[sp]
+    ldu.l a1, 0[t8]
+    ldu.l t8, 196[sp]
+    ldu.l a0, 0[s0]
     ldu.l t6, 0[s0]
     ldu.l t6, 8[t6]
-    ldu.l a0, 0[s0]
-    ldu.l t8, 204[sp]
-    ldu.l a1, 0[t8]
-    ldu.l t8, 204[sp]
     add.l t8, t8, 4
     ldu.l a2, 0[t8]
-    ldu.l t8, 204[sp]
+    ldu.l t8, 196[sp]
     add.l t8, t8, 8
     ldu.l a3, 0[t8]
-    ldu.l t8, 204[sp]
+    ldu.l t8, 196[sp]
     add.l t8, t8, 12
     ldu.l a4, 0[t8]
+    smove t1, t6
     movei a5, 13
-    smove t0, t6
     callr lr, t6
-    ldu.l a0, 0[s0]
     ldu.l t7, 0[s2]
-    ldu.l a1, 0[t7]
-    ldu.l a2, 4[t7]
-    ldu.l a3, 8[t7]
     ldu.l a4, 12[t7]
+    ldu.l a3, 8[t7]
+    ldu.l a2, 4[t7]
+    ldu.l a1, 0[t7]
+    ldu.l a0, 0[s0]
+    add.l t8, t7, 12
     call lr, mu_mouse_over
-    smove t8, a0
-    beq a0, zero, .L894
-    bra .L860
-.L894:
-    bra .L864
-.L860:
-    ldu.l t6, 0[s1]
+    beq a0, zero, .L969
+    bra .L935
+.L969:
+    bra .L939
+.L935:
     ldu.l t7, 0[s0]
+    ldu.l t6, 0[s1]
     add.l t8, t7, 156
     st.l t6, 156[t7]
-    bra .L864
-.L862:
+    bra .L939
+.L937:
     ldu.l t6, 0[s1]
-    add.l t7, t6, 48
-    smove t6, t7
-    st.l zero, 0[t7]
-.L864:
+    st.l zero, 48[t6]
+.L939:
+    ldu.q s10, 88[sp]
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.l lr, 0[sp]
     ldu.l t6, 0[s0]
+    ldu.q s0, 8[sp]
     smove a0, t6
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
-    ldu.q s10, 88[sp]
-    add.l sp, sp, 264
+    add.l sp, sp, 208
     jump mu_pop_clip_rect
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
-    ldu.q s8, 72[sp]
-    ldu.q s9, 80[sp]
     ldu.q s10, 88[sp]
-    add.l sp, sp, 264
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 208
     jump lr
 push_jump:
-    add.l sp, sp, -48
+    add.l sp, sp, -40
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
-    smove t6, a0
-    smove t7, a1
-    add.l s0, sp, 36
-    add.l s1, sp, 40
-    st.l t6, 32[sp]
-    st.l t7, 36[sp]
-    smove a0, t6
+    add.l s0, sp, 28
+    add.l s1, sp, 32
+    st.l a0, 24[sp]
+    st.l a1, 28[sp]
     movei a1, 1
     movei a2, 12
     call lr, mu_push_command
@@ -8058,44 +7416,39 @@ push_jump:
     ldu.l t6, 0[s0]
     smove t7, t6
     ldu.l t6, 0[s1]
-    smove t8, t6
     add.l t6, t6, 8
     st.l t7, 0[t6]
     ldu.l a0, 0[s1]
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
     ldu.q s1, 16[sp]
-    add.l sp, sp, 48
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 40
     jump lr
 mu_end_window:
+    add.l sp, sp, -24
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    add.l s0, sp, 16
+    st.l a0, 16[sp]
+    call lr, mu_pop_clip_rect
+    ldu.l lr, 0[sp]
+    ldu.l t6, 0[s0]
+    ldu.q s0, 8[sp]
+    smove a0, t6
+    add.l sp, sp, 24
+    jump end_root_container
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 24
+    jump lr
+end_root_container:
     add.l sp, sp, -32
     st.l lr, 0[sp]
     st.q s0, 8[sp]
-    smove t6, a0
-    add.l s0, sp, 24
-    st.l t6, 24[sp]
-    smove a0, t6
-    call lr, mu_pop_clip_rect
-    ldu.l t6, 0[s0]
-    smove a0, t6
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    add.l sp, sp, 32
-    jump end_root_container
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    add.l sp, sp, 32
-    jump lr
-end_root_container:
-    add.l sp, sp, -40
-    st.l lr, 0[sp]
-    st.q s0, 8[sp]
     st.q s1, 16[sp]
-    smove t6, a0
-    add.l s0, sp, 32
-    add.l s1, sp, 36
-    st.l t6, 32[sp]
-    smove a0, t6
+    add.l s0, sp, 24
+    add.l s1, sp, 28
+    st.l a0, 24[sp]
     call lr, mu_get_current_container
     st.l a0, 0[s1]
     ldu.l a0, 0[s0]
@@ -8116,30 +7469,28 @@ end_root_container:
     st.l t6, 0[t7]
     ldu.l a0, 0[s0]
     call lr, mu_pop_clip_rect
+    ldu.q s1, 16[sp]
+    ldu.l lr, 0[sp]
     ldu.l t6, 0[s0]
+    ldu.q s0, 8[sp]
     smove a0, t6
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    add.l sp, sp, 40
+    add.l sp, sp, 32
     jump pop_container
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
     ldu.q s1, 16[sp]
-    add.l sp, sp, 40
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 32
     jump lr
 pop_container:
-    add.l sp, sp, -64
+    add.l sp, sp, -56
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
     st.q s2, 24[sp]
-    smove t6, a0
-    add.l s0, sp, 40
-    add.l s1, sp, 44
-    add.l s2, sp, 48
-    st.l t6, 40[sp]
-    smove a0, t6
+    add.l s0, sp, 32
+    add.l s1, sp, 36
+    add.l s2, sp, 40
+    st.l a0, 32[sp]
     call lr, mu_get_current_container
     st.l a0, 0[s1]
     ldu.l a0, 0[s0]
@@ -8165,394 +7516,277 @@ pop_container:
     add.l t7, t8, 4
     st.l t6, 0[t7]
     ldu.l t6, 0[s0]
-    movei t0, 4428
-    adds.l t7, t6, t0
+    add.l t7, t6, 4332
     smove t6, t7
     ldu.l t7, 0[t7]
-    bge zero, t7, .L909
-    bra .L911
-.L909:
+    bge zero, t7, .L984
+    bra .L986
+.L984:
     # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
+    add.l t0, zero, 0x80011110
     ldu.l a0, 0[t0]
     # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
+    add.l a1, zero, 0x80010d0c
     # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 302
+    add.l a2, zero, 0x80010d37
+    movei a3, 299
     # .str.27 -> a4
-    movei a4, (.str.27) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.27) & 0xFFFF
-    adds.l a4, a4, t5
+    add.l a4, zero, 0x800110f1
     call lr, fprintf
-    st.l a0, 52[sp]
+    st.l a0, 44[sp]
     call lr, abort
-.L911:
+.L986:
     ldu.l t6, 0[s0]
-    movei t0, 4428
-    adds.l t7, t6, t0
+    add.l t7, t6, 4332
     smove t6, t7
     ldu.l t7, 0[t7]
     add.l t8, t7, -1
     st.l t8, 0[t6]
     ldu.l t6, 0[s0]
-    movei t0, 4632
-    adds.l t7, t6, t0
+    add.l t7, t6, 5112
     smove t6, t7
     ldu.l t7, 0[t7]
-    bge zero, t7, .L915
-    bra .L917
-.L915:
+    bge zero, t7, .L990
+    bra .L992
+.L990:
     # stderr -> t0
-    movei t0, (stderr) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (stderr) & 0xFFFF
-    adds.l t0, t0, t5
+    add.l t0, zero, 0x80011110
     ldu.l a0, 0[t0]
     # .str -> a1
-    movei a1, (.str) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str) & 0xFFFF
-    adds.l a1, a1, t5
+    add.l a1, zero, 0x80010d0c
     # .str.1 -> a2
-    movei a2, (.str.1) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (.str.1) & 0xFFFF
-    adds.l a2, a2, t5
-    movei a3, 303
+    add.l a2, zero, 0x80010d37
+    movei a3, 300
     # .str.16 -> a4
-    movei a4, (.str.16) >> 16
-    movei t4, 16
-    lsl a4, a4, t4
-    movei t5, (.str.16) & 0xFFFF
-    adds.l a4, a4, t5
+    add.l a4, zero, 0x80010f50
     call lr, fprintf
-    st.l a0, 56[sp]
+    st.l a0, 48[sp]
     call lr, abort
-.L917:
+.L992:
     ldu.l t6, 0[s0]
-    movei t0, 4632
-    adds.l t7, t6, t0
+    add.l t7, t6, 5112
     smove t6, t7
     ldu.l t7, 0[t7]
     add.l t8, t7, -1
     st.l t8, 0[t6]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.l lr, 0[sp]
     ldu.l t6, 0[s0]
+    ldu.q s0, 8[sp]
     smove a0, t6
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    add.l sp, sp, 64
+    add.l sp, sp, 56
     jump mu_pop_id
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
     ldu.q s2, 24[sp]
-    add.l sp, sp, 64
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 56
     jump lr
-memset:
-    add.l sp, sp, -80
-    st.q s0, 0[sp]
-    st.q s1, 8[sp]
-    st.q s2, 16[sp]
-    st.q s3, 24[sp]
-    st.q s4, 32[sp]
-    st.q s5, 40[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
+mu_begin_panel_ex:
+    add.l sp, sp, -96
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    st.q s4, 40[sp]
+    st.q s5, 48[sp]
     add.l s0, sp, 56
-    add.l s1, sp, 60
-    add.l s2, sp, 64
-    add.l s3, sp, 68
-    add.l s4, sp, 72
-    st.l t6, 56[sp]
-    st.l t7, 60[sp]
-    st.l t8, 64[sp]
-    st.l t6, 68[sp]
-    st.l zero, 72[sp]
-.L924:
-    ldu.l t6, 0[s4]
-    ldu.l t7, 0[s2]
-    bgeu t6, t7, .L928
-    bra .L925
-.L928:
-    bra .L927
-.L925:
+    add.l s1, sp, 64
+    add.l s2, sp, 68
+    add.l s3, sp, 72
+    smove s4, a0
+    smove s5, a1
+    st.l a0, 56[sp]
+    smove a0, a1
+    st.l a1, 60[sp]
+    st.l a2, 64[sp]
+    call lr, strlen
+    smove a2, a0
+    smove a0, s4
+    smove a1, s5
+    call lr, mu_push_id
+    ldu.l a2, 0[s1]
+    ldu.l t7, 0[s0]
+    ldu.l a1, 116[t7]
+    ldu.l a0, 0[s0]
+    add.l t8, t7, 116
+    call lr, get_container
+    st.l a0, 0[s2]
+    ldu.l a1, 0[s0]
+    ldu.l t6, 0[s2]
+    add.l s4, t6, 8
+    smove a0, s3
+    call lr, mu_layout_next
+    smove a0, s4
+    smove a1, s3
+    smove t0, s4
+    smove t1, s3
+    movei t2, 16
+.L1007:
+    beq t2, zero, .L1008
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L1007
+.L1008:
     ldu.l t6, 0[s1]
-    movei t0, 255
-    and t7, t6, t0
-    ldu.l t6, 0[s3]
-    ldu.l t8, 0[s4]
-    smove t1, t8
-    adds.l s5, t6, t8
-    st.b t7, 0[s5]
-    ldu.l t6, 0[s4]
-    add.l t7, t6, 1
-    st.l t7, 0[s4]
-    bra .L924
-.L927:
+    movei t1, -1
+    xor t7, t6, t1
+    and t6, t7, 8
+    beq t6, zero, .L1009
+    bra .L999
+.L1009:
+    bra .L1002
+.L999:
+    ldu.l t8, 0[s2]
+    ldu.l a1, 8[t8]
     ldu.l a0, 0[s0]
-    ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    ldu.q s3, 24[sp]
-    ldu.q s4, 32[sp]
-    ldu.q s5, 40[sp]
-    add.l sp, sp, 80
-    jump lr
-memcpy:
-    add.l sp, sp, -80
-    st.q s0, 0[sp]
-    st.q s1, 8[sp]
-    st.q s2, 16[sp]
-    st.q s3, 24[sp]
-    st.q s4, 32[sp]
-    st.q s5, 40[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    add.l s0, sp, 56
-    add.l s1, sp, 60
-    add.l s2, sp, 64
-    add.l s3, sp, 68
-    add.l s4, sp, 72
-    add.l s5, sp, 76
-    st.l t6, 56[sp]
-    st.l t7, 60[sp]
-    st.l t8, 64[sp]
-    st.l t6, 68[sp]
-    smove t6, t7
-    st.l t7, 72[sp]
-    st.l zero, 76[sp]
-.L932:
-    ldu.l t6, 0[s5]
-    ldu.l t7, 0[s2]
-    bgeu t6, t7, .L936
-    bra .L933
-.L936:
-    bra .L935
-.L933:
-    ldu.l t6, 0[s4]
-    ldu.l t7, 0[s5]
-    adds.l t8, t6, t7
-    ldu.b t6, 0[t8]
-    movei t0, 255
-    and t6, t6, t0
-    ldu.l t7, 0[s3]
-    ldu.l t8, 0[s5]
-    smove t1, t8
-    adds.l s1, t7, t8
-    st.b t6, 0[s1]
-    ldu.l t6, 0[s5]
-    add.l t7, t6, 1
-    st.l t7, 0[s5]
-    bra .L932
-.L935:
-    ldu.l a0, 0[s0]
-    ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    ldu.q s3, 24[sp]
-    ldu.q s4, 32[sp]
-    ldu.q s5, 40[sp]
-    add.l sp, sp, 80
-    jump lr
-strlen:
-    add.l sp, sp, -32
-    st.q s0, 0[sp]
-    st.q s1, 8[sp]
-    smove t6, a0
-    add.l t7, sp, 24
-    add.l t8, sp, 28
-    st.l t6, 24[sp]
-    st.l zero, 28[sp]
-.L940:
-    ldu.l t6, 0[t7]
-    ldu.l s0, 0[t8]
-    smove t1, s0
-    adds.l s1, t6, s0
-    ldu.b t6, 0[s1]
-    movei t0, 255
-    and t6, t6, t0
-    beq t6, zero, .L943
-    bra .L941
-.L943:
-    bra .L942
-.L941:
-    ldu.l t6, 0[t8]
-    add.l s0, t6, 1
-    st.l s0, 0[t8]
-    bra .L940
-.L942:
-    ldu.l a0, 0[t8]
-    ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    add.l sp, sp, 32
-    jump lr
-strtol:
-    add.l sp, sp, -80
-    st.q s0, 0[sp]
-    st.q s1, 8[sp]
-    st.q s2, 16[sp]
-    st.q s3, 24[sp]
-    st.q s4, 32[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    add.l s0, sp, 48
-    add.l s1, sp, 52
-    add.l s2, sp, 56
-    add.l s3, sp, 60
-    add.l s4, sp, 64
-    st.l t6, 48[sp]
-    st.l t7, 52[sp]
-    st.l t8, 56[sp]
-    st.l zero, 60[sp]
-    st.l zero, 64[sp]
-    smove t1, t8
-    st.l t8, 68[sp]
-.L947:
     ldu.l t6, 0[s0]
-    ldu.b t7, 0[t6]
-    movei t0, 255
-    and t7, t7, t0
+    add.l t7, t6, 8
+    ldu.l t6, 8[t6]
+    add.l r0, t8, 8
+    ldu.l a4, 12[r0]
+    ldu.l a3, 8[r0]
+    add.l t8, r0, 4
+    ldu.l a2, 0[t8]
+    add.l t8, r0, 12
+    smove t1, t6
+    movei a5, 5
+    callr lr, t6
+.L1002:
+    ldu.l t6, 0[s0]
+    add.l t7, t6, 4332
     smove t6, t7
+    ldu.l t7, 0[t7]
     movei t1, 32
-    bne t7, t1, .L965
-    bra .L948
-.L965:
-    bra .L949
-.L948:
+    bge t7, t1, .L1003
+    bra .L1005
+.L1003:
+    # stderr -> t0
+    add.l t0, zero, 0x80011110
+    ldu.l a0, 0[t0]
+    # .str -> a1
+    add.l a1, zero, 0x80010d0c
+    # .str.1 -> a2
+    add.l a2, zero, 0x80010d37
+    movei a3, 1202
+    # .str.21 -> a4
+    add.l a4, zero, 0x80010f99
+    call lr, fprintf
+    st.l a0, 88[sp]
+    call lr, abort
+.L1005:
+    ldu.l t7, 0[s0]
+    ldu.l t6, 0[s2]
+    add.l t8, t7, 4332
+    add.l t7, t8, 4
+    ldu.l t8, 0[s0]
+    ldu.l r0, 4332[t8]
+    add.l t8, t7, r0<<2
+    st.l t6, 0[t8]
     ldu.l t6, 0[s0]
-    add.l t7, t6, 1
-    st.l t7, 0[s0]
-    bra .L947
-.L949:
-    ldu.l t6, 0[s0]
-    ldu.b t7, 0[t6]
-    movei t0, 255
-    and t7, t7, t0
+    add.l t7, t6, 4332
     smove t6, t7
-    movei t1, 45
-    bne t7, t1, .L966
-    bra .L950
-.L966:
-    bra .L951
-.L950:
-    movei t0, 1
-    st.l t0, 0[s4]
+    ldu.l t7, 0[t7]
+    add.l t8, t7, 1
+    st.l t8, 0[t6]
+    ldu.l a6, 0[s1]
+    ldu.l t8, 0[s2]
+    ldu.l a5, 20[t8]
+    ldu.l a4, 16[t8]
+    ldu.l a3, 12[t8]
+    ldu.l a2, 8[t8]
+    ldu.l a1, 0[s2]
+    ldu.l a0, 0[s0]
+    call lr, push_container_body
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s1, 16[sp]
+    ldu.l lr, 0[sp]
+    ldu.l t7, 0[s2]
+    ldu.q s2, 24[sp]
+    ldu.l r0, 24[t7]
     ldu.l t6, 0[s0]
-    add.l t7, t6, 1
-    st.l t7, 0[s0]
-    bra .L955
-.L951:
+    add.l t8, t7, 24
+    ldu.l s0, 8[t8]
+    add.l t7, t8, 4
+    ldu.l t8, 12[t8]
+    ldu.l fp, 0[t7]
+    smove a0, t6
+    smove a1, r0
+    smove a2, fp
+    smove a3, s0
+    ldu.q s0, 8[sp]
+    smove a4, t8
+    add.l sp, sp, 96
+    jump mu_push_clip_rect
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 96
+    jump lr
+mu_end_panel:
+    add.l sp, sp, -24
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    add.l s0, sp, 16
+    st.l a0, 16[sp]
+    call lr, mu_pop_clip_rect
+    ldu.l lr, 0[sp]
     ldu.l t6, 0[s0]
-    ldu.b t7, 0[t6]
-    movei t0, 255
-    and t7, t7, t0
-    smove t6, t7
-    movei t1, 43
-    bne t7, t1, .L967
-    bra .L952
-.L967:
-    bra .L955
-.L952:
-    ldu.l t6, 0[s0]
-    add.l t7, t6, 1
-    st.l t7, 0[s0]
-.L955:
-    ldu.l t6, 0[s0]
-    ldu.b t7, 0[t6]
-    movei t0, 255
-    and t7, t7, t0
-    smove t6, t7
-    movei t1, 48
-    blt t7, t1, .L968
-    bra .L956
-.L968:
-    movei t6, 0
-    bra .L957
-.L956:
-    ldu.l t6, 0[s0]
-    ldu.b t7, 0[t6]
-    movei t0, 255
-    and t7, t7, t0
-    movei t1, 57
-    slts t7, t1, t7
-    se t7, t7, zero
-    smove t6, t7
-.L957:
-    beq t6, zero, .L969
-    bra .L958
-.L969:
-    bra .L959
-.L958:
-    ldu.l t6, 0[s3]
-    movei t1, 10
-    mulu t6, t1
-    getmd P, t7
-    ldu.l t6, 0[s0]
-    ldu.b t8, 0[t6]
-    movei t0, 255
-    and t8, t8, t0
-    add.l t8, t8, -48
-    adds.l t6, t7, t8
-    st.l t6, 0[s3]
-    ldu.l t6, 0[s0]
-    add.l t7, t6, 1
-    st.l t7, 0[s0]
-    bra .L955
-.L959:
-    ldu.l t6, 0[s1]
-    beq t6, zero, .L970
-    bra .L960
-.L970:
-    bra .L961
-.L960:
-    ldu.l t6, 0[s0]
-    ldu.l t7, 0[s1]
-    st.l t6, 0[t7]
-.L961:
-    ldu.l t6, 0[s4]
-    beq t6, zero, .L971
-    bra .L962
-.L971:
-    bra .L963
-.L962:
-    ldu.l a0, 0[s3]
-    subs.l a0, zero, a0
-    bra .L945
-.L963:
-    ldu.l a0, 0[s3]
-.L945:
-    ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    ldu.q s3, 24[sp]
-    ldu.q s4, 32[sp]
-    add.l sp, sp, 80
+    ldu.q s0, 8[sp]
+    smove a0, t6
+    add.l sp, sp, 24
+    jump pop_container
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 24
+    jump lr
+fprintf:
+    add.l sp, sp, -40
+    st.l a0, 0[sp]
+    st.l a1, 4[sp]
+    st.l a2, 8[sp]
+    st.l a3, 12[sp]
+    st.l a4, 16[sp]
+    ldu.l t1, 0[sp]
+    movei a0, 0
+    st.l t1, 20[sp]
+    st.l a1, 24[sp]
+    st.l a2, 28[sp]
+    st.l a3, 32[sp]
+    st.l a4, 36[sp]
+    add.l sp, sp, 40
+    jump lr
+abort:
+.L1020:
+    bra .L1020
     jump lr
 qsort:
-    add.l sp, sp, -120
+    add.l sp, sp, -32
+    st.l a0, 0[sp]
+    st.l a1, 4[sp]
+    st.l a2, 8[sp]
+    st.l a3, 12[sp]
+    ldu.l t1, 0[sp]
+    st.l t1, 16[sp]
+    st.l a1, 20[sp]
+    st.l a2, 24[sp]
+    st.l a3, 28[sp]
+    add.l sp, sp, 32
+    jump lr
+main:
+    add.l sp, sp, -280
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
@@ -8563,605 +7797,1936 @@ qsort:
     st.q s6, 56[sp]
     st.q s7, 64[sp]
     st.q s8, 72[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    smove s0, a3
-    add.l s1, sp, 88
-    add.l s2, sp, 92
-    add.l s3, sp, 96
-    add.l s4, sp, 100
-    add.l s5, sp, 104
-    add.l s6, sp, 108
-    add.l s7, sp, 112
-    st.l t6, 88[sp]
-    st.l t7, 92[sp]
-    st.l t8, 96[sp]
-    st.l s0, 100[sp]
-    st.l t6, 104[sp]
-    st.l zero, 108[sp]
-.L975:
-    ldu.l t6, 0[s6]
-    ldu.l t7, 0[s2]
-    bgeu t6, t7, .L985
-    bra .L976
-.L985:
-    bra .L973
-.L976:
-    ldu.l t6, 0[s6]
-    add.l t7, t6, 1
-    st.l t7, 0[s7]
-.L977:
-    ldu.l t6, 0[s7]
-    ldu.l t7, 0[s2]
-    bgeu t6, t7, .L986
-    bra .L978
-.L986:
-    bra .L983
-.L978:
-    ldu.l t6, 0[s4]
-    ldu.l t7, 0[s5]
-    ldu.l t8, 0[s6]
-    ldu.l s0, 0[s3]
-    mulu t8, s0
-    getmd P, s1
-    adds.l a0, t7, s1
-    ldu.l t7, 0[s5]
-    ldu.l s0, 0[s7]
-    ldu.l s1, 0[s3]
-    mulu s0, s1
-    getmd P, s8
-    smove t1, s8
-    adds.l a1, t7, s8
-    smove t0, t6
-    callr lr, t6
-    smove t7, a0
-    bge zero, a0, .L987
-    bra .L979
-.L987:
-    bra .L981
-.L979:
-    ldu.l t6, 0[s5]
-    ldu.l t7, 0[s6]
-    ldu.l t8, 0[s3]
-    mulu t7, t8
-    getmd P, s0
-    adds.l a0, t6, s0
-    ldu.l t6, 0[s5]
-    ldu.l t8, 0[s7]
-    ldu.l s0, 0[s3]
-    mulu t8, s0
-    getmd P, s1
-    smove t1, s1
-    adds.l a1, t6, s1
-    ldu.l a2, 0[s3]
-    call lr, swap_bytes
-.L981:
-    ldu.l t6, 0[s7]
-    add.l t7, t6, 1
-    st.l t7, 0[s7]
-    bra .L977
-.L983:
-    ldu.l t6, 0[s6]
-    add.l t7, t6, 1
-    st.l t7, 0[s6]
-    bra .L975
-.L973:
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    ldu.q s4, 40[sp]
-    ldu.q s5, 48[sp]
-    ldu.q s6, 56[sp]
-    ldu.q s7, 64[sp]
+    st.q s9, 80[sp]
+    st.q s10, 88[sp]
+    add.l s0, sp, 104
+    add.l s1, sp, 120
+    add.l s2, sp, 136
+    add.l s3, sp, 140
+    add.l s4, sp, 156
+    add.l s5, sp, 160
+    add.l s6, sp, 168
+    add.l s7, sp, 172
+    add.l s8, sp, 188
+    add.l s9, sp, 192
+    add.l s10, sp, 208
+    add.l t0, sp, 224
+    st.l t0, 240[sp]
+    # twidth -> t0
+    add.l t0, zero, 0xe2b8
+    # ctx -> t1
+    add.l t1, zero, 0x80011114
+    st.l t0, 0[t1]
+    # theight -> t0
+    add.l t0, zero, 0xe308
+    # ctx + 4 -> t1
+    add.l t1, zero, 0x80011118
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    st.l t0, 0[t1]
+    call lr, mu_init
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    call lr, mu_begin
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    movei a1, 1
+    movei a2, 0
+    movei a3, 10
+    call lr, mu_layout_row
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    # .str.28 -> a1
+    add.l a1, zero, 0x80013d20
+    call lr, mu_label
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    # .str.1.29 -> a1
+    add.l a1, zero, 0x80013d26
+    call lr, mu_text
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    # .str.2.30 -> a1
+    add.l a1, zero, 0x80013d2b
+    movei a2, 0
+    movei a3, 0
+    call lr, mu_button_ex
+    st.l a0, 244[sp]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    # .str.3.31 -> a1
+    add.l a1, zero, 0x80013d2f
+    # state -> a2
+    add.l a2, zero, 0x80013d34
+    call lr, mu_checkbox
+    st.l a0, 248[sp]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    # buf -> a1
+    add.l a1, zero, 0x80013d38
+    movei a2, 64
+    movei a3, 0
+    call lr, mu_textbox_ex
+    st.l a0, 252[sp]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    # value -> a1
+    add.l a1, zero, 0x80013d78
+    # .str.4.32 -> a2
+    add.l a2, zero, 0x80013d7c
+    movei a3, 0
+    movei t0, 0
+    st.l t0, 96[sp]
+    fld va0, 96[sp]
+    movei t0, 16256
+    lsl t0, t0, 16
+    movei t4, 0
+    st.l t0, 96[sp]
+    fld va1, 96[sp]
+    movei t0, 15820
+    lsl t0, t0, 16
+    movei t4, 52429
+    adds.l t0, t0, t4
+    st.l t0, 96[sp]
+    fld va2, 96[sp]
+    call lr, mu_slider_ex
+    st.l a0, 256[sp]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    # value -> a1
+    add.l a1, zero, 0x80013d78
+    # .str.4.32 -> a2
+    add.l a2, zero, 0x80013d7c
+    movei a3, 0
+    movei t0, 15820
+    lsl t0, t0, 16
+    movei t4, 52429
+    adds.l t0, t0, t4
+    st.l t0, 96[sp]
+    fld va0, 96[sp]
+    call lr, mu_number_ex
+    st.l a0, 260[sp]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    # .str.5.33 -> a1
+    add.l a1, zero, 0x80013d81
+    movei a2, 0
+    call lr, mu_header_ex
+    st.l a0, 264[sp]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    # .str.6.34 -> a1
+    add.l a1, zero, 0x80013d85
+    movei a2, 0
+    call lr, mu_begin_treenode_ex
+    st.l a0, 268[sp]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    call lr, mu_end_treenode
+    smove a0, s0
+    movei a1, 0
+    movei a2, 0
+    movei a3, 100
+    movei a4, 100
+    call lr, mu_rect
+    ldu.l a5, 12[s0]
+    ldu.l a4, 8[s0]
+    ldu.l a3, 4[s0]
+    ldu.l a2, 0[s0]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    # .str.7.35 -> a1
+    add.l a1, zero, 0x80013d8a
+    movei a6, 0
+    call lr, mu_begin_window_ex
+    st.l a0, 272[sp]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    call lr, mu_end_window
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    # .str.8.36 -> a1
+    add.l a1, zero, 0x80013d8e
+    movei a2, 0
+    call lr, mu_begin_panel_ex
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    call lr, mu_end_panel
+    smove a0, s1
+    movei a1, 0
+    movei a2, 0
+    movei a3, 5
+    movei a4, 5
+    call lr, mu_rect
+    smove a0, s2
+    movei a1, 1
+    movei a2, 2
+    movei a3, 3
+    movei a4, 4
+    call lr, mu_color
+    ldu.l a4, 12[s1]
+    ldu.l a3, 8[s1]
+    ldu.l a2, 4[s1]
+    ldu.l a1, 0[s1]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    smove a5, s2
+    call lr, mu_draw_rect
+    smove a0, s3
+    movei a1, 0
+    movei a2, 0
+    movei a3, 5
+    movei a4, 5
+    call lr, mu_rect
+    smove a0, s4
+    movei a1, 1
+    movei a2, 2
+    movei a3, 3
+    movei a4, 4
+    call lr, mu_color
+    ldu.l a4, 12[s3]
+    ldu.l a3, 8[s3]
+    ldu.l a2, 4[s3]
+    ldu.l a1, 0[s3]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    smove a5, s4
+    call lr, mu_draw_box
+    smove a0, s5
+    movei a1, 0
+    movei a2, 0
+    call lr, mu_vec2
+    smove a0, s6
+    movei a1, 1
+    movei a2, 2
+    movei a3, 3
+    movei a4, 4
+    call lr, mu_color
+    ldu.l a5, 4[s5]
+    ldu.l a4, 0[s5]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    movei a1, 0
+    # .str.9.37 -> a2
+    add.l a2, zero, 0x80013d94
+    movei a3, 3
+    smove a6, s6
+    call lr, mu_draw_text
+    smove a0, s7
+    movei a1, 0
+    movei a2, 0
+    movei a3, 5
+    movei a4, 5
+    call lr, mu_rect
+    smove a0, s8
+    movei a1, 1
+    movei a2, 2
+    movei a3, 3
+    movei a4, 4
+    call lr, mu_color
+    ldu.l a5, 12[s7]
+    ldu.l a4, 8[s7]
+    ldu.l a3, 4[s7]
+    ldu.l a2, 0[s7]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    movei a1, 1
+    smove a6, s8
+    call lr, mu_draw_icon
+    smove a0, s9
+    movei a1, 0
+    movei a2, 0
+    movei a3, 5
+    movei a4, 5
+    call lr, mu_rect
+    ldu.l a5, 12[s9]
+    ldu.l a4, 8[s9]
+    ldu.l a3, 4[s9]
+    ldu.l a2, 0[s9]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    movei a1, 1
+    movei a6, 0
+    movei a7, 0
+    call lr, mu_draw_control_frame
+    smove a0, s10
+    movei a1, 0
+    movei a2, 0
+    movei a3, 5
+    movei a4, 5
+    call lr, mu_rect
+    ldu.l a5, 12[s10]
+    ldu.l a4, 8[s10]
+    ldu.l a3, 4[s10]
+    ldu.l a2, 0[s10]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    # .str.9.37 -> a1
+    add.l a1, zero, 0x80013d94
+    movei a6, 0
+    movei a7, 0
+    call lr, mu_draw_control_text
+    ldu.l a0, 240[sp]
+    movei a1, 0
+    movei a2, 0
+    movei a3, 10
+    movei a4, 10
+    call lr, mu_rect
+    ldu.l t6, 240[sp]
+    ldu.l a1, 0[t6]
+    ldu.l t6, 240[sp]
+    add.l t6, t6, 4
+    ldu.l a2, 0[t6]
+    ldu.l t6, 240[sp]
+    add.l t6, t6, 8
+    ldu.l a3, 0[t6]
+    ldu.l t6, 240[sp]
+    add.l t6, t6, 12
+    ldu.l a4, 0[t6]
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    call lr, mu_push_clip_rect
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    call lr, mu_pop_clip_rect
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    # .str.10.38 -> a1
+    add.l a1, zero, 0x80013d98
+    movei a2, 2
+    call lr, mu_push_id
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    call lr, mu_pop_id
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    movei a1, 1
+    call lr, mu_set_focus
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    call lr, mu_get_current_container
+    smove a1, a0
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    call lr, mu_bring_to_front
+    # ctx -> a0
+    add.l a0, zero, 0x80011114
+    call lr, mu_end
+    movei a0, 0
+    ldu.q s10, 88[sp]
+    ldu.q s9, 80[sp]
     ldu.q s8, 72[sp]
-    add.l sp, sp, 120
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 280
     jump lr
-swap_bytes:
-    add.l sp, sp, -80
-    st.q s0, 0[sp]
-    st.q s1, 8[sp]
-    st.q s2, 16[sp]
-    st.q s3, 24[sp]
-    st.q s4, 32[sp]
-    st.q s5, 40[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    add.l s0, sp, 56
-    add.l s1, sp, 60
-    add.l s2, sp, 64
-    add.l s3, sp, 68
-    add.l s4, sp, 72
-    st.l t6, 56[sp]
-    st.l t7, 60[sp]
-    st.l t8, 64[sp]
-    st.l zero, 68[sp]
-.L991:
-    ldu.l t6, 0[s3]
-    ldu.l t7, 0[s2]
-    bgeu t6, t7, .L995
-    bra .L992
-.L995:
-    bra .L989
-.L992:
-    ldu.l t6, 0[s0]
-    ldu.l t7, 0[s3]
-    adds.l t8, t6, t7
-    ldu.b t6, 0[t8]
-    movei t0, 255
-    and t6, t6, t0
-    st.b t6, 0[s4]
-    ldu.l t6, 0[s1]
-    ldu.l t7, 0[s3]
-    adds.l t8, t6, t7
-    ldu.b t6, 0[t8]
-    and t6, t6, t0
-    ldu.l t7, 0[s0]
-    ldu.l t8, 0[s3]
-    adds.l s5, t7, t8
-    st.b t6, 0[s5]
-    ldu.b t6, 0[s4]
-    and t6, t6, t0
-    ldu.l t7, 0[s1]
-    ldu.l t8, 0[s3]
-    smove t1, t8
-    adds.l s5, t7, t8
-    st.b t6, 0[s5]
-    ldu.l t6, 0[s3]
-    add.l t7, t6, 1
-    st.l t7, 0[s3]
-    bra .L991
-.L989:
-    ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    ldu.q s3, 24[sp]
-    ldu.q s4, 32[sp]
-    ldu.q s5, 40[sp]
-    add.l sp, sp, 80
+twidth:
+    add.l sp, sp, -24
+    st.l a0, 0[sp]
+    st.l a1, 4[sp]
+    st.l a2, 8[sp]
+    ldu.l t1, 0[sp]
+    smove a0, a2
+    st.l t1, 12[sp]
+    st.l a1, 16[sp]
+    add.l sp, sp, 24
     jump lr
-sprintf:
-    add.l sp, sp, -56
-    st.q s0, 0[sp]
-    st.q s1, 8[sp]
-    st.q s2, 16[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    add.l s0, sp, 32
-    add.l s1, sp, 36
-    add.l s2, sp, 40
-    st.l t6, 32[sp]
-    st.l t7, 36[sp]
-    st.l t8, 40[sp]
-    st.l t7, 44[sp]
-    smove t1, t8
-    st.l t8, 48[sp]
-    smove t7, t6
-    st.b zero, 0[t6]
-    movei a0, 0
-    ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    add.l sp, sp, 56
-    jump lr
-fprintf:
-    add.l sp, sp, -104
-    st.q s0, 0[sp]
-    st.q s1, 8[sp]
-    st.q s2, 16[sp]
-    st.q s3, 24[sp]
-    st.q s4, 32[sp]
-    st.q s5, 40[sp]
-    st.q s6, 48[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    smove s0, a3
-    smove s1, a4
-    add.l s2, sp, 64
-    add.l s3, sp, 68
-    add.l s4, sp, 72
-    add.l s5, sp, 76
-    add.l s6, sp, 80
-    st.l t6, 64[sp]
-    st.l t7, 68[sp]
-    st.l t8, 72[sp]
-    st.l s0, 76[sp]
-    st.l s1, 80[sp]
-    st.l t6, 84[sp]
-    st.l t7, 88[sp]
-    st.l t8, 92[sp]
-    st.l s0, 96[sp]
-    smove t1, s1
-    st.l s1, 100[sp]
-    movei a0, 0
-    ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    ldu.q s3, 24[sp]
-    ldu.q s4, 32[sp]
-    ldu.q s5, 40[sp]
-    ldu.q s6, 48[sp]
-    add.l sp, sp, 104
-    jump lr
-abort:
+theight:
     add.l sp, sp, -8
+    st.l a0, 0[sp]
+    ldu.l t1, 0[sp]
+    movei a0, 10
+    st.l t1, 4[sp]
     add.l sp, sp, 8
     jump lr
-main:
-    add.l sp, sp, -104
+fmt_core:
+    add.l sp, sp, -368
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     st.q s1, 16[sp]
     st.q s2, 24[sp]
     st.q s3, 32[sp]
-    add.l s0, sp, 48
-    add.l s1, sp, 52
-    add.l s2, sp, 68
-    add.l s3, sp, 72
-    st.l zero, 48[sp]
-    movei t0, 5
-    st.l t0, 68[sp]
-    # ctx -> a0
-    movei a0, (ctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l a0, a0, t5
-    call lr, mu_init
-    # text_width -> t0
-    movei t0, (text_width) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (text_width) & 0xFFFF
-    adds.l t0, t0, t5
-    # ctx -> t1
-    movei t1, (ctx) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l t1, t1, t5
-    st.l t0, 0[t1]
-    # text_height -> t0
-    movei t0, (text_height) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (text_height) & 0xFFFF
-    adds.l t0, t0, t5
-    # ctx + 4 -> t1
-    movei t1, (ctx + 4) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (ctx + 4) & 0xFFFF
-    adds.l t1, t1, t5
-    st.l t0, 0[t1]
-    # ctx -> a0
-    movei a0, (ctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l a0, a0, t5
-    call lr, mu_begin
-    smove a0, s3
-    movei a1, 10
-    movei a2, 10
-    movei a3, 200
-    movei a4, 180
-    call lr, mu_rect
-    ldu.l a2, 0[s3]
-    ldu.l a3, 4[s3]
-    ldu.l a4, 8[s3]
-    ldu.l a5, 12[s3]
-    # ctx -> a0
-    movei a0, (ctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l a0, a0, t5
-    # .str.28 -> a1
-    movei a1, (.str.28) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str.28) & 0xFFFF
-    adds.l a1, a1, t5
-    movei a6, 0
-    call lr, mu_begin_window_ex
-    smove t6, a0
-    beq a0, zero, .L1014
-    bra .L1008
-.L1014:
-    bra .L1013
-.L1008:
-    # ctx -> a0
-    movei a0, (ctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l a0, a0, t5
-    movei a1, 1
-    movei a2, 0
-    movei a3, 20
-    call lr, mu_layout_row
-    # ctx -> a0
-    movei a0, (ctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l a0, a0, t5
-    # .str.1.29 -> a1
-    movei a1, (.str.1.29) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str.1.29) & 0xFFFF
-    adds.l a1, a1, t5
-    call lr, mu_label
-    # ctx -> a0
-    movei a0, (ctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l a0, a0, t5
-    # .str.2.30 -> a1
-    movei a1, (.str.2.30) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str.2.30) & 0xFFFF
-    adds.l a1, a1, t5
-    movei a2, 0
-    movei a3, 1
-    call lr, mu_button_ex
-    smove t6, a0
-    beq a0, zero, .L1015
-    bra .L1009
-.L1015:
-    bra .L1010
-.L1009:
-    ldu.l t6, 0[s0]
-    add.l t7, t6, 1
-    st.l t7, 0[s0]
-.L1010:
-    # ctx -> a0
-    movei a0, (ctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l a0, a0, t5
-    # .str.3.31 -> a1
-    movei a1, (.str.3.31) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str.3.31) & 0xFFFF
-    adds.l a1, a1, t5
-    smove a2, s0
-    call lr, mu_checkbox
-    st.l a0, 88[sp]
-    smove a1, s1
-    # ctx -> a0
-    movei a0, (ctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l a0, a0, t5
-    movei a2, 16
-    movei a3, 0
-    call lr, mu_textbox_ex
-    st.l a0, 92[sp]
-    # ctx -> a0
-    movei a0, (ctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l a0, a0, t5
-    smove a1, s2
-    movei a2, 0
-    movei a3, 10
-    movei a4, 0
-    # .str.4.32 -> a5
-    movei a5, (.str.4.32) >> 16
-    movei t4, 16
-    lsl a5, a5, t4
-    movei t5, (.str.4.32) & 0xFFFF
-    adds.l a5, a5, t5
-    movei a6, 1
-    call lr, mu_slider_ex
-    st.l a0, 96[sp]
-    # ctx -> a0
-    movei a0, (ctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l a0, a0, t5
-    smove a1, s2
-    movei a2, 1
-    # .str.4.32 -> a3
-    movei a3, (.str.4.32) >> 16
-    movei t4, 16
-    lsl a3, a3, t4
-    movei t5, (.str.4.32) & 0xFFFF
-    adds.l a3, a3, t5
-    movei a4, 1
-    call lr, mu_number_ex
-    st.l a0, 100[sp]
-    # ctx -> a0
-    movei a0, (ctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l a0, a0, t5
-    # .str.5.33 -> a1
-    movei a1, (.str.5.33) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str.5.33) & 0xFFFF
-    adds.l a1, a1, t5
-    movei a2, 0
-    call lr, mu_begin_treenode_ex
-    smove t6, a0
-    beq a0, zero, .L1016
-    bra .L1011
-.L1016:
-    bra .L1012
-.L1011:
-    # ctx -> a0
-    movei a0, (ctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l a0, a0, t5
-    # .str.6.34 -> a1
-    movei a1, (.str.6.34) >> 16
-    movei t4, 16
-    lsl a1, a1, t4
-    movei t5, (.str.6.34) & 0xFFFF
-    adds.l a1, a1, t5
-    call lr, mu_label
-    # ctx -> a0
-    movei a0, (ctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l a0, a0, t5
-    call lr, mu_end_treenode
-.L1012:
-    # ctx -> a0
-    movei a0, (ctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l a0, a0, t5
-    call lr, mu_end_window
-.L1013:
-    # ctx -> a0
-    movei a0, (ctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (ctx) & 0xFFFF
-    adds.l a0, a0, t5
-    call lr, mu_end
-    # ctx + 292 -> t0
-    movei t0, (ctx + 292) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (ctx + 292) & 0xFFFF
-    adds.l t0, t0, t5
-    ldu.l a0, 0[t0]
-    ldu.l t7, 0[s0]
-    adds.l a0, a0, t7
-    ldu.l lr, 0[sp]
-    ldu.q s0, 8[sp]
-    ldu.q s1, 16[sp]
-    ldu.q s2, 24[sp]
-    ldu.q s3, 32[sp]
-    add.l sp, sp, 104
-    jump lr
-text_width:
-    add.l sp, sp, -48
-    st.q s0, 0[sp]
-    st.q s1, 8[sp]
-    st.q s2, 16[sp]
-    smove t6, a0
-    smove t7, a1
-    smove t8, a2
-    add.l s0, sp, 32
-    add.l s1, sp, 36
-    add.l s2, sp, 40
-    st.l t6, 32[sp]
-    st.l t7, 36[sp]
-    st.l t8, 40[sp]
-    smove t1, t6
-    st.l t6, 44[sp]
-    smove t6, t8
-    bge t8, zero, .L1025
-    bra .L1020
-.L1025:
-    bra .L1024
-.L1020:
-    st.l zero, 0[s2]
-.L1021:
-    ldu.l t6, 0[s1]
-    ldu.l t7, 0[s2]
-    smove t1, t7
-    adds.l t8, t6, t7
-    ldu.b t6, 0[t8]
+    st.q s4, 40[sp]
+    st.q s5, 48[sp]
+    st.q s6, 56[sp]
+    st.q s7, 64[sp]
+    st.q s8, 72[sp]
+    st.q s9, 80[sp]
+    st.q s10, 88[sp]
+    add.l s0, sp, 104
+    add.l s1, sp, 108
+    add.l s2, sp, 112
+    add.l s3, sp, 116
+    add.l s4, sp, 120
+    add.l s5, sp, 124
+    add.l s6, sp, 128
+    add.l s7, sp, 132
+    add.l s8, sp, 136
+    add.l s9, sp, 140
+    add.l s10, sp, 144
+    add.l t0, sp, 148
+    st.l t0, 152[sp]
+    add.l t0, sp, 156
+    st.l t0, 160[sp]
+    add.l t0, sp, 164
+    st.l t0, 168[sp]
+    add.l t0, sp, 172
+    st.l t0, 176[sp]
+    add.l t0, sp, 180
+    st.l t0, 184[sp]
+    add.l t0, sp, 188
+    st.l t0, 192[sp]
+    add.l t0, sp, 196
+    st.l t0, 200[sp]
+    add.l t0, sp, 204
+    st.l t0, 208[sp]
+    add.l t0, sp, 212
+    st.l t0, 216[sp]
+    add.l t0, sp, 220
+    st.l t0, 224[sp]
+    add.l t0, sp, 228
+    st.l t0, 232[sp]
+    add.l t0, sp, 236
+    st.l t0, 240[sp]
+    st.l a0, 104[sp]
+    st.l a1, 108[sp]
+    st.l a2, 112[sp]
+    st.l a3, 116[sp]
+    st.l a4, 120[sp]
+    st.l zero, 124[sp]
+    st.l zero, 128[sp]
+.L1036:
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
     movei t0, 255
-    and t6, t6, t0
-    beq t6, zero, .L1026
-    bra .L1022
-.L1026:
-    bra .L1024
-.L1022:
+    and t7, t7, t0
+    smove t6, t7
+    beq t7, zero, .L1118
+    bra .L1037
+.L1118:
+    bra .L1117
+.L1037:
+    st.l zero, 0[s7]
+    st.l zero, 0[s8]
+    st.l zero, 0[s9]
+    st.l zero, 0[s10]
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    movei t1, 37
+    beq t7, t1, .L1119
+    bra .L1038
+.L1119:
+    bra .L1039
+.L1038:
+    ldu.l t8, 0[s2]
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    add.l r0, t8, 1
+    st.l r0, 0[s2]
+    ldu.b r0, 0[t8]
+    movei t0, 255
+    and r0, r0, t0
+    smove a1, r0
+    smove t1, t6
+    callr lr, t6
+    ldu.l t6, 0[s5]
+    add.l t7, t6, 1
+    st.l t7, 0[s5]
+    bra .L1036
+.L1039:
     ldu.l t6, 0[s2]
     add.l t7, t6, 1
     st.l t7, 0[s2]
-    bra .L1021
-.L1024:
-    ldu.l a0, 0[s2]
-    movei t1, 7
-    mulu a0, t1
-    getmd P, a0
-    ldu.q s0, 0[sp]
-    ldu.q s1, 8[sp]
-    ldu.q s2, 16[sp]
-    add.l sp, sp, 48
-    jump lr
-text_height:
-    add.l sp, sp, -16
-    smove t6, a0
-    add.l t7, sp, 8
-    st.l t6, 8[sp]
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    movei t1, 37
+    bne t7, t1, .L1120
+    bra .L1040
+.L1120:
+    bra .L1042
+.L1040:
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
     smove t1, t6
-    st.l t6, 12[sp]
-    movei a0, 10
+    movei a1, 37
+    callr lr, t6
+    ldu.l t6, 0[s5]
+    add.l t7, t6, 1
+    st.l t7, 0[s5]
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 1
+    st.l t7, 0[s2]
+    bra .L1036
+.L1042:
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    movei t1, 45
+    bne t7, t1, .L1043
+    movei t7, 1
+    bra .L1045
+.L1043:
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    movei t1, 48
+    bne t7, t1, .L1044
+    movei t7, 1
+    bra .L1045
+.L1044:
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    movei t1, 43
+    se t7, t7, t1
+.L1045:
+    beq t7, zero, .L1123
+    bra .L1046
+.L1123:
+    bra .L1054
+.L1046:
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    movei t1, 45
+    bne t7, t1, .L1124
+    bra .L1047
+.L1124:
+    bra .L1048
+.L1047:
+    movei t0, 1
+    st.l t0, 0[s7]
+.L1048:
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    movei t1, 48
+    bne t7, t1, .L1125
+    bra .L1049
+.L1125:
+    bra .L1050
+.L1049:
+    movei t0, 1
+    st.l t0, 0[s8]
+.L1050:
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    movei t1, 43
+    bne t7, t1, .L1126
+    bra .L1051
+.L1126:
+    bra .L1052
+.L1051:
+    movei t0, 1
+    st.l t0, 0[s9]
+.L1052:
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 1
+    st.l t7, 0[s2]
+    bra .L1042
+.L1054:
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    movei t1, 48
+    blt t7, t1, .L1127
+    bra .L1055
+.L1127:
+    movei t7, 0
+    bra .L1056
+.L1055:
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    movei t1, 57
+    slts t7, t1, t7
+    se t7, t7, zero
+.L1056:
+    beq t7, zero, .L1128
+    bra .L1057
+.L1128:
+    bra .L1058
+.L1057:
+    ldu.l t6, 0[s10]
+    movei t1, 10
+    mulu t6, t1
+    getmd P, t7
+    ldu.l t6, 0[s2]
+    ldu.b t8, 0[t6]
+    movei t0, 255
+    and t8, t8, t0
+    add.l t8, t8, -48
+    adds.l t6, t7, t8
+    st.l t6, 0[s10]
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 1
+    st.l t7, 0[s2]
+    bra .L1054
+.L1058:
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    movei t1, 108
+    bne t7, t1, .L1059
+    bra .L1060
+.L1059:
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    movei t1, 104
+    bne t7, t1, .L1130
+    bra .L1060
+.L1130:
+    bra .L1061
+.L1060:
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 1
+    st.l t7, 0[s2]
+.L1061:
+    ldu.l t1, 152[sp]
+    ldu.l t6, 0[s2]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    st.b t7, 0[t1]
+    ldu.l t0, 152[sp]
+    ldu.b t6, 0[t0]
+    movei t0, 255
+    and t6, t6, t0
+    smove t7, t6
+    bne t6, zero, .L1131
+    bra .L1117
+.L1131:
+    bra .L1063
+    bra .L1117
+.L1063:
+    ldu.l t6, 0[s2]
+    add.l t7, t6, 1
+    st.l t7, 0[s2]
+    ldu.l t7, 0[s4]
+    ldu.l t6, 0[s6]
+    bge t6, t7, .L1132
+    bra .L1064
+.L1132:
+    bra .L1065
+.L1064:
+    ldu.l t7, 0[s6]
+    ldu.l t6, 0[s3]
+    lsl t1, t7, 2
+    add.l t0, t6, t7<<2
+    ldu.l t6, 0[t0]
+    bra .L1066
+.L1065:
+    movei t6, 0
+.L1066:
+    ldu.l t1, 160[sp]
+    st.l t6, 0[t1]
+    ldu.l t6, 0[s6]
+    add.l t7, t6, 1
+    st.l t7, 0[s6]
+    ldu.l t0, 152[sp]
+    ldu.b t6, 0[t0]
+    movei t0, 255
+    and t6, t6, t0
+    smove t7, t6
+    movei t1, 99
+    beq t6, t1, .L1134
+    bra .L1133
+.L1134:
+    bra .L1067
+.L1133:
+    movei t1, 115
+    beq t7, t1, .L1136
+    bra .L1135
+.L1136:
+    bra .L1083
+.L1135:
+    movei t1, 100
+    beq t7, t1, .L1138
+    bra .L1137
+.L1138:
+    bra .L1104
+.L1137:
+    movei t1, 105
+    beq t7, t1, .L1140
+    bra .L1139
+.L1140:
+    bra .L1104
+.L1139:
+    movei t1, 117
+    beq t7, t1, .L1142
+    bra .L1141
+.L1142:
+    bra .L1110
+.L1141:
+    movei t1, 120
+    beq t7, t1, .L1144
+    bra .L1143
+.L1144:
+    bra .L1111
+.L1143:
+    movei t1, 88
+    beq t7, t1, .L1146
+    bra .L1145
+.L1146:
+    bra .L1112
+.L1145:
+    movei t1, 111
+    beq t7, t1, .L1148
+    bra .L1147
+.L1148:
+    bra .L1113
+.L1147:
+    movei t1, 112
+    beq t7, t1, .L1150
+    bra .L1115
+.L1150:
+    bra .L1114
+    bra .L1115
+.L1067:
+    ldu.l t1, 168[sp]
+    ldu.l t0, 160[sp]
+    ldu.l t6, 0[t0]
+    and t7, t6, 255
+    st.l t7, 0[t1]
+    ldu.l t6, 0[s7]
+    beq t6, zero, .L1068
+    bra .L1073
+.L1068:
+    ldu.l t6, 0[s10]
+    movei t0, 1
+    bge t0, t6, .L1152
+    bra .L1069
+.L1152:
+    bra .L1073
+.L1069:
+    ldu.l t1, 176[sp]
+    ldu.l t6, 0[s10]
+    add.l t7, t6, -1
+    st.l t7, 0[t1]
+.L1070:
+    ldu.l t1, 176[sp]
+    ldu.l t0, 176[sp]
+    ldu.l t6, 0[t0]
+    add.l t7, t6, -1
+    st.l t7, 0[t1]
+    bge zero, t6, .L1153
+    bra .L1071
+.L1153:
+    bra .L1073
+.L1071:
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    smove t1, t6
+    movei a1, 32
+    callr lr, t6
+    bra .L1070
+.L1073:
+    ldu.l t0, 168[sp]
+    ldu.l a1, 0[t0]
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    smove t1, t6
+    callr lr, t6
+    ldu.l t6, 0[s7]
+    beq t6, zero, .L1154
+    bra .L1074
+.L1154:
+    bra .L1079
+.L1074:
+    ldu.l t6, 0[s10]
+    movei t0, 1
+    bge t0, t6, .L1155
+    bra .L1075
+.L1155:
+    bra .L1079
+.L1075:
+    ldu.l t1, 184[sp]
+    ldu.l t6, 0[s10]
+    add.l t7, t6, -1
+    st.l t7, 0[t1]
+.L1076:
+    ldu.l t1, 184[sp]
+    ldu.l t0, 184[sp]
+    ldu.l t6, 0[t0]
+    add.l t7, t6, -1
+    st.l t7, 0[t1]
+    bge zero, t6, .L1156
+    bra .L1077
+.L1156:
+    bra .L1079
+.L1077:
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    smove t1, t6
+    movei a1, 32
+    callr lr, t6
+    bra .L1076
+.L1079:
+    ldu.l t6, 0[s10]
+    movei t0, 1
+    bge t0, t6, .L1157
+    bra .L1080
+.L1157:
+    bra .L1081
+.L1080:
+    ldu.l t6, 0[s10]
+    bra .L1082
+.L1081:
+    movei t6, 1
+.L1082:
+    ldu.l t7, 0[s5]
+    adds.l t8, t7, t6
+    st.l t8, 0[s5]
+    bra .L1036
+.L1083:
+    ldu.l t1, 192[sp]
+    ldu.l t0, 160[sp]
+    ldu.l t6, 0[t0]
+    smove t7, t6
+    st.l t6, 0[t1]
+    ldu.l t0, 192[sp]
+    ldu.l t6, 0[t0]
+    bne t6, zero, .L1158
+    bra .L1084
+.L1158:
+    bra .L1085
+.L1084:
+    ldu.l t1, 192[sp]
+    # .str.39 -> t0
+    add.l t0, zero, 0x80013d9b
+    st.l t0, 0[t1]
+.L1085:
+    ldu.l t0, 192[sp]
+    ldu.l a0, 0[t0]
+    call lr, strlen
+    ldu.l t1, 200[sp]
+    st.l a0, 0[t1]
+    ldu.l t6, 0[s7]
+    beq t6, zero, .L1086
+    bra .L1092
+.L1086:
+    ldu.l t0, 200[sp]
+    ldu.l t7, 0[t0]
+    ldu.l t6, 0[s10]
+    bge t7, t6, .L1160
+    bra .L1087
+.L1160:
+    bra .L1092
+.L1087:
+    ldu.l t1, 208[sp]
+    ldu.l t0, 200[sp]
+    ldu.l t7, 0[t0]
+    ldu.l t6, 0[s10]
+    subs.l t8, t6, t7
+    st.l t8, 0[t1]
+.L1088:
+    ldu.l t1, 208[sp]
+    ldu.l t0, 208[sp]
+    ldu.l t6, 0[t0]
+    add.l t7, t6, -1
+    st.l t7, 0[t1]
+    bge zero, t6, .L1161
+    bra .L1089
+.L1161:
+    bra .L1092
+.L1089:
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    smove t1, t6
+    movei a1, 32
+    callr lr, t6
+    bra .L1088
+.L1092:
+    ldu.l t0, 192[sp]
+    ldu.l t6, 0[t0]
+    ldu.b t7, 0[t6]
+    movei t0, 255
+    and t7, t7, t0
+    smove t6, t7
+    beq t7, zero, .L1162
+    bra .L1093
+.L1162:
+    bra .L1094
+.L1093:
+    ldu.l t1, 192[sp]
+    ldu.l t0, 192[sp]
+    ldu.l t8, 0[t0]
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    add.l r0, t8, 1
+    st.l r0, 0[t1]
+    ldu.b r0, 0[t8]
+    movei t0, 255
+    and r0, r0, t0
+    smove a1, r0
+    smove t1, t6
+    callr lr, t6
+    bra .L1092
+.L1094:
+    ldu.l t6, 0[s7]
+    beq t6, zero, .L1163
+    bra .L1095
+.L1163:
+    bra .L1100
+.L1095:
+    ldu.l t0, 200[sp]
+    ldu.l t7, 0[t0]
+    ldu.l t6, 0[s10]
+    bge t7, t6, .L1164
+    bra .L1096
+.L1164:
+    bra .L1100
+.L1096:
+    ldu.l t1, 216[sp]
+    ldu.l t0, 200[sp]
+    ldu.l t7, 0[t0]
+    ldu.l t6, 0[s10]
+    subs.l t8, t6, t7
+    st.l t8, 0[t1]
+.L1097:
+    ldu.l t1, 216[sp]
+    ldu.l t0, 216[sp]
+    ldu.l t6, 0[t0]
+    add.l t7, t6, -1
+    st.l t7, 0[t1]
+    bge zero, t6, .L1165
+    bra .L1098
+.L1165:
+    bra .L1100
+.L1098:
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    smove t1, t6
+    movei a1, 32
+    callr lr, t6
+    bra .L1097
+.L1100:
+    ldu.l t0, 200[sp]
+    ldu.l t7, 0[t0]
+    ldu.l t6, 0[s10]
+    bge t7, t6, .L1166
+    bra .L1101
+.L1166:
+    bra .L1102
+.L1101:
+    ldu.l t6, 0[s10]
+    bra .L1103
+.L1102:
+    ldu.l t0, 200[sp]
+    ldu.l t7, 0[t0]
+    smove t6, t7
+.L1103:
+    ldu.l t7, 0[s5]
+    adds.l t8, t7, t6
+    st.l t8, 0[s5]
+    bra .L1036
+.L1104:
+    ldu.l t1, 224[sp]
+    ldu.l t0, 160[sp]
+    ldu.l t6, 0[t0]
+    st.l t6, 0[t1]
+    ldu.l t1, 232[sp]
+    st.b zero, 0[t1]
+    ldu.l t0, 224[sp]
+    ldu.l t6, 0[t0]
+    bge t6, zero, .L1167
+    bra .L1105
+.L1167:
+    bra .L1106
+.L1105:
+    ldu.l t1, 232[sp]
+    movei t0, 45
+    st.b t0, 0[t1]
+    ldu.l t1, 240[sp]
+    ldu.l t0, 224[sp]
+    ldu.l t6, 0[t0]
+    add.l t7, t6, 1
+    subs.l t6, zero, t7
+    add.l t7, t6, 1
+    st.l t7, 0[t1]
+    bra .L1109
+.L1106:
+    ldu.l t6, 0[s9]
+    beq t6, zero, .L1168
+    bra .L1107
+.L1168:
+    bra .L1108
+.L1107:
+    ldu.l t1, 232[sp]
+    movei t0, 43
+    st.b t0, 0[t1]
+.L1108:
+    ldu.l t1, 240[sp]
+    ldu.l t0, 224[sp]
+    ldu.l t6, 0[t0]
+    st.l t6, 0[t1]
+.L1109:
+    ldu.l r0, 0[s8]
+    ldu.l t0, 240[sp]
+    ldu.l a2, 0[t0]
+    ldu.l a1, 0[s1]
+    ldu.l a0, 0[s0]
+    sen fp, r0, zero
+    move t2, fp
+    movei t0, 1
+    and t2, t2, t0
+    movei t1, 2
+    smove r0, zero
+    cmove.ne r0, fp, t1
+    st.q t2, 248[sp]
+    ldu.l fp, 0[s7]
+    sen t2, fp, zero
+    st.l t2, 256[sp]
+    move t2, t2
+    movei t0, 1
+    and t2, t2, t0
+    st.q t2, 264[sp]
+    ldu.l a5, 0[s10]
+    ldu.l t0, 256[sp]
+    movei t1, 4
+    smove fp, zero
+    cmove.ne fp, t0, t1
+    ldu.l t0, 232[sp]
+    ldu.b a6, 0[t0]
+    or a4, r0, fp
+    movei t0, 255
+    and a6, a6, t0
+    movei a3, 10
+    call lr, print_unsigned
+    ldu.l t6, 0[s5]
+    adds.l t7, t6, a0
+    st.l t7, 0[s5]
+    bra .L1036
+.L1110:
+    ldu.l r0, 0[s8]
+    ldu.l t0, 160[sp]
+    ldu.l a2, 0[t0]
+    ldu.l a1, 0[s1]
+    ldu.l a0, 0[s0]
+    sen fp, r0, zero
+    move t2, fp
+    movei t0, 1
+    and t2, t2, t0
+    movei t1, 2
+    smove r0, zero
+    cmove.ne r0, fp, t1
+    st.q t2, 272[sp]
+    ldu.l fp, 0[s7]
+    sen t2, fp, zero
+    st.l t2, 280[sp]
+    move t2, t2
+    movei t0, 1
+    and t2, t2, t0
+    st.q t2, 288[sp]
+    ldu.l a5, 0[s10]
+    ldu.l t0, 280[sp]
+    movei t1, 4
+    smove fp, zero
+    cmove.ne fp, t0, t1
+    or a4, r0, fp
+    movei a3, 10
+    movei a6, 0
+    call lr, print_unsigned
+    ldu.l t6, 0[s5]
+    adds.l t7, t6, a0
+    st.l t7, 0[s5]
+    bra .L1036
+.L1111:
+    ldu.l r0, 0[s8]
+    ldu.l t0, 160[sp]
+    ldu.l a2, 0[t0]
+    ldu.l a1, 0[s1]
+    ldu.l a0, 0[s0]
+    sen fp, r0, zero
+    move t2, fp
+    movei t0, 1
+    and t2, t2, t0
+    movei t1, 2
+    smove r0, zero
+    cmove.ne r0, fp, t1
+    st.q t2, 296[sp]
+    ldu.l fp, 0[s7]
+    sen t2, fp, zero
+    st.l t2, 304[sp]
+    move t2, t2
+    movei t0, 1
+    and t2, t2, t0
+    st.q t2, 312[sp]
+    ldu.l a5, 0[s10]
+    ldu.l t0, 304[sp]
+    movei t1, 4
+    smove fp, zero
+    cmove.ne fp, t0, t1
+    or a4, r0, fp
+    movei a3, 16
+    movei a6, 0
+    call lr, print_unsigned
+    ldu.l t6, 0[s5]
+    adds.l t7, t6, a0
+    st.l t7, 0[s5]
+    bra .L1036
+.L1112:
+    ldu.l r0, 0[s8]
+    ldu.l t0, 160[sp]
+    ldu.l a2, 0[t0]
+    ldu.l a1, 0[s1]
+    ldu.l a0, 0[s0]
+    sen fp, r0, zero
+    move t2, fp
+    movei t0, 1
+    and t2, t2, t0
+    movei t1, 2
+    smove r0, zero
+    cmove.ne r0, fp, t1
+    or fp, r0, 1
+    st.q t2, 320[sp]
+    ldu.l r0, 0[s7]
+    sen t2, r0, zero
+    st.l t2, 328[sp]
+    move t2, t2
+    movei t0, 1
+    and t2, t2, t0
+    st.q t2, 336[sp]
+    ldu.l a5, 0[s10]
+    ldu.l t0, 328[sp]
+    movei t1, 4
+    smove r0, zero
+    cmove.ne r0, t0, t1
+    or a4, fp, r0
+    movei a3, 16
+    movei a6, 0
+    call lr, print_unsigned
+    ldu.l t6, 0[s5]
+    adds.l t7, t6, a0
+    st.l t7, 0[s5]
+    bra .L1036
+.L1113:
+    ldu.l r0, 0[s8]
+    ldu.l t0, 160[sp]
+    ldu.l a2, 0[t0]
+    ldu.l a1, 0[s1]
+    ldu.l a0, 0[s0]
+    sen fp, r0, zero
+    move t2, fp
+    movei t0, 1
+    and t2, t2, t0
+    movei t1, 2
+    smove r0, zero
+    cmove.ne r0, fp, t1
+    st.q t2, 344[sp]
+    ldu.l fp, 0[s7]
+    sen t2, fp, zero
+    st.l t2, 352[sp]
+    move t2, t2
+    movei t0, 1
+    and t2, t2, t0
+    st.q t2, 360[sp]
+    ldu.l a5, 0[s10]
+    ldu.l t0, 352[sp]
+    movei t1, 4
+    smove fp, zero
+    cmove.ne fp, t0, t1
+    or a4, r0, fp
+    movei a3, 8
+    movei a6, 0
+    call lr, print_unsigned
+    ldu.l t6, 0[s5]
+    adds.l t7, t6, a0
+    st.l t7, 0[s5]
+    bra .L1036
+.L1114:
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    movei a1, 48
+    callr lr, t6
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    smove t1, t6
+    movei a1, 120
+    callr lr, t6
+    ldu.l t6, 0[s5]
+    add.l t7, t6, 2
+    st.l t7, 0[s5]
+    ldu.l t0, 160[sp]
+    ldu.l a2, 0[t0]
+    ldu.l a1, 0[s1]
+    ldu.l a0, 0[s0]
+    movei a3, 16
+    movei a4, 0
+    movei a5, 0
+    movei a6, 0
+    call lr, print_unsigned
+    ldu.l t6, 0[s5]
+    adds.l t7, t6, a0
+    st.l t7, 0[s5]
+    bra .L1036
+.L1115:
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    movei a1, 37
+    callr lr, t6
+    ldu.l t0, 152[sp]
+    ldu.b t8, 0[t0]
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    movei t0, 255
+    and t8, t8, t0
+    smove a1, t8
+    smove t1, t6
+    callr lr, t6
+    ldu.l t6, 0[s5]
+    add.l t7, t6, 2
+    st.l t7, 0[s5]
+    bra .L1036
+.L1117:
+    ldu.l a0, 0[s5]
+    ldu.q s10, 88[sp]
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 368
+    jump lr
+print_unsigned:
+    add.l sp, sp, -256
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    st.q s4, 40[sp]
+    st.q s5, 48[sp]
+    st.q s6, 56[sp]
+    st.q s7, 64[sp]
+    st.q s8, 72[sp]
+    st.q s9, 80[sp]
+    st.q s10, 88[sp]
+    add.l s0, sp, 104
+    add.l s1, sp, 108
+    add.l t6, sp, 112
+    add.l t7, sp, 116
+    add.l s2, sp, 124
+    add.l s3, sp, 128
+    add.l r0, sp, 132
+    add.l s4, sp, 136
+    add.l s5, sp, 140
+    add.l s6, sp, 144
+    add.l s7, sp, 176
+    add.l s8, sp, 180
+    add.l s9, sp, 184
+    add.l s10, sp, 188
+    add.l t0, sp, 192
+    and t2, a4, 1
+    sen fp, t2, zero
+    st.l t0, 196[sp]
+    st.l a0, 104[sp]
+    st.l a1, 108[sp]
+    st.l a2, 112[sp]
+    st.l a3, 116[sp]
+    st.l a4, 120[sp]
+    st.l a5, 124[sp]
+    st.b a6, 128[sp]
+    st.l t2, 200[sp]
+    move t2, fp
+    movei t0, 1
+    and t2, t2, t0
+    # .str.1.40 -> t1
+    add.l t1, zero, 0x80013da2
+    st.q t2, 208[sp]
+    # .str.2.41 -> t2
+    add.l t2, zero, 0x80013db3
+    smove t3, t2
+    cmove.ne t3, fp, t1
+    and t2, a4, 2
+    sen fp, t2, zero
+    movei t0, 1
+    st.l t3, 216[sp]
+    st.l t3, 132[sp]
+    st.l t2, 220[sp]
+    and t2, fp, t0
+    and t8, a4, 4
+    sen fp, t8, zero
+    movei t0, 1
+    and t8, fp, t0
+    st.l t2, 224[sp]
+    st.l t2, 136[sp]
+    st.l t8, 140[sp]
+    smove t8, a2
+    st.l zero, 176[sp]
+    bne a2, zero, .L1206
+    bra .L1172
+.L1206:
+    bra .L1174
+.L1172:
+    ldu.l t8, 0[s7]
+    add.l fp, t8, 1
+    smove t1, t8
+    st.l fp, 0[s7]
+    adds.l fp, s6, t8
+    movei t0, 48
+    st.b t0, 0[fp]
+    bra .L1177
+.L1174:
+    ldu.l t8, 0[t6]
+    beq t8, zero, .L1207
+    bra .L1175
+.L1207:
+    bra .L1177
+.L1175:
+    ldu.l t1, 0[t7]
+    ldu.l fp, 0[t6]
+    ldu.l t8, 0[r0]
+    st.l t1, 228[sp]
+    divu fp, t1
+    getmd Q, t3
+    mulu t3, t1
+    getmd P, t3
+    subs.l t2, fp, t3
+    st.l t2, 232[sp]
+    ldu.l fp, 0[s7]
+    adds.l t0, t8, t2
+    ldu.b t8, 0[t0]
+    movei t0, 255
+    and t8, t8, t0
+    add.l t2, fp, 1
+    st.l t2, 236[sp]
+    st.l t2, 0[s7]
+    adds.l t2, s6, fp
+    smove t1, t2
+    st.l t2, 240[sp]
+    st.b t8, 0[t2]
+    ldu.l fp, 0[t6]
+    ldu.l t8, 0[t7]
+    divu fp, t8
+    getmd Q, t2
+    smove t0, t2
+    st.l t2, 244[sp]
+    st.l t2, 0[t6]
+    bra .L1174
+.L1177:
+    ldu.b t7, 0[s3]
+    ldu.l t6, 0[s7]
+    movei t0, 255
+    and t7, t7, t0
+    sen t7, t7, zero
+    move t2, t7
+    movei t0, 1
+    and t2, t2, t0
+    movei t1, 1
+    smove t8, zero
+    cmove.ne t8, t7, t1
+    adds.l t7, t6, t8
+    st.q t2, 248[sp]
+    st.l t7, 0[s8]
+    ldu.l t6, 0[s5]
+    beq t6, zero, .L1178
+    bra .L1184
+.L1178:
+    ldu.l t6, 0[s4]
+    beq t6, zero, .L1179
+    bra .L1184
+.L1179:
+    ldu.l t7, 0[s8]
+    ldu.l t6, 0[s2]
+    bge t7, t6, .L1210
+    bra .L1180
+.L1210:
+    bra .L1184
+.L1180:
+    ldu.l t7, 0[s8]
+    ldu.l t6, 0[s2]
+    subs.l t8, t6, t7
+    st.l t8, 0[s9]
+.L1181:
+    ldu.l t6, 0[s9]
+    add.l t7, t6, -1
+    st.l t7, 0[s9]
+    bge zero, t6, .L1211
+    bra .L1182
+.L1211:
+    bra .L1184
+.L1182:
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    smove t1, t6
+    movei a1, 32
+    callr lr, t6
+    bra .L1181
+.L1184:
+    ldu.b t6, 0[s3]
+    movei t0, 255
+    and t6, t6, t0
+    beq t6, zero, .L1212
+    bra .L1185
+.L1212:
+    bra .L1186
+.L1185:
+    ldu.b t8, 0[s3]
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    movei t0, 255
+    and t8, t8, t0
+    smove a1, t8
+    smove t1, t6
+    callr lr, t6
+.L1186:
+    ldu.l t6, 0[s5]
+    beq t6, zero, .L1187
+    bra .L1194
+.L1187:
+    ldu.l t6, 0[s4]
+    beq t6, zero, .L1214
+    bra .L1188
+.L1214:
+    bra .L1194
+.L1188:
+    ldu.l t7, 0[s8]
+    ldu.l t6, 0[s2]
+    bge t7, t6, .L1215
+    bra .L1189
+.L1215:
+    bra .L1194
+.L1189:
+    ldu.l t7, 0[s8]
+    ldu.l t6, 0[s2]
+    subs.l t8, t6, t7
+    st.l t8, 0[s10]
+.L1190:
+    ldu.l t6, 0[s10]
+    add.l t7, t6, -1
+    st.l t7, 0[s10]
+    bge zero, t6, .L1216
+    bra .L1191
+.L1216:
+    bra .L1194
+.L1191:
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    smove t1, t6
+    movei a1, 48
+    callr lr, t6
+    bra .L1190
+.L1194:
+    ldu.l t6, 0[s7]
+    bge zero, t6, .L1217
+    bra .L1195
+.L1217:
+    bra .L1196
+.L1195:
+    ldu.l t8, 0[s7]
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    add.l r0, t8, -1
+    adds.l t0, s6, r0
+    st.l r0, 0[s7]
+    ldu.b r0, 0[t0]
+    movei t0, 255
+    and r0, r0, t0
+    smove a1, r0
+    smove t1, t6
+    callr lr, t6
+    bra .L1194
+.L1196:
+    ldu.l t6, 0[s5]
+    beq t6, zero, .L1218
+    bra .L1197
+.L1218:
+    bra .L1202
+.L1197:
+    ldu.l t7, 0[s8]
+    ldu.l t6, 0[s2]
+    bge t7, t6, .L1219
+    bra .L1198
+.L1219:
+    bra .L1202
+.L1198:
+    ldu.l t1, 196[sp]
+    ldu.l t7, 0[s8]
+    ldu.l t6, 0[s2]
+    subs.l t8, t6, t7
+    st.l t8, 0[t1]
+.L1199:
+    ldu.l t1, 196[sp]
+    ldu.l t0, 196[sp]
+    ldu.l t6, 0[t0]
+    add.l t7, t6, -1
+    st.l t7, 0[t1]
+    bge zero, t6, .L1220
+    bra .L1200
+.L1220:
+    bra .L1202
+.L1200:
+    ldu.l a0, 0[s1]
+    ldu.l t6, 0[s0]
+    smove t1, t6
+    movei a1, 32
+    callr lr, t6
+    bra .L1199
+.L1202:
+    ldu.l t7, 0[s8]
+    ldu.l t6, 0[s2]
+    bge t7, t6, .L1221
+    bra .L1203
+.L1221:
+    bra .L1204
+.L1203:
+    ldu.l a0, 0[s2]
+    bra .L1170
+.L1204:
+    ldu.l a0, 0[s8]
+.L1170:
+    ldu.q s10, 88[sp]
+    ldu.q s9, 80[sp]
+    ldu.q s8, 72[sp]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 256
+    jump lr
+sprintf:
+    add.l sp, sp, -136
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    st.q s4, 40[sp]
+    st.q s5, 48[sp]
+    st.q s6, 56[sp]
+    st.q s7, 64[sp]
+    add.l s3, sp, 104
+    add.l s4, sp, 108
+    add.l s5, sp, 132
+    st.l a0, 72[sp]
+    st.l a1, 76[sp]
+    st.l a2, 80[sp]
+    st.l a3, 84[sp]
+    st.l a4, 88[sp]
+    st.l a5, 92[sp]
+    st.l a6, 96[sp]
+    st.l a7, 100[sp]
+    st.l a2, 108[sp]
+    st.l a3, 112[sp]
+    st.l a4, 116[sp]
+    st.l a5, 120[sp]
+    st.l a6, 124[sp]
+    st.l a7, 128[sp]
+    st.l a0, 104[sp]
+    ldu.l a2, 76[sp]
+    smove a1, s3
+    smove a3, s4
+    # sbuf_out -> a0
+    add.l a0, zero, 0x104b0
+    movei a4, 6
+    call lr, fmt_core
+    st.l a0, 0[s5]
+    ldu.l t7, 0[s3]
+    st.b zero, 0[t7]
+    ldu.l a0, 0[s5]
+    ldu.q s7, 64[sp]
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 136
+    jump lr
+sbuf_out:
+    add.l sp, sp, -16
+    st.l a0, 0[sp]
+    st.l a1, 4[sp]
+    ldu.l r0, 0[sp]
+    st.l r0, 8[sp]
+    ldu.l t6, 0[r0]
+    movei t0, 255
+    and t7, a1, t0
+    smove t8, r0
+    add.l r0, t6, 1
+    st.l r0, 0[t8]
+    st.b t7, 0[t6]
     add.l sp, sp, 16
+    jump lr
+atoi:
+    add.l sp, sp, -32
+    st.q s0, 0[sp]
+    st.q s1, 8[sp]
+    add.l t6, sp, 16
+    add.l t7, sp, 20
+    add.l t8, sp, 24
+    add.l r0, sp, 28
+    smove fp, a0
+    st.l a0, 20[sp]
+    st.l zero, 24[sp]
+    st.l zero, 28[sp]
+    bne a0, zero, .L1254
+    bra .L1231
+.L1254:
+    bra .L1233
+.L1231:
+    st.l zero, 0[t6]
+    bra .L1253
+.L1233:
+    ldu.l fp, 0[t7]
+    ldu.b s0, 0[fp]
+    movei t0, 255
+    and s0, s0, t0
+    smove fp, s0
+    movei t1, 32
+    bne s0, t1, .L1234
+    movei s0, 1
+    bra .L1239
+.L1234:
+    ldu.l fp, 0[t7]
+    ldu.b s0, 0[fp]
+    movei t0, 255
+    and s0, s0, t0
+    smove fp, s0
+    movei t1, 9
+    bne s0, t1, .L1235
+    movei s0, 1
+    bra .L1239
+.L1235:
+    ldu.l fp, 0[t7]
+    ldu.b s0, 0[fp]
+    movei t0, 255
+    and s0, s0, t0
+    smove fp, s0
+    movei t1, 10
+    bne s0, t1, .L1236
+    movei s0, 1
+    bra .L1239
+.L1236:
+    ldu.l fp, 0[t7]
+    ldu.b s0, 0[fp]
+    movei t0, 255
+    and s0, s0, t0
+    smove fp, s0
+    movei t1, 13
+    bne s0, t1, .L1237
+    movei s0, 1
+    bra .L1239
+.L1237:
+    ldu.l fp, 0[t7]
+    ldu.b s0, 0[fp]
+    movei t0, 255
+    and s0, s0, t0
+    smove fp, s0
+    movei t1, 12
+    bne s0, t1, .L1238
+    movei s0, 1
+    bra .L1239
+.L1238:
+    ldu.l fp, 0[t7]
+    ldu.b s0, 0[fp]
+    movei t0, 255
+    and s0, s0, t0
+    smove fp, s0
+    movei t1, 11
+    se s0, s0, t1
+.L1239:
+    beq s0, zero, .L1260
+    bra .L1240
+.L1260:
+    bra .L1241
+.L1240:
+    ldu.l fp, 0[t7]
+    add.l s0, fp, 1
+    st.l s0, 0[t7]
+    bra .L1233
+.L1241:
+    ldu.l fp, 0[t7]
+    ldu.b s0, 0[fp]
+    movei t0, 255
+    and s0, s0, t0
+    smove fp, s0
+    movei t1, 43
+    bne s0, t1, .L1242
+    bra .L1243
+.L1242:
+    ldu.l fp, 0[t7]
+    ldu.b s0, 0[fp]
+    movei t0, 255
+    and s0, s0, t0
+    smove fp, s0
+    movei t1, 45
+    bne s0, t1, .L1262
+    bra .L1243
+.L1262:
+    bra .L1245
+.L1243:
+    ldu.l fp, 0[t7]
+    ldu.b s0, 0[fp]
+    movei t0, 255
+    and s0, s0, t0
+    movei t1, 45
+    se s0, s0, t1
+    movei t0, 1
+    and fp, s0, t0
+    st.l fp, 0[r0]
+    ldu.l fp, 0[t7]
+    add.l s0, fp, 1
+    st.l s0, 0[t7]
+.L1245:
+    ldu.l fp, 0[t7]
+    ldu.b s0, 0[fp]
+    movei t0, 255
+    and s0, s0, t0
+    smove fp, s0
+    movei t1, 48
+    blt s0, t1, .L1263
+    bra .L1246
+.L1263:
+    movei s0, 0
+    bra .L1247
+.L1246:
+    ldu.l fp, 0[t7]
+    ldu.b s0, 0[fp]
+    movei t0, 255
+    and s0, s0, t0
+    smove fp, s0
+    movei t1, 57
+    slts s0, t1, s0
+    se s0, s0, zero
+.L1247:
+    beq s0, zero, .L1264
+    bra .L1248
+.L1264:
+    bra .L1249
+.L1248:
+    ldu.l fp, 0[t8]
+    movei t1, 10
+    mulu fp, t1
+    getmd P, s0
+    ldu.l fp, 0[t7]
+    ldu.b s1, 0[fp]
+    movei t0, 255
+    and s1, s1, t0
+    add.l s1, s1, -48
+    adds.l fp, s0, s1
+    st.l fp, 0[t8]
+    ldu.l fp, 0[t7]
+    add.l s0, fp, 1
+    st.l s0, 0[t7]
+    bra .L1245
+.L1249:
+    ldu.l fp, 0[r0]
+    beq fp, zero, .L1265
+    bra .L1250
+.L1265:
+    bra .L1251
+.L1250:
+    ldu.l t7, 0[t8]
+    subs.l r0, zero, t7
+    bra .L1252
+.L1251:
+    ldu.l t7, 0[t8]
+    smove r0, t7
+.L1252:
+    st.l r0, 0[t6]
+.L1253:
+    ldu.l a0, 0[t6]
+    ldu.q s1, 8[sp]
+    ldu.q s0, 0[sp]
+    add.l sp, sp, 32
+    jump lr
+memset:
+    add.l sp, sp, -32
+    st.q s0, 0[sp]
+    st.q s1, 8[sp]
+    add.l t6, sp, 16
+    add.l t7, sp, 20
+    add.l t8, sp, 24
+    add.l r0, sp, 28
+    st.l a0, 16[sp]
+    st.l a1, 20[sp]
+    st.l a2, 24[sp]
+    st.l a0, 28[sp]
+.L1269:
+    ldu.l fp, 0[t8]
+    add.l s0, fp, -1
+    st.l s0, 0[t8]
+    bgeu zero, fp, .L1272
+    bra .L1270
+.L1272:
+    bra .L1271
+.L1270:
+    ldu.l fp, 0[t7]
+    movei t0, 255
+    and s0, fp, t0
+    ldu.l fp, 0[r0]
+    add.l s1, fp, 1
+    st.l s1, 0[r0]
+    st.b s0, 0[fp]
+    bra .L1269
+.L1271:
+    ldu.l a0, 0[t6]
+    ldu.q s1, 8[sp]
+    ldu.q s0, 0[sp]
+    add.l sp, sp, 32
+    jump lr
+memcpy:
+    add.l sp, sp, -40
+    st.q s0, 0[sp]
+    st.q s1, 8[sp]
+    add.l t6, sp, 16
+    add.l t8, sp, 24
+    add.l r0, sp, 28
+    add.l fp, sp, 32
+    st.l a0, 16[sp]
+    st.l a1, 20[sp]
+    st.l a2, 24[sp]
+    st.l a0, 28[sp]
+    st.l a1, 32[sp]
+.L1276:
+    ldu.l t7, 0[t8]
+    add.l s0, t7, -1
+    st.l s0, 0[t8]
+    bgeu zero, t7, .L1279
+    bra .L1277
+.L1279:
+    bra .L1278
+.L1277:
+    ldu.l t7, 0[fp]
+    add.l s0, t7, 1
+    st.l s0, 0[fp]
+    ldu.b s0, 0[t7]
+    ldu.l t7, 0[r0]
+    movei t0, 255
+    and s0, s0, t0
+    add.l s1, t7, 1
+    st.l s1, 0[r0]
+    st.b s0, 0[t7]
+    bra .L1276
+.L1278:
+    ldu.l a0, 0[t6]
+    ldu.q s1, 8[sp]
+    ldu.q s0, 0[sp]
+    add.l sp, sp, 40
+    jump lr
+strlen:
+    add.l sp, sp, -8
+    add.l t6, sp, 0
+    add.l t7, sp, 4
+    st.l a0, 0[sp]
+    st.l zero, 4[sp]
+.L1283:
+    ldu.l r0, 0[t7]
+    ldu.l t8, 0[t6]
+    smove t1, r0
+    adds.l t0, t8, r0
+    ldu.b t8, 0[t0]
+    movei t0, 255
+    and t8, t8, t0
+    smove r0, t8
+    beq t8, zero, .L1286
+    bra .L1284
+.L1286:
+    bra .L1285
+.L1284:
+    ldu.l t8, 0[t7]
+    add.l r0, t8, 1
+    st.l r0, 0[t7]
+    bra .L1283
+.L1285:
+    ldu.l a0, 0[t7]
+    add.l sp, sp, 8
     jump lr
 
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-default_style:    # 0x10270
+default_style:    # 0x10cb0
     .data.b 0x00, 0x00, 0x00, 0x00, 0x44, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00
     .data.b 0x04, 0x00, 0x00, 0x00, 0x18, 0x00, 0x00, 0x00, 0x18, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00
     .data.b 0x08, 0x00, 0x00, 0x00, 0xe6, 0xe6, 0xe6, 0xff, 0x19, 0x19, 0x19, 0xff, 0x32, 0x32, 0x32, 0xff
     .data.b 0x19, 0x19, 0x19, 0xff, 0xf0, 0xf0, 0xf0, 0xff, 0x00, 0x00, 0x00, 0x00, 0x4b, 0x4b, 0x4b, 0xff
     .data.b 0x5f, 0x5f, 0x5f, 0xff, 0x73, 0x73, 0x73, 0xff, 0x1e, 0x1e, 0x1e, 0xff, 0x23, 0x23, 0x23, 0xff
     .data.b 0x28, 0x28, 0x28, 0xff, 0x2b, 0x2b, 0x2b, 0xff, 0x1e, 0x1e, 0x1e, 0xff
-.str:    # 0x102cc
+.str:    # 0x10d0c
     .data.b 0x46, 0x61, 0x74, 0x61, 0x6c, 0x20, 0x65, 0x72, 0x72, 0x6f, 0x72, 0x3a, 0x20, 0x25, 0x73, 0x3a
     .data.b 0x25, 0x64, 0x3a, 0x20, 0x61, 0x73, 0x73, 0x65, 0x72, 0x74, 0x69, 0x6f, 0x6e, 0x20, 0x27, 0x25
     .data.b 0x73, 0x27, 0x20, 0x66, 0x61, 0x69, 0x6c, 0x65, 0x64, 0x0a, 0x00
-.str.1:    # 0x102f7
-    .data.b 0x6d, 0x69, 0x63, 0x72, 0x6f, 0x75, 0x69, 0x2e, 0x63, 0x00
-.str.2:    # 0x10301
+.str.1:    # 0x10d37
+    .data.b 0x2f, 0x74, 0x6d, 0x70, 0x2f, 0x6d, 0x75, 0x5f, 0x70, 0x61, 0x74, 0x63, 0x68, 0x2f, 0x6d, 0x69
+    .data.b 0x63, 0x72, 0x6f, 0x75, 0x69, 0x2e, 0x63, 0x00
+.str.2:    # 0x10d4f
     .data.b 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x74, 0x65, 0x78, 0x74, 0x5f, 0x77, 0x69, 0x64, 0x74, 0x68, 0x20
     .data.b 0x26, 0x26, 0x20, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x74, 0x65, 0x78, 0x74, 0x5f, 0x68, 0x65, 0x69
     .data.b 0x67, 0x68, 0x74, 0x00
-.str.3:    # 0x10325
+.str.3:    # 0x10d73
     .data.b 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x63, 0x6f, 0x6e, 0x74, 0x61, 0x69, 0x6e, 0x65, 0x72, 0x5f, 0x73
     .data.b 0x74, 0x61, 0x63, 0x6b, 0x2e, 0x69, 0x64, 0x78, 0x20, 0x3d, 0x3d, 0x20, 0x30, 0x00
-.str.4:    # 0x10343
+.str.4:    # 0x10d91
     .data.b 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x63, 0x6c, 0x69, 0x70, 0x5f, 0x73, 0x74, 0x61, 0x63, 0x6b, 0x2e
     .data.b 0x69, 0x64, 0x78, 0x20, 0x3d, 0x3d, 0x20, 0x30, 0x00
-.str.5:    # 0x1035c
+.str.5:    # 0x10daa
     .data.b 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x69, 0x64, 0x5f, 0x73, 0x74, 0x61, 0x63, 0x6b, 0x2e, 0x69, 0x64
     .data.b 0x78, 0x20, 0x3d, 0x3d, 0x20, 0x30, 0x00
-.str.6:    # 0x10373
+.str.6:    # 0x10dc1
     .data.b 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x6c, 0x61, 0x79, 0x6f, 0x75, 0x74, 0x5f, 0x73, 0x74, 0x61, 0x63
     .data.b 0x6b, 0x2e, 0x69, 0x64, 0x78, 0x20, 0x3d, 0x3d, 0x20, 0x30, 0x00
-.str.7:    # 0x1038e
+.str.7:    # 0x10ddc
     .data.b 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x69, 0x64, 0x5f, 0x73, 0x74, 0x61, 0x63, 0x6b, 0x29, 0x2e
     .data.b 0x69, 0x64, 0x78, 0x20, 0x3c, 0x20, 0x28, 0x69, 0x6e, 0x74, 0x29, 0x20, 0x28, 0x73, 0x69, 0x7a
     .data.b 0x65, 0x6f, 0x66, 0x28, 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x69, 0x64, 0x5f, 0x73, 0x74, 0x61
     .data.b 0x63, 0x6b, 0x29, 0x2e, 0x69, 0x74, 0x65, 0x6d, 0x73, 0x29, 0x20, 0x2f, 0x20, 0x73, 0x69, 0x7a
     .data.b 0x65, 0x6f, 0x66, 0x28, 0x2a, 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x69, 0x64, 0x5f, 0x73, 0x74
     .data.b 0x61, 0x63, 0x6b, 0x29, 0x2e, 0x69, 0x74, 0x65, 0x6d, 0x73, 0x29, 0x29, 0x00
-.str.8:    # 0x103eb
+.str.8:    # 0x10e39
     .data.b 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x69, 0x64, 0x5f, 0x73, 0x74, 0x61, 0x63, 0x6b, 0x29, 0x2e
     .data.b 0x69, 0x64, 0x78, 0x20, 0x3e, 0x20, 0x30, 0x00
-.str.9:    # 0x10403
+.str.9:    # 0x10e51
     .data.b 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x63, 0x6c, 0x69, 0x70, 0x5f, 0x73, 0x74, 0x61, 0x63, 0x6b
     .data.b 0x29, 0x2e, 0x69, 0x64, 0x78, 0x20, 0x3c, 0x20, 0x28, 0x69, 0x6e, 0x74, 0x29, 0x20, 0x28, 0x73
     .data.b 0x69, 0x7a, 0x65, 0x6f, 0x66, 0x28, 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x63, 0x6c, 0x69, 0x70
@@ -9169,37 +9734,37 @@ default_style:    # 0x10270
     .data.b 0x20, 0x73, 0x69, 0x7a, 0x65, 0x6f, 0x66, 0x28, 0x2a, 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x63
     .data.b 0x6c, 0x69, 0x70, 0x5f, 0x73, 0x74, 0x61, 0x63, 0x6b, 0x29, 0x2e, 0x69, 0x74, 0x65, 0x6d, 0x73
     .data.b 0x29, 0x29, 0x00
-.str.10:    # 0x10466
+.str.10:    # 0x10eb4
     .data.b 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x63, 0x6c, 0x69, 0x70, 0x5f, 0x73, 0x74, 0x61, 0x63, 0x6b
     .data.b 0x29, 0x2e, 0x69, 0x64, 0x78, 0x20, 0x3e, 0x20, 0x30, 0x00
-.str.11:    # 0x10480
+.str.11:    # 0x10ece
     .data.b 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x63, 0x6c, 0x69, 0x70, 0x5f, 0x73, 0x74, 0x61, 0x63, 0x6b, 0x2e
     .data.b 0x69, 0x64, 0x78, 0x20, 0x3e, 0x20, 0x30, 0x00
-.str.12:    # 0x10498
+.str.12:    # 0x10ee6
     .data.b 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x63, 0x6f, 0x6e, 0x74, 0x61, 0x69, 0x6e, 0x65, 0x72, 0x5f, 0x73
     .data.b 0x74, 0x61, 0x63, 0x6b, 0x2e, 0x69, 0x64, 0x78, 0x20, 0x3e, 0x20, 0x30, 0x00
-.str.13:    # 0x104b5
+.str.13:    # 0x10f03
     .data.b 0x6e, 0x20, 0x3e, 0x20, 0x2d, 0x31, 0x00
-.str.15:    # 0x104bc
+.str.15:    # 0x10f0a
     .data.b 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x63, 0x6f, 0x6d, 0x6d, 0x61, 0x6e, 0x64, 0x5f, 0x6c, 0x69, 0x73
     .data.b 0x74, 0x2e, 0x69, 0x64, 0x78, 0x20, 0x2b, 0x20, 0x73, 0x69, 0x7a, 0x65, 0x20, 0x3c, 0x20, 0x4d
     .data.b 0x55, 0x5f, 0x43, 0x4f, 0x4d, 0x4d, 0x41, 0x4e, 0x44, 0x4c, 0x49, 0x53, 0x54, 0x5f, 0x53, 0x49
     .data.b 0x5a, 0x45, 0x00
-unclipped_rect:    # 0x104f0
+unclipped_rect:    # 0x10f40
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01
-.str.16:    # 0x10500
+.str.16:    # 0x10f50
     .data.b 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x6c, 0x61, 0x79, 0x6f, 0x75, 0x74, 0x5f, 0x73, 0x74, 0x61
     .data.b 0x63, 0x6b, 0x29, 0x2e, 0x69, 0x64, 0x78, 0x20, 0x3e, 0x20, 0x30, 0x00
-.str.17:    # 0x1051c
+.str.17:    # 0x10f6c
     .data.b 0x69, 0x74, 0x65, 0x6d, 0x73, 0x20, 0x3c, 0x3d, 0x20, 0x4d, 0x55, 0x5f, 0x4d, 0x41, 0x58, 0x5f
     .data.b 0x57, 0x49, 0x44, 0x54, 0x48, 0x53, 0x00
-.str.18:    # 0x10533
+.str.18:    # 0x10f83
     .data.b 0x21, 0x74, 0x69, 0x74, 0x6c, 0x65, 0x00
-.str.19:    # 0x1053a
+.str.19:    # 0x10f8a
     .data.b 0x21, 0x63, 0x6c, 0x6f, 0x73, 0x65, 0x00
-.str.20:    # 0x10541
+.str.20:    # 0x10f91
     .data.b 0x21, 0x72, 0x65, 0x73, 0x69, 0x7a, 0x65, 0x00
-.str.21:    # 0x10549
+.str.21:    # 0x10f99
     .data.b 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x63, 0x6f, 0x6e, 0x74, 0x61, 0x69, 0x6e, 0x65, 0x72, 0x5f
     .data.b 0x73, 0x74, 0x61, 0x63, 0x6b, 0x29, 0x2e, 0x69, 0x64, 0x78, 0x20, 0x3c, 0x20, 0x28, 0x69, 0x6e
     .data.b 0x74, 0x29, 0x20, 0x28, 0x73, 0x69, 0x7a, 0x65, 0x6f, 0x66, 0x28, 0x28, 0x63, 0x74, 0x78, 0x2d
@@ -9208,7 +9773,7 @@ unclipped_rect:    # 0x104f0
     .data.b 0x66, 0x28, 0x2a, 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x63, 0x6f, 0x6e, 0x74, 0x61, 0x69, 0x6e
     .data.b 0x65, 0x72, 0x5f, 0x73, 0x74, 0x61, 0x63, 0x6b, 0x29, 0x2e, 0x69, 0x74, 0x65, 0x6d, 0x73, 0x29
     .data.b 0x29, 0x00
-.str.22:    # 0x105bb
+.str.22:    # 0x1100b
     .data.b 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x6c, 0x61, 0x79, 0x6f, 0x75, 0x74, 0x5f, 0x73, 0x74, 0x61
     .data.b 0x63, 0x6b, 0x29, 0x2e, 0x69, 0x64, 0x78, 0x20, 0x3c, 0x20, 0x28, 0x69, 0x6e, 0x74, 0x29, 0x20
     .data.b 0x28, 0x73, 0x69, 0x7a, 0x65, 0x6f, 0x66, 0x28, 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x6c, 0x61
@@ -9216,25 +9781,325 @@ unclipped_rect:    # 0x104f0
     .data.b 0x73, 0x29, 0x20, 0x2f, 0x20, 0x73, 0x69, 0x7a, 0x65, 0x6f, 0x66, 0x28, 0x2a, 0x28, 0x63, 0x74
     .data.b 0x78, 0x2d, 0x3e, 0x6c, 0x61, 0x79, 0x6f, 0x75, 0x74, 0x5f, 0x73, 0x74, 0x61, 0x63, 0x6b, 0x29
     .data.b 0x2e, 0x69, 0x74, 0x65, 0x6d, 0x73, 0x29, 0x29, 0x00
-.str.23:    # 0x10624
-    .data.b 0x25, 0x64, 0x00
-.str.24:    # 0x10627
+.str.23:    # 0x11074
+    .data.b 0x25, 0x2e, 0x33, 0x67, 0x00
+.str.24:    # 0x11079
     .data.b 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x72, 0x6f, 0x6f, 0x74, 0x5f, 0x6c, 0x69, 0x73, 0x74, 0x29
     .data.b 0x2e, 0x69, 0x64, 0x78, 0x20, 0x3c, 0x20, 0x28, 0x69, 0x6e, 0x74, 0x29, 0x20, 0x28, 0x73, 0x69
     .data.b 0x7a, 0x65, 0x6f, 0x66, 0x28, 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x72, 0x6f, 0x6f, 0x74, 0x5f
     .data.b 0x6c, 0x69, 0x73, 0x74, 0x29, 0x2e, 0x69, 0x74, 0x65, 0x6d, 0x73, 0x29, 0x20, 0x2f, 0x20, 0x73
     .data.b 0x69, 0x7a, 0x65, 0x6f, 0x66, 0x28, 0x2a, 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x72, 0x6f, 0x6f
     .data.b 0x74, 0x5f, 0x6c, 0x69, 0x73, 0x74, 0x29, 0x2e, 0x69, 0x74, 0x65, 0x6d, 0x73, 0x29, 0x29, 0x00
-.str.25:    # 0x10687
+.str.25:    # 0x110d9
     .data.b 0x21, 0x73, 0x63, 0x72, 0x6f, 0x6c, 0x6c, 0x62, 0x61, 0x72, 0x79, 0x00
-.str.26:    # 0x10693
+.str.26:    # 0x110e5
     .data.b 0x21, 0x73, 0x63, 0x72, 0x6f, 0x6c, 0x6c, 0x62, 0x61, 0x72, 0x78, 0x00
-.str.27:    # 0x1069f
+.str.27:    # 0x110f1
     .data.b 0x28, 0x63, 0x74, 0x78, 0x2d, 0x3e, 0x63, 0x6f, 0x6e, 0x74, 0x61, 0x69, 0x6e, 0x65, 0x72, 0x5f
     .data.b 0x73, 0x74, 0x61, 0x63, 0x6b, 0x29, 0x2e, 0x69, 0x64, 0x78, 0x20, 0x3e, 0x20, 0x30, 0x00
-stderr:    # 0x106c0
+stderr:    # 0x11110
     .data.b 0x00, 0x00, 0x00, 0x00
-ctx:    # 0x106c4
+ctx:    # 0x11114
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -9640,17 +10505,42 @@ ctx:    # 0x106c4
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-.str.28:    # 0x12010
-    .data.b 0x64, 0x65, 0x6d, 0x6f, 0x00
-.str.1.29:    # 0x12015
-    .data.b 0x68, 0x65, 0x6c, 0x6c, 0x6f, 0x00
-.str.2.30:    # 0x1201b
-    .data.b 0x69, 0x6e, 0x63, 0x72, 0x65, 0x6d, 0x65, 0x6e, 0x74, 0x00
-.str.3.31:    # 0x12025
-    .data.b 0x66, 0x6c, 0x61, 0x67, 0x00
-.str.4.32:    # 0x1202a
-    .data.b 0x25, 0x2e, 0x32, 0x66, 0x00
-.str.5.33:    # 0x1202f
-    .data.b 0x73, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x00
-.str.6.34:    # 0x12037
-    .data.b 0x69, 0x6e, 0x73, 0x69, 0x64, 0x65, 0x00
+.str.28:    # 0x13d20
+    .data.b 0x6c, 0x61, 0x62, 0x65, 0x6c, 0x00
+.str.1.29:    # 0x13d26
+    .data.b 0x74, 0x65, 0x78, 0x74, 0x00
+.str.2.30:    # 0x13d2b
+    .data.b 0x62, 0x74, 0x6e, 0x00
+.str.3.31:    # 0x13d2f
+    .data.b 0x63, 0x68, 0x6b, 0x00
+state:    # 0x13d34
+    .data.b 0x00, 0x00, 0x00, 0x00
+buf:    # 0x13d38
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+value:    # 0x13d78
+    .data.b 0x00, 0x00, 0x80, 0x3f
+.str.4.32:    # 0x13d7c
+    .data.b 0x25, 0x2e, 0x33, 0x67, 0x00
+.str.5.33:    # 0x13d81
+    .data.b 0x68, 0x64, 0x72, 0x00
+.str.6.34:    # 0x13d85
+    .data.b 0x74, 0x72, 0x65, 0x65, 0x00
+.str.7.35:    # 0x13d8a
+    .data.b 0x77, 0x69, 0x6e, 0x00
+.str.8.36:    # 0x13d8e
+    .data.b 0x70, 0x61, 0x6e, 0x65, 0x6c, 0x00
+.str.9.37:    # 0x13d94
+    .data.b 0x74, 0x78, 0x74, 0x00
+.str.10.38:    # 0x13d98
+    .data.b 0x69, 0x64, 0x00
+.str.39:    # 0x13d9b
+    .data.b 0x28, 0x6e, 0x75, 0x6c, 0x6c, 0x29, 0x00
+.str.1.40:    # 0x13da2
+    .data.b 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46
+    .data.b 0x00
+.str.2.41:    # 0x13db3
+    .data.b 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66
+    .data.b 0x00

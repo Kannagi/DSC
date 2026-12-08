@@ -1,11 +1,10 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x2ac58, fin des donnees 0x2ac9c
+# Disposition : code a 0x100, fin du code 0x24c58, fin des donnees 0x24c9c
 
 _start:
     movei zero, 0
     movei sp, 32776
-    movei t4, 16
-    lsl sp, sp, t4
+    lsl sp, sp, 16
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -19,17 +18,14 @@ _start:
     st.l a0, 0[zero]
     break 0
 __dsc_write:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     movei t2, 16399
-    movei t4, 16
-    lsl t2, t2, t4
+    lsl t2, t2, 16
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
 __dsc_read:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     ldu.l a0, 0[t1]
     jump lr
 main:
@@ -1195,32 +1191,28 @@ benchmark_body:
     movei t0, 3
     # P1_is_marked -> t1
     movei t1, (P1_is_marked) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P1_is_marked) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P1_is_marked) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     movei t0, 5
     # P2_is_marked -> t1
     movei t1, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t0, 0[t1]
     # P3_is_marked -> t1
     movei t1, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t1, t1, t4
     st.l zero, 0[t1]
     # P1_is_marked -> t0
     movei t0, (P1_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 3
     blt t6, t1, .L901
@@ -1230,10 +1222,9 @@ benchmark_body:
 .L19:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -1244,17 +1235,15 @@ benchmark_body:
 .L20:
     # P1_marking_member_0 + 4 -> t0
     movei t0, (P1_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P1_marking_member_0 + 8 -> t0
     movei t0, (P1_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L903
     bra .L21
@@ -1263,18 +1252,16 @@ benchmark_body:
 .L21:
     # P1_marking_member_0 -> t0
     movei t0, (P1_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     st.l t6, 0[s3]
     # P1_marking_member_0 + 4 -> t0
     movei t0, (P1_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     st.l t6, 0[s4]
     ldu.l t6, 0[s3]
@@ -1286,10 +1273,9 @@ benchmark_body:
 .L22:
     # P1_is_marked -> t0
     movei t0, (P1_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -3
     st.l t7, 0[t0]
@@ -1301,69 +1287,44 @@ benchmark_body:
     ldu.l t6, 0[s3]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3132[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3132[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t6, 0[s4]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3136[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t6, 0[s5]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3140[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -1371,10 +1332,9 @@ benchmark_body:
 .L24:
     # P1_is_marked -> t0
     movei t0, (P1_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 3
     blt t6, t1, .L905
@@ -1384,10 +1344,9 @@ benchmark_body:
 .L25:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -1398,17 +1357,15 @@ benchmark_body:
 .L26:
     # P1_marking_member_0 + 8 -> t0
     movei t0, (P1_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P1_marking_member_0 + 4 -> t0
     movei t0, (P1_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L907
     bra .L27
@@ -1417,18 +1374,16 @@ benchmark_body:
 .L27:
     # P1_marking_member_0 -> t0
     movei t0, (P1_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     st.l t6, 0[s6]
     # P1_marking_member_0 + 8 -> t0
     movei t0, (P1_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     st.l t6, 0[s7]
     ldu.l t6, 0[s6]
@@ -1440,10 +1395,9 @@ benchmark_body:
 .L28:
     # P1_is_marked -> t0
     movei t0, (P1_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -3
     st.l t7, 0[t0]
@@ -1455,69 +1409,44 @@ benchmark_body:
     ldu.l t6, 0[s6]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3156[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3156[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t6, 0[s7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3160[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t6, 0[s8]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3164[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -1525,10 +1454,9 @@ benchmark_body:
 .L30:
     # P1_is_marked -> t0
     movei t0, (P1_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 3
     blt t6, t1, .L909
@@ -1538,10 +1466,9 @@ benchmark_body:
 .L31:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -1552,17 +1479,15 @@ benchmark_body:
 .L32:
     # P1_marking_member_0 -> t0
     movei t0, (P1_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P1_marking_member_0 + 8 -> t0
     movei t0, (P1_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L911
     bra .L33
@@ -1571,18 +1496,16 @@ benchmark_body:
 .L33:
     # P1_marking_member_0 + 4 -> t0
     movei t0, (P1_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     st.l t6, 0[s9]
     # P1_marking_member_0 -> t0
     movei t0, (P1_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     st.l t6, 0[s10]
     ldu.l t6, 0[s9]
@@ -1594,10 +1517,9 @@ benchmark_body:
 .L34:
     # P1_is_marked -> t0
     movei t0, (P1_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -3
     st.l t7, 0[t0]
@@ -1610,70 +1532,50 @@ benchmark_body:
     ldu.l t6, 0[s9]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3180[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3180[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t6, 0[s10]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3184[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 156[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3188[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -1681,10 +1583,9 @@ benchmark_body:
 .L36:
     # P1_is_marked -> t0
     movei t0, (P1_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 3
     blt t6, t1, .L913
@@ -1694,10 +1595,9 @@ benchmark_body:
 .L37:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -1708,17 +1608,15 @@ benchmark_body:
 .L38:
     # P1_marking_member_0 + 8 -> t0
     movei t0, (P1_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P1_marking_member_0 -> t0
     movei t0, (P1_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L915
     bra .L39
@@ -1727,19 +1625,17 @@ benchmark_body:
 .L39:
     # P1_marking_member_0 + 4 -> t0
     movei t0, (P1_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 164[sp]
     st.l t6, 0[t1]
     # P1_marking_member_0 + 8 -> t0
     movei t0, (P1_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 172[sp]
     st.l t6, 0[t1]
@@ -1754,10 +1650,9 @@ benchmark_body:
 .L40:
     # P1_is_marked -> t0
     movei t0, (P1_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -3
     st.l t7, 0[t0]
@@ -1773,71 +1668,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3204[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3204[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 172[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3208[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 180[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3212[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -1845,10 +1725,9 @@ benchmark_body:
 .L42:
     # P1_is_marked -> t0
     movei t0, (P1_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 3
     blt t6, t1, .L917
@@ -1858,10 +1737,9 @@ benchmark_body:
 .L43:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -1872,17 +1750,15 @@ benchmark_body:
 .L44:
     # P1_marking_member_0 -> t0
     movei t0, (P1_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P1_marking_member_0 + 4 -> t0
     movei t0, (P1_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L919
     bra .L45
@@ -1891,19 +1767,17 @@ benchmark_body:
 .L45:
     # P1_marking_member_0 + 8 -> t0
     movei t0, (P1_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 188[sp]
     st.l t6, 0[t1]
     # P1_marking_member_0 -> t0
     movei t0, (P1_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 196[sp]
     st.l t6, 0[t1]
@@ -1918,10 +1792,9 @@ benchmark_body:
 .L46:
     # P1_is_marked -> t0
     movei t0, (P1_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -3
     st.l t7, 0[t0]
@@ -1937,71 +1810,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3228[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3228[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 196[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3232[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 204[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3236[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -2009,10 +1867,9 @@ benchmark_body:
 .L48:
     # P1_is_marked -> t0
     movei t0, (P1_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 3
     blt t6, t1, .L921
@@ -2022,10 +1879,9 @@ benchmark_body:
 .L49:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -2036,17 +1892,15 @@ benchmark_body:
 .L50:
     # P1_marking_member_0 + 4 -> t0
     movei t0, (P1_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P1_marking_member_0 -> t0
     movei t0, (P1_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L923
     bra .L51
@@ -2055,19 +1909,17 @@ benchmark_body:
 .L51:
     # P1_marking_member_0 + 8 -> t0
     movei t0, (P1_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 212[sp]
     st.l t6, 0[t1]
     # P1_marking_member_0 + 4 -> t0
     movei t0, (P1_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 220[sp]
     st.l t6, 0[t1]
@@ -2082,10 +1934,9 @@ benchmark_body:
 .L52:
     # P1_is_marked -> t0
     movei t0, (P1_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -3
     st.l t7, 0[t0]
@@ -2101,71 +1952,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3252[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3252[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 220[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3256[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 228[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3260[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -2173,10 +2009,9 @@ benchmark_body:
 .L54:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L925
@@ -2186,10 +2021,9 @@ benchmark_body:
 .L55:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -2200,17 +2034,15 @@ benchmark_body:
 .L56:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L927
     bra .L57
@@ -2219,17 +2051,15 @@ benchmark_body:
 .L57:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L928
     bra .L58
@@ -2238,19 +2068,17 @@ benchmark_body:
 .L58:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 236[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 244[sp]
     st.l t6, 0[t1]
@@ -2265,10 +2093,9 @@ benchmark_body:
 .L59:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -2284,71 +2111,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3280[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3280[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 244[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3284[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 252[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3288[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -2356,10 +2168,9 @@ benchmark_body:
 .L61:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L930
@@ -2369,10 +2180,9 @@ benchmark_body:
 .L62:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -2383,17 +2193,15 @@ benchmark_body:
 .L63:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L932
     bra .L64
@@ -2402,17 +2210,15 @@ benchmark_body:
 .L64:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L933
     bra .L65
@@ -2421,19 +2227,17 @@ benchmark_body:
 .L65:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 260[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 268[sp]
     st.l t6, 0[t1]
@@ -2448,10 +2252,9 @@ benchmark_body:
 .L66:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -2467,71 +2270,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3308[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3308[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 268[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3312[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 276[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3316[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -2539,10 +2327,9 @@ benchmark_body:
 .L68:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L935
@@ -2552,10 +2339,9 @@ benchmark_body:
 .L69:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -2566,17 +2352,15 @@ benchmark_body:
 .L70:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L937
     bra .L71
@@ -2585,17 +2369,15 @@ benchmark_body:
 .L71:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L938
     bra .L72
@@ -2604,19 +2386,17 @@ benchmark_body:
 .L72:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 284[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 292[sp]
     st.l t6, 0[t1]
@@ -2631,10 +2411,9 @@ benchmark_body:
 .L73:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -2650,71 +2429,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3336[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3336[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 292[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3340[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 300[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3344[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -2722,10 +2486,9 @@ benchmark_body:
 .L75:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L940
@@ -2735,10 +2498,9 @@ benchmark_body:
 .L76:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -2749,17 +2511,15 @@ benchmark_body:
 .L77:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L942
     bra .L78
@@ -2768,17 +2528,15 @@ benchmark_body:
 .L78:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L943
     bra .L79
@@ -2787,19 +2545,17 @@ benchmark_body:
 .L79:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 308[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 316[sp]
     st.l t6, 0[t1]
@@ -2814,10 +2570,9 @@ benchmark_body:
 .L80:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -2833,71 +2588,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3364[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3364[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 316[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3368[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 324[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3372[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -2905,10 +2645,9 @@ benchmark_body:
 .L82:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L945
@@ -2918,10 +2657,9 @@ benchmark_body:
 .L83:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -2932,17 +2670,15 @@ benchmark_body:
 .L84:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L947
     bra .L85
@@ -2951,17 +2687,15 @@ benchmark_body:
 .L85:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L948
     bra .L86
@@ -2970,19 +2704,17 @@ benchmark_body:
 .L86:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 332[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 340[sp]
     st.l t6, 0[t1]
@@ -2997,10 +2729,9 @@ benchmark_body:
 .L87:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -3016,71 +2747,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3392[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3392[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 340[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3396[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 348[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3400[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -3088,10 +2804,9 @@ benchmark_body:
 .L89:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L950
@@ -3101,10 +2816,9 @@ benchmark_body:
 .L90:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -3115,17 +2829,15 @@ benchmark_body:
 .L91:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L952
     bra .L92
@@ -3134,17 +2846,15 @@ benchmark_body:
 .L92:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L953
     bra .L93
@@ -3153,19 +2863,17 @@ benchmark_body:
 .L93:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 356[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 364[sp]
     st.l t6, 0[t1]
@@ -3180,10 +2888,9 @@ benchmark_body:
 .L94:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -3199,71 +2906,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3420[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3420[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 364[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3424[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 372[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3428[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -3271,10 +2963,9 @@ benchmark_body:
 .L96:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L955
@@ -3284,10 +2975,9 @@ benchmark_body:
 .L97:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -3298,17 +2988,15 @@ benchmark_body:
 .L98:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L957
     bra .L99
@@ -3317,17 +3005,15 @@ benchmark_body:
 .L99:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L958
     bra .L100
@@ -3336,19 +3022,17 @@ benchmark_body:
 .L100:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 380[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 388[sp]
     st.l t6, 0[t1]
@@ -3363,10 +3047,9 @@ benchmark_body:
 .L101:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -3382,71 +3065,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3448[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3448[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 388[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3452[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 396[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3456[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -3454,10 +3122,9 @@ benchmark_body:
 .L103:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L960
@@ -3467,10 +3134,9 @@ benchmark_body:
 .L104:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -3481,17 +3147,15 @@ benchmark_body:
 .L105:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L962
     bra .L106
@@ -3500,17 +3164,15 @@ benchmark_body:
 .L106:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L963
     bra .L107
@@ -3519,19 +3181,17 @@ benchmark_body:
 .L107:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 404[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 412[sp]
     st.l t6, 0[t1]
@@ -3546,10 +3206,9 @@ benchmark_body:
 .L108:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -3565,71 +3224,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3476[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3476[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 412[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3480[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 420[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3484[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -3637,10 +3281,9 @@ benchmark_body:
 .L110:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L965
@@ -3650,10 +3293,9 @@ benchmark_body:
 .L111:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -3664,17 +3306,15 @@ benchmark_body:
 .L112:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L967
     bra .L113
@@ -3683,17 +3323,15 @@ benchmark_body:
 .L113:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L968
     bra .L114
@@ -3702,19 +3340,17 @@ benchmark_body:
 .L114:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 428[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 436[sp]
     st.l t6, 0[t1]
@@ -3729,10 +3365,9 @@ benchmark_body:
 .L115:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -3748,71 +3383,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3504[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3504[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 436[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3508[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 444[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3512[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -3820,10 +3440,9 @@ benchmark_body:
 .L117:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L970
@@ -3833,10 +3452,9 @@ benchmark_body:
 .L118:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -3847,17 +3465,15 @@ benchmark_body:
 .L119:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L972
     bra .L120
@@ -3866,17 +3482,15 @@ benchmark_body:
 .L120:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L973
     bra .L121
@@ -3885,19 +3499,17 @@ benchmark_body:
 .L121:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 452[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 460[sp]
     st.l t6, 0[t1]
@@ -3912,10 +3524,9 @@ benchmark_body:
 .L122:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -3931,71 +3542,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3532[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3532[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 460[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3536[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 468[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3540[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -4003,10 +3599,9 @@ benchmark_body:
 .L124:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L975
@@ -4016,10 +3611,9 @@ benchmark_body:
 .L125:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -4030,17 +3624,15 @@ benchmark_body:
 .L126:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L977
     bra .L127
@@ -4049,17 +3641,15 @@ benchmark_body:
 .L127:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L978
     bra .L128
@@ -4068,19 +3658,17 @@ benchmark_body:
 .L128:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 476[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 484[sp]
     st.l t6, 0[t1]
@@ -4095,10 +3683,9 @@ benchmark_body:
 .L129:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -4114,71 +3701,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3560[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3560[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 484[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3564[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 492[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3568[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -4186,10 +3758,9 @@ benchmark_body:
 .L131:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L980
@@ -4199,10 +3770,9 @@ benchmark_body:
 .L132:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -4213,17 +3783,15 @@ benchmark_body:
 .L133:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L982
     bra .L134
@@ -4232,17 +3800,15 @@ benchmark_body:
 .L134:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L983
     bra .L135
@@ -4251,19 +3817,17 @@ benchmark_body:
 .L135:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 500[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 508[sp]
     st.l t6, 0[t1]
@@ -4278,10 +3842,9 @@ benchmark_body:
 .L136:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -4297,71 +3860,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3588[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3588[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 508[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3592[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 516[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3596[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -4369,10 +3917,9 @@ benchmark_body:
 .L138:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L985
@@ -4382,10 +3929,9 @@ benchmark_body:
 .L139:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -4396,17 +3942,15 @@ benchmark_body:
 .L140:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L987
     bra .L141
@@ -4415,17 +3959,15 @@ benchmark_body:
 .L141:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L988
     bra .L142
@@ -4434,19 +3976,17 @@ benchmark_body:
 .L142:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 524[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 532[sp]
     st.l t6, 0[t1]
@@ -4461,10 +4001,9 @@ benchmark_body:
 .L143:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -4480,71 +4019,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3616[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3616[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 532[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3620[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 540[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3624[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -4552,10 +4076,9 @@ benchmark_body:
 .L145:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L990
@@ -4565,10 +4088,9 @@ benchmark_body:
 .L146:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -4579,17 +4101,15 @@ benchmark_body:
 .L147:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L992
     bra .L148
@@ -4598,17 +4118,15 @@ benchmark_body:
 .L148:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L993
     bra .L149
@@ -4617,19 +4135,17 @@ benchmark_body:
 .L149:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 548[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 556[sp]
     st.l t6, 0[t1]
@@ -4644,10 +4160,9 @@ benchmark_body:
 .L150:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -4663,71 +4178,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3644[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3644[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 556[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3648[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 564[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3652[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -4735,10 +4235,9 @@ benchmark_body:
 .L152:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L995
@@ -4748,10 +4247,9 @@ benchmark_body:
 .L153:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -4762,17 +4260,15 @@ benchmark_body:
 .L154:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L997
     bra .L155
@@ -4781,17 +4277,15 @@ benchmark_body:
 .L155:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L998
     bra .L156
@@ -4800,19 +4294,17 @@ benchmark_body:
 .L156:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 572[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 580[sp]
     st.l t6, 0[t1]
@@ -4827,10 +4319,9 @@ benchmark_body:
 .L157:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -4846,71 +4337,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3672[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3672[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 580[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3676[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 588[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3680[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -4918,10 +4394,9 @@ benchmark_body:
 .L159:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L1000
@@ -4931,10 +4406,9 @@ benchmark_body:
 .L160:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -4945,17 +4419,15 @@ benchmark_body:
 .L161:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1002
     bra .L162
@@ -4964,17 +4436,15 @@ benchmark_body:
 .L162:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1003
     bra .L163
@@ -4983,19 +4453,17 @@ benchmark_body:
 .L163:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 596[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 604[sp]
     st.l t6, 0[t1]
@@ -5010,10 +4478,9 @@ benchmark_body:
 .L164:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -5029,71 +4496,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3700[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3700[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 604[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3704[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 612[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3708[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -5101,10 +4553,9 @@ benchmark_body:
 .L166:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L1005
@@ -5114,10 +4565,9 @@ benchmark_body:
 .L167:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -5128,17 +4578,15 @@ benchmark_body:
 .L168:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1007
     bra .L169
@@ -5147,17 +4595,15 @@ benchmark_body:
 .L169:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1008
     bra .L170
@@ -5166,19 +4612,17 @@ benchmark_body:
 .L170:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 620[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 628[sp]
     st.l t6, 0[t1]
@@ -5193,10 +4637,9 @@ benchmark_body:
 .L171:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -5212,71 +4655,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3728[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3728[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 628[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3732[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 636[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3736[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -5284,10 +4712,9 @@ benchmark_body:
 .L173:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L1010
@@ -5297,10 +4724,9 @@ benchmark_body:
 .L174:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -5311,17 +4737,15 @@ benchmark_body:
 .L175:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1012
     bra .L176
@@ -5330,17 +4754,15 @@ benchmark_body:
 .L176:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1013
     bra .L177
@@ -5349,19 +4771,17 @@ benchmark_body:
 .L177:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 644[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 652[sp]
     st.l t6, 0[t1]
@@ -5376,10 +4796,9 @@ benchmark_body:
 .L178:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -5395,71 +4814,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3756[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3756[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 652[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3760[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 660[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3764[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -5467,10 +4871,9 @@ benchmark_body:
 .L180:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L1015
@@ -5480,10 +4883,9 @@ benchmark_body:
 .L181:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -5494,17 +4896,15 @@ benchmark_body:
 .L182:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1017
     bra .L183
@@ -5513,17 +4913,15 @@ benchmark_body:
 .L183:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1018
     bra .L184
@@ -5532,19 +4930,17 @@ benchmark_body:
 .L184:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 668[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 676[sp]
     st.l t6, 0[t1]
@@ -5559,10 +4955,9 @@ benchmark_body:
 .L185:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -5578,71 +4973,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3784[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3784[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 676[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3788[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 684[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3792[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -5650,10 +5030,9 @@ benchmark_body:
 .L187:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L1020
@@ -5663,10 +5042,9 @@ benchmark_body:
 .L188:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -5677,17 +5055,15 @@ benchmark_body:
 .L189:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1022
     bra .L190
@@ -5696,17 +5072,15 @@ benchmark_body:
 .L190:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1023
     bra .L191
@@ -5715,19 +5089,17 @@ benchmark_body:
 .L191:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 692[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 700[sp]
     st.l t6, 0[t1]
@@ -5742,10 +5114,9 @@ benchmark_body:
 .L192:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -5761,71 +5132,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3812[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3812[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 700[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3816[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 708[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3820[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -5833,10 +5189,9 @@ benchmark_body:
 .L194:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L1025
@@ -5846,10 +5201,9 @@ benchmark_body:
 .L195:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -5860,17 +5214,15 @@ benchmark_body:
 .L196:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1027
     bra .L197
@@ -5879,17 +5231,15 @@ benchmark_body:
 .L197:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1028
     bra .L198
@@ -5898,19 +5248,17 @@ benchmark_body:
 .L198:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 716[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 724[sp]
     st.l t6, 0[t1]
@@ -5925,10 +5273,9 @@ benchmark_body:
 .L199:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -5944,71 +5291,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3840[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3840[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 724[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3844[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 732[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3848[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -6016,10 +5348,9 @@ benchmark_body:
 .L201:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L1030
@@ -6029,10 +5360,9 @@ benchmark_body:
 .L202:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -6043,17 +5373,15 @@ benchmark_body:
 .L203:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1032
     bra .L204
@@ -6062,17 +5390,15 @@ benchmark_body:
 .L204:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1033
     bra .L205
@@ -6081,19 +5407,17 @@ benchmark_body:
 .L205:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 740[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 748[sp]
     st.l t6, 0[t1]
@@ -6108,10 +5432,9 @@ benchmark_body:
 .L206:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -6127,71 +5450,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3868[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3868[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 748[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3872[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 756[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3876[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -6199,10 +5507,9 @@ benchmark_body:
 .L208:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L1035
@@ -6212,10 +5519,9 @@ benchmark_body:
 .L209:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -6226,17 +5532,15 @@ benchmark_body:
 .L210:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1037
     bra .L211
@@ -6245,17 +5549,15 @@ benchmark_body:
 .L211:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1038
     bra .L212
@@ -6264,19 +5566,17 @@ benchmark_body:
 .L212:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 764[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 772[sp]
     st.l t6, 0[t1]
@@ -6291,10 +5591,9 @@ benchmark_body:
 .L213:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -6310,71 +5609,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3896[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3896[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 772[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3900[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 780[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3904[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -6382,10 +5666,9 @@ benchmark_body:
 .L215:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 4
     blt t6, t1, .L1040
@@ -6395,10 +5678,9 @@ benchmark_body:
 .L216:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -6409,17 +5691,15 @@ benchmark_body:
 .L217:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1042
     bra .L218
@@ -6428,17 +5708,15 @@ benchmark_body:
 .L218:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1043
     bra .L219
@@ -6447,19 +5725,17 @@ benchmark_body:
 .L219:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 788[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 796[sp]
     st.l t6, 0[t1]
@@ -6474,10 +5750,9 @@ benchmark_body:
 .L220:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -6493,71 +5768,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3924[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3924[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 796[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3928[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 804[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3932[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -6565,10 +5825,9 @@ benchmark_body:
 .L222:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1045
@@ -6578,10 +5837,9 @@ benchmark_body:
 .L223:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -6592,17 +5850,15 @@ benchmark_body:
 .L224:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1047
     bra .L225
@@ -6611,17 +5867,15 @@ benchmark_body:
 .L225:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1048
     bra .L226
@@ -6630,19 +5884,17 @@ benchmark_body:
 .L226:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 812[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 820[sp]
     st.l t6, 0[t1]
@@ -6657,24 +5909,21 @@ benchmark_body:
 .L227:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -6690,71 +5939,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3952[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3952[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 820[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3956[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 828[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3960[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -6762,10 +5996,9 @@ benchmark_body:
 .L229:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1050
@@ -6775,10 +6008,9 @@ benchmark_body:
 .L230:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -6789,17 +6021,15 @@ benchmark_body:
 .L231:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1052
     bra .L232
@@ -6808,17 +6038,15 @@ benchmark_body:
 .L232:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1053
     bra .L233
@@ -6827,19 +6055,17 @@ benchmark_body:
 .L233:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 836[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 844[sp]
     st.l t6, 0[t1]
@@ -6854,24 +6080,21 @@ benchmark_body:
 .L234:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -6887,71 +6110,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 3980[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 3980[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 844[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 3984[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 852[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 3988[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -6959,10 +6167,9 @@ benchmark_body:
 .L236:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1055
@@ -6972,10 +6179,9 @@ benchmark_body:
 .L237:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -6986,17 +6192,15 @@ benchmark_body:
 .L238:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1057
     bra .L239
@@ -7005,17 +6209,15 @@ benchmark_body:
 .L239:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1058
     bra .L240
@@ -7024,19 +6226,17 @@ benchmark_body:
 .L240:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 860[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 868[sp]
     st.l t6, 0[t1]
@@ -7051,24 +6251,21 @@ benchmark_body:
 .L241:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -7084,71 +6281,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4008[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4008[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 868[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4012[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 876[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4016[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -7156,10 +6338,9 @@ benchmark_body:
 .L243:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1060
@@ -7169,10 +6350,9 @@ benchmark_body:
 .L244:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -7183,17 +6363,15 @@ benchmark_body:
 .L245:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1062
     bra .L246
@@ -7202,17 +6380,15 @@ benchmark_body:
 .L246:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1063
     bra .L247
@@ -7221,19 +6397,17 @@ benchmark_body:
 .L247:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 884[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 892[sp]
     st.l t6, 0[t1]
@@ -7248,24 +6422,21 @@ benchmark_body:
 .L248:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -7281,71 +6452,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4036[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4036[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 892[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4040[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 900[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4044[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -7353,10 +6509,9 @@ benchmark_body:
 .L250:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1065
@@ -7366,10 +6521,9 @@ benchmark_body:
 .L251:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -7380,17 +6534,15 @@ benchmark_body:
 .L252:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1067
     bra .L253
@@ -7399,17 +6551,15 @@ benchmark_body:
 .L253:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1068
     bra .L254
@@ -7418,19 +6568,17 @@ benchmark_body:
 .L254:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 908[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 916[sp]
     st.l t6, 0[t1]
@@ -7445,24 +6593,21 @@ benchmark_body:
 .L255:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -7478,71 +6623,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4064[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4064[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 916[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4068[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 924[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4072[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -7550,10 +6680,9 @@ benchmark_body:
 .L257:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1070
@@ -7563,10 +6692,9 @@ benchmark_body:
 .L258:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -7577,17 +6705,15 @@ benchmark_body:
 .L259:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1072
     bra .L260
@@ -7596,17 +6722,15 @@ benchmark_body:
 .L260:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1073
     bra .L261
@@ -7615,19 +6739,17 @@ benchmark_body:
 .L261:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 932[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 940[sp]
     st.l t6, 0[t1]
@@ -7642,24 +6764,21 @@ benchmark_body:
 .L262:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -7675,71 +6794,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4092[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4092[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 940[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4096[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 948[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4100[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -7747,10 +6851,9 @@ benchmark_body:
 .L264:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1075
@@ -7760,10 +6863,9 @@ benchmark_body:
 .L265:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -7774,17 +6876,15 @@ benchmark_body:
 .L266:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1077
     bra .L267
@@ -7793,17 +6893,15 @@ benchmark_body:
 .L267:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1078
     bra .L268
@@ -7812,19 +6910,17 @@ benchmark_body:
 .L268:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 956[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 964[sp]
     st.l t6, 0[t1]
@@ -7839,24 +6935,21 @@ benchmark_body:
 .L269:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -7872,71 +6965,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4120[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4120[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 964[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4124[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 972[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4128[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -7944,10 +7022,9 @@ benchmark_body:
 .L271:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1080
@@ -7957,10 +7034,9 @@ benchmark_body:
 .L272:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -7971,17 +7047,15 @@ benchmark_body:
 .L273:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1082
     bra .L274
@@ -7990,17 +7064,15 @@ benchmark_body:
 .L274:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1083
     bra .L275
@@ -8009,19 +7081,17 @@ benchmark_body:
 .L275:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 980[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 988[sp]
     st.l t6, 0[t1]
@@ -8036,24 +7106,21 @@ benchmark_body:
 .L276:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -8069,71 +7136,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4148[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4148[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 988[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4152[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 996[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4156[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -8141,10 +7193,9 @@ benchmark_body:
 .L278:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1085
@@ -8154,10 +7205,9 @@ benchmark_body:
 .L279:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -8168,17 +7218,15 @@ benchmark_body:
 .L280:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1087
     bra .L281
@@ -8187,17 +7235,15 @@ benchmark_body:
 .L281:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1088
     bra .L282
@@ -8206,19 +7252,17 @@ benchmark_body:
 .L282:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1004[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1012[sp]
     st.l t6, 0[t1]
@@ -8233,24 +7277,21 @@ benchmark_body:
 .L283:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -8266,71 +7307,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4176[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4176[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1012[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4180[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1020[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4184[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -8338,10 +7364,9 @@ benchmark_body:
 .L285:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1090
@@ -8351,10 +7376,9 @@ benchmark_body:
 .L286:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -8365,17 +7389,15 @@ benchmark_body:
 .L287:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1092
     bra .L288
@@ -8384,17 +7406,15 @@ benchmark_body:
 .L288:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1093
     bra .L289
@@ -8403,19 +7423,17 @@ benchmark_body:
 .L289:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1028[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1036[sp]
     st.l t6, 0[t1]
@@ -8430,24 +7448,21 @@ benchmark_body:
 .L290:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -8463,71 +7478,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4204[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4204[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1036[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4208[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1044[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4212[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -8535,10 +7535,9 @@ benchmark_body:
 .L292:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1095
@@ -8548,10 +7547,9 @@ benchmark_body:
 .L293:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -8562,17 +7560,15 @@ benchmark_body:
 .L294:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1097
     bra .L295
@@ -8581,17 +7577,15 @@ benchmark_body:
 .L295:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1098
     bra .L296
@@ -8600,19 +7594,17 @@ benchmark_body:
 .L296:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1052[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1060[sp]
     st.l t6, 0[t1]
@@ -8627,24 +7619,21 @@ benchmark_body:
 .L297:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -8660,71 +7649,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4232[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4232[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1060[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4236[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1068[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4240[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -8732,10 +7706,9 @@ benchmark_body:
 .L299:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1100
@@ -8745,10 +7718,9 @@ benchmark_body:
 .L300:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -8759,17 +7731,15 @@ benchmark_body:
 .L301:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1102
     bra .L302
@@ -8778,17 +7748,15 @@ benchmark_body:
 .L302:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1103
     bra .L303
@@ -8797,19 +7765,17 @@ benchmark_body:
 .L303:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1076[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1084[sp]
     st.l t6, 0[t1]
@@ -8824,24 +7790,21 @@ benchmark_body:
 .L304:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -8857,71 +7820,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4260[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4260[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1084[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4264[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1092[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4268[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -8929,10 +7877,9 @@ benchmark_body:
 .L306:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1105
@@ -8942,10 +7889,9 @@ benchmark_body:
 .L307:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -8956,17 +7902,15 @@ benchmark_body:
 .L308:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1107
     bra .L309
@@ -8975,17 +7919,15 @@ benchmark_body:
 .L309:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1108
     bra .L310
@@ -8994,19 +7936,17 @@ benchmark_body:
 .L310:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1100[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1108[sp]
     st.l t6, 0[t1]
@@ -9021,24 +7961,21 @@ benchmark_body:
 .L311:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -9054,71 +7991,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4288[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4288[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1108[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4292[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1116[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4296[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -9126,10 +8048,9 @@ benchmark_body:
 .L313:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1110
@@ -9139,10 +8060,9 @@ benchmark_body:
 .L314:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -9153,17 +8073,15 @@ benchmark_body:
 .L315:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1112
     bra .L316
@@ -9172,17 +8090,15 @@ benchmark_body:
 .L316:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1113
     bra .L317
@@ -9191,19 +8107,17 @@ benchmark_body:
 .L317:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1124[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1132[sp]
     st.l t6, 0[t1]
@@ -9218,24 +8132,21 @@ benchmark_body:
 .L318:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -9251,71 +8162,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4316[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4316[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1132[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4320[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1140[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4324[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -9323,10 +8219,9 @@ benchmark_body:
 .L320:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1115
@@ -9336,10 +8231,9 @@ benchmark_body:
 .L321:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -9350,17 +8244,15 @@ benchmark_body:
 .L322:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1117
     bra .L323
@@ -9369,17 +8261,15 @@ benchmark_body:
 .L323:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1118
     bra .L324
@@ -9388,19 +8278,17 @@ benchmark_body:
 .L324:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1148[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1156[sp]
     st.l t6, 0[t1]
@@ -9415,24 +8303,21 @@ benchmark_body:
 .L325:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -9448,71 +8333,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4344[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4344[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1156[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4348[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1164[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4352[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -9520,10 +8390,9 @@ benchmark_body:
 .L327:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1120
@@ -9533,10 +8402,9 @@ benchmark_body:
 .L328:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -9547,17 +8415,15 @@ benchmark_body:
 .L329:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1122
     bra .L330
@@ -9566,17 +8432,15 @@ benchmark_body:
 .L330:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1123
     bra .L331
@@ -9585,19 +8449,17 @@ benchmark_body:
 .L331:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1172[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1180[sp]
     st.l t6, 0[t1]
@@ -9612,24 +8474,21 @@ benchmark_body:
 .L332:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -9645,71 +8504,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4372[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4372[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1180[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4376[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1188[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4380[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -9717,10 +8561,9 @@ benchmark_body:
 .L334:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1125
@@ -9730,10 +8573,9 @@ benchmark_body:
 .L335:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -9744,17 +8586,15 @@ benchmark_body:
 .L336:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1127
     bra .L337
@@ -9763,17 +8603,15 @@ benchmark_body:
 .L337:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1128
     bra .L338
@@ -9782,19 +8620,17 @@ benchmark_body:
 .L338:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1196[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1204[sp]
     st.l t6, 0[t1]
@@ -9809,24 +8645,21 @@ benchmark_body:
 .L339:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -9842,71 +8675,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4400[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4400[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1204[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4404[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1212[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4408[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -9914,10 +8732,9 @@ benchmark_body:
 .L341:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1130
@@ -9927,10 +8744,9 @@ benchmark_body:
 .L342:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -9941,17 +8757,15 @@ benchmark_body:
 .L343:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1132
     bra .L344
@@ -9960,17 +8774,15 @@ benchmark_body:
 .L344:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1133
     bra .L345
@@ -9979,19 +8791,17 @@ benchmark_body:
 .L345:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1220[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1228[sp]
     st.l t6, 0[t1]
@@ -10006,24 +8816,21 @@ benchmark_body:
 .L346:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -10039,71 +8846,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4428[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4428[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1228[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4432[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1236[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4436[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -10111,10 +8903,9 @@ benchmark_body:
 .L348:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1135
@@ -10124,10 +8915,9 @@ benchmark_body:
 .L349:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -10138,17 +8928,15 @@ benchmark_body:
 .L350:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1137
     bra .L351
@@ -10157,17 +8945,15 @@ benchmark_body:
 .L351:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1138
     bra .L352
@@ -10176,19 +8962,17 @@ benchmark_body:
 .L352:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1244[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1252[sp]
     st.l t6, 0[t1]
@@ -10203,24 +8987,21 @@ benchmark_body:
 .L353:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -10236,71 +9017,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4456[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4456[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1252[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4460[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1260[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4464[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -10308,10 +9074,9 @@ benchmark_body:
 .L355:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1140
@@ -10321,10 +9086,9 @@ benchmark_body:
 .L356:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -10335,17 +9099,15 @@ benchmark_body:
 .L357:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1142
     bra .L358
@@ -10354,17 +9116,15 @@ benchmark_body:
 .L358:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1143
     bra .L359
@@ -10373,19 +9133,17 @@ benchmark_body:
 .L359:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1268[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1276[sp]
     st.l t6, 0[t1]
@@ -10400,24 +9158,21 @@ benchmark_body:
 .L360:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -10433,71 +9188,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4484[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4484[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1276[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4488[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1284[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4492[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -10505,10 +9245,9 @@ benchmark_body:
 .L362:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1145
@@ -10518,10 +9257,9 @@ benchmark_body:
 .L363:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -10532,17 +9270,15 @@ benchmark_body:
 .L364:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1147
     bra .L365
@@ -10551,17 +9287,15 @@ benchmark_body:
 .L365:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1148
     bra .L366
@@ -10570,19 +9304,17 @@ benchmark_body:
 .L366:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1292[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1300[sp]
     st.l t6, 0[t1]
@@ -10597,24 +9329,21 @@ benchmark_body:
 .L367:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -10630,71 +9359,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4512[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4512[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1300[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4516[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1308[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4520[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -10702,10 +9416,9 @@ benchmark_body:
 .L369:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1150
@@ -10715,10 +9428,9 @@ benchmark_body:
 .L370:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -10729,17 +9441,15 @@ benchmark_body:
 .L371:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1152
     bra .L372
@@ -10748,17 +9458,15 @@ benchmark_body:
 .L372:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1153
     bra .L373
@@ -10767,19 +9475,17 @@ benchmark_body:
 .L373:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1316[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1324[sp]
     st.l t6, 0[t1]
@@ -10794,24 +9500,21 @@ benchmark_body:
 .L374:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -10827,71 +9530,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4540[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4540[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1324[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4544[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1332[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4548[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -10899,10 +9587,9 @@ benchmark_body:
 .L376:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1155
@@ -10912,10 +9599,9 @@ benchmark_body:
 .L377:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -10926,17 +9612,15 @@ benchmark_body:
 .L378:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1157
     bra .L379
@@ -10945,17 +9629,15 @@ benchmark_body:
 .L379:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1158
     bra .L380
@@ -10964,19 +9646,17 @@ benchmark_body:
 .L380:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1340[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1348[sp]
     st.l t6, 0[t1]
@@ -10991,24 +9671,21 @@ benchmark_body:
 .L381:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -11024,71 +9701,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4568[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4568[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1348[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4572[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1356[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4576[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -11096,10 +9758,9 @@ benchmark_body:
 .L383:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1160
@@ -11109,10 +9770,9 @@ benchmark_body:
 .L384:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -11123,17 +9783,15 @@ benchmark_body:
 .L385:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1162
     bra .L386
@@ -11142,17 +9800,15 @@ benchmark_body:
 .L386:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1163
     bra .L387
@@ -11161,19 +9817,17 @@ benchmark_body:
 .L387:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1364[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1372[sp]
     st.l t6, 0[t1]
@@ -11188,10 +9842,9 @@ benchmark_body:
 .L388:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -11207,71 +9860,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4596[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4596[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1372[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4600[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1380[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4604[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -11279,10 +9917,9 @@ benchmark_body:
 .L390:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1165
@@ -11292,10 +9929,9 @@ benchmark_body:
 .L391:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -11306,17 +9942,15 @@ benchmark_body:
 .L392:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1167
     bra .L393
@@ -11325,17 +9959,15 @@ benchmark_body:
 .L393:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1168
     bra .L394
@@ -11344,19 +9976,17 @@ benchmark_body:
 .L394:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1388[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1396[sp]
     st.l t6, 0[t1]
@@ -11371,24 +10001,21 @@ benchmark_body:
 .L395:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -11404,71 +10031,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4624[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4624[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1396[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4628[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1404[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4632[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -11476,10 +10088,9 @@ benchmark_body:
 .L397:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1170
@@ -11489,10 +10100,9 @@ benchmark_body:
 .L398:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -11503,17 +10113,15 @@ benchmark_body:
 .L399:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1172
     bra .L400
@@ -11522,17 +10130,15 @@ benchmark_body:
 .L400:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1173
     bra .L401
@@ -11541,19 +10147,17 @@ benchmark_body:
 .L401:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1412[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1420[sp]
     st.l t6, 0[t1]
@@ -11568,10 +10172,9 @@ benchmark_body:
 .L402:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -11587,71 +10190,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4652[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4652[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1420[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4656[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1428[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4660[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -11659,10 +10247,9 @@ benchmark_body:
 .L404:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1175
@@ -11672,10 +10259,9 @@ benchmark_body:
 .L405:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -11686,17 +10272,15 @@ benchmark_body:
 .L406:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1177
     bra .L407
@@ -11705,17 +10289,15 @@ benchmark_body:
 .L407:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1178
     bra .L408
@@ -11724,19 +10306,17 @@ benchmark_body:
 .L408:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1436[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1444[sp]
     st.l t6, 0[t1]
@@ -11751,24 +10331,21 @@ benchmark_body:
 .L409:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -11784,71 +10361,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4680[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4680[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1444[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4684[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1452[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4688[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -11856,10 +10418,9 @@ benchmark_body:
 .L411:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1180
@@ -11869,10 +10430,9 @@ benchmark_body:
 .L412:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -11883,17 +10443,15 @@ benchmark_body:
 .L413:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1182
     bra .L414
@@ -11902,17 +10460,15 @@ benchmark_body:
 .L414:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1183
     bra .L415
@@ -11921,19 +10477,17 @@ benchmark_body:
 .L415:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1460[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1468[sp]
     st.l t6, 0[t1]
@@ -11948,10 +10502,9 @@ benchmark_body:
 .L416:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -11967,71 +10520,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4708[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4708[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1468[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4712[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1476[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4716[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -12039,10 +10577,9 @@ benchmark_body:
 .L418:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1185
@@ -12052,10 +10589,9 @@ benchmark_body:
 .L419:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -12066,17 +10602,15 @@ benchmark_body:
 .L420:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1187
     bra .L421
@@ -12085,17 +10619,15 @@ benchmark_body:
 .L421:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1188
     bra .L422
@@ -12104,19 +10636,17 @@ benchmark_body:
 .L422:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1484[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1492[sp]
     st.l t6, 0[t1]
@@ -12131,24 +10661,21 @@ benchmark_body:
 .L423:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -12164,71 +10691,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4736[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4736[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1492[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4740[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1500[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4744[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -12236,10 +10748,9 @@ benchmark_body:
 .L425:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1190
@@ -12249,10 +10760,9 @@ benchmark_body:
 .L426:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -12263,17 +10773,15 @@ benchmark_body:
 .L427:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1192
     bra .L428
@@ -12282,17 +10790,15 @@ benchmark_body:
 .L428:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1193
     bra .L429
@@ -12301,19 +10807,17 @@ benchmark_body:
 .L429:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1508[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1516[sp]
     st.l t6, 0[t1]
@@ -12328,10 +10832,9 @@ benchmark_body:
 .L430:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -12347,71 +10850,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4764[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4764[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1516[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4768[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1524[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4772[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -12419,10 +10907,9 @@ benchmark_body:
 .L432:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1195
@@ -12432,10 +10919,9 @@ benchmark_body:
 .L433:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -12446,17 +10932,15 @@ benchmark_body:
 .L434:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1197
     bra .L435
@@ -12465,17 +10949,15 @@ benchmark_body:
 .L435:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1198
     bra .L436
@@ -12484,19 +10966,17 @@ benchmark_body:
 .L436:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1532[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1540[sp]
     st.l t6, 0[t1]
@@ -12511,24 +10991,21 @@ benchmark_body:
 .L437:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -12544,71 +11021,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4792[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4792[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1540[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4796[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1548[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4800[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -12616,10 +11078,9 @@ benchmark_body:
 .L439:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1200
@@ -12629,10 +11090,9 @@ benchmark_body:
 .L440:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -12643,17 +11103,15 @@ benchmark_body:
 .L441:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1202
     bra .L442
@@ -12662,17 +11120,15 @@ benchmark_body:
 .L442:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1203
     bra .L443
@@ -12681,19 +11137,17 @@ benchmark_body:
 .L443:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1556[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1564[sp]
     st.l t6, 0[t1]
@@ -12708,24 +11162,21 @@ benchmark_body:
 .L444:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -12741,71 +11192,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4820[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4820[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1564[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4824[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1572[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4828[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -12813,10 +11249,9 @@ benchmark_body:
 .L446:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1205
@@ -12826,10 +11261,9 @@ benchmark_body:
 .L447:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -12840,17 +11274,15 @@ benchmark_body:
 .L448:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1207
     bra .L449
@@ -12859,17 +11291,15 @@ benchmark_body:
 .L449:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1208
     bra .L450
@@ -12878,19 +11308,17 @@ benchmark_body:
 .L450:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1580[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1588[sp]
     st.l t6, 0[t1]
@@ -12905,24 +11333,21 @@ benchmark_body:
 .L451:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -12938,71 +11363,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4848[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4848[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1588[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4852[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1596[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4856[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -13010,10 +11420,9 @@ benchmark_body:
 .L453:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1210
@@ -13023,10 +11432,9 @@ benchmark_body:
 .L454:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -13037,17 +11445,15 @@ benchmark_body:
 .L455:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1212
     bra .L456
@@ -13056,17 +11462,15 @@ benchmark_body:
 .L456:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1213
     bra .L457
@@ -13075,19 +11479,17 @@ benchmark_body:
 .L457:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1604[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1612[sp]
     st.l t6, 0[t1]
@@ -13102,10 +11504,9 @@ benchmark_body:
 .L458:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -13121,71 +11522,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4876[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4876[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1612[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4880[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1620[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4884[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -13193,10 +11579,9 @@ benchmark_body:
 .L460:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1215
@@ -13206,10 +11591,9 @@ benchmark_body:
 .L461:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -13220,17 +11604,15 @@ benchmark_body:
 .L462:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1217
     bra .L463
@@ -13239,17 +11621,15 @@ benchmark_body:
 .L463:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1218
     bra .L464
@@ -13258,19 +11638,17 @@ benchmark_body:
 .L464:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1628[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1636[sp]
     st.l t6, 0[t1]
@@ -13285,24 +11663,21 @@ benchmark_body:
 .L465:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -13318,71 +11693,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4904[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4904[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1636[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4908[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1644[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4912[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -13390,10 +11750,9 @@ benchmark_body:
 .L467:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1220
@@ -13403,10 +11762,9 @@ benchmark_body:
 .L468:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -13417,17 +11775,15 @@ benchmark_body:
 .L469:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1222
     bra .L470
@@ -13436,17 +11792,15 @@ benchmark_body:
 .L470:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1223
     bra .L471
@@ -13455,19 +11809,17 @@ benchmark_body:
 .L471:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1652[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1660[sp]
     st.l t6, 0[t1]
@@ -13482,10 +11834,9 @@ benchmark_body:
 .L472:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -13501,71 +11852,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4932[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4932[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1660[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4936[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1668[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4940[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -13573,10 +11909,9 @@ benchmark_body:
 .L474:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1225
@@ -13586,10 +11921,9 @@ benchmark_body:
 .L475:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -13600,17 +11934,15 @@ benchmark_body:
 .L476:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1227
     bra .L477
@@ -13619,17 +11951,15 @@ benchmark_body:
 .L477:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1228
     bra .L478
@@ -13638,19 +11968,17 @@ benchmark_body:
 .L478:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1676[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1684[sp]
     st.l t6, 0[t1]
@@ -13665,24 +11993,21 @@ benchmark_body:
 .L479:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -13698,71 +12023,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4960[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4960[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1684[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4964[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1692[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4968[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -13770,10 +12080,9 @@ benchmark_body:
 .L481:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1230
@@ -13783,10 +12092,9 @@ benchmark_body:
 .L482:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -13797,17 +12105,15 @@ benchmark_body:
 .L483:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1232
     bra .L484
@@ -13816,17 +12122,15 @@ benchmark_body:
 .L484:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1233
     bra .L485
@@ -13835,19 +12139,17 @@ benchmark_body:
 .L485:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1700[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1708[sp]
     st.l t6, 0[t1]
@@ -13862,24 +12164,21 @@ benchmark_body:
 .L486:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -13895,71 +12194,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 4988[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 4988[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1708[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 4992[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1716[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 4996[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -13967,10 +12251,9 @@ benchmark_body:
 .L488:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1235
@@ -13980,10 +12263,9 @@ benchmark_body:
 .L489:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -13994,17 +12276,15 @@ benchmark_body:
 .L490:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1237
     bra .L491
@@ -14013,17 +12293,15 @@ benchmark_body:
 .L491:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1238
     bra .L492
@@ -14032,19 +12310,17 @@ benchmark_body:
 .L492:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1724[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1732[sp]
     st.l t6, 0[t1]
@@ -14059,24 +12335,21 @@ benchmark_body:
 .L493:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -14092,71 +12365,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5016[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5016[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1732[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5020[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1740[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5024[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -14164,10 +12422,9 @@ benchmark_body:
 .L495:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1240
@@ -14177,10 +12434,9 @@ benchmark_body:
 .L496:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -14191,17 +12447,15 @@ benchmark_body:
 .L497:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1242
     bra .L498
@@ -14210,17 +12464,15 @@ benchmark_body:
 .L498:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1243
     bra .L499
@@ -14229,19 +12481,17 @@ benchmark_body:
 .L499:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1748[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1756[sp]
     st.l t6, 0[t1]
@@ -14256,24 +12506,21 @@ benchmark_body:
 .L500:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -14289,71 +12536,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5044[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5044[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1756[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5048[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1764[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5052[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -14361,10 +12593,9 @@ benchmark_body:
 .L502:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1245
@@ -14374,10 +12605,9 @@ benchmark_body:
 .L503:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -14388,17 +12618,15 @@ benchmark_body:
 .L504:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1247
     bra .L505
@@ -14407,17 +12635,15 @@ benchmark_body:
 .L505:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1248
     bra .L506
@@ -14426,19 +12652,17 @@ benchmark_body:
 .L506:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1772[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1780[sp]
     st.l t6, 0[t1]
@@ -14453,24 +12677,21 @@ benchmark_body:
 .L507:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -14486,71 +12707,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5072[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5072[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1780[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5076[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1788[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5080[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -14558,10 +12764,9 @@ benchmark_body:
 .L509:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1250
@@ -14571,10 +12776,9 @@ benchmark_body:
 .L510:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -14585,17 +12789,15 @@ benchmark_body:
 .L511:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1252
     bra .L512
@@ -14604,17 +12806,15 @@ benchmark_body:
 .L512:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1253
     bra .L513
@@ -14623,19 +12823,17 @@ benchmark_body:
 .L513:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1796[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1804[sp]
     st.l t6, 0[t1]
@@ -14650,10 +12848,9 @@ benchmark_body:
 .L514:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -14669,71 +12866,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5100[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5100[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1804[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5104[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1812[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5108[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -14741,10 +12923,9 @@ benchmark_body:
 .L516:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1255
@@ -14754,10 +12935,9 @@ benchmark_body:
 .L517:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -14768,17 +12948,15 @@ benchmark_body:
 .L518:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1257
     bra .L519
@@ -14787,17 +12965,15 @@ benchmark_body:
 .L519:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1258
     bra .L520
@@ -14806,19 +12982,17 @@ benchmark_body:
 .L520:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1820[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1828[sp]
     st.l t6, 0[t1]
@@ -14833,24 +13007,21 @@ benchmark_body:
 .L521:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -14866,71 +13037,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5128[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5128[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1828[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5132[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1836[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5136[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -14938,10 +13094,9 @@ benchmark_body:
 .L523:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1260
@@ -14951,10 +13106,9 @@ benchmark_body:
 .L524:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -14965,17 +13119,15 @@ benchmark_body:
 .L525:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1262
     bra .L526
@@ -14984,17 +13136,15 @@ benchmark_body:
 .L526:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1263
     bra .L527
@@ -15003,19 +13153,17 @@ benchmark_body:
 .L527:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1844[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1852[sp]
     st.l t6, 0[t1]
@@ -15030,10 +13178,9 @@ benchmark_body:
 .L528:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -15049,71 +13196,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5156[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5156[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1852[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5160[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1860[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5164[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -15121,10 +13253,9 @@ benchmark_body:
 .L530:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1265
@@ -15134,10 +13265,9 @@ benchmark_body:
 .L531:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -15148,17 +13278,15 @@ benchmark_body:
 .L532:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1267
     bra .L533
@@ -15167,17 +13295,15 @@ benchmark_body:
 .L533:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1268
     bra .L534
@@ -15186,19 +13312,17 @@ benchmark_body:
 .L534:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1868[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1876[sp]
     st.l t6, 0[t1]
@@ -15213,24 +13337,21 @@ benchmark_body:
 .L535:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -15246,71 +13367,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5184[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5184[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1876[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5188[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1884[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5192[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -15318,10 +13424,9 @@ benchmark_body:
 .L537:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1270
@@ -15331,10 +13436,9 @@ benchmark_body:
 .L538:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -15345,17 +13449,15 @@ benchmark_body:
 .L539:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1272
     bra .L540
@@ -15364,17 +13466,15 @@ benchmark_body:
 .L540:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1273
     bra .L541
@@ -15383,19 +13483,17 @@ benchmark_body:
 .L541:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1892[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1900[sp]
     st.l t6, 0[t1]
@@ -15410,10 +13508,9 @@ benchmark_body:
 .L542:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -15429,71 +13526,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5212[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5212[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1900[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5216[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1908[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5220[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -15501,10 +13583,9 @@ benchmark_body:
 .L544:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1275
@@ -15514,10 +13595,9 @@ benchmark_body:
 .L545:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -15528,17 +13608,15 @@ benchmark_body:
 .L546:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1277
     bra .L547
@@ -15547,17 +13625,15 @@ benchmark_body:
 .L547:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1278
     bra .L548
@@ -15566,19 +13642,17 @@ benchmark_body:
 .L548:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1916[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1924[sp]
     st.l t6, 0[t1]
@@ -15593,24 +13667,21 @@ benchmark_body:
 .L549:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -15626,71 +13697,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5240[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5240[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1924[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5244[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1932[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5248[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -15698,10 +13754,9 @@ benchmark_body:
 .L551:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1280
@@ -15711,10 +13766,9 @@ benchmark_body:
 .L552:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -15725,17 +13779,15 @@ benchmark_body:
 .L553:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1282
     bra .L554
@@ -15744,17 +13796,15 @@ benchmark_body:
 .L554:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1283
     bra .L555
@@ -15763,19 +13813,17 @@ benchmark_body:
 .L555:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1940[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1948[sp]
     st.l t6, 0[t1]
@@ -15790,10 +13838,9 @@ benchmark_body:
 .L556:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -15809,71 +13856,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5268[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5268[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1948[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5272[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1956[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5276[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -15881,10 +13913,9 @@ benchmark_body:
 .L558:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1285
@@ -15894,10 +13925,9 @@ benchmark_body:
 .L559:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -15908,17 +13938,15 @@ benchmark_body:
 .L560:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1287
     bra .L561
@@ -15927,17 +13955,15 @@ benchmark_body:
 .L561:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1288
     bra .L562
@@ -15946,19 +13972,17 @@ benchmark_body:
 .L562:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1964[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1972[sp]
     st.l t6, 0[t1]
@@ -15973,24 +13997,21 @@ benchmark_body:
 .L563:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -16006,71 +14027,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5296[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5296[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1972[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5300[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1980[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5304[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -16078,10 +14084,9 @@ benchmark_body:
 .L565:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1290
@@ -16091,10 +14096,9 @@ benchmark_body:
 .L566:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -16105,17 +14109,15 @@ benchmark_body:
 .L567:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1292
     bra .L568
@@ -16124,17 +14126,15 @@ benchmark_body:
 .L568:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1293
     bra .L569
@@ -16143,19 +14143,17 @@ benchmark_body:
 .L569:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1988[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 1996[sp]
     st.l t6, 0[t1]
@@ -16170,24 +14168,21 @@ benchmark_body:
 .L570:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -16203,71 +14198,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5324[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5324[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 1996[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5328[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2004[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5332[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -16275,10 +14255,9 @@ benchmark_body:
 .L572:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1295
@@ -16288,10 +14267,9 @@ benchmark_body:
 .L573:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -16302,17 +14280,15 @@ benchmark_body:
 .L574:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1297
     bra .L575
@@ -16321,17 +14297,15 @@ benchmark_body:
 .L575:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1298
     bra .L576
@@ -16340,19 +14314,17 @@ benchmark_body:
 .L576:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2012[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2020[sp]
     st.l t6, 0[t1]
@@ -16367,24 +14339,21 @@ benchmark_body:
 .L577:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -16400,71 +14369,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5352[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5352[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2020[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5356[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2028[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5360[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -16472,10 +14426,9 @@ benchmark_body:
 .L579:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1300
@@ -16485,10 +14438,9 @@ benchmark_body:
 .L580:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -16499,17 +14451,15 @@ benchmark_body:
 .L581:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1302
     bra .L582
@@ -16518,17 +14468,15 @@ benchmark_body:
 .L582:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1303
     bra .L583
@@ -16537,19 +14485,17 @@ benchmark_body:
 .L583:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2036[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2044[sp]
     st.l t6, 0[t1]
@@ -16564,10 +14510,9 @@ benchmark_body:
 .L584:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -16583,71 +14528,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5380[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5380[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2044[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5384[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2052[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5388[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -16655,10 +14585,9 @@ benchmark_body:
 .L586:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1305
@@ -16668,10 +14597,9 @@ benchmark_body:
 .L587:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -16682,17 +14610,15 @@ benchmark_body:
 .L588:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1307
     bra .L589
@@ -16701,17 +14627,15 @@ benchmark_body:
 .L589:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1308
     bra .L590
@@ -16720,19 +14644,17 @@ benchmark_body:
 .L590:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2060[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2068[sp]
     st.l t6, 0[t1]
@@ -16747,24 +14669,21 @@ benchmark_body:
 .L591:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -16780,71 +14699,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5408[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5408[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2068[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5412[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2076[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5416[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -16852,10 +14756,9 @@ benchmark_body:
 .L593:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1310
@@ -16865,10 +14768,9 @@ benchmark_body:
 .L594:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -16879,17 +14781,15 @@ benchmark_body:
 .L595:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1312
     bra .L596
@@ -16898,17 +14798,15 @@ benchmark_body:
 .L596:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1313
     bra .L597
@@ -16917,19 +14815,17 @@ benchmark_body:
 .L597:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2084[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2092[sp]
     st.l t6, 0[t1]
@@ -16944,10 +14840,9 @@ benchmark_body:
 .L598:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -16963,71 +14858,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5436[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5436[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2092[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5440[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2100[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5444[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -17035,10 +14915,9 @@ benchmark_body:
 .L600:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1315
@@ -17048,10 +14927,9 @@ benchmark_body:
 .L601:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -17062,17 +14940,15 @@ benchmark_body:
 .L602:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1317
     bra .L603
@@ -17081,17 +14957,15 @@ benchmark_body:
 .L603:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1318
     bra .L604
@@ -17100,19 +14974,17 @@ benchmark_body:
 .L604:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2108[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2116[sp]
     st.l t6, 0[t1]
@@ -17127,24 +14999,21 @@ benchmark_body:
 .L605:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -17160,71 +15029,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5464[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5464[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2116[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5468[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2124[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5472[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -17232,10 +15086,9 @@ benchmark_body:
 .L607:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1320
@@ -17245,10 +15098,9 @@ benchmark_body:
 .L608:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -17259,17 +15111,15 @@ benchmark_body:
 .L609:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1322
     bra .L610
@@ -17278,17 +15128,15 @@ benchmark_body:
 .L610:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1323
     bra .L611
@@ -17297,19 +15145,17 @@ benchmark_body:
 .L611:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2132[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2140[sp]
     st.l t6, 0[t1]
@@ -17324,24 +15170,21 @@ benchmark_body:
 .L612:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -17357,71 +15200,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5492[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5492[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2140[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5496[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2148[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5500[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -17429,10 +15257,9 @@ benchmark_body:
 .L614:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1325
@@ -17442,10 +15269,9 @@ benchmark_body:
 .L615:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -17456,17 +15282,15 @@ benchmark_body:
 .L616:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1327
     bra .L617
@@ -17475,17 +15299,15 @@ benchmark_body:
 .L617:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1328
     bra .L618
@@ -17494,19 +15316,17 @@ benchmark_body:
 .L618:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2156[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2164[sp]
     st.l t6, 0[t1]
@@ -17521,24 +15341,21 @@ benchmark_body:
 .L619:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -17554,71 +15371,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5520[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5520[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2164[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5524[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2172[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5528[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -17626,10 +15428,9 @@ benchmark_body:
 .L621:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1330
@@ -17639,10 +15440,9 @@ benchmark_body:
 .L622:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -17653,17 +15453,15 @@ benchmark_body:
 .L623:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1332
     bra .L624
@@ -17672,17 +15470,15 @@ benchmark_body:
 .L624:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1333
     bra .L625
@@ -17691,19 +15487,17 @@ benchmark_body:
 .L625:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2180[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2188[sp]
     st.l t6, 0[t1]
@@ -17718,24 +15512,21 @@ benchmark_body:
 .L626:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -17751,71 +15542,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5548[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5548[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2188[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5552[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2196[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5556[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -17823,10 +15599,9 @@ benchmark_body:
 .L628:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1335
@@ -17836,10 +15611,9 @@ benchmark_body:
 .L629:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -17850,17 +15624,15 @@ benchmark_body:
 .L630:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1337
     bra .L631
@@ -17869,17 +15641,15 @@ benchmark_body:
 .L631:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1338
     bra .L632
@@ -17888,19 +15658,17 @@ benchmark_body:
 .L632:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2204[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2212[sp]
     st.l t6, 0[t1]
@@ -17915,24 +15683,21 @@ benchmark_body:
 .L633:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -17948,71 +15713,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5576[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5576[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2212[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5580[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2220[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5584[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -18020,10 +15770,9 @@ benchmark_body:
 .L635:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1340
@@ -18033,10 +15782,9 @@ benchmark_body:
 .L636:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -18047,17 +15795,15 @@ benchmark_body:
 .L637:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1342
     bra .L638
@@ -18066,17 +15812,15 @@ benchmark_body:
 .L638:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1343
     bra .L639
@@ -18085,19 +15829,17 @@ benchmark_body:
 .L639:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2228[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2236[sp]
     st.l t6, 0[t1]
@@ -18112,10 +15854,9 @@ benchmark_body:
 .L640:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -18131,71 +15872,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5604[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5604[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2236[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5608[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2244[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5612[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -18203,10 +15929,9 @@ benchmark_body:
 .L642:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1345
@@ -18216,10 +15941,9 @@ benchmark_body:
 .L643:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -18230,17 +15954,15 @@ benchmark_body:
 .L644:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1347
     bra .L645
@@ -18249,17 +15971,15 @@ benchmark_body:
 .L645:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1348
     bra .L646
@@ -18268,19 +15988,17 @@ benchmark_body:
 .L646:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2252[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2260[sp]
     st.l t6, 0[t1]
@@ -18295,24 +16013,21 @@ benchmark_body:
 .L647:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -18328,71 +16043,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5632[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5632[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2260[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5636[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2268[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5640[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -18400,10 +16100,9 @@ benchmark_body:
 .L649:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1350
@@ -18413,10 +16112,9 @@ benchmark_body:
 .L650:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -18427,17 +16125,15 @@ benchmark_body:
 .L651:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1352
     bra .L652
@@ -18446,17 +16142,15 @@ benchmark_body:
 .L652:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1353
     bra .L653
@@ -18465,19 +16159,17 @@ benchmark_body:
 .L653:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2276[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2284[sp]
     st.l t6, 0[t1]
@@ -18492,10 +16184,9 @@ benchmark_body:
 .L654:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -18511,71 +16202,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5660[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5660[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2284[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5664[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2292[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5668[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -18583,10 +16259,9 @@ benchmark_body:
 .L656:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1355
@@ -18596,10 +16271,9 @@ benchmark_body:
 .L657:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -18610,17 +16284,15 @@ benchmark_body:
 .L658:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1357
     bra .L659
@@ -18629,17 +16301,15 @@ benchmark_body:
 .L659:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1358
     bra .L660
@@ -18648,19 +16318,17 @@ benchmark_body:
 .L660:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2300[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2308[sp]
     st.l t6, 0[t1]
@@ -18675,24 +16343,21 @@ benchmark_body:
 .L661:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -18708,71 +16373,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5688[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5688[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2308[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5692[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2316[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5696[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -18780,10 +16430,9 @@ benchmark_body:
 .L663:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1360
@@ -18793,10 +16442,9 @@ benchmark_body:
 .L664:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -18807,17 +16455,15 @@ benchmark_body:
 .L665:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1362
     bra .L666
@@ -18826,17 +16472,15 @@ benchmark_body:
 .L666:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1363
     bra .L667
@@ -18845,19 +16489,17 @@ benchmark_body:
 .L667:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2324[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2332[sp]
     st.l t6, 0[t1]
@@ -18872,10 +16514,9 @@ benchmark_body:
 .L668:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -18891,71 +16532,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5716[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5716[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2332[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5720[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2340[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5724[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -18963,10 +16589,9 @@ benchmark_body:
 .L670:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1365
@@ -18976,10 +16601,9 @@ benchmark_body:
 .L671:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -18990,17 +16614,15 @@ benchmark_body:
 .L672:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1367
     bra .L673
@@ -19009,17 +16631,15 @@ benchmark_body:
 .L673:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1368
     bra .L674
@@ -19028,19 +16648,17 @@ benchmark_body:
 .L674:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2348[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2356[sp]
     st.l t6, 0[t1]
@@ -19055,24 +16673,21 @@ benchmark_body:
 .L675:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -19088,71 +16703,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5744[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5744[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2356[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5748[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2364[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5752[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -19160,10 +16760,9 @@ benchmark_body:
 .L677:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1370
@@ -19173,10 +16772,9 @@ benchmark_body:
 .L678:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -19187,17 +16785,15 @@ benchmark_body:
 .L679:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1372
     bra .L680
@@ -19206,17 +16802,15 @@ benchmark_body:
 .L680:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1373
     bra .L681
@@ -19225,19 +16819,17 @@ benchmark_body:
 .L681:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2372[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2380[sp]
     st.l t6, 0[t1]
@@ -19252,10 +16844,9 @@ benchmark_body:
 .L682:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -19271,71 +16862,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5772[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5772[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2380[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5776[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2388[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5780[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -19343,10 +16919,9 @@ benchmark_body:
 .L684:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1375
@@ -19356,10 +16931,9 @@ benchmark_body:
 .L685:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -19370,17 +16944,15 @@ benchmark_body:
 .L686:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1377
     bra .L687
@@ -19389,17 +16961,15 @@ benchmark_body:
 .L687:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1378
     bra .L688
@@ -19408,19 +16978,17 @@ benchmark_body:
 .L688:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2396[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2404[sp]
     st.l t6, 0[t1]
@@ -19435,24 +17003,21 @@ benchmark_body:
 .L689:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -19468,71 +17033,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5800[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5800[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2404[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5804[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2412[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5808[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -19540,10 +17090,9 @@ benchmark_body:
 .L691:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1380
@@ -19553,10 +17102,9 @@ benchmark_body:
 .L692:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -19567,17 +17115,15 @@ benchmark_body:
 .L693:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1382
     bra .L694
@@ -19586,17 +17132,15 @@ benchmark_body:
 .L694:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1383
     bra .L695
@@ -19605,19 +17149,17 @@ benchmark_body:
 .L695:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2420[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2428[sp]
     st.l t6, 0[t1]
@@ -19632,24 +17174,21 @@ benchmark_body:
 .L696:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -19665,71 +17204,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5828[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5828[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2428[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5832[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2436[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5836[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -19737,10 +17261,9 @@ benchmark_body:
 .L698:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1385
@@ -19750,10 +17273,9 @@ benchmark_body:
 .L699:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -19764,17 +17286,15 @@ benchmark_body:
 .L700:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1387
     bra .L701
@@ -19783,17 +17303,15 @@ benchmark_body:
 .L701:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1388
     bra .L702
@@ -19802,19 +17320,17 @@ benchmark_body:
 .L702:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2444[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2452[sp]
     st.l t6, 0[t1]
@@ -19829,24 +17345,21 @@ benchmark_body:
 .L703:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -19862,71 +17375,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5856[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5856[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2452[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5860[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2460[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5864[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -19934,10 +17432,9 @@ benchmark_body:
 .L705:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1390
@@ -19947,10 +17444,9 @@ benchmark_body:
 .L706:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -19961,17 +17457,15 @@ benchmark_body:
 .L707:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1392
     bra .L708
@@ -19980,17 +17474,15 @@ benchmark_body:
 .L708:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1393
     bra .L709
@@ -19999,19 +17491,17 @@ benchmark_body:
 .L709:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2468[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2476[sp]
     st.l t6, 0[t1]
@@ -20026,10 +17516,9 @@ benchmark_body:
 .L710:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -20045,71 +17534,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5884[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5884[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2476[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5888[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2484[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5892[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -20117,10 +17591,9 @@ benchmark_body:
 .L712:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1395
@@ -20130,10 +17603,9 @@ benchmark_body:
 .L713:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -20144,17 +17616,15 @@ benchmark_body:
 .L714:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1397
     bra .L715
@@ -20163,17 +17633,15 @@ benchmark_body:
 .L715:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1398
     bra .L716
@@ -20182,19 +17650,17 @@ benchmark_body:
 .L716:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2492[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2500[sp]
     st.l t6, 0[t1]
@@ -20209,24 +17675,21 @@ benchmark_body:
 .L717:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -20242,71 +17705,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5912[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5912[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2500[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5916[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2508[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5920[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -20314,10 +17762,9 @@ benchmark_body:
 .L719:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1400
@@ -20327,10 +17774,9 @@ benchmark_body:
 .L720:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -20341,17 +17787,15 @@ benchmark_body:
 .L721:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1402
     bra .L722
@@ -20360,17 +17804,15 @@ benchmark_body:
 .L722:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1403
     bra .L723
@@ -20379,19 +17821,17 @@ benchmark_body:
 .L723:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2516[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2524[sp]
     st.l t6, 0[t1]
@@ -20406,10 +17846,9 @@ benchmark_body:
 .L724:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -20425,71 +17864,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5940[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5940[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2524[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5944[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2532[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5948[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -20497,10 +17921,9 @@ benchmark_body:
 .L726:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1405
@@ -20510,10 +17933,9 @@ benchmark_body:
 .L727:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -20524,17 +17946,15 @@ benchmark_body:
 .L728:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1407
     bra .L729
@@ -20543,17 +17963,15 @@ benchmark_body:
 .L729:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1408
     bra .L730
@@ -20562,19 +17980,17 @@ benchmark_body:
 .L730:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2540[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2548[sp]
     st.l t6, 0[t1]
@@ -20589,24 +18005,21 @@ benchmark_body:
 .L731:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -20622,71 +18035,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5968[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5968[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2548[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 5972[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2556[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 5976[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -20694,10 +18092,9 @@ benchmark_body:
 .L733:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1410
@@ -20707,10 +18104,9 @@ benchmark_body:
 .L734:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -20721,17 +18117,15 @@ benchmark_body:
 .L735:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1412
     bra .L736
@@ -20740,17 +18134,15 @@ benchmark_body:
 .L736:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1413
     bra .L737
@@ -20759,19 +18151,17 @@ benchmark_body:
 .L737:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2564[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2572[sp]
     st.l t6, 0[t1]
@@ -20786,24 +18176,21 @@ benchmark_body:
 .L738:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -20819,71 +18206,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 5996[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 5996[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2572[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6000[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2580[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6004[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -20891,10 +18263,9 @@ benchmark_body:
 .L740:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1415
@@ -20904,10 +18275,9 @@ benchmark_body:
 .L741:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -20918,17 +18288,15 @@ benchmark_body:
 .L742:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1417
     bra .L743
@@ -20937,17 +18305,15 @@ benchmark_body:
 .L743:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1418
     bra .L744
@@ -20956,19 +18322,17 @@ benchmark_body:
 .L744:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2588[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2596[sp]
     st.l t6, 0[t1]
@@ -20983,24 +18347,21 @@ benchmark_body:
 .L745:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -21016,71 +18377,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6024[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6024[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2596[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6028[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2604[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6032[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -21088,10 +18434,9 @@ benchmark_body:
 .L747:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1420
@@ -21101,10 +18446,9 @@ benchmark_body:
 .L748:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -21115,17 +18459,15 @@ benchmark_body:
 .L749:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1422
     bra .L750
@@ -21134,17 +18476,15 @@ benchmark_body:
 .L750:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1423
     bra .L751
@@ -21153,19 +18493,17 @@ benchmark_body:
 .L751:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2612[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2620[sp]
     st.l t6, 0[t1]
@@ -21180,24 +18518,21 @@ benchmark_body:
 .L752:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -21213,71 +18548,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6052[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6052[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2620[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6056[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2628[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6060[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -21285,10 +18605,9 @@ benchmark_body:
 .L754:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1425
@@ -21298,10 +18617,9 @@ benchmark_body:
 .L755:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -21312,17 +18630,15 @@ benchmark_body:
 .L756:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1427
     bra .L757
@@ -21331,17 +18647,15 @@ benchmark_body:
 .L757:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1428
     bra .L758
@@ -21350,19 +18664,17 @@ benchmark_body:
 .L758:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2636[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2644[sp]
     st.l t6, 0[t1]
@@ -21377,24 +18689,21 @@ benchmark_body:
 .L759:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -21410,71 +18719,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6080[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6080[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2644[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6084[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2652[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6088[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -21482,10 +18776,9 @@ benchmark_body:
 .L761:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1430
@@ -21495,10 +18788,9 @@ benchmark_body:
 .L762:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -21509,17 +18801,15 @@ benchmark_body:
 .L763:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1432
     bra .L764
@@ -21528,17 +18818,15 @@ benchmark_body:
 .L764:
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1433
     bra .L765
@@ -21547,19 +18835,17 @@ benchmark_body:
 .L765:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2660[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2668[sp]
     st.l t6, 0[t1]
@@ -21574,24 +18860,21 @@ benchmark_body:
 .L766:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -21607,71 +18890,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6108[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6108[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2668[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6112[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2676[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6116[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -21679,10 +18947,9 @@ benchmark_body:
 .L768:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1435
@@ -21692,10 +18959,9 @@ benchmark_body:
 .L769:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -21706,17 +18972,15 @@ benchmark_body:
 .L770:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1437
     bra .L771
@@ -21725,17 +18989,15 @@ benchmark_body:
 .L771:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1438
     bra .L772
@@ -21744,19 +19006,17 @@ benchmark_body:
 .L772:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2684[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2692[sp]
     st.l t6, 0[t1]
@@ -21771,24 +19031,21 @@ benchmark_body:
 .L773:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -21804,71 +19061,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6136[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6136[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2692[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6140[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2700[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6144[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -21876,10 +19118,9 @@ benchmark_body:
 .L775:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1440
@@ -21889,10 +19130,9 @@ benchmark_body:
 .L776:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -21903,17 +19143,15 @@ benchmark_body:
 .L777:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1442
     bra .L778
@@ -21922,17 +19160,15 @@ benchmark_body:
 .L778:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1443
     bra .L779
@@ -21941,19 +19177,17 @@ benchmark_body:
 .L779:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2708[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2716[sp]
     st.l t6, 0[t1]
@@ -21968,24 +19202,21 @@ benchmark_body:
 .L780:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -22001,71 +19232,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6164[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6164[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2716[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6168[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2724[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6172[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -22073,10 +19289,9 @@ benchmark_body:
 .L782:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1445
@@ -22086,10 +19301,9 @@ benchmark_body:
 .L783:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -22100,17 +19314,15 @@ benchmark_body:
 .L784:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1447
     bra .L785
@@ -22119,17 +19331,15 @@ benchmark_body:
 .L785:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1448
     bra .L786
@@ -22138,19 +19348,17 @@ benchmark_body:
 .L786:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2732[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2740[sp]
     st.l t6, 0[t1]
@@ -22165,24 +19373,21 @@ benchmark_body:
 .L787:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -22198,71 +19403,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6192[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6192[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2740[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6196[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2748[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6200[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -22270,10 +19460,9 @@ benchmark_body:
 .L789:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1450
@@ -22283,10 +19472,9 @@ benchmark_body:
 .L790:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -22297,17 +19485,15 @@ benchmark_body:
 .L791:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1452
     bra .L792
@@ -22316,17 +19502,15 @@ benchmark_body:
 .L792:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1453
     bra .L793
@@ -22335,19 +19519,17 @@ benchmark_body:
 .L793:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2756[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2764[sp]
     st.l t6, 0[t1]
@@ -22362,10 +19544,9 @@ benchmark_body:
 .L794:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -22381,71 +19562,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6220[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6220[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2764[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6224[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2772[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6228[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -22453,10 +19619,9 @@ benchmark_body:
 .L796:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1455
@@ -22466,10 +19631,9 @@ benchmark_body:
 .L797:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -22480,17 +19644,15 @@ benchmark_body:
 .L798:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1457
     bra .L799
@@ -22499,17 +19661,15 @@ benchmark_body:
 .L799:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1458
     bra .L800
@@ -22518,19 +19678,17 @@ benchmark_body:
 .L800:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2780[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2788[sp]
     st.l t6, 0[t1]
@@ -22545,24 +19703,21 @@ benchmark_body:
 .L801:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -22578,71 +19733,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6248[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6248[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2788[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6252[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2796[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6256[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -22650,10 +19790,9 @@ benchmark_body:
 .L803:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1460
@@ -22663,10 +19802,9 @@ benchmark_body:
 .L804:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -22677,17 +19815,15 @@ benchmark_body:
 .L805:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1462
     bra .L806
@@ -22696,17 +19832,15 @@ benchmark_body:
 .L806:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1463
     bra .L807
@@ -22715,19 +19849,17 @@ benchmark_body:
 .L807:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2804[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2812[sp]
     st.l t6, 0[t1]
@@ -22742,10 +19874,9 @@ benchmark_body:
 .L808:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -22761,71 +19892,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6276[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6276[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2812[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6280[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2820[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6284[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -22833,10 +19949,9 @@ benchmark_body:
 .L810:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1465
@@ -22846,10 +19961,9 @@ benchmark_body:
 .L811:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -22860,17 +19974,15 @@ benchmark_body:
 .L812:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1467
     bra .L813
@@ -22879,17 +19991,15 @@ benchmark_body:
 .L813:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1468
     bra .L814
@@ -22898,19 +20008,17 @@ benchmark_body:
 .L814:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2828[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2836[sp]
     st.l t6, 0[t1]
@@ -22925,24 +20033,21 @@ benchmark_body:
 .L815:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -22958,71 +20063,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6304[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6304[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2836[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6308[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2844[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6312[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -23030,10 +20120,9 @@ benchmark_body:
 .L817:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1470
@@ -23043,10 +20132,9 @@ benchmark_body:
 .L818:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -23057,17 +20145,15 @@ benchmark_body:
 .L819:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1472
     bra .L820
@@ -23076,17 +20162,15 @@ benchmark_body:
 .L820:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1473
     bra .L821
@@ -23095,19 +20179,17 @@ benchmark_body:
 .L821:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2852[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2860[sp]
     st.l t6, 0[t1]
@@ -23122,24 +20204,21 @@ benchmark_body:
 .L822:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -23155,71 +20234,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6332[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6332[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2860[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6336[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2868[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6340[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -23227,10 +20291,9 @@ benchmark_body:
 .L824:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1475
@@ -23240,10 +20303,9 @@ benchmark_body:
 .L825:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -23254,17 +20316,15 @@ benchmark_body:
 .L826:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1477
     bra .L827
@@ -23273,17 +20333,15 @@ benchmark_body:
 .L827:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1478
     bra .L828
@@ -23292,19 +20350,17 @@ benchmark_body:
 .L828:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2876[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2884[sp]
     st.l t6, 0[t1]
@@ -23319,24 +20375,21 @@ benchmark_body:
 .L829:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -23352,71 +20405,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6360[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6360[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2884[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6364[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2892[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6368[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -23424,10 +20462,9 @@ benchmark_body:
 .L831:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1480
@@ -23437,10 +20474,9 @@ benchmark_body:
 .L832:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -23451,17 +20487,15 @@ benchmark_body:
 .L833:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1482
     bra .L834
@@ -23470,17 +20504,15 @@ benchmark_body:
 .L834:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1483
     bra .L835
@@ -23489,19 +20521,17 @@ benchmark_body:
 .L835:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2900[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2908[sp]
     st.l t6, 0[t1]
@@ -23516,10 +20546,9 @@ benchmark_body:
 .L836:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -23535,71 +20564,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6388[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6388[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2908[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6392[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2916[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6396[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -23607,10 +20621,9 @@ benchmark_body:
 .L838:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1485
@@ -23620,10 +20633,9 @@ benchmark_body:
 .L839:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -23634,17 +20646,15 @@ benchmark_body:
 .L840:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1487
     bra .L841
@@ -23653,17 +20663,15 @@ benchmark_body:
 .L841:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1488
     bra .L842
@@ -23672,19 +20680,17 @@ benchmark_body:
 .L842:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2924[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2932[sp]
     st.l t6, 0[t1]
@@ -23699,24 +20705,21 @@ benchmark_body:
 .L843:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -23732,71 +20735,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6416[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6416[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2932[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6420[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2940[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6424[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -23804,10 +20792,9 @@ benchmark_body:
 .L845:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1490
@@ -23817,10 +20804,9 @@ benchmark_body:
 .L846:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -23831,17 +20817,15 @@ benchmark_body:
 .L847:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1492
     bra .L848
@@ -23850,17 +20834,15 @@ benchmark_body:
 .L848:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1493
     bra .L849
@@ -23869,19 +20851,17 @@ benchmark_body:
 .L849:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2948[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2956[sp]
     st.l t6, 0[t1]
@@ -23896,10 +20876,9 @@ benchmark_body:
 .L850:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -23915,71 +20894,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6444[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6444[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2956[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6448[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2964[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6452[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -23987,10 +20951,9 @@ benchmark_body:
 .L852:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1495
@@ -24000,10 +20963,9 @@ benchmark_body:
 .L853:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -24014,17 +20976,15 @@ benchmark_body:
 .L854:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1497
     bra .L855
@@ -24033,17 +20993,15 @@ benchmark_body:
 .L855:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1498
     bra .L856
@@ -24052,19 +21010,17 @@ benchmark_body:
 .L856:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2972[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2980[sp]
     st.l t6, 0[t1]
@@ -24079,24 +21035,21 @@ benchmark_body:
 .L857:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -24112,71 +21065,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6472[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6472[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2980[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6476[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 2988[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6480[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -24184,10 +21122,9 @@ benchmark_body:
 .L859:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1500
@@ -24197,10 +21134,9 @@ benchmark_body:
 .L860:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -24211,17 +21147,15 @@ benchmark_body:
 .L861:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1502
     bra .L862
@@ -24230,17 +21164,15 @@ benchmark_body:
 .L862:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1503
     bra .L863
@@ -24249,19 +21181,17 @@ benchmark_body:
 .L863:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 2996[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 3004[sp]
     st.l t6, 0[t1]
@@ -24276,24 +21206,21 @@ benchmark_body:
 .L864:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -24309,71 +21236,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6500[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6500[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 3004[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6504[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 3012[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6508[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -24381,10 +21293,9 @@ benchmark_body:
 .L866:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1505
@@ -24394,10 +21305,9 @@ benchmark_body:
 .L867:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -24408,17 +21318,15 @@ benchmark_body:
 .L868:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1507
     bra .L869
@@ -24427,17 +21335,15 @@ benchmark_body:
 .L869:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1508
     bra .L870
@@ -24446,19 +21352,17 @@ benchmark_body:
 .L870:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 3020[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 3028[sp]
     st.l t6, 0[t1]
@@ -24473,24 +21377,21 @@ benchmark_body:
 .L871:
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -24506,71 +21407,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6528[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6528[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 3028[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6532[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 3036[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6536[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -24578,10 +21464,9 @@ benchmark_body:
 .L873:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1510
@@ -24591,10 +21476,9 @@ benchmark_body:
 .L874:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -24605,17 +21489,15 @@ benchmark_body:
 .L875:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1512
     bra .L876
@@ -24624,17 +21506,15 @@ benchmark_body:
 .L876:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1513
     bra .L877
@@ -24643,19 +21523,17 @@ benchmark_body:
 .L877:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 3044[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 3052[sp]
     st.l t6, 0[t1]
@@ -24670,10 +21548,9 @@ benchmark_body:
 .L878:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -24689,71 +21566,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6556[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6556[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 3052[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6560[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 3060[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6564[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -24761,10 +21623,9 @@ benchmark_body:
 .L880:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1515
@@ -24774,10 +21635,9 @@ benchmark_body:
 .L881:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -24788,17 +21648,15 @@ benchmark_body:
 .L882:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1517
     bra .L883
@@ -24807,17 +21665,15 @@ benchmark_body:
 .L883:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t0
     movei t0, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1518
     bra .L884
@@ -24826,19 +21682,17 @@ benchmark_body:
 .L884:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 3068[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 3076[sp]
     st.l t6, 0[t1]
@@ -24853,24 +21707,21 @@ benchmark_body:
 .L885:
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 -> t1
     movei t1, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t1, t1, t4
     st.l t6, 0[t1]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -24886,71 +21737,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6584[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6584[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 3076[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6588[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 3084[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6592[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -24958,10 +21794,9 @@ benchmark_body:
 .L887:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     movei t1, 5
     blt t6, t1, .L1520
@@ -24971,10 +21806,9 @@ benchmark_body:
 .L888:
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     movei t0, 6
@@ -24985,17 +21819,15 @@ benchmark_body:
 .L889:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 8 -> t0
     movei t0, (P2_marking_member_0 + 8) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 8) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 8) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1522
     bra .L890
@@ -25004,17 +21836,15 @@ benchmark_body:
 .L890:
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     # P2_marking_member_0 + 4 -> t0
     movei t0, (P2_marking_member_0 + 4) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 4) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 4) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     bne t6, t7, .L1523
     bra .L891
@@ -25023,19 +21853,17 @@ benchmark_body:
 .L891:
     # P2_marking_member_0 + 16 -> t0
     movei t0, (P2_marking_member_0 + 16) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 16) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 16) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 3092[sp]
     st.l t6, 0[t1]
     # P2_marking_member_0 + 12 -> t0
     movei t0, (P2_marking_member_0 + 12) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_marking_member_0 + 12) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_marking_member_0 + 12) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     ldu.l t1, 3100[sp]
     st.l t6, 0[t1]
@@ -25050,10 +21878,9 @@ benchmark_body:
 .L892:
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t6, 0[t0]
     add.l t7, t6, -4
     st.l t7, 0[t0]
@@ -25069,71 +21896,56 @@ benchmark_body:
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     st.l t7, 6612[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
     ldu.l t1, 6612[sp]
-    movei t0, 2
-    lsl t1, t1, t0
+    lsl t1, t1, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 3100[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 1
     st.l t2, 6616[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
     ldu.l t0, 3108[sp]
     ldu.l t6, 0[t0]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     add.l t2, t7, 2
     st.l t2, 6620[sp]
     # P3_marking_member_0 -> t7
     movei t7, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t7, t7, t5
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t7, t7, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t7, t7, t4
+    lsl t1, t2, 2
     adds.l t7, t7, t1
     st.l t6, 0[t7]
-    # P3_is_marked -> t0
-    movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
     ldu.l t6, 0[t0]
     add.l t7, t6, 3
     smove t1, t0
@@ -25238,10 +22050,9 @@ verify_benchmark:
     ldu.l t6, 0[s1]
     # P1_is_marked -> t0
     movei t0, (P1_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P1_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P1_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     beq t6, t7, .L1531
     bra .L1533
@@ -25249,10 +22060,9 @@ verify_benchmark:
     ldu.l t6, 0[s3]
     # P2_is_marked -> t0
     movei t0, (P2_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P2_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P2_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     beq t6, t7, .L1532
     bra .L1533
@@ -25260,10 +22070,9 @@ verify_benchmark:
     ldu.l t6, 0[s5]
     # P3_is_marked -> t0
     movei t0, (P3_is_marked) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (P3_is_marked) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (P3_is_marked) & 0xFFFF
+    adds.l t0, t0, t4
     ldu.l t7, 0[t0]
     beq t6, t7, .L1565
     bra .L1533
@@ -25283,54 +22092,48 @@ verify_benchmark:
     bra .L1542
 .L1536:
     ldu.l t6, 0[s7]
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t1, t6, 2
     adds.l t7, s2, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s7]
     # P1_marking_member_0 -> t8
     movei t8, (P1_marking_member_0) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (P1_marking_member_0) & 0xFFFF
-    adds.l t8, t8, t5
-    lsl t1, t7, t0
+    lsl t8, t8, 16
+    movei t4, (P1_marking_member_0) & 0xFFFF
+    adds.l t8, t8, t4
+    lsl t1, t7, 2
     adds.l t8, t8, t1
     ldu.l t7, 0[t8]
     beq t6, t7, .L1537
     bra .L1539
 .L1537:
     ldu.l t6, 0[s7]
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t1, t6, 2
     adds.l t7, s4, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s7]
     # P2_marking_member_0 -> t8
     movei t8, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t8, t8, t5
-    lsl t1, t7, t0
+    lsl t8, t8, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t8, t8, t4
+    lsl t1, t7, 2
     adds.l t8, t8, t1
     ldu.l t7, 0[t8]
     beq t6, t7, .L1538
     bra .L1539
 .L1538:
     ldu.l t6, 0[s7]
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t1, t6, 2
     adds.l t7, s6, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s7]
     # P3_marking_member_0 -> t8
     movei t8, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t8, t8, t5
-    lsl t1, t7, t0
+    lsl t8, t8, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t8, t8, t4
+    lsl t1, t7, 2
     adds.l t8, t8, t1
     ldu.l t7, 0[t8]
     beq t6, t7, .L1569
@@ -25357,36 +22160,32 @@ verify_benchmark:
     bra .L1549
 .L1544:
     ldu.l t6, 0[s7]
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t1, t6, 2
     adds.l t7, s4, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s7]
     # P2_marking_member_0 -> t8
     movei t8, (P2_marking_member_0) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (P2_marking_member_0) & 0xFFFF
-    adds.l t8, t8, t5
-    lsl t1, t7, t0
+    lsl t8, t8, 16
+    movei t4, (P2_marking_member_0) & 0xFFFF
+    adds.l t8, t8, t4
+    lsl t1, t7, 2
     adds.l t8, t8, t1
     ldu.l t7, 0[t8]
     beq t6, t7, .L1545
     bra .L1546
 .L1545:
     ldu.l t6, 0[s7]
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t1, t6, 2
     adds.l t7, s6, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s7]
     # P3_marking_member_0 -> t8
     movei t8, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t8, t8, t5
-    lsl t1, t7, t0
+    lsl t8, t8, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t8, t8, t4
+    lsl t1, t7, 2
     adds.l t8, t8, t1
     ldu.l t7, 0[t8]
     beq t6, t7, .L1572
@@ -25413,18 +22212,16 @@ verify_benchmark:
     bra .L1555
 .L1551:
     ldu.l t6, 0[s7]
-    movei t0, 2
-    lsl t1, t6, t0
+    lsl t1, t6, 2
     adds.l t7, s6, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s7]
     # P3_marking_member_0 -> t8
     movei t8, (P3_marking_member_0) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (P3_marking_member_0) & 0xFFFF
-    adds.l t8, t8, t5
-    lsl t1, t7, t0
+    lsl t8, t8, 16
+    movei t4, (P3_marking_member_0) & 0xFFFF
+    adds.l t8, t8, t4
+    lsl t1, t7, 2
     adds.l t8, t8, t1
     ldu.l t7, 0[t8]
     beq t6, t7, .L1574
@@ -25459,17 +22256,17 @@ verify_benchmark:
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-P1_is_marked:    # 0x2ac58
+P1_is_marked:    # 0x24c58
     .data.b 0x03, 0x00, 0x00, 0x00
-P2_is_marked:    # 0x2ac5c
+P2_is_marked:    # 0x24c5c
     .data.b 0x05, 0x00, 0x00, 0x00
-P3_is_marked:    # 0x2ac60
+P3_is_marked:    # 0x24c60
     .data.b 0x00, 0x00, 0x00, 0x00
-P1_marking_member_0:    # 0x2ac64
+P1_marking_member_0:    # 0x24c64
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-P2_marking_member_0:    # 0x2ac70
+P2_marking_member_0:    # 0x24c70
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00
-P3_marking_member_0:    # 0x2ac84
+P3_marking_member_0:    # 0x24c84
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

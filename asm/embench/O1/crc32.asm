@@ -1,11 +1,10 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x580, fin des donnees 0x984
+# Disposition : code a 0x100, fin du code 0x530, fin des donnees 0x934
 
 _start:
     movei zero, 0
     movei sp, 32776
-    movei t4, 16
-    lsl sp, sp, t4
+    lsl sp, sp, 16
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -19,17 +18,14 @@ _start:
     st.l a0, 0[zero]
     break 0
 __dsc_write:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     movei t2, 16399
-    movei t4, 16
-    lsl t2, t2, t4
+    lsl t2, t2, 16
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
 __dsc_read:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     ldu.l a0, 0[t1]
     jump lr
 main:
@@ -77,10 +73,9 @@ benchmark_body:
 .L11:
     # seed -> t1
     movei t1, (seed) >> 16
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, (seed) & 0xFFFF
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, (seed) & 0xFFFF
+    adds.l t1, t1, t4
     st.l s2, 0[t1]
     movei t1, -1
     xor s5, s4, t1
@@ -99,35 +94,30 @@ benchmark_body:
     movei s5, 0
 .L14:
     movei t1, 16838
-    movei t4, 16
-    lsl t1, t1, t4
-    movei t5, 20077
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, 20077
+    adds.l t1, t1, t4
     mulu s0, t1
     getmd P, s7
     movei t1, 12345
     adds.l s8, s7, t1
     movei t1, 32767
-    lsl t1, t1, t4
-    movei t5, 65535
-    adds.l t1, t1, t5
+    lsl t1, t1, 16
+    movei t4, 65535
+    adds.l t1, t1, t4
     and s2, s8, t1
-    movei t1, 16
-    lsr s7, s8, t1
+    lsr s7, s8, 16
     xor s8, s7, s3
     and s7, s8, 255
     # crc_32_tab -> s8
     movei s8, (crc_32_tab) >> 16
-    movei t4, 16
-    lsl s8, s8, t4
-    movei t5, (crc_32_tab) & 0xFFFF
-    adds.l s8, s8, t5
-    movei t0, 2
-    lsl t1, s7, t0
+    lsl s8, s8, 16
+    movei t4, (crc_32_tab) & 0xFFFF
+    adds.l s8, s8, t4
+    lsl t1, s7, 2
     adds.l s8, s8, t1
     ldu.l s7, 0[s8]
-    movei t1, 8
-    lsr s8, s3, t1
+    lsr s8, s3, 8
     xor s4, s7, s8
     add.l s7, s5, 1
     movei t1, 1024
@@ -169,9 +159,9 @@ benchmark:
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-seed:    # 0x580
+seed:    # 0x530
     .data.b 0x00, 0x00, 0x00, 0x00
-crc_32_tab:    # 0x584
+crc_32_tab:    # 0x534
     .data.b 0x00, 0x00, 0x00, 0x00, 0x96, 0x30, 0x07, 0x77, 0x2c, 0x61, 0x0e, 0xee, 0xba, 0x51, 0x09, 0x99
     .data.b 0x19, 0xc4, 0x6d, 0x07, 0x8f, 0xf4, 0x6a, 0x70, 0x35, 0xa5, 0x63, 0xe9, 0xa3, 0x95, 0x64, 0x9e
     .data.b 0x32, 0x88, 0xdb, 0x0e, 0xa4, 0xb8, 0xdc, 0x79, 0x1e, 0xe9, 0xd5, 0xe0, 0x88, 0xd9, 0xd2, 0x97

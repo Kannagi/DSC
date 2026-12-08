@@ -1,467 +1,12 @@
-#include "dsc.h"
+#include "dsc/passes.h"
 
 #include <algorithm>
-#include <cstdio>
-#include <cstring>
+#include <map>
 #include <set>
-#include <sstream>
+#include <string>
 
 namespace dsc
 {
-
-namespace
-{
-
-constexpr uint32_t INSTR_BYTES = 8;
-
-uint32_t alignUp(uint32_t v, uint32_t a)
-{
-    if (a == 0)
-        return v;
-    return (v + a - 1) & ~(a - 1);
-}
-
-uint32_t encW0(uint32_t opcode, int size, int imm3, int rC, int rB, int rA,
-               int eimm)
-{
-    return ((opcode & 0x7F) | ((uint32_t)(size & 3) << 7) |
-            ((uint32_t)(eimm & 1) << 9) | ((uint32_t)(imm3 & 7) << 10) |
-            ((uint32_t)(rC & 0x3F) << 14) | ((uint32_t)(rB & 0x3F) << 20) |
-            ((uint32_t)(rA & 0x3F) << 26));
-}
-
-uint64_t pack(uint32_t w0, uint32_t w1 = 0x20)
-{
-    // Le slot 2 d'un bundle est toujours execute par le VM. word1 doit donc
-    // contenir un NOP (0x20) quand l'instruction ne l'utilise pas comme
-    // extension de branchement/immediat/deplacement. Un word1 nul serait
-    // decode comme l'opcode break (0x00).
-    return (uint64_t)w0 | ((uint64_t)w1 << 32);
-}
-
-// Deplacement memoire signe 25 bits dans word1 ; le slot 2 reste un NOP
-// (opcode 0x20) car ses 7 bits bas ne font pas partie du deplacement.
-uint32_t dispWord(int64_t disp)
-{
-    if (disp < -(1 << 24) || disp >= (1 << 24))
-        throw std::runtime_error("dsc: deplacement memoire hors portee 25 bits");
-    uint32_t w1 = (((uint32_t)disp & 0x1FFFFFFu) << 7) | 0x20u;
-    return w1;
-}
-
-void put64(std::vector<uint8_t> &out, uint32_t at, uint64_t v)
-{
-    for (int i = 0; i < 8; ++i)
-        out[at + i] = (uint8_t)((v >> (8 * i)) & 0xFF);
-}
-
-int pickScratch(int dst, int avoid, int start)
-{
-    for (int r = start; r < 32; ++r)
-    {
-        if (r == dst || r == avoid)
-            continue;
-        if (r == REG_ZERO || r == REG_LR || r == REG_FP || r == REG_SP)
-            continue;
-        return r;
-    }
-    throw std::runtime_error("dsc: plus de registre temporaire disponible");
-}
-
-} // namespace
-
-// ---------------------------------------------------------------------------
-// Program helpers
-// ---------------------------------------------------------------------------
-
-void Program::emitLi32(int dst, int64_t value, int scratch1, int scratch2)
-{
-    uint32_t v = (uint32_t)value;
-    int32_t sv = (int32_t)v;
-
-    if (sv >= -(1 << 18) && sv < (1 << 18))
-    {
-        Insn i;
-        i.op = Op::Movei;
-        i.ra = dst;
-        i.imm = sv;
-        emit(i);
-        return;
-    }
-
-    (void)scratch1;
-    (void)scratch2;
-    int s1 = pickScratch(dst, -1, REG_ASM_TMP);
-    int s2 = pickScratch(dst, s1, REG_ASM_TMP);
-
-    uint32_t hi = v >> 16;
-    uint32_t lo = v & 0xFFFF;
-
-    Insn mi;
-    mi.op = Op::Movei;
-    mi.ra = dst;
-    mi.imm = hi;
-    emit(mi);
-
-    mi.ra = s1;
-    mi.imm = 16;
-    emit(mi);
-
-    Insn sh;
-    sh.op = Op::Lsl;
-    sh.ra = dst;
-    sh.rb = dst;
-    sh.rc = s1;
-    emit(sh);
-
-    // Le resultat de (hi << 16) tient deja sur 32 bits (hi est sur 16 bits) :
-    // pas besoin de l'`adds dst, dst, zero` de troncature.
-
-    mi.ra = s2;
-    mi.imm = lo;
-    emit(mi);
-
-    Insn tr;
-    tr.op = Op::Adds;
-    tr.size = 2;
-    tr.ra = dst;
-    tr.rb = dst;
-    tr.rc = s2;
-    emit(tr);
-}
-
-void Program::emitLi32Sym(int dst, const std::string &sym, int64_t addend)
-{
-    Insn i;
-    i.op = Op::Li32Sym;
-    i.ra = dst;
-    i.sym = sym;
-    i.addend = addend;
-    emit(i);
-}
-
-void Program::emitCallSym(const std::string &sym, int link)
-{
-    Insn i;
-    i.op = Op::Call;
-    i.ra = link;
-    i.sym = sym;
-    emit(i);
-}
-
-void Program::emitJumpSym(const std::string &sym)
-{
-    Insn i;
-    i.op = Op::Jump;
-    i.sym = sym;
-    emit(i);
-}
-
-// ---------------------------------------------------------------------------
-// Encodeur
-// ---------------------------------------------------------------------------
-
-uint64_t encodeInsn(const Insn &i, uint32_t addr,
-                    const std::map<int, uint32_t> &labels,
-                    const std::map<std::string, uint32_t> &symbols)
-{
-    auto symAddr = [&](const std::string &s) -> uint32_t {
-        auto it = symbols.find(s);
-        if (it == symbols.end())
-            throw std::runtime_error("dsc: symbole non resolu '" + s + "'");
-        return it->second;
-    };
-
-    auto getLabel = [&](int l) -> uint32_t {
-        auto it = labels.find(l);
-        if (it == labels.end())
-            throw std::runtime_error("dsc: etiquette interne non resolue");
-        return it->second;
-    };
-
-    switch (i.op)
-    {
-    case Op::Add:
-        return pack(encW0(0x10, i.size, 0, i.rc, i.rb, i.ra, 0));
-    case Op::Sub:
-        return pack(encW0(0x11, i.size, 0, i.rc, i.rb, i.ra, 0));
-    case Op::Adds:
-        return pack(encW0(0x12, i.size, 0, i.rc, i.rb, i.ra, 0));
-    case Op::Subs:
-        return pack(encW0(0x13, i.size, 0, i.rc, i.rb, i.ra, 0));
-    case Op::And:
-    case Op::Or:
-    case Op::Xor:
-    {
-        uint32_t opc = (i.op == Op::And) ? 0x24
-                                          : (i.op == Op::Or ? 0x23 : 0x22);
-        if (i.rc < 0)
-        {
-            // Forme immediate : eimm=1, bits [19:10] = imm10 signe.
-            if (i.imm < -512 || i.imm > 511)
-                throw std::runtime_error("dsc: immediat logique hors plage 10 bits");
-            uint32_t w0 = encW0(opc, i.size, 0, 0, i.rb, i.ra, 1);
-            w0 |= ((uint32_t)i.imm & 0x3FF) << 10;
-            return pack(w0);
-        }
-        return pack(encW0(opc, i.size, 0, i.rc, i.rb, i.ra, 0));
-    }
-    case Op::Lsl:
-        return pack(encW0(0x28, i.size, 0, i.rc, i.rb, i.ra, 0));
-    case Op::Asr:
-        return pack(encW0(0x29, i.size, 0, i.rc, i.rb, i.ra, 0));
-    case Op::Lsr:
-        return pack(encW0(0x2A, i.size, 0, i.rc, i.rb, i.ra, 0));
-    case Op::Mul:
-        return pack(encW0(0x53, i.size, 0, i.rc, i.rb, 0, 0));
-    case Op::Div:
-        return pack(encW0(0x50, i.size, 0, i.rc, i.rb, 0, 0));
-    case Op::Divu:
-        return pack(encW0(0x51, i.size, 0, i.rc, i.rb, 0, 0));
-    case Op::GetmdP:
-        return pack(encW0(0x54, i.size, 0, 0, 0, i.ra, 0));
-    case Op::GetmdQ:
-        return pack(encW0(0x54, i.size, 1, 0, 0, i.ra, 0));
-    case Op::AddI:
-    {
-        if (i.imm < -(1 << 9) || i.imm >= (1 << 9))
-            throw std::runtime_error("dsc: immediat add hors plage 10 bits");
-        // adds (0x12) tronque/etend en 32 bits, ce qui correspond aux
-        // semantiques entieres de la cible (et accepte les immediats negatifs
-        // une fois r47 sign-etendu par core_exe).
-        uint32_t w0 = encW0(0x12, i.size, 0, 0, i.rb, i.ra, 1);
-        w0 |= ((uint32_t)i.imm & 0x3FF) << 10;
-        return pack(w0);
-    }
-    case Op::Movei:
-    {
-        if (i.imm < -(1 << 18) || i.imm >= (1 << 18))
-            throw std::runtime_error("dsc: immediat movei hors plage 19 bits");
-        uint32_t w0 = 0x21 | (((uint32_t)i.imm & 0x7FFFF) << 7) |
-                      ((uint32_t)(i.ra & 0x3F) << 26);
-        return pack(w0);
-    }
-    case Op::Ldu:
-        return pack(encW0(0x31, i.size, 0, i.rc, i.rb, i.ra, 0),
-                    dispWord(i.imm));
-    case Op::St:
-        return pack(encW0(0x34, i.size, 0, i.rc, i.rb, 0, 0),
-                    dispWord(i.imm));
-    case Op::Se:
-        return pack(encW0(0x14, i.size, 0, i.rc, i.rb, i.ra, 0));
-    case Op::Sen:
-        return pack(encW0(0x15, i.size, 0, i.rc, i.rb, i.ra, 0));
-    case Op::Slts:
-        return pack(encW0(0x16, i.size, 0, i.rc, i.rb, i.ra, 0));
-    case Op::Sltu:
-        return pack(encW0(0x17, i.size, 0, i.rc, i.rb, i.ra, 0));
-    case Op::Cmove:
-        return pack(encW0(0x25, i.size, 0, i.rc, i.rb, i.ra, 0));
-    case Op::CmoveNe:
-        return pack(encW0(0x26, i.size, 0, i.rc, i.rb, i.ra, 0));
-    case Op::Setfr:
-        return pack(encW0(0x60, i.size, 0, 0, 0, i.ra, 0));
-    case Op::Nop:
-        return pack(encW0(0x20, i.size, 0, 0, 0, 0, 0));
-    case Op::Halt:
-        return 0;
-    case Op::Bra:
-    {
-        int64_t rel = (int64_t)getLabel(i.label) - (int64_t)(addr + INSTR_BYTES);
-        if (rel < -(1 << 24) || rel >= (1 << 24))
-            throw std::runtime_error("dsc: branchement bra hors portee");
-        uint32_t w1 = ((uint32_t)rel & 0x1FFFFFF) << 7;
-        return pack(encW0(0x08, i.size, 0, 0, 0, 0, 0), w1);
-    }
-    case Op::Beq:
-    case Op::Bne:
-    case Op::Blt:
-    case Op::Bge:
-    case Op::Bltu:
-    case Op::Bgeu:
-    {
-        int64_t rel = (int64_t)getLabel(i.label) - (int64_t)(addr + INSTR_BYTES);
-        if (rel < 0)
-            throw std::runtime_error("dsc: branchement conditionnel negatif "
-                                     "(le backend doit l'eviter)");
-        if ((rel & 7) != 0)
-            throw std::runtime_error("dsc: branchement conditionnel non aligne");
-        uint64_t v = (uint64_t)rel >> 3;
-        if (v >= (1ull << 29))
-            throw std::runtime_error("dsc: branchement conditionnel hors portee");
-        uint32_t opcode = 0;
-        switch (i.op)
-        {
-        case Op::Beq: opcode = 0x02; break;
-        case Op::Bne: opcode = 0x03; break;
-        case Op::Blt: opcode = 0x04; break;
-        case Op::Bge: opcode = 0x05; break;
-        case Op::Bltu: opcode = 0x06; break;
-        case Op::Bgeu: opcode = 0x07; break;
-        default: break;
-        }
-        if (i.rb < 0 || i.rc < 0)
-            throw std::runtime_error(
-                "dsc: branchement conditionnel sans operandes");
-        // rC (bits 14-18) = operande gauche, rB (bits 20-24) = droite.
-        uint32_t w0 = encW0(opcode, i.size, (int)(v & 0xF), i.rb, i.rc, 0, 0);
-        uint32_t w1 = ((uint32_t)(v >> 4) & 0x1FFFFFF) << 7;
-        return pack(w0, w1);
-    }
-    case Op::Call:
-    {
-        uint32_t target = symAddr(i.sym) + (uint32_t)i.addend;
-        if (target >= (1u << 24))
-            throw std::runtime_error("dsc: cible d'appel hors portee 25 bits");
-        uint32_t w1 = (target & 0x1FFFFFF) << 7;
-        return pack(encW0(0x0B, i.size, 0, 0, 0, i.ra, 0), w1);
-    }
-    case Op::Jump:
-    {
-        uint32_t target = symAddr(i.sym) + (uint32_t)i.addend;
-        if (target >= (1u << 24))
-            throw std::runtime_error("dsc: cible de saut hors portee 25 bits");
-        uint32_t w1 = (target & 0x1FFFFFF) << 7;
-        return pack(encW0(0x0A, i.size, 0, 0, 0, 0, 0), w1);
-    }
-    case Op::CallR:
-        return pack(encW0(0x0F, i.size, 0, 0, i.rb, i.ra, 0));
-    case Op::JumpR:
-        return pack(encW0(0x0E, i.size, 0, 0, i.rb, 0, 0));
-    case Op::Li32Sym:
-        throw std::runtime_error("dsc: Li32Sym doit etre expanse par le linker");
-    }
-    throw std::runtime_error("dsc: instruction non encodable");
-}
-
-// ---------------------------------------------------------------------------
-// Linker
-// ---------------------------------------------------------------------------
-
-LinkResult link(Program &prog, uint32_t codeBase, uint32_t stackTop)
-{
-    LinkResult res;
-    std::map<int, uint32_t> labels;
-
-    // Passe 1 : adresses du code.
-    uint32_t pc = codeBase;
-    for (const Item &it : prog.items)
-    {
-        if (it.isLabel)
-        {
-            labels[it.label] = pc;
-        }
-        else
-        {
-            pc += it.insn.bytes();
-        }
-    }
-    res.codeEnd = pc;
-
-    // Passe 1 bis : symboles nommes (fonctions, blocs nommes).
-    for (const auto &kv : prog.namedLabels)
-    {
-        auto it = labels.find(kv.second);
-        if (it == labels.end())
-            throw std::runtime_error("dsc: etiquette nommee absente '" +
-                                     kv.first + "'");
-        res.symbols[kv.first] = it->second;
-    }
-
-    // Disposition des donnees globales apres le code.
-    uint32_t data = alignUp(pc, 8);
-    for (Global &g : prog.globals)
-    {
-        uint32_t a = std::max<uint32_t>(1, std::min<uint32_t>(g.align, 8));
-        data = alignUp(data, a);
-        g.addr = data;                            // offset physique dans la ROM
-        res.symbols[g.name] = WRAM_BASE + data;   // adresse virtuelle (RAM AX)
-        data += (uint32_t)g.bytes.size();
-    }
-    res.dataEnd = data;
-
-    uint32_t stackPhys = stackTop;
-    if (stackPhys >= WRAM_BASE)
-        stackPhys -= WRAM_BASE;
-    if (res.dataEnd >= stackPhys)
-        throw std::runtime_error("dsc: code + donnees depassent la pile "
-                                 "(augmenter --stack-top ou reduire le programme)");
-
-    uint32_t imageSize = std::max<uint32_t>(codeBase, res.dataEnd);
-    res.rom.assign(imageSize, 0);
-
-    // Passe 2 : encodage.
-    pc = codeBase;
-    for (const Item &it : prog.items)
-    {
-        if (it.isLabel)
-            continue;
-
-        const Insn &in = it.insn;
-        if (in.op == Op::Li32Sym)
-        {
-            auto sit = res.symbols.find(in.sym);
-            if (sit == res.symbols.end())
-                throw std::runtime_error("dsc: adresse inconnue '" + in.sym + "'");
-            uint32_t value = sit->second + (uint32_t)in.addend;
-
-            int dst = in.ra;
-            int s1 = pickScratch(dst, -1, REG_ASM_TMP);
-            int s2 = pickScratch(dst, s1, REG_ASM_TMP);
-
-            Insn mi;
-            mi.op = Op::Movei;
-            mi.ra = dst;
-            mi.imm = (value >> 16) & 0xFFFF;
-            put64(res.rom, pc, encodeInsn(mi, pc, labels, res.symbols));
-            pc += 8;
-
-            mi.ra = s1;
-            mi.imm = 16;
-            put64(res.rom, pc, encodeInsn(mi, pc, labels, res.symbols));
-            pc += 8;
-
-            Insn sh;
-            sh.op = Op::Lsl;
-            sh.ra = dst;
-            sh.rb = dst;
-            sh.rc = s1;
-            put64(res.rom, pc, encodeInsn(sh, pc, labels, res.symbols));
-            pc += 8;
-
-            // (hi << 16) tient deja sur 32 bits : plus d'`adds` de troncature.
-
-            mi.ra = s2;
-            mi.imm = value & 0xFFFF;
-            put64(res.rom, pc, encodeInsn(mi, pc, labels, res.symbols));
-            pc += 8;
-
-            Insn tr;
-            tr.op = Op::Adds;
-            tr.size = 2;
-            tr.ra = dst;
-            tr.rb = dst;
-            tr.rc = s2;
-            put64(res.rom, pc, encodeInsn(tr, pc, labels, res.symbols));
-            pc += 8;
-        }
-        else
-        {
-            uint64_t w = encodeInsn(in, pc, labels, res.symbols);
-            put64(res.rom, pc, w);
-            pc += 8;
-        }
-    }
-
-    // Donnees.
-    for (const Global &g : prog.globals)
-    {
-        if (!g.bytes.empty())
-            std::memcpy(res.rom.data() + g.addr, g.bytes.data(), g.bytes.size());
-    }
-
-    return res;
-}
 
 // ---------------------------------------------------------------------------
 // Peephole
@@ -470,7 +15,11 @@ LinkResult link(Program &prog, uint32_t codeBase, uint32_t stackTop)
 namespace
 {
 
-bool peepTrackable(int r) { return r >= 1 && r <= 28; }
+bool peepTrackable(int r)
+{
+    // r0 et fp (r30) sont allouables comme caller-saved.
+    return (r >= 0 && r <= 28) || r == REG_FP;
+}
 
 bool peepBarrier(Op op)
 {
@@ -488,6 +37,14 @@ bool peepBarrier(Op op)
     case Op::Jump:
     case Op::JumpR:
     case Op::Halt:
+    // FPU : le peephole entier ne suit pas le banc v. On coupe le suivi de
+    // copies/constantes autour de ces instructions (conservateur mais sur).
+    case Op::FAdd: case Op::FSub: case Op::FMul: case Op::FDiv:
+    case Op::FSetef: case Op::FNeg: case Op::FAbs: case Op::FMove:
+    case Op::FCMove:
+    case Op::FItoF: case Op::FUtF: case Op::FToI: case Op::FToU:
+    case Op::FEq: case Op::FLt: case Op::FUno: case Op::FOrd:
+    case Op::Fld: case Op::Fst:
         return true;
     default:
         return false;
@@ -529,6 +86,464 @@ bool peepPure(Op op)
         return true;
     default:
         return false;
+    }
+}
+
+// Supprime les moves float morts (et les automoves) dans un bloc. Le banc
+// FPU n'est pas suivi par la liveness entiere ; cette passe dediee utilise
+// une vivacite locale conservative aux frontieres de blocs et autour des
+// appels/branches. Elle ne supprime que des `fmove` dont la destination
+// n'est ni lue ni utilisee avant d'etre redefinie.
+void dropDeadFloatMoves(std::vector<Item> &items)
+{
+    bool live[64];
+    auto markAll = [&]() {
+        for (int r = 0; r < 64; ++r)
+            live[r] = true;
+    };
+    std::vector<bool> drop(items.size(), false);
+
+    size_t end = items.size();
+    while (end > 0)
+    {
+        if (items[end - 1].isLabel)
+        {
+            markAll();
+            --end;
+            continue;
+        }
+        size_t start = end;
+        while (start > 0 && !items[start - 1].isLabel)
+            --start;
+        markAll();
+
+        for (size_t k = end; k-- > start;)
+        {
+            if (items[k].isLabel)
+            {
+                markAll();
+                continue;
+            }
+            const Insn &in = items[k].insn;
+            Op op = in.op;
+            switch (op)
+            {
+            case Op::Call: case Op::CallR: case Op::Halt:
+            case Op::Jump: case Op::JumpR:
+            case Op::Bra: case Op::Beq: case Op::Bne:
+            case Op::Blt: case Op::Bge: case Op::Bltu: case Op::Bgeu:
+                markAll();
+                continue;
+            default:
+                break;
+            }
+
+            int fd = -1;
+            bool readA = false;
+            bool readB = false;
+            bool readC = false;
+            switch (op)
+            {
+            case Op::FAdd: case Op::FSub: case Op::FMul:
+                fd = in.ra; readB = true; readC = true;
+                break;
+            case Op::FSetef: case Op::Fld:
+                fd = in.ra;
+                break;
+            case Op::FNeg: case Op::FAbs:
+                fd = in.ra; readB = true;
+                break;
+            case Op::FMove:
+                fd = in.ra; readB = true;
+                break;
+            case Op::FCMove:
+                fd = in.ra; readA = true; readB = true;
+                break;
+            case Op::FItoF: case Op::FUtF:
+                fd = in.ra;
+                break;
+            case Op::FDiv:
+                readB = true; readC = true;
+                break;
+            case Op::FToI: case Op::FToU:
+                readB = true;
+                break;
+            case Op::FEq: case Op::FLt: case Op::FUno: case Op::FOrd:
+                readB = true; readC = true;
+                break;
+            case Op::Fst:
+                readB = true;
+                break;
+            default:
+                break;
+            }
+
+            if (op == Op::FMove)
+            {
+                if (in.ra == in.rb)
+                {
+                    drop[k] = true;
+                    continue;
+                }
+                if (fd >= 0 && fd < 64 && !live[fd])
+                {
+                    drop[k] = true;
+                    continue;
+                }
+            }
+
+            if (fd >= 0 && fd < 64)
+                live[fd] = false;
+            auto use = [&](int r) {
+                if (r >= 0 && r < 64)
+                    live[r] = true;
+            };
+            if (readA)
+                use(in.ra);
+            if (readB)
+                use(in.rb);
+            if (readC)
+                use(in.rc);
+        }
+        end = start;
+    }
+
+    if (std::find(drop.begin(), drop.end(), true) == drop.end())
+        return;
+    std::vector<Item> kept;
+    kept.reserve(items.size());
+    for (size_t k = 0; k < items.size(); ++k)
+        if (!drop[k])
+            kept.push_back(items[k]);
+    items.swap(kept);
+}
+
+// ---------------------------------------------------------------------------
+// Pliage d'un index constant dans le deplacement du load/store :
+//   add t, idx, C ; add addr, base, t<<n ; ldu d, disp[addr]
+// devient
+//   add addr, base, idx<<n ; ldu d, disp + (C<<n)[addr]
+// (le premier add devient mort si t n'a pas d'autre usage).
+// ---------------------------------------------------------------------------
+
+bool schedFence(Op op);
+
+bool foldIndexConst(std::vector<Item> &items)
+{
+    bool changed = false;
+
+    auto readsInt = [](const Insn &i, int r) {
+        if (r < 0 || r >= 32)
+            return false;
+        switch (i.op)
+        {
+        case Op::Add: case Op::Sub: case Op::Adds: case Op::Subs:
+        case Op::And: case Op::Or: case Op::Xor:
+        case Op::Lsl: case Op::Lsr: case Op::Asr:
+        case Op::Se: case Op::Sen: case Op::Slts: case Op::Sltu:
+        case Op::Cmove: case Op::CmoveNe:
+        case Op::Mul: case Op::Div: case Op::Divu:
+        case Op::AddI: case Op::Ldu: case Op::St:
+        case Op::Beq: case Op::Bne:
+        case Op::Blt: case Op::Bge: case Op::Bltu: case Op::Bgeu:
+        case Op::Setfr:
+        case Op::CallR: case Op::JumpR:
+            return i.rb == r || i.rc == r || i.ra == r;
+        default:
+            return false;
+        }
+    };
+    auto writesInt = [](const Insn &i, int r) {
+        if (r < 0 || r >= 32)
+            return false;
+        switch (i.op)
+        {
+        case Op::Add: case Op::Sub: case Op::Adds: case Op::Subs:
+        case Op::And: case Op::Or: case Op::Xor:
+        case Op::Lsl: case Op::Lsr: case Op::Asr:
+        case Op::Se: case Op::Sen: case Op::Slts: case Op::Sltu:
+        case Op::Cmove: case Op::CmoveNe:
+        case Op::AddI: case Op::Movei: case Op::Li32Sym:
+        case Op::Ldu: case Op::GetmdP: case Op::GetmdQ:
+            return i.ra == r;
+        default:
+            return false;
+        }
+    };
+
+    for (size_t i = 1; i + 1 < items.size(); ++i)
+    {
+        if (items[i - 1].isLabel || items[i].isLabel ||
+            items[i + 1].isLabel)
+            continue;
+        Insn &a = items[i].insn;
+        if ((a.op != Op::Add && a.op != Op::Adds) || a.imm3 <= 0 ||
+            a.imm3 > 7 || a.rc < 0)
+            continue;
+        // L'adresse doit etre dans un registre scratch (t0..t5), jamais
+        // vivant a la frontiere d'un bloc : le pliage change sa valeur et
+        // seul le load/store immediat est compense.
+        if (a.ra < REG_SCRATCH0 || a.ra > REG_ASM_TMP + 1)
+            continue;
+
+        const Insn &p = items[i - 1].insn;
+        if (p.op != Op::AddI || p.ra != a.rc || a.rb == p.ra ||
+            a.ra == p.ra)
+            continue;
+        if (p.imm < -(1 << 23) || p.imm > (1 << 23))
+            continue;
+        int64_t delta = (int64_t)p.imm << a.imm3;
+        if (delta == 0)
+            continue;
+
+        Insn &l = items[i + 1].insn;
+        bool memUse = (l.op == Op::Ldu && l.rc == a.ra &&
+                       l.rb == REG_ZERO) ||
+                      (l.op == Op::St && l.rc == a.ra);
+        if (!memUse)
+            continue;
+        int64_t nd = l.imm + delta;
+        if (nd < -(1 << 23) || nd >= (1 << 23))
+            continue;
+
+        // L'ancienne adresse ne doit pas etre relue avant d'etre redefinie,
+        // sinon changer sa valeur casserait cet usage.
+        bool unsafe = false;
+        for (size_t j = i + 2; j < items.size() && !items[j].isLabel; ++j)
+        {
+            const Insn &x = items[j].insn;
+            if (schedFence(x.op))
+                break;
+            if (readsInt(x, a.ra))
+            {
+                unsafe = true;
+                break;
+            }
+            if (writesInt(x, a.ra))
+                break;
+        }
+        if (unsafe)
+            continue;
+
+        a.rc = p.rb;
+        items[i + 1].insn.imm = nd;
+        changed = true;
+    }
+    return changed;
+}
+
+// ---------------------------------------------------------------------------
+// Scheduling local : remonter les loads et descendre les stores dans un bloc,
+// sans franchir les barrieres de controle, les instructions a etat implicite
+// (MDU/EFU) ni une autre operation memoire incompatible (alias).
+// ---------------------------------------------------------------------------
+
+enum class SchedMem
+{
+    None,
+    Load,
+    Store
+};
+
+SchedMem schedMem(Op op)
+{
+    switch (op)
+    {
+    case Op::Ldu: case Op::Fld:
+        return SchedMem::Load;
+    case Op::St: case Op::Fst:
+        return SchedMem::Store;
+    default:
+        return SchedMem::None;
+    }
+}
+
+bool schedFence(Op op)
+{
+    switch (op)
+    {
+    case Op::Call: case Op::CallR:
+    case Op::Jump: case Op::JumpR:
+    case Op::Bra: case Op::Beq: case Op::Bne:
+    case Op::Blt: case Op::Bge: case Op::Bltu: case Op::Bgeu:
+    case Op::Halt:
+    // Etat implicite P/Q (MDU) et FQ (EFU).
+    case Op::Mul: case Op::Div: case Op::Divu:
+    case Op::GetmdP: case Op::GetmdQ:
+    case Op::FDiv: case Op::FSetef:
+    case Op::Setfr:
+        return true;
+    default:
+        return false;
+    }
+}
+
+void schedRW(const Insn &in, bool r[32], bool w[32], bool fr[64],
+             bool fw[64])
+{
+    auto ri = [&](int x) {
+        if (x >= 0 && x < 32)
+            r[x] = true;
+    };
+    auto wi = [&](int x) {
+        if (x >= 0 && x < 32)
+            w[x] = true;
+    };
+    auto rf = [&](int x) {
+        if (x >= 0 && x < 64)
+            fr[x] = true;
+    };
+    auto wf = [&](int x) {
+        if (x >= 0 && x < 64)
+            fw[x] = true;
+    };
+
+    switch (in.op)
+    {
+    case Op::Add: case Op::Sub: case Op::Adds: case Op::Subs:
+    case Op::And: case Op::Or: case Op::Xor:
+    case Op::Lsl: case Op::Lsr: case Op::Asr:
+    case Op::Se: case Op::Sen: case Op::Slts: case Op::Sltu:
+    case Op::Mul: case Op::Div: case Op::Divu:
+        ri(in.rb); ri(in.rc); wi(in.ra);
+        break;
+    case Op::Cmove: case Op::CmoveNe:
+        ri(in.rb); ri(in.rc); ri(in.ra); wi(in.ra);
+        break;
+    case Op::AddI:
+        ri(in.rb); wi(in.ra);
+        break;
+    case Op::Movei: case Op::Li32Sym: case Op::GetmdP: case Op::GetmdQ:
+        wi(in.ra);
+        break;
+    case Op::Ldu:
+        ri(in.rb); ri(in.rc); wi(in.ra);
+        break;
+    case Op::St:
+        ri(in.rb); ri(in.rc);
+        break;
+    case Op::Setfr:
+        ri(in.ra);
+        break;
+    case Op::CallR: case Op::JumpR:
+        ri(in.rb);
+        break;
+    case Op::FAdd: case Op::FSub: case Op::FMul:
+        rf(in.rb); rf(in.rc); wf(in.ra);
+        break;
+    case Op::FDiv:
+        rf(in.rb); rf(in.rc);
+        break;
+    case Op::FSetef:
+        wf(in.ra);
+        break;
+    case Op::FNeg: case Op::FAbs: case Op::FMove:
+        rf(in.rb); wf(in.ra);
+        break;
+    case Op::FCMove:
+        rf(in.ra); rf(in.rb); rf(in.rc); wf(in.ra);
+        break;
+    case Op::FItoF: case Op::FUtF:
+        ri(in.rb); wf(in.ra);
+        break;
+    case Op::FToI: case Op::FToU:
+        rf(in.rb); wi(in.ra);
+        break;
+    case Op::FEq: case Op::FLt: case Op::FUno: case Op::FOrd:
+        rf(in.rb); rf(in.rc); wi(in.ra);
+        break;
+    case Op::Fld:
+        ri(in.rb); ri(in.rc); wf(in.ra);
+        break;
+    case Op::Fst:
+        rf(in.rb); ri(in.rc);
+        break;
+    default:
+        break;
+    }
+}
+
+bool schedCanSwap(const Item &a, const Item &b)
+{
+    if (a.isLabel || b.isLabel)
+        return false;
+    Op oa = a.insn.op;
+    Op ob = b.insn.op;
+    if (schedFence(oa) || schedFence(ob))
+        return false;
+
+    SchedMem ma = schedMem(oa);
+    SchedMem mb = schedMem(ob);
+    // Deux acces memoire dont un store ne commutent pas (alias possible).
+    if (ma != SchedMem::None && mb != SchedMem::None &&
+        (ma == SchedMem::Store || mb == SchedMem::Store))
+        return false;
+
+    bool ra[32] = {false}, wa[32] = {false};
+    bool rfa[64] = {false}, wfa[64] = {false};
+    bool rb[32] = {false}, wb[32] = {false};
+    bool rfb[64] = {false}, wfb[64] = {false};
+    schedRW(a.insn, ra, wa, rfa, wfa);
+    schedRW(b.insn, rb, wb, rfb, wfb);
+
+    for (int x = 0; x < 32; ++x)
+    {
+        if (wa[x] && (rb[x] || wb[x]))
+            return false;
+        if (ra[x] && wb[x])
+            return false;
+    }
+    for (int x = 0; x < 64; ++x)
+    {
+        if (wfa[x] && (rfb[x] || wfb[x]))
+            return false;
+        if (rfa[x] && wfb[x])
+            return false;
+    }
+    return true;
+}
+
+void scheduleLoadsStores(std::vector<Item> &items)
+{
+    size_t end = items.size();
+    while (end > 0)
+    {
+        if (items[end - 1].isLabel)
+        {
+            --end;
+            continue;
+        }
+        size_t start = end;
+        while (start > 0 && !items[start - 1].isLabel)
+            --start;
+
+        // Remonter les loads (stable).
+        for (size_t k = start + 1; k < end; ++k)
+        {
+            if (schedMem(items[k].insn.op) != SchedMem::Load)
+                continue;
+            size_t j = k;
+            while (j > start && schedCanSwap(items[j - 1], items[j]))
+            {
+                std::swap(items[j - 1], items[j]);
+                --j;
+            }
+        }
+
+        // Descendre les stores (stable).
+        for (size_t k = end; k-- > start;)
+        {
+            if (schedMem(items[k].insn.op) != SchedMem::Store)
+                continue;
+            size_t j = k;
+            while (j + 1 < end && schedCanSwap(items[j], items[j + 1]))
+            {
+                std::swap(items[j], items[j + 1]);
+                ++j;
+            }
+        }
+
+        end = start;
     }
 }
 
@@ -579,8 +594,9 @@ void peephole(Program &prog)
         hasSym[r] = false;
         ++ver[r];
         // Les alias dont r est la source ne sont plus valides.
-        for (int x = 1; x <= 28; ++x)
-            if (copyValid[x] && resolve(copyOf[x]) == r)
+        for (int x = 0; x < 32; ++x)
+            if (peepTrackable(x) && copyValid[x] &&
+                resolve(copyOf[x]) == r)
                 copyValid[x] = false;
     };
 
@@ -597,7 +613,11 @@ void peephole(Program &prog)
         const Item &item = prog.items[idx];
         if (item.isLabel)
         {
-            reset();
+            // Le premier bloc d'une fonction n'a pas de predecesseur : les
+            // copies du prologue (parametres -> registres alloues) restent
+            // valides a travers son etiquette.
+            if (!item.entryBlock)
+                reset();
             out.push_back(item);
             continue;
         }
@@ -665,7 +685,9 @@ void peephole(Program &prog)
                 return true;
             };
             auto toMove = [&](int src) {
-                in.op = Op::Adds;
+                // Preserver la largeur : Adds tronque/sign-etend en 32 bits,
+                // ce qui est faux pour une valeur i64.
+                in.op = (in.size == 3) ? Op::Add : Op::Adds;
                 in.rb = src;
                 in.rc = REG_ZERO;
                 in.imm = 0;
@@ -804,9 +826,9 @@ void peephole(Program &prog)
             }
             if (peepTrackable(d0))
             {
-                for (int r = 1; r <= 28; ++r)
+                for (int r = 0; r < 32; ++r)
                 {
-                    if (r == d0 || !hasSym[r])
+                    if (!peepTrackable(r) || r == d0 || !hasSym[r])
                         continue;
                     if (symVal[r] == in.sym && symAdd[r] == in.addend)
                     {
@@ -940,7 +962,8 @@ void peephole(Program &prog)
                         keep = false;
                     else
                     {
-                        in.op = Op::Adds;
+                        // Une copie issue d'un store qword doit rester 64 bits.
+                        in.op = (in.size == 3) ? Op::Add : Op::Adds;
                         in.rb = src;
                         in.rc = REG_ZERO;
                         if (peepTrackable(dst))
@@ -1034,11 +1057,13 @@ void peephole(Program &prog)
     // la taille diminue, pour nettoyer les residus crees par les passes
     // precedentes (ex. constante devenue morte apres simplification).
     auto deadPasses = [&](const std::vector<Item> &src) {
+        // Copie mutable : la fusion lsl+add/sub reecrit des instructions.
+        std::vector<Item> work = src;
         // Analyse de vivacite locale, conservative aux frontieres de blocs.
         std::vector<bool> keepItem(src.size(), true);
         bool used[32] = {false};
         auto markAll = [&]() {
-            for (int r = 1; r <= 28; ++r)
+            for (int r = 0; r < 32; ++r)
                 used[r] = true;
         };
         // Un appel lit ses arguments a0..a7 ; les caller-saved t0..t8 sont
@@ -1099,6 +1124,14 @@ void peephole(Program &prog)
         // sortie d'un bloc terminal est connue par l'ABI, ce qui permet de
         // supprimer les definitions caller-saved mortes en fin de fonction
         // sans etre pollue par les blocs suivants.
+        // Les blocs sont parcourus de la fin vers le debut. Pour un bloc qui
+        // se termine sans transfert de controle (fallthrough), la vivacite en
+        // sortie est exactement la vivacite en entree du bloc suivant, deja
+        // calculee. Cela evite un `markAll()` qui garderait des definitions
+        // mortes dans le bloc (ex. l'adresse constante repliee dans un ldu).
+        bool nextLive[32] = {false};
+        bool haveNext = false;
+
         size_t blockEnd = src.size();
         while (blockEnd > 0)
         {
@@ -1118,14 +1151,27 @@ void peephole(Program &prog)
 
             // Vivacite en sortie de bloc.
             Op term = src[blockEnd - 1].insn.op;
+            bool transfer =
+                term == Op::Jump || term == Op::JumpR || term == Op::Halt ||
+                term == Op::Bra || term == Op::Beq || term == Op::Bne ||
+                term == Op::Blt || term == Op::Bge || term == Op::Bltu ||
+                term == Op::Bgeu || term == Op::Call || term == Op::CallR;
             if (term == Op::Jump || term == Op::JumpR)
                 markArgsAndCallee();
             else if (term != Op::Halt)
-                markAll(); // branche / continuation : conservateur
+            {
+                if (!transfer && haveNext)
+                {
+                    for (int r = 0; r < 32; ++r)
+                        used[r] = nextLive[r];
+                }
+                else
+                    markAll(); // branche / continuation : conservateur
+            }
 
             for (size_t k = blockEnd; k-- > blockStart;)
             {
-                const Insn &in = src[k].insn;
+                Insn &in = work[k].insn;
                 Op op = in.op;
                 if (op == Op::Call)
                 {
@@ -1170,10 +1216,51 @@ void peephole(Program &prog)
                     keepItem[k] = false;
                     continue;
                 }
+                // -- fusion lsl + add/sub : a + (b << n) -> add imm3 ------
+                // `lsl t, b, n` immediatement suivi de `add/sub d, a, t`
+                // devient `add/sub d, a, b<<n`. Le champ imm3 de add/sub
+                // calcule rB +/- (rC << imm3) : une instruction au lieu de
+                // deux, et le lsl disparait ensuite par le DCE.
+                // Le decalage porte toujours sur rC :
+                //  - add est commutatif, donc si le decalage est dans rB on
+                //    echange les deux operandes ;
+                //  - sub n'est fusible que si le decalage est deja dans rC
+                //    (le minuende ne peut pas etre decale par imm3).
+                // On exclut le shift en place (ra == rb) : sa valeur decalee
+                // resterait attendue par des usages tardifs.
+                if ((op == Op::Add || op == Op::Adds || op == Op::Sub ||
+                     op == Op::Subs) &&
+                    in.imm3 == 0 && k > blockStart)
+                {
+                    Insn &p = work[k - 1].insn;
+                    bool shiftInB = (in.rb == p.ra);
+                    bool shiftInC = (in.rc == p.ra);
+                    bool commutative = (op == Op::Add || op == Op::Adds);
+                    bool canFuse = (shiftInB != shiftInC) &&
+                                   (commutative || shiftInC);
+                    if (!work[k - 1].isLabel && p.op == Op::Lsl &&
+                        p.rc < 0 && p.imm >= 1 && p.imm <= 7 &&
+                        p.size == in.size && p.ra != p.rb && canFuse)
+                    {
+                        if (shiftInB)
+                        {
+                            // add d, t, a  ->  add d, a, b<<n
+                            in.rb = in.rc;
+                            in.rc = p.rb;
+                        }
+                        else
+                            in.rc = p.rb;
+                        in.op = commutative ? Op::Add : Op::Sub;
+                        in.imm3 = (int)p.imm;
+                    }
+                }
                 if (dst >= 0 && dst < 32)
                     used[dst] = false;
                 markSources(in);
             }
+            for (int r = 0; r < 32; ++r)
+                nextLive[r] = used[r];
+            haveNext = true;
             blockEnd = blockStart; // l'etiquette sera sautee au tour suivant
         }
 
@@ -1181,7 +1268,7 @@ void peephole(Program &prog)
         dced.reserve(src.size());
         for (size_t k = 0; k < src.size(); ++k)
             if (keepItem[k])
-                dced.push_back(src[k]);
+                dced.push_back(work[k]);
 
         // -- elimination des stores de frame morts ----------------------
         // Les emplacements "locaux" (staging de phi) ne vivent que dans le
@@ -1229,6 +1316,12 @@ void peephole(Program &prog)
             case Op::Cmove: case Op::CmoveNe:
             case Op::Mul: case Op::Div: case Op::Divu:
             case Op::AddI: case Op::Ldu: case Op::St:
+            case Op::FAdd: case Op::FSub: case Op::FMul: case Op::FDiv:
+            case Op::FNeg: case Op::FAbs: case Op::FMove:
+            case Op::FCMove:
+            case Op::FItoF: case Op::FUtF: case Op::FToI: case Op::FToU:
+            case Op::FEq: case Op::FLt: case Op::FUno: case Op::FOrd:
+            case Op::Fld: case Op::Fst:
                 return i.rb == r || i.rc == r;
             case Op::Beq: case Op::Bne:
             case Op::Blt: case Op::Bge: case Op::Bltu: case Op::Bgeu:
@@ -1275,6 +1368,7 @@ void peephole(Program &prog)
         for (size_t k = 0; k < stored.size(); ++k)
             if (!dropAddr[k])
                 cleaned.push_back(stored[k]);
+        dropDeadFloatMoves(cleaned);
         return cleaned;
     };
 
@@ -1359,6 +1453,9 @@ void peephole(Program &prog)
     }
 
     fuseDisp(cleaned);
+    for (int guard = 0; guard < 4 && foldIndexConst(cleaned); ++guard)
+    {
+    }
 
     // Le pliage peut rendre certains adds morts : on relance le DCE.
     for (;;)
@@ -1368,6 +1465,9 @@ void peephole(Program &prog)
             break;
         cleaned.swap(next);
     }
+
+    // -- ordonnancement local : loads tot, stores tard ---------------------
+    scheduleLoadsStores(cleaned);
 
     // -- nettoyage CFG sur : labels vides et branches vers le suivant ------
     std::map<int, size_t> labelIdx;
@@ -1478,299 +1578,5 @@ void peephole(Program &prog)
     prog.items.swap(cfn2);
 }
 
-// ---------------------------------------------------------------------------
-// Listing assembleur
-// ---------------------------------------------------------------------------
-
-namespace
-{
-
-const char *sizeSuffix(int size)
-{
-    switch (size)
-    {
-    case 0: return ".b";
-    case 1: return ".w";
-    case 2: return ".l";
-    case 3: return ".q";
-    default: return ".l";
-    }
-}
-
-std::string regName(int r)
-{
-    if (r == REG_ZERO)
-        return "zero";
-    if (r >= 1 && r <= 11)
-        return "s" + std::to_string(r - 1);
-    if (r >= 12 && r <= 19)
-        return "a" + std::to_string(r - 12);
-    if (r >= 20 && r <= 28)
-        return "t" + std::to_string(r - 20);
-    if (r == 29)
-        return "lr";
-    if (r == 30)
-        return "fp";
-    if (r == 31)
-        return "sp";
-    return "r" + std::to_string(r);
-}
-
-std::string hex32(uint32_t v)
-{
-    std::ostringstream os;
-    os << "0x" << std::hex << v;
-    return os.str();
-}
-
-} // namespace
-
-std::string emitAsm(const Program &prog, uint32_t codeBase)
-{
-    // Adresses du code (meme calcul que le linker).
-    std::map<int, uint32_t> labelAddr;
-    uint32_t pc = codeBase;
-    for (const Item &it : prog.items)
-    {
-        if (it.isLabel)
-            labelAddr[it.label] = pc;
-        else
-            pc += it.insn.bytes();
-    }
-    uint32_t codeEnd = pc;
-
-    // Adresse des donnees globales.
-    uint32_t data = alignUp(codeEnd, 8);
-    std::map<std::string, uint32_t> globalAddr;
-    for (const Global &g : prog.globals)
-    {
-        uint32_t a = std::max<uint32_t>(1, std::min<uint32_t>(g.align, 8));
-        data = alignUp(data, a);
-        globalAddr[g.name] = data;
-        data += (uint32_t)g.bytes.size();
-    }
-
-    // Noms des etiquettes : symboles nommes d'abord, puis .L<id>.
-    std::map<int, std::string> labelName;
-    for (const auto &kv : prog.namedLabels)
-    {
-        if (labelAddr.count(kv.second))
-            labelName[kv.second] = kv.first;
-    }
-    auto nameOf = [&](int id) -> std::string {
-        auto it = labelName.find(id);
-        if (it != labelName.end())
-            return it->second;
-        return ".L" + std::to_string(id);
-    };
-
-    auto symExpr = [](const std::string &sym, int64_t addend) {
-        if (addend == 0)
-            return sym;
-        if (addend > 0)
-            return sym + " + " + std::to_string(addend);
-        return sym + " - " + std::to_string(-addend);
-    };
-
-    std::ostringstream os;
-    os << "# Listing assembleur AX genere par DSC\n";
-    os << "# Disposition : code a " << hex32(codeBase)
-       << ", fin du code " << hex32(codeEnd)
-       << ", fin des donnees " << hex32(data) << "\n\n";
-
-    pc = codeBase;
-    for (const Item &it : prog.items)
-    {
-        if (it.isLabel)
-        {
-            os << nameOf(it.label) << ":\n";
-            continue;
-        }
-
-        const Insn &in = it.insn;
-        os << "    ";
-
-        // Seules les operations qui definissent leur largeur dans l'ISA
-        // portent un suffixe de taille : LSU et add/sub/adds/subs.
-        auto regs3 = [&](const char *mn) {
-            os << mn << " " << regName(in.ra) << ", "
-               << regName(in.rb) << ", ";
-            if (in.rc < 0)
-                os << in.imm;
-            else
-                os << regName(in.rc);
-        };
-        auto regs3sized = [&](const char *mn) {
-            os << mn << sizeSuffix(in.size) << " " << regName(in.ra) << ", "
-               << regName(in.rb) << ", ";
-            if (in.rc < 0)
-                os << in.imm;
-            else
-                os << regName(in.rc);
-        };
-        auto br = [&](const char *mn) {
-            os << mn << " " << nameOf(in.label);
-        };
-        auto bcond = [&](const char *mn) {
-            os << mn << " " << regName(in.rb) << ", " << regName(in.rc)
-               << ", " << nameOf(in.label);
-        };
-
-        switch (in.op)
-        {
-        case Op::Add: 
-            if (in.rc == REG_ZERO)
-                os << "move " << regName(in.ra) << ", " << regName(in.rb);
-            else
-                regs3sized("add");
-            break;
-        case Op::Sub: regs3sized("sub"); break;
-        case Op::Adds:
-            if (in.rc == REG_ZERO && in.ra != in.rb)
-                os << "smove " << regName(in.ra) << ", " << regName(in.rb);
-            else
-                regs3sized("adds");
-            break;
-        case Op::Subs: regs3sized("subs"); break;
-        case Op::And: regs3("and"); break;
-        case Op::Or:
-            if (in.rc == REG_ZERO)
-                os << "move " << regName(in.ra) << ", " << regName(in.rb);
-            else
-                regs3("or");
-            break;
-        case Op::Xor: regs3("xor"); break;
-        case Op::Lsl: regs3("lsl"); break;
-        case Op::Lsr: regs3("lsr"); break;
-        case Op::Asr: regs3("asr"); break;
-        case Op::Se: regs3("se"); break;
-        case Op::Sen: regs3("sen"); break;
-        case Op::Slts: regs3("slts"); break;
-        case Op::Sltu: regs3("sltu"); break;
-        case Op::Cmove: regs3("cmove"); break;
-        case Op::CmoveNe: regs3("cmove.ne"); break;
-        case Op::Mul:
-            os << "mulu " << regName(in.rb)
-               << ", " << regName(in.rc);
-            break;
-        case Op::Div:
-            os << "div " << regName(in.rb)
-               << ", " << regName(in.rc);
-            break;
-        case Op::Divu:
-            os << "divu " << regName(in.rb)
-               << ", " << regName(in.rc);
-            break;
-        case Op::GetmdP:
-            os << "getmd P, " << regName(in.ra);
-            break;
-        case Op::GetmdQ:
-            os << "getmd Q, " << regName(in.ra);
-            break;
-        case Op::AddI:
-            os << "add" << sizeSuffix(in.size) << " " << regName(in.ra)
-               << ", " << regName(in.rb) << ", " << in.imm;
-            break;
-        case Op::Movei:
-            os << "movei " << regName(in.ra) << ", " << in.imm;
-            break;
-        case Op::Ldu:
-            os << "ldu" << sizeSuffix(in.size) << " " << regName(in.ra)
-               << ", ";
-            if (in.rb == REG_ZERO)
-                os << in.imm << "[" << regName(in.rc) << "]";
-            else
-                os << regName(in.rb) << "<<0[" << in.imm << " + "
-                   << regName(in.rc) << "]";
-            break;
-        case Op::St:
-            os << "st" << sizeSuffix(in.size) << " " << regName(in.rb)
-               << ", " << in.imm << "[" << regName(in.rc) << "]";
-            break;
-        case Op::Setfr:
-            os << "setfr " << regName(in.ra);
-            break;
-        case Op::Bra: br("bra"); break;
-        case Op::Beq: bcond("beq"); break;
-        case Op::Bne: bcond("bne"); break;
-        case Op::Blt: bcond("blt"); break;
-        case Op::Bge: bcond("bge"); break;
-        case Op::Bltu: bcond("bltu"); break;
-        case Op::Bgeu: bcond("bgeu"); break;
-        case Op::Call:
-            os << "call " << regName(in.ra) << ", "
-               << symExpr(in.sym, in.addend);
-            break;
-        case Op::Jump:
-            os << "jump " << symExpr(in.sym, in.addend);
-            break;
-        case Op::CallR:
-            os << "callr " << regName(in.ra) << ", " << regName(in.rb);
-            break;
-        case Op::JumpR:
-            os << "jump " << regName(in.rb);
-            break;
-        case Op::Nop:
-            os << "nop";
-            break;
-        case Op::Halt:
-            os << "break 0";
-            break;
-        case Op::Li32Sym:
-        {
-            // Pseudo-instruction : on reproduit son expansion (5 instructions).
-            int dst = in.ra;
-            int s1 = pickScratch(dst, -1, REG_ASM_TMP);
-            int s2 = pickScratch(dst, s1, REG_ASM_TMP);
-            std::string e = symExpr(in.sym, in.addend);
-            os << "# " << e << " -> " << regName(dst) << "\n";
-            os << "    movei " << regName(dst) << ", (" << e << ") >> 16\n";
-            os << "    movei " << regName(s1) << ", 16\n";
-            os << "    lsl " << regName(dst) << ", " << regName(dst)
-               << ", " << regName(s1) << "\n";
-            os << "    movei " << regName(s2) << ", (" << e << ") & 0xFFFF\n";
-            os << "    adds.l " << regName(dst) << ", " << regName(dst)
-               << ", " << regName(s2);
-            pc += in.bytes();
-            os << "\n";
-            continue;
-        }
-        }
-        os << "\n";
-        pc += in.bytes();
-    }
-
-    if (!prog.globals.empty())
-    {
-        os << "\n# ------------------------------------------------------------------\n";
-        os << "# Donnees globales\n";
-        os << "# ------------------------------------------------------------------\n";
-        for (const Global &g : prog.globals)
-        {
-            os << g.name << ":    # " << hex32(globalAddr[g.name]) << "\n";
-            if (g.bytes.empty())
-            {
-                os << "    .data.b 0x00\n";
-                continue;
-            }
-            for (size_t i = 0; i < g.bytes.size(); i += 16)
-            {
-                os << "    .data.b ";
-                size_t end = std::min(g.bytes.size(), i + 16);
-                for (size_t j = i; j < end; ++j)
-                {
-                    if (j != i)
-                        os << ", ";
-                    char buf[8];
-                    std::snprintf(buf, sizeof(buf), "0x%02x", g.bytes[j]);
-                    os << buf;
-                }
-                os << "\n";
-            }
-        }
-    }
-
-    return os.str();
-}
 
 } // namespace dsc

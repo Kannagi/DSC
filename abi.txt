@@ -48,29 +48,54 @@ registres.
 
   Registre   Alias    Role
   --------   -----    -----------------------------------------------------
-  r0         ---      inutilise
+  r0         ---      caller-saved (pool d'allocation)
   r1..r11    s0..s10  callee-saved ; pool principal d'allocation
   r12..r19   a0..a7   arguments ; valeur de retour dans a0
   r20..r28   t0..t8   caller-saved / temporaires
   r29        lr       adresse de retour des appels
-  r30        fp       reserve (non utilise par le code genere)
+  r30        fp       caller-saved (pool ; pas de frame pointer)
   r31        sp       pointeur de pile
   r63        zero     zero logique cable par la VM
 
 Les registres t0..t3 sont en plus utilises en interne par le backend comme
-scratch (t4..t5 pour materialiser les constantes 32 bits).
+scratch (t4..t5 pour materialiser les constantes 32 bits). r0 et fp ne sont
+pas utilises par le code de lowering : ils servent de registres caller-saved
+supplementaires pour les valeurs qui ne traversent pas d'appel.
 
 2. Valeurs et tailles
 ---------------------
 
-- Entiers uniquement : i1, i8, i16, i32 et pointeurs 32 bits.
+- Types scalaires : i1, i8, i16, i32, pointeurs 32 bits et float 32 bits.
 - Un `int` C (i32) occupe 32 bits ; les calculs 32 bits tronquent a 32 bits.
 - `char`/`short` sont stockes en `.b`/`.w` et charges zero-etendus (`ldu`) ;
   l'interpretation signee/non signee est faite par l'operation consommatrice
   (comparaison, division, multiplication, etc.).
 - Un pointeur est une adresse d'octet sur 32 bits.
 - Un booleen (i1) vaut 0 ou 1 dans un registre 32 bits.
-- Pas de `float`/`double`.
+- `float` 32 bits est supporte. `double` n'est pas supporte.
+- Les valeurs float sont allouees dans le banc FPU `v` quand c'est possible ;
+  elles ne passent en pile (slot de 32 bits, `fst`/`fld`) qu'en cas de
+  pression de registres, de valeur traversant un appel sans registre
+  callee-saved disponible, ou de variable dont l'adresse est prise.
+
+ABI FPU (registres `v`) :
+
+  Registre   Alias     Role
+  --------   -------   -----------------------------------------------------
+  v0..v7     va0..va7  arguments float ; retour dans v0 ; caller-saved
+  v8..v27    vt0..vt19 temporaires float ; caller-saved (20)
+  v28..v47   vs0..vs19 valeurs durables ; callee-saved (20)
+  v48..v60   ---       reserve
+  v61..v62   ---       reserves VM (accumulateur FMA)
+  v63        vzero     0.0 cable
+
+- Les alias `va`, `vt`, `vs` sont ceux du listing assembleur ; `v0..v63`
+  reste toujours valide en assembleur.
+- Une valeur float vivante a travers un appel est placee dans `vs` et
+  sauvegardee/restauree dans la frame (4 octets par registre).
+- Une valeur float locale est placee dans `vt`.
+- `v61`/`v62` sont interdits au code genere : la VM y place l'accumulateur
+  FMA (`AX_REG_BFPU1 + id`).
 
 Tailles et alignements :
 
@@ -79,6 +104,7 @@ Tailles et alignements :
   i8            1        1
   i16           2        2
   i32 / ptr     4        4
+  float         4        4
   tableau       n*elt    alignement de l'elt
   struct        layout C alignement max des champs
 
@@ -87,14 +113,21 @@ Tailles et alignements :
 
 - Les arguments entiers/pointeurs sont passes dans a0, a1, ..., a7, dans
   l'ordre de la declaration.
-- Maximum 8 arguments. Pas de passage sur la pile, pas de varargs.
+- Les arguments float sont passes dans v0, v1, ..., v7, avec un compteur
+  independant des arguments entiers.
+- Maximum 8 arguments entiers et 8 arguments float. Pas de passage sur la
+  pile, pas de varargs.
 - Les structures ne sont ni passees ni retournees par valeur.
-- La valeur de retour est dans a0 (void : a0 non significatif).
+- La valeur de retour entiere est dans a0 ; la valeur de retour float est
+  dans v0 (void : a0/v0 non significatifs).
 - Un appel direct s'ecrit `call lr, symbole` ; le retour se fait par
   `jump lr`.
-- L'appele peut ecraser a0..a7 et t0..t8. Il doit preserver s0..s10 et sp.
-- `fp` est reserve : le compilateur ne s'en sert pas et les frames sont
-  adressees relativement a `sp`.
+- L'appele peut ecraser a0..a7, t0..t8, r0, fp, v0..v27 et v48..v62. Il
+  doit preserver s0..s10, vs0..vs19 (v28..v47) et sp. Les vs utilises sont
+  sauvegardes/restaures dans la frame par le prologue/epilogue.
+- v63 est le zero flottant (0.0), comme r63 pour les entiers.
+- `fp` n'est pas un frame pointer : les frames sont adressees relativement
+  a `sp`, et fp (comme r0) sert de registre caller-saved supplementaire.
 
 4. Pile et frame
 ----------------
@@ -111,14 +144,16 @@ Disposition d'une frame, a partir de `sp` :
   [sp + 0]                 sauvegarde de lr (si la fonction a au moins un
                            appel non-tail)
   [sp + 4] ...             sauvegardes des sX reellement utilises
+  puis                     sauvegardes des vs reellement utilises (4 octets
+                           par registre)
   puis                     slots de variables non allouees en registre,
                            stockage des alloca, staging des phi
 
 L'ordre exact des slots est interne au backend ; seul le principe
-« lr d'abord, puis les callee-saved » fait partie de l'ABI.
+« lr d'abord, puis les callee-saved entiers et FPU » fait partie de l'ABI.
 
-- Prologue : `sp -= frameSize`, puis sauvegarde de lr/sX.
-- Epilogue : restauration de sX/lr, `sp += frameSize`, `jump lr`.
+- Prologue : `sp -= frameSize`, puis sauvegarde de lr/sX/vsX.
+- Epilogue : restauration de vsX/sX/lr, `sp += frameSize`, `jump lr`.
 - Une fonction feuille (aucun appel) ne sauvegarde pas lr.
 - Si tous les appels sont des tail calls, lr n'est pas sauvegarde.
 - Tail call : restauration de la frame puis `jump` vers la cible, sans
@@ -147,7 +182,7 @@ globales sont placees apres le code, alignees sur min(alignement du type, 8).
 
 Le point d'entree est `_start`, place a 0x100 :
 
-1. met zero dans r0 ;
+1. met zero dans zero (r63) ;
 2. initialise sp a STACK_TOP et fp = sp ;
 3. met a0..a7 a zero ;
 4. appelle `main` ;
@@ -184,8 +219,8 @@ touchent plus la zone 0x00000000..0x000000FF.
 8. Limites actuelles
 --------------------
 
-- Pas de `float`/`double`.
-- Pas de varargs, pas de plus de 8 arguments.
+- `float` 32 bits supporte ; `double` non supporte.
+- Pas de varargs, pas de plus de 8 arguments entiers ou 8 floats.
 - Pas de structures passees/retournees par valeur.
 - Pas d'allocation dynamique (`malloc`) ni de libc complete.
 - Pas de gestion des exceptions C++.

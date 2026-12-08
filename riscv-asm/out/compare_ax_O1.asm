@@ -1,0 +1,237 @@
+# Listing assembleur AX genere par DSC
+# Disposition : code a 0x100, fin du code 0x6a8, fin des donnees 0x7cc
+
+_start:
+    movei zero, 0
+    movei sp, 32776
+    lsl sp, sp, 16
+    movei a0, 0
+    movei a1, 0
+    movei a2, 0
+    movei a3, 0
+    movei a4, 0
+    movei a5, 0
+    movei a6, 0
+    movei a7, 0
+    call lr, main
+    st.l a0, 0[zero]
+    break 0
+__dsc_write:
+    lsl t1, a0, 2
+    movei t2, 16399
+    lsl t2, t2, 16
+    add.l t1, t2, t1
+    st.l a1, 0[t1]
+    jump lr
+__dsc_read:
+    lsl t1, a0, 2
+    ldu.l a0, 0[t1]
+    jump lr
+sum_rect:
+    # rects -> t0
+    add.l t0, zero, 0x800006ac
+    add.l t0, t0, a0<<4
+    ldu.l fp, 12[t0]
+    ldu.l r0, 8[t0]
+    ldu.l t8, 4[t0]
+    ldu.l t7, 0[t0]
+    adds.l t6, t8, t7
+    adds.l a0, t6, r0
+    adds.l a0, a0, fp
+    jump lr
+field_y:
+    # rects -> t0
+    add.l t0, zero, 0x800006ac
+    add.l t0, t0, a0<<4
+    ldu.l a0, 4[t0]
+    jump lr
+arr_sum:
+    smove t6, a0
+    add.l t0, a0, a1<<2
+    ldu.l t8, 0[t0]
+    add.l t0, a0, a2<<2
+    ldu.l r0, 0[t0]
+    adds.l a0, r0, t8
+    add.l t0, t6, a1<<2
+    ldu.l t6, 4[t0]
+    adds.l a0, a0, t6
+    jump lr
+load_idx:
+    # gidx -> t0
+    add.l t0, zero, 0x800006a8
+    ldu.l t6, 0[t0]
+    add.l t0, a0, t6<<2
+    ldu.l a0, 0[t0]
+    jump lr
+fib:
+    add.l sp, sp, -24
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    smove s0, a0
+    st.q s1, 16[sp]
+    movei t1, 2
+    bge a0, t1, .L18
+    smove a0, s0
+    bra .L16
+.L18:
+    add.l a0, s0, -1
+    call lr, fib
+    smove s1, a0
+    add.l a0, s0, -2
+    call lr, fib
+    adds.l a0, a0, s1
+.L16:
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 24
+    jump lr
+copy_ints:
+    bge zero, a2, .L24
+    movei t6, 0
+    bra .L25
+.L24:
+    bra .L22
+.L25:
+    add.l t0, a1, t6<<2
+    ldu.l t8, 0[t0]
+    lsl t1, t6, 2
+    add.l t7, a0, t6<<2
+    st.l t8, 0[t7]
+    add.l t7, t6, 1
+    bne t7, a2, .L27
+    bra .L22
+.L27:
+    smove t6, t7
+    bra .L25
+.L22:
+    jump lr
+checksum:
+    add.l sp, sp, -16
+    smove t6, a0
+    st.q s0, 0[sp]
+    st.q s1, 8[sp]
+    bge zero, a1, .L33
+    movei t8, 0
+    movei r0, 0
+    bra .L32
+.L33:
+    movei a0, 0
+    bra .L29
+.L32:
+    movei t1, 31
+    mulu r0, t1
+    getmd P, fp
+    smove t1, t8
+    adds.l t0, t6, t8
+    ldu.b s1, 0[t0]
+    movei t0, 255
+    and s1, s1, t0
+    and s0, s1, t0
+    adds.l s1, fp, s0
+    add.l fp, t8, 1
+    bne fp, a1, .L34
+    smove a0, s1
+    bra .L29
+.L34:
+    smove t8, fp
+    smove r0, s1
+    bra .L32
+.L29:
+    ldu.q s1, 8[sp]
+    ldu.q s0, 0[sp]
+    add.l sp, sp, 16
+    jump lr
+main:
+    add.l sp, sp, -136
+    st.l lr, 0[sp]
+    st.q s0, 8[sp]
+    st.q s1, 16[sp]
+    st.q s2, 24[sp]
+    st.q s3, 32[sp]
+    st.q s4, 40[sp]
+    st.q s5, 48[sp]
+    st.q s6, 56[sp]
+    add.l s0, sp, 72
+    add.l s1, sp, 104
+    smove s2, s0
+    smove t0, s0
+    # __const.main.a -> t1
+    add.l t1, zero, 0x800007ac
+    movei t2, 32
+.L38:
+    beq t2, zero, .L39
+    ldu.b t3, 0[t1]
+    add.l t1, t1, 1
+    st.b t3, 0[t0]
+    add.l t0, t0, 1
+    movei t4, 1
+    subs.l t2, t2, t4
+    bra .L38
+.L39:
+    smove s4, s1
+    smove s1, s0
+    smove a0, s4
+    smove a1, s0
+    movei a2, 8
+    call lr, copy_ints
+    movei a0, 2
+    call lr, sum_rect
+    smove s5, a0
+    movei a0, 3
+    call lr, field_y
+    adds.l s6, a0, s5
+    smove a0, s1
+    movei a1, 1
+    movei a2, 3
+    call lr, arr_sum
+    adds.l s1, s6, a0
+    add.l a0, s0, 16
+    call lr, load_idx
+    adds.l s0, s1, a0
+    movei a0, 6
+    call lr, fib
+    adds.l s1, s0, a0
+    smove a0, s2
+    movei a1, 8
+    call lr, checksum
+    ldu.l t7, 0[s4]
+    adds.l t6, s1, a0
+    adds.l s0, t6, t7
+    smove a0, s0
+    ldu.q s6, 56[sp]
+    ldu.q s5, 48[sp]
+    ldu.q s4, 40[sp]
+    ldu.q s3, 32[sp]
+    ldu.q s2, 24[sp]
+    ldu.q s1, 16[sp]
+    ldu.q s0, 8[sp]
+    ldu.l lr, 0[sp]
+    add.l sp, sp, 136
+    jump lr
+
+# ------------------------------------------------------------------
+# Donnees globales
+# ------------------------------------------------------------------
+gidx:    # 0x6a8
+    .data.b 0xfe, 0xff, 0xff, 0xff
+rects:    # 0x6ac
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+__const.main.a:    # 0x7ac
+    .data.b 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00
+    .data.b 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00

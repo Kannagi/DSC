@@ -1,11 +1,10 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x5dd0, fin des donnees 0x89e4
+# Disposition : code a 0x100, fin du code 0x5688, fin des donnees 0x829c
 
 _start:
     movei zero, 0
     movei sp, 32776
-    movei t4, 16
-    lsl sp, sp, t4
+    lsl sp, sp, 16
     smove fp, sp
     movei a0, 0
     movei a1, 0
@@ -19,17 +18,14 @@ _start:
     st.l a0, 0[zero]
     break 0
 __dsc_write:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     movei t2, 16399
-    movei t4, 16
-    lsl t2, t2, t4
+    lsl t2, t2, 16
     add.l t1, t2, t1
     st.l a1, 0[t1]
     jump lr
 __dsc_read:
-    movei t0, 2
-    lsl t1, a0, t0
+    lsl t1, a0, 2
     ldu.l a0, 0[t1]
     jump lr
 main:
@@ -99,10 +95,9 @@ _aes_set_key:
     st.l zero, 0[s7]
     # _aes_set_key.rcon -> t0
     movei t0, (_aes_set_key.rcon) >> 16
-    movei t4, 16
-    lsl t0, t0, t4
-    movei t5, (_aes_set_key.rcon) & 0xFFFF
-    adds.l t0, t0, t5
+    lsl t0, t0, 16
+    movei t4, (_aes_set_key.rcon) & 0xFFFF
+    adds.l t0, t0, t4
     st.l t0, 0[s5]
 .L12:
     ldu.l t6, 0[s7]
@@ -122,8 +117,7 @@ _aes_set_key:
     movei t0, 255
     and t7, t7, t0
     and t6, t7, t0
-    movei t1, 24
-    lsl t7, t6, t1
+    lsl t7, t6, 24
     ldu.l t6, 0[s4]
     ldu.l t8, 0[s7]
     movei t1, 4
@@ -133,8 +127,7 @@ _aes_set_key:
     ldu.b t8, 2[t8]
     and t8, t8, t0
     and t6, t8, t0
-    movei t1, 16
-    lsl t8, t6, t1
+    lsl t8, t6, 16
     or t6, t7, t8
     ldu.l t7, 0[s4]
     ldu.l t8, 0[s7]
@@ -145,8 +138,7 @@ _aes_set_key:
     ldu.b t8, 1[t8]
     and t8, t8, t0
     and t7, t8, t0
-    movei t1, 8
-    lsl t8, t7, t1
+    lsl t8, t7, 8
     or t7, t6, t8
     ldu.l t6, 0[s4]
     ldu.l t8, 0[s7]
@@ -160,8 +152,7 @@ _aes_set_key:
     or t8, t7, t6
     ldu.l t6, 0[s3]
     ldu.l t7, 0[s7]
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     st.l t8, 0[s0]
     ldu.l t6, 0[s7]
@@ -182,8 +173,7 @@ _aes_set_key:
     ldu.l t6, 0[s3]
     ldu.l t7, 0[s7]
     add.l t8, t7, -1
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     st.l t6, 0[s8]
@@ -200,91 +190,75 @@ _aes_set_key:
     bra .L19
 .L18:
     ldu.l t6, 0[s8]
-    movei t1, 24
-    lsl t7, t6, t1
+    lsl t7, t6, 24
     ldu.l t6, 0[s8]
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     or t6, t7, t8
     and t7, t6, 255
     # _aes_encrypt_table -> t6
     movei t6, (_aes_encrypt_table) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (_aes_encrypt_table) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (_aes_encrypt_table) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t7
     ldu.b t7, 0[t6]
     movei t0, 255
     and t7, t7, t0
     and t6, t7, t0
     ldu.l t7, 0[s8]
-    movei t1, 24
-    lsl t8, t7, t1
+    lsl t8, t7, 24
     ldu.l t7, 0[s8]
-    movei t1, 8
-    lsr s0, t7, t1
+    lsr s0, t7, 8
     or t7, t8, s0
-    lsr t8, t7, t1
+    lsr t8, t7, 8
     and t7, t8, 255
     # _aes_encrypt_table -> t8
     movei t8, (_aes_encrypt_table) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (_aes_encrypt_table) & 0xFFFF
-    adds.l t8, t8, t5
+    lsl t8, t8, 16
+    movei t4, (_aes_encrypt_table) & 0xFFFF
+    adds.l t8, t8, t4
     adds.l t8, t8, t7
     ldu.b t7, 0[t8]
     and t7, t7, t0
     and t8, t7, t0
-    movei t1, 8
-    lsl t7, t8, t1
+    lsl t7, t8, 8
     or t8, t6, t7
     ldu.l t6, 0[s8]
-    movei t1, 24
-    lsl t7, t6, t1
+    lsl t7, t6, 24
     ldu.l t6, 0[s8]
-    movei t1, 8
-    lsr s0, t6, t1
+    lsr s0, t6, 8
     or t6, t7, s0
-    movei t1, 16
-    lsr t7, t6, t1
+    lsr t7, t6, 16
     and t6, t7, 255
     # _aes_encrypt_table -> t7
     movei t7, (_aes_encrypt_table) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (_aes_encrypt_table) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (_aes_encrypt_table) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t6
     ldu.b t6, 0[t7]
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 16
-    lsl t6, t7, t1
+    lsl t6, t7, 16
     or t7, t8, t6
     ldu.l t6, 0[s8]
-    movei t1, 24
-    lsl t8, t6, t1
+    lsl t8, t6, 24
     ldu.l t6, 0[s8]
-    movei t1, 8
-    lsr s0, t6, t1
+    lsr s0, t6, 8
     or t6, t8, s0
-    movei t1, 24
-    lsr t8, t6, t1
+    lsr t8, t6, 24
     and t6, t8, 255
     # _aes_encrypt_table -> t8
     movei t8, (_aes_encrypt_table) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (_aes_encrypt_table) & 0xFFFF
-    adds.l t8, t8, t5
+    lsl t8, t8, 16
+    movei t4, (_aes_encrypt_table) & 0xFFFF
+    adds.l t8, t8, t4
+    smove t1, t6
     adds.l t8, t8, t6
     ldu.b t6, 0[t8]
     and t6, t6, t0
     and t8, t6, t0
-    movei t1, 24
-    lsl t6, t8, t1
+    lsl t6, t8, 24
     or t8, t7, t6
     ldu.l t6, 0[s5]
     add.l t7, t6, 1
@@ -320,65 +294,56 @@ _aes_set_key:
     and t7, t6, 255
     # _aes_encrypt_table -> t6
     movei t6, (_aes_encrypt_table) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (_aes_encrypt_table) & 0xFFFF
-    adds.l t6, t6, t5
+    lsl t6, t6, 16
+    movei t4, (_aes_encrypt_table) & 0xFFFF
+    adds.l t6, t6, t4
     adds.l t6, t6, t7
     ldu.b t7, 0[t6]
     movei t0, 255
     and t7, t7, t0
     and t6, t7, t0
     ldu.l t7, 0[s8]
-    movei t1, 8
-    lsr t8, t7, t1
+    lsr t8, t7, 8
     and t7, t8, 255
     # _aes_encrypt_table -> t8
     movei t8, (_aes_encrypt_table) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (_aes_encrypt_table) & 0xFFFF
-    adds.l t8, t8, t5
+    lsl t8, t8, 16
+    movei t4, (_aes_encrypt_table) & 0xFFFF
+    adds.l t8, t8, t4
     adds.l t8, t8, t7
     ldu.b t7, 0[t8]
     and t7, t7, t0
     and t8, t7, t0
-    movei t1, 8
-    lsl t7, t8, t1
+    lsl t7, t8, 8
     or t8, t6, t7
     ldu.l t6, 0[s8]
-    movei t1, 16
-    lsr t7, t6, t1
+    lsr t7, t6, 16
     and t6, t7, 255
     # _aes_encrypt_table -> t7
     movei t7, (_aes_encrypt_table) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (_aes_encrypt_table) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (_aes_encrypt_table) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t6
     ldu.b t6, 0[t7]
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 16
-    lsl t6, t7, t1
+    lsl t6, t7, 16
     or t7, t8, t6
     ldu.l t6, 0[s8]
-    movei t1, 24
-    lsr t8, t6, t1
+    lsr t8, t6, 24
     and t6, t8, 255
     # _aes_encrypt_table -> t8
     movei t8, (_aes_encrypt_table) >> 16
-    movei t4, 16
-    lsl t8, t8, t4
-    movei t5, (_aes_encrypt_table) & 0xFFFF
-    adds.l t8, t8, t5
+    lsl t8, t8, 16
+    movei t4, (_aes_encrypt_table) & 0xFFFF
+    adds.l t8, t8, t4
+    smove t1, t6
     adds.l t8, t8, t6
     ldu.b t6, 0[t8]
     and t6, t6, t0
     and t8, t6, t0
-    movei t1, 24
-    lsl t6, t8, t1
+    lsl t6, t8, 24
     or t8, t7, t6
     st.l t8, 0[s8]
 .L23:
@@ -386,15 +351,14 @@ _aes_set_key:
     ldu.l t7, 0[s7]
     ldu.l t8, 0[s2]
     subs.l s0, t7, t8
-    movei t0, 2
-    lsl t1, s0, t0
+    lsl t1, s0, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s8]
     xor t8, t6, t7
     ldu.l t6, 0[s3]
     ldu.l t7, 0[s7]
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     st.l t8, 0[s0]
     ldu.l t6, 0[s7]
@@ -567,8 +531,7 @@ _nettle_aes_invert:
     ldu.l t8, 0[s5]
     adds.l t2, t7, t8
     st.l t2, 140[sp]
-    movei t0, 2
-    lsl t1, t2, t0
+    lsl t1, t2, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     st.l t6, 0[s6]
@@ -577,7 +540,7 @@ _nettle_aes_invert:
     ldu.l t8, 0[s5]
     adds.l t2, t7, t8
     st.l t2, 144[sp]
-    lsl t1, t2, t0
+    lsl t1, t2, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s1]
@@ -586,7 +549,7 @@ _nettle_aes_invert:
     st.l t1, 148[sp]
     adds.l t2, t8, t1
     st.l t2, 152[sp]
-    lsl t1, t2, t0
+    lsl t1, t2, 2
     adds.l t8, t7, t1
     st.l t6, 0[t8]
     ldu.l t6, 0[s6]
@@ -596,7 +559,7 @@ _nettle_aes_invert:
     st.l t1, 156[sp]
     adds.l t2, t8, t1
     st.l t2, 160[sp]
-    lsl t1, t2, t0
+    lsl t1, t2, 2
     adds.l t8, t7, t1
     st.l t6, 0[t8]
     ldu.l t6, 0[s5]
@@ -643,15 +606,14 @@ _nettle_aes_invert:
     subs.l s4, t8, t7
     ldu.l t7, 0[s7]
     adds.l t8, s4, t7
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s1]
     ldu.l t8, 0[s3]
     ldu.l s4, 0[s7]
     adds.l s5, t8, s4
-    lsl t1, s5, t0
+    lsl t1, s5, 2
     adds.l t8, t7, t1
     st.l t6, 0[t8]
     ldu.l t6, 0[s7]
@@ -679,8 +641,7 @@ _nettle_aes_invert:
 .L77:
     ldu.l t6, 0[s1]
     ldu.l t7, 0[s3]
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l t8, t6, t1
     ldu.l t6, 0[t8]
     st.l t6, 0[s8]
@@ -688,87 +649,75 @@ _nettle_aes_invert:
     and t7, t6, 255
     # mtable -> t6
     movei t6, (mtable) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (mtable) & 0xFFFF
-    adds.l t6, t6, t5
-    lsl t1, t7, t0
+    lsl t6, t6, 16
+    movei t4, (mtable) & 0xFFFF
+    adds.l t6, t6, t4
+    lsl t1, t7, 2
     adds.l t6, t6, t1
     ldu.l t7, 0[t6]
     st.l t7, 0[s9]
     ldu.l t6, 0[s8]
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     st.l t7, 0[s8]
     ldu.l t6, 0[s8]
     and t7, t6, 255
     # mtable -> t6
     movei t6, (mtable) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (mtable) & 0xFFFF
-    adds.l t6, t6, t5
-    lsl t1, t7, t0
+    lsl t6, t6, 16
+    movei t4, (mtable) & 0xFFFF
+    adds.l t6, t6, t4
+    lsl t1, t7, 2
     adds.l t6, t6, t1
     ldu.l t7, 0[t6]
     st.l t7, 0[s10]
     ldu.l t6, 0[s10]
-    movei t1, 8
-    lsl t7, t6, t1
+    lsl t7, t6, 8
     ldu.l t6, 0[s10]
-    movei t1, 24
-    lsr t8, t6, t1
+    lsr t8, t6, 24
     or t6, t7, t8
     ldu.l t7, 0[s9]
     xor t8, t7, t6
     st.l t8, 0[s9]
     ldu.l t6, 0[s8]
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     st.l t7, 0[s8]
     ldu.l t6, 0[s8]
     and t7, t6, 255
     # mtable -> t6
     movei t6, (mtable) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (mtable) & 0xFFFF
-    adds.l t6, t6, t5
-    lsl t1, t7, t0
+    lsl t6, t6, 16
+    movei t4, (mtable) & 0xFFFF
+    adds.l t6, t6, t4
+    lsl t1, t7, 2
     adds.l t6, t6, t1
     ldu.l t7, 0[t6]
     st.l t7, 0[s10]
     ldu.l t6, 0[s10]
-    movei t1, 16
-    lsl t7, t6, t1
+    lsl t7, t6, 16
     ldu.l t6, 0[s10]
-    lsr t8, t6, t1
+    lsr t8, t6, 16
     or t6, t7, t8
     ldu.l t7, 0[s9]
     xor t8, t7, t6
     st.l t8, 0[s9]
     ldu.l t6, 0[s8]
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     st.l t7, 0[s8]
     ldu.l t6, 0[s8]
     and t7, t6, 255
     # mtable -> t6
     movei t6, (mtable) >> 16
-    movei t4, 16
-    lsl t6, t6, t4
-    movei t5, (mtable) & 0xFFFF
-    adds.l t6, t6, t5
-    lsl t1, t7, t0
+    lsl t6, t6, 16
+    movei t4, (mtable) & 0xFFFF
+    adds.l t6, t6, t4
+    lsl t1, t7, 2
     adds.l t6, t6, t1
     ldu.l t7, 0[t6]
     st.l t7, 0[s10]
     ldu.l t6, 0[s10]
-    movei t1, 24
-    lsl t7, t6, t1
+    lsl t7, t6, 24
     ldu.l t6, 0[s10]
-    movei t1, 8
-    lsr t8, t6, t1
+    lsr t8, t6, 8
     or t6, t7, t8
     ldu.l t7, 0[s9]
     xor t8, t7, t6
@@ -776,7 +725,7 @@ _nettle_aes_invert:
     ldu.l t6, 0[s9]
     ldu.l t7, 0[s1]
     ldu.l t8, 0[s3]
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s2, t7, t1
     st.l t6, 0[s2]
     ldu.l t6, 0[s3]
@@ -933,21 +882,18 @@ _nettle_aes_encrypt:
     movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 24
-    lsl t6, t7, t1
+    lsl t6, t7, 24
     ldu.l t7, 0[s8]
     ldu.b t7, 2[t7]
     and t7, t7, t0
     and t8, t7, t0
-    movei t1, 16
-    lsl t7, t8, t1
+    lsl t7, t8, 16
     or t8, t6, t7
     ldu.l t6, 0[s8]
     ldu.b t6, 1[t6]
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 8
-    lsl t6, t7, t1
+    lsl t6, t7, 8
     or t7, t8, t6
     ldu.l t6, 0[s8]
     ldu.b t6, 0[t6]
@@ -964,16 +910,14 @@ _nettle_aes_encrypt:
     ldu.b t7, 0[t6]
     and t7, t7, t0
     and t6, t7, t0
-    movei t1, 24
-    lsl t7, t6, t1
+    lsl t7, t6, 24
     ldu.l t6, 0[s8]
     add.l t8, t6, 4
     add.l t6, t8, 2
     ldu.b t8, 0[t6]
     and t8, t8, t0
     and t6, t8, t0
-    movei t1, 16
-    lsl t8, t6, t1
+    lsl t8, t6, 16
     or t6, t7, t8
     ldu.l t7, 0[s8]
     add.l t8, t7, 4
@@ -981,8 +925,7 @@ _nettle_aes_encrypt:
     ldu.b t8, 0[t7]
     and t8, t8, t0
     and t7, t8, t0
-    movei t1, 8
-    lsl t8, t7, t1
+    lsl t8, t7, 8
     or t7, t6, t8
     ldu.l t6, 0[s8]
     ldu.b t8, 4[t6]
@@ -999,16 +942,14 @@ _nettle_aes_encrypt:
     ldu.b t7, 0[t6]
     and t7, t7, t0
     and t6, t7, t0
-    movei t1, 24
-    lsl t7, t6, t1
+    lsl t7, t6, 24
     ldu.l t6, 0[s8]
     add.l t8, t6, 8
     add.l t6, t8, 2
     ldu.b t8, 0[t6]
     and t8, t8, t0
     and t6, t8, t0
-    movei t1, 16
-    lsl t8, t6, t1
+    lsl t8, t6, 16
     or t6, t7, t8
     ldu.l t7, 0[s8]
     add.l t8, t7, 8
@@ -1016,8 +957,7 @@ _nettle_aes_encrypt:
     ldu.b t8, 0[t7]
     and t8, t8, t0
     and t7, t8, t0
-    movei t1, 8
-    lsl t8, t7, t1
+    lsl t8, t7, 8
     or t7, t6, t8
     ldu.l t6, 0[s8]
     ldu.b t8, 8[t6]
@@ -1035,16 +975,14 @@ _nettle_aes_encrypt:
     ldu.b t7, 0[t6]
     and t7, t7, t0
     and t6, t7, t0
-    movei t1, 24
-    lsl t7, t6, t1
+    lsl t7, t6, 24
     ldu.l t6, 0[s8]
     add.l t8, t6, 12
     add.l t6, t8, 2
     ldu.b t8, 0[t6]
     and t8, t8, t0
     and t6, t8, t0
-    movei t1, 16
-    lsl t8, t6, t1
+    lsl t8, t6, 16
     or t6, t7, t8
     ldu.l t7, 0[s8]
     add.l t8, t7, 12
@@ -1052,8 +990,7 @@ _nettle_aes_encrypt:
     ldu.b t8, 0[t7]
     and t8, t8, t0
     and t7, t8, t0
-    movei t1, 8
-    lsl t8, t7, t1
+    lsl t8, t7, 8
     or t7, t6, t8
     ldu.l t6, 0[s8]
     ldu.b t8, 12[t6]
@@ -1082,8 +1019,7 @@ _nettle_aes_encrypt:
     smove t6, t7
     ldu.l t7, 0[s9]
     and t8, t7, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s5]
@@ -1091,11 +1027,9 @@ _nettle_aes_encrypt:
     movei t0, 1024
     adds.l t7, t8, t0
     ldu.l t8, 0[s10]
-    movei t1, 8
-    lsr s0, t8, t1
+    lsr s0, t8, 8
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t7, t1
     ldu.l t7, 0[s0]
     xor t8, t6, t7
@@ -1105,11 +1039,9 @@ _nettle_aes_encrypt:
     adds.l t6, t7, t0
     ldu.l t0, 132[sp]
     ldu.l t7, 0[t0]
-    movei t1, 16
-    lsr s0, t7, t1
+    lsr s0, t7, 16
     and t7, s0, 255
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -1119,11 +1051,9 @@ _nettle_aes_encrypt:
     adds.l t6, t8, t0
     ldu.l t0, 140[sp]
     ldu.l t8, 0[t0]
-    movei t1, 24
-    lsr s0, t8, t1
+    lsr s0, t8, 24
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t8, t7, t6
@@ -1133,8 +1063,7 @@ _nettle_aes_encrypt:
     movei t0, 4
     mulu t0, t7
     getmd P, s0
-    movei t0, 2
-    lsl t1, s0, t0
+    lsl t1, s0, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     xor t7, t8, t6
@@ -1145,7 +1074,7 @@ _nettle_aes_encrypt:
     smove t6, t7
     ldu.l t7, 0[s10]
     and t8, t7, 255
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s5]
@@ -1154,11 +1083,9 @@ _nettle_aes_encrypt:
     adds.l t7, t8, t0
     ldu.l t0, 132[sp]
     ldu.l t8, 0[t0]
-    movei t1, 8
-    lsr s0, t8, t1
+    lsr s0, t8, 8
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t7, t1
     ldu.l t7, 0[s0]
     xor t8, t6, t7
@@ -1168,11 +1095,9 @@ _nettle_aes_encrypt:
     adds.l t6, t7, t0
     ldu.l t0, 140[sp]
     ldu.l t7, 0[t0]
-    movei t1, 16
-    lsr s0, t7, t1
+    lsr s0, t7, 16
     and t7, s0, 255
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -1181,11 +1106,9 @@ _nettle_aes_encrypt:
     movei t0, 3072
     adds.l t6, t8, t0
     ldu.l t8, 0[s9]
-    movei t1, 24
-    lsr s0, t8, t1
+    lsr s0, t8, 24
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t8, t7, t6
@@ -1196,8 +1119,7 @@ _nettle_aes_encrypt:
     mulu t0, t7
     getmd P, s0
     add.l t7, s0, 1
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -1209,8 +1131,7 @@ _nettle_aes_encrypt:
     ldu.l t0, 132[sp]
     ldu.l t7, 0[t0]
     and t8, t7, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s5]
@@ -1219,11 +1140,9 @@ _nettle_aes_encrypt:
     adds.l t7, t8, t0
     ldu.l t0, 140[sp]
     ldu.l t8, 0[t0]
-    movei t1, 8
-    lsr s0, t8, t1
+    lsr s0, t8, 8
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t7, t1
     ldu.l t7, 0[s0]
     xor t8, t6, t7
@@ -1232,11 +1151,9 @@ _nettle_aes_encrypt:
     movei t0, 2048
     adds.l t6, t7, t0
     ldu.l t7, 0[s9]
-    movei t1, 16
-    lsr s0, t7, t1
+    lsr s0, t7, 16
     and t7, s0, 255
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -1245,11 +1162,9 @@ _nettle_aes_encrypt:
     movei t0, 3072
     adds.l t6, t8, t0
     ldu.l t8, 0[s10]
-    movei t1, 24
-    lsr s0, t8, t1
+    lsr s0, t8, 24
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t8, t7, t6
@@ -1260,8 +1175,7 @@ _nettle_aes_encrypt:
     mulu t0, t7
     getmd P, s0
     add.l t7, s0, 2
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -1273,8 +1187,7 @@ _nettle_aes_encrypt:
     ldu.l t0, 140[sp]
     ldu.l t7, 0[t0]
     and t8, t7, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s5]
@@ -1282,11 +1195,9 @@ _nettle_aes_encrypt:
     movei t0, 1024
     adds.l t7, t8, t0
     ldu.l t8, 0[s9]
-    movei t1, 8
-    lsr s0, t8, t1
+    lsr s0, t8, 8
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t7, t1
     ldu.l t7, 0[s0]
     xor t8, t6, t7
@@ -1295,11 +1206,9 @@ _nettle_aes_encrypt:
     movei t0, 2048
     adds.l t6, t7, t0
     ldu.l t7, 0[s10]
-    movei t1, 16
-    lsr s0, t7, t1
+    lsr s0, t7, 16
     and t7, s0, 255
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -1309,11 +1218,9 @@ _nettle_aes_encrypt:
     adds.l t6, t8, t0
     ldu.l t0, 132[sp]
     ldu.l t8, 0[t0]
-    movei t1, 24
-    lsr s0, t8, t1
+    lsr s0, t8, 24
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t8, t7, t6
@@ -1324,8 +1231,7 @@ _nettle_aes_encrypt:
     mulu t0, t7
     getmd P, s0
     add.l t7, s0, 3
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -1364,45 +1270,39 @@ _nettle_aes_encrypt:
     ldu.l t7, 0[s5]
     smove t8, t7
     ldu.l t7, 0[s10]
-    movei t1, 8
-    lsr s0, t7, t1
+    lsr s0, t7, 8
     and t7, s0, 255
     adds.l s0, t8, t7
     ldu.b t7, 0[s0]
     and t7, t7, t0
     and t8, t7, t0
-    movei t1, 8
-    lsl t7, t8, t1
+    lsl t7, t8, 8
     or t8, t6, t7
     ldu.l t6, 0[s5]
     smove t7, t6
     ldu.l t0, 132[sp]
     ldu.l t6, 0[t0]
-    movei t1, 16
-    lsr s0, t6, t1
+    lsr s0, t6, 16
     and t6, s0, 255
     adds.l s0, t7, t6
     ldu.b t6, 0[s0]
     movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 16
-    lsl t6, t7, t1
+    lsl t6, t7, 16
     or t7, t8, t6
     ldu.l t6, 0[s5]
     smove t8, t6
     ldu.l t0, 140[sp]
     ldu.l t6, 0[t0]
-    movei t1, 24
-    lsr s0, t6, t1
+    lsr s0, t6, 24
     and t6, s0, 255
     adds.l s0, t8, t6
     ldu.b t6, 0[s0]
     movei t0, 255
     and t6, t6, t0
     and t8, t6, t0
-    movei t1, 24
-    lsl t6, t8, t1
+    lsl t6, t8, 24
     or t8, t7, t6
     ldu.l t6, 0[s4]
     ldu.l t0, 180[sp]
@@ -1410,8 +1310,7 @@ _nettle_aes_encrypt:
     movei t0, 4
     mulu t0, t7
     getmd P, s0
-    movei t0, 2
-    lsl t1, s0, t0
+    lsl t1, s0, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     xor t7, t8, t6
@@ -1430,44 +1329,38 @@ _nettle_aes_encrypt:
     smove t8, t7
     ldu.l t0, 132[sp]
     ldu.l t7, 0[t0]
-    movei t1, 8
-    lsr s0, t7, t1
+    lsr s0, t7, 8
     and t7, s0, 255
     adds.l s0, t8, t7
     ldu.b t7, 0[s0]
     movei t0, 255
     and t7, t7, t0
     and t8, t7, t0
-    movei t1, 8
-    lsl t7, t8, t1
+    lsl t7, t8, 8
     or t8, t6, t7
     ldu.l t6, 0[s5]
     smove t7, t6
     ldu.l t0, 140[sp]
     ldu.l t6, 0[t0]
-    movei t1, 16
-    lsr s0, t6, t1
+    lsr s0, t6, 16
     and t6, s0, 255
     adds.l s0, t7, t6
     ldu.b t6, 0[s0]
     movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 16
-    lsl t6, t7, t1
+    lsl t6, t7, 16
     or t7, t8, t6
     ldu.l t6, 0[s5]
     smove t8, t6
     ldu.l t6, 0[s9]
-    movei t1, 24
-    lsr s0, t6, t1
+    lsr s0, t6, 24
     and t6, s0, 255
     adds.l s0, t8, t6
     ldu.b t6, 0[s0]
     and t6, t6, t0
     and t8, t6, t0
-    movei t1, 24
-    lsl t6, t8, t1
+    lsl t6, t8, 24
     or t8, t7, t6
     ldu.l t6, 0[s4]
     ldu.l t0, 180[sp]
@@ -1476,8 +1369,7 @@ _nettle_aes_encrypt:
     mulu t0, t7
     getmd P, s0
     add.l t7, s0, 1
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -1497,42 +1389,36 @@ _nettle_aes_encrypt:
     smove t8, t7
     ldu.l t0, 140[sp]
     ldu.l t7, 0[t0]
-    movei t1, 8
-    lsr s0, t7, t1
+    lsr s0, t7, 8
     and t7, s0, 255
     adds.l s0, t8, t7
     ldu.b t7, 0[s0]
     movei t0, 255
     and t7, t7, t0
     and t8, t7, t0
-    movei t1, 8
-    lsl t7, t8, t1
+    lsl t7, t8, 8
     or t8, t6, t7
     ldu.l t6, 0[s5]
     smove t7, t6
     ldu.l t6, 0[s9]
-    movei t1, 16
-    lsr s0, t6, t1
+    lsr s0, t6, 16
     and t6, s0, 255
     adds.l s0, t7, t6
     ldu.b t6, 0[s0]
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 16
-    lsl t6, t7, t1
+    lsl t6, t7, 16
     or t7, t8, t6
     ldu.l t6, 0[s5]
     smove t8, t6
     ldu.l t6, 0[s10]
-    movei t1, 24
-    lsr s0, t6, t1
+    lsr s0, t6, 24
     and t6, s0, 255
     adds.l s0, t8, t6
     ldu.b t6, 0[s0]
     and t6, t6, t0
     and t8, t6, t0
-    movei t1, 24
-    lsl t6, t8, t1
+    lsl t6, t8, 24
     or t8, t7, t6
     ldu.l t6, 0[s4]
     ldu.l t0, 180[sp]
@@ -1541,8 +1427,7 @@ _nettle_aes_encrypt:
     mulu t0, t7
     getmd P, s0
     add.l t7, s0, 2
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -1561,43 +1446,37 @@ _nettle_aes_encrypt:
     ldu.l t7, 0[s5]
     smove t8, t7
     ldu.l t7, 0[s9]
-    movei t1, 8
-    lsr s0, t7, t1
+    lsr s0, t7, 8
     and t7, s0, 255
     adds.l s0, t8, t7
     ldu.b t7, 0[s0]
     and t7, t7, t0
     and t8, t7, t0
-    movei t1, 8
-    lsl t7, t8, t1
+    lsl t7, t8, 8
     or t8, t6, t7
     ldu.l t6, 0[s5]
     smove t7, t6
     ldu.l t6, 0[s10]
-    movei t1, 16
-    lsr s0, t6, t1
+    lsr s0, t6, 16
     and t6, s0, 255
     adds.l s0, t7, t6
     ldu.b t6, 0[s0]
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 16
-    lsl t6, t7, t1
+    lsl t6, t7, 16
     or t7, t8, t6
     ldu.l t6, 0[s5]
     smove t8, t6
     ldu.l t0, 132[sp]
     ldu.l t6, 0[t0]
-    movei t1, 24
-    lsr s0, t6, t1
+    lsr s0, t6, 24
     and t6, s0, 255
     adds.l s0, t8, t6
     ldu.b t6, 0[s0]
     movei t0, 255
     and t6, t6, t0
     and t8, t6, t0
-    movei t1, 24
-    lsl t6, t8, t1
+    lsl t6, t8, 24
     or t8, t7, t6
     ldu.l t6, 0[s4]
     ldu.l t0, 180[sp]
@@ -1606,8 +1485,7 @@ _nettle_aes_encrypt:
     mulu t0, t7
     getmd P, s0
     add.l t7, s0, 3
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -1615,8 +1493,7 @@ _nettle_aes_encrypt:
     st.l t7, 0[t1]
     ldu.l t0, 148[sp]
     ldu.l t6, 0[t0]
-    movei t1, 24
-    lsr t7, t6, t1
+    lsr t7, t6, 24
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -1624,8 +1501,7 @@ _nettle_aes_encrypt:
     st.b t7, 3[t6]
     ldu.l t0, 148[sp]
     ldu.l t6, 0[t0]
-    movei t1, 16
-    lsr t7, t6, t1
+    lsr t7, t6, 16
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -1633,8 +1509,7 @@ _nettle_aes_encrypt:
     st.b t7, 2[t6]
     ldu.l t0, 148[sp]
     ldu.l t6, 0[t0]
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -1650,8 +1525,7 @@ _nettle_aes_encrypt:
     st.b t6, 0[t7]
     ldu.l t0, 156[sp]
     ldu.l t6, 0[t0]
-    movei t1, 24
-    lsr t7, t6, t1
+    lsr t7, t6, 24
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -1661,8 +1535,7 @@ _nettle_aes_encrypt:
     st.b t7, 0[t6]
     ldu.l t0, 156[sp]
     ldu.l t6, 0[t0]
-    movei t1, 16
-    lsr t7, t6, t1
+    lsr t7, t6, 16
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -1672,8 +1545,7 @@ _nettle_aes_encrypt:
     st.b t7, 0[t6]
     ldu.l t0, 156[sp]
     ldu.l t6, 0[t0]
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -1692,8 +1564,7 @@ _nettle_aes_encrypt:
     st.b t6, 0[t8]
     ldu.l t0, 164[sp]
     ldu.l t6, 0[t0]
-    movei t1, 24
-    lsr t7, t6, t1
+    lsr t7, t6, 24
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -1703,8 +1574,7 @@ _nettle_aes_encrypt:
     st.b t7, 0[t6]
     ldu.l t0, 164[sp]
     ldu.l t6, 0[t0]
-    movei t1, 16
-    lsr t7, t6, t1
+    lsr t7, t6, 16
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -1714,8 +1584,7 @@ _nettle_aes_encrypt:
     st.b t7, 0[t6]
     ldu.l t0, 164[sp]
     ldu.l t6, 0[t0]
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -1734,8 +1603,7 @@ _nettle_aes_encrypt:
     st.b t6, 0[t8]
     ldu.l t0, 172[sp]
     ldu.l t6, 0[t0]
-    movei t1, 24
-    lsr t7, t6, t1
+    lsr t7, t6, 24
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -1745,8 +1613,7 @@ _nettle_aes_encrypt:
     st.b t7, 0[t6]
     ldu.l t0, 172[sp]
     ldu.l t6, 0[t0]
-    movei t1, 16
-    lsr t7, t6, t1
+    lsr t7, t6, 16
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -1756,8 +1623,7 @@ _nettle_aes_encrypt:
     st.b t7, 0[t6]
     ldu.l t0, 172[sp]
     ldu.l t6, 0[t0]
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -1870,21 +1736,18 @@ _nettle_aes_decrypt:
     movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 24
-    lsl t6, t7, t1
+    lsl t6, t7, 24
     ldu.l t7, 0[s8]
     ldu.b t7, 2[t7]
     and t7, t7, t0
     and t8, t7, t0
-    movei t1, 16
-    lsl t7, t8, t1
+    lsl t7, t8, 16
     or t8, t6, t7
     ldu.l t6, 0[s8]
     ldu.b t6, 1[t6]
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 8
-    lsl t6, t7, t1
+    lsl t6, t7, 8
     or t7, t8, t6
     ldu.l t6, 0[s8]
     ldu.b t6, 0[t6]
@@ -1901,16 +1764,14 @@ _nettle_aes_decrypt:
     ldu.b t7, 0[t6]
     and t7, t7, t0
     and t6, t7, t0
-    movei t1, 24
-    lsl t7, t6, t1
+    lsl t7, t6, 24
     ldu.l t6, 0[s8]
     add.l t8, t6, 4
     add.l t6, t8, 2
     ldu.b t8, 0[t6]
     and t8, t8, t0
     and t6, t8, t0
-    movei t1, 16
-    lsl t8, t6, t1
+    lsl t8, t6, 16
     or t6, t7, t8
     ldu.l t7, 0[s8]
     add.l t8, t7, 4
@@ -1918,8 +1779,7 @@ _nettle_aes_decrypt:
     ldu.b t8, 0[t7]
     and t8, t8, t0
     and t7, t8, t0
-    movei t1, 8
-    lsl t8, t7, t1
+    lsl t8, t7, 8
     or t7, t6, t8
     ldu.l t6, 0[s8]
     ldu.b t8, 4[t6]
@@ -1936,16 +1796,14 @@ _nettle_aes_decrypt:
     ldu.b t7, 0[t6]
     and t7, t7, t0
     and t6, t7, t0
-    movei t1, 24
-    lsl t7, t6, t1
+    lsl t7, t6, 24
     ldu.l t6, 0[s8]
     add.l t8, t6, 8
     add.l t6, t8, 2
     ldu.b t8, 0[t6]
     and t8, t8, t0
     and t6, t8, t0
-    movei t1, 16
-    lsl t8, t6, t1
+    lsl t8, t6, 16
     or t6, t7, t8
     ldu.l t7, 0[s8]
     add.l t8, t7, 8
@@ -1953,8 +1811,7 @@ _nettle_aes_decrypt:
     ldu.b t8, 0[t7]
     and t8, t8, t0
     and t7, t8, t0
-    movei t1, 8
-    lsl t8, t7, t1
+    lsl t8, t7, 8
     or t7, t6, t8
     ldu.l t6, 0[s8]
     ldu.b t8, 8[t6]
@@ -1972,16 +1829,14 @@ _nettle_aes_decrypt:
     ldu.b t7, 0[t6]
     and t7, t7, t0
     and t6, t7, t0
-    movei t1, 24
-    lsl t7, t6, t1
+    lsl t7, t6, 24
     ldu.l t6, 0[s8]
     add.l t8, t6, 12
     add.l t6, t8, 2
     ldu.b t8, 0[t6]
     and t8, t8, t0
     and t6, t8, t0
-    movei t1, 16
-    lsl t8, t6, t1
+    lsl t8, t6, 16
     or t6, t7, t8
     ldu.l t7, 0[s8]
     add.l t8, t7, 12
@@ -1989,8 +1844,7 @@ _nettle_aes_decrypt:
     ldu.b t8, 0[t7]
     and t8, t8, t0
     and t7, t8, t0
-    movei t1, 8
-    lsl t8, t7, t1
+    lsl t8, t7, 8
     or t7, t6, t8
     ldu.l t6, 0[s8]
     ldu.b t8, 12[t6]
@@ -2019,8 +1873,7 @@ _nettle_aes_decrypt:
     smove t6, t7
     ldu.l t7, 0[s9]
     and t8, t7, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s5]
@@ -2029,11 +1882,9 @@ _nettle_aes_decrypt:
     adds.l t7, t8, t0
     ldu.l t0, 140[sp]
     ldu.l t8, 0[t0]
-    movei t1, 8
-    lsr s0, t8, t1
+    lsr s0, t8, 8
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t7, t1
     ldu.l t7, 0[s0]
     xor t8, t6, t7
@@ -2043,11 +1894,9 @@ _nettle_aes_decrypt:
     adds.l t6, t7, t0
     ldu.l t0, 132[sp]
     ldu.l t7, 0[t0]
-    movei t1, 16
-    lsr s0, t7, t1
+    lsr s0, t7, 16
     and t7, s0, 255
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -2056,11 +1905,9 @@ _nettle_aes_decrypt:
     movei t0, 3072
     adds.l t6, t8, t0
     ldu.l t8, 0[s10]
-    movei t1, 24
-    lsr s0, t8, t1
+    lsr s0, t8, 24
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t8, t7, t6
@@ -2070,8 +1917,7 @@ _nettle_aes_decrypt:
     movei t0, 4
     mulu t0, t7
     getmd P, s0
-    movei t0, 2
-    lsl t1, s0, t0
+    lsl t1, s0, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     xor t7, t8, t6
@@ -2082,7 +1928,7 @@ _nettle_aes_decrypt:
     smove t6, t7
     ldu.l t7, 0[s10]
     and t8, t7, 255
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s5]
@@ -2090,11 +1936,9 @@ _nettle_aes_decrypt:
     movei t0, 1024
     adds.l t7, t8, t0
     ldu.l t8, 0[s9]
-    movei t1, 8
-    lsr s0, t8, t1
+    lsr s0, t8, 8
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t7, t1
     ldu.l t7, 0[s0]
     xor t8, t6, t7
@@ -2104,11 +1948,9 @@ _nettle_aes_decrypt:
     adds.l t6, t7, t0
     ldu.l t0, 140[sp]
     ldu.l t7, 0[t0]
-    movei t1, 16
-    lsr s0, t7, t1
+    lsr s0, t7, 16
     and t7, s0, 255
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -2118,11 +1960,9 @@ _nettle_aes_decrypt:
     adds.l t6, t8, t0
     ldu.l t0, 132[sp]
     ldu.l t8, 0[t0]
-    movei t1, 24
-    lsr s0, t8, t1
+    lsr s0, t8, 24
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t8, t7, t6
@@ -2133,8 +1973,7 @@ _nettle_aes_decrypt:
     mulu t0, t7
     getmd P, s0
     add.l t7, s0, 1
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -2146,8 +1985,7 @@ _nettle_aes_decrypt:
     ldu.l t0, 132[sp]
     ldu.l t7, 0[t0]
     and t8, t7, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s5]
@@ -2155,11 +1993,9 @@ _nettle_aes_decrypt:
     movei t0, 1024
     adds.l t7, t8, t0
     ldu.l t8, 0[s10]
-    movei t1, 8
-    lsr s0, t8, t1
+    lsr s0, t8, 8
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t7, t1
     ldu.l t7, 0[s0]
     xor t8, t6, t7
@@ -2168,11 +2004,9 @@ _nettle_aes_decrypt:
     movei t0, 2048
     adds.l t6, t7, t0
     ldu.l t7, 0[s9]
-    movei t1, 16
-    lsr s0, t7, t1
+    lsr s0, t7, 16
     and t7, s0, 255
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -2182,11 +2016,9 @@ _nettle_aes_decrypt:
     adds.l t6, t8, t0
     ldu.l t0, 140[sp]
     ldu.l t8, 0[t0]
-    movei t1, 24
-    lsr s0, t8, t1
+    lsr s0, t8, 24
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t8, t7, t6
@@ -2197,8 +2029,7 @@ _nettle_aes_decrypt:
     mulu t0, t7
     getmd P, s0
     add.l t7, s0, 2
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -2210,8 +2041,7 @@ _nettle_aes_decrypt:
     ldu.l t0, 140[sp]
     ldu.l t7, 0[t0]
     and t8, t7, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     ldu.l t7, 0[s5]
@@ -2220,11 +2050,9 @@ _nettle_aes_decrypt:
     adds.l t7, t8, t0
     ldu.l t0, 132[sp]
     ldu.l t8, 0[t0]
-    movei t1, 8
-    lsr s0, t8, t1
+    lsr s0, t8, 8
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t7, t1
     ldu.l t7, 0[s0]
     xor t8, t6, t7
@@ -2233,11 +2061,9 @@ _nettle_aes_decrypt:
     movei t0, 2048
     adds.l t6, t7, t0
     ldu.l t7, 0[s10]
-    movei t1, 16
-    lsr s0, t7, t1
+    lsr s0, t7, 16
     and t7, s0, 255
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -2246,11 +2072,9 @@ _nettle_aes_decrypt:
     movei t0, 3072
     adds.l t6, t8, t0
     ldu.l t8, 0[s9]
-    movei t1, 24
-    lsr s0, t8, t1
+    lsr s0, t8, 24
     and t8, s0, 255
-    movei t0, 2
-    lsl t1, t8, t0
+    lsl t1, t8, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t8, t7, t6
@@ -2261,8 +2085,7 @@ _nettle_aes_decrypt:
     mulu t0, t7
     getmd P, s0
     add.l t7, s0, 3
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -2302,44 +2125,38 @@ _nettle_aes_decrypt:
     smove t8, t7
     ldu.l t0, 140[sp]
     ldu.l t7, 0[t0]
-    movei t1, 8
-    lsr s0, t7, t1
+    lsr s0, t7, 8
     and t7, s0, 255
     adds.l s0, t8, t7
     ldu.b t7, 0[s0]
     movei t0, 255
     and t7, t7, t0
     and t8, t7, t0
-    movei t1, 8
-    lsl t7, t8, t1
+    lsl t7, t8, 8
     or t8, t6, t7
     ldu.l t6, 0[s5]
     smove t7, t6
     ldu.l t0, 132[sp]
     ldu.l t6, 0[t0]
-    movei t1, 16
-    lsr s0, t6, t1
+    lsr s0, t6, 16
     and t6, s0, 255
     adds.l s0, t7, t6
     ldu.b t6, 0[s0]
     movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 16
-    lsl t6, t7, t1
+    lsl t6, t7, 16
     or t7, t8, t6
     ldu.l t6, 0[s5]
     smove t8, t6
     ldu.l t6, 0[s10]
-    movei t1, 24
-    lsr s0, t6, t1
+    lsr s0, t6, 24
     and t6, s0, 255
     adds.l s0, t8, t6
     ldu.b t6, 0[s0]
     and t6, t6, t0
     and t8, t6, t0
-    movei t1, 24
-    lsl t6, t8, t1
+    lsl t6, t8, 24
     or t8, t7, t6
     ldu.l t6, 0[s4]
     ldu.l t0, 180[sp]
@@ -2347,8 +2164,7 @@ _nettle_aes_decrypt:
     movei t0, 4
     mulu t0, t7
     getmd P, s0
-    movei t0, 2
-    lsl t1, s0, t0
+    lsl t1, s0, 2
     adds.l t7, t6, t1
     ldu.l t6, 0[t7]
     xor t7, t8, t6
@@ -2366,45 +2182,39 @@ _nettle_aes_decrypt:
     ldu.l t7, 0[s5]
     smove t8, t7
     ldu.l t7, 0[s9]
-    movei t1, 8
-    lsr s0, t7, t1
+    lsr s0, t7, 8
     and t7, s0, 255
     adds.l s0, t8, t7
     ldu.b t7, 0[s0]
     and t7, t7, t0
     and t8, t7, t0
-    movei t1, 8
-    lsl t7, t8, t1
+    lsl t7, t8, 8
     or t8, t6, t7
     ldu.l t6, 0[s5]
     smove t7, t6
     ldu.l t0, 140[sp]
     ldu.l t6, 0[t0]
-    movei t1, 16
-    lsr s0, t6, t1
+    lsr s0, t6, 16
     and t6, s0, 255
     adds.l s0, t7, t6
     ldu.b t6, 0[s0]
     movei t0, 255
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 16
-    lsl t6, t7, t1
+    lsl t6, t7, 16
     or t7, t8, t6
     ldu.l t6, 0[s5]
     smove t8, t6
     ldu.l t0, 132[sp]
     ldu.l t6, 0[t0]
-    movei t1, 24
-    lsr s0, t6, t1
+    lsr s0, t6, 24
     and t6, s0, 255
     adds.l s0, t8, t6
     ldu.b t6, 0[s0]
     movei t0, 255
     and t6, t6, t0
     and t8, t6, t0
-    movei t1, 24
-    lsl t6, t8, t1
+    lsl t6, t8, 24
     or t8, t7, t6
     ldu.l t6, 0[s4]
     ldu.l t0, 180[sp]
@@ -2413,8 +2223,7 @@ _nettle_aes_decrypt:
     mulu t0, t7
     getmd P, s0
     add.l t7, s0, 1
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -2433,43 +2242,37 @@ _nettle_aes_decrypt:
     ldu.l t7, 0[s5]
     smove t8, t7
     ldu.l t7, 0[s10]
-    movei t1, 8
-    lsr s0, t7, t1
+    lsr s0, t7, 8
     and t7, s0, 255
     adds.l s0, t8, t7
     ldu.b t7, 0[s0]
     and t7, t7, t0
     and t8, t7, t0
-    movei t1, 8
-    lsl t7, t8, t1
+    lsl t7, t8, 8
     or t8, t6, t7
     ldu.l t6, 0[s5]
     smove t7, t6
     ldu.l t6, 0[s9]
-    movei t1, 16
-    lsr s0, t6, t1
+    lsr s0, t6, 16
     and t6, s0, 255
     adds.l s0, t7, t6
     ldu.b t6, 0[s0]
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 16
-    lsl t6, t7, t1
+    lsl t6, t7, 16
     or t7, t8, t6
     ldu.l t6, 0[s5]
     smove t8, t6
     ldu.l t0, 140[sp]
     ldu.l t6, 0[t0]
-    movei t1, 24
-    lsr s0, t6, t1
+    lsr s0, t6, 24
     and t6, s0, 255
     adds.l s0, t8, t6
     ldu.b t6, 0[s0]
     movei t0, 255
     and t6, t6, t0
     and t8, t6, t0
-    movei t1, 24
-    lsl t6, t8, t1
+    lsl t6, t8, 24
     or t8, t7, t6
     ldu.l t6, 0[s4]
     ldu.l t0, 180[sp]
@@ -2478,8 +2281,7 @@ _nettle_aes_decrypt:
     mulu t0, t7
     getmd P, s0
     add.l t7, s0, 2
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -2499,42 +2301,36 @@ _nettle_aes_decrypt:
     smove t8, t7
     ldu.l t0, 132[sp]
     ldu.l t7, 0[t0]
-    movei t1, 8
-    lsr s0, t7, t1
+    lsr s0, t7, 8
     and t7, s0, 255
     adds.l s0, t8, t7
     ldu.b t7, 0[s0]
     movei t0, 255
     and t7, t7, t0
     and t8, t7, t0
-    movei t1, 8
-    lsl t7, t8, t1
+    lsl t7, t8, 8
     or t8, t6, t7
     ldu.l t6, 0[s5]
     smove t7, t6
     ldu.l t6, 0[s10]
-    movei t1, 16
-    lsr s0, t6, t1
+    lsr s0, t6, 16
     and t6, s0, 255
     adds.l s0, t7, t6
     ldu.b t6, 0[s0]
     and t6, t6, t0
     and t7, t6, t0
-    movei t1, 16
-    lsl t6, t7, t1
+    lsl t6, t7, 16
     or t7, t8, t6
     ldu.l t6, 0[s5]
     smove t8, t6
     ldu.l t6, 0[s9]
-    movei t1, 24
-    lsr s0, t6, t1
+    lsr s0, t6, 24
     and t6, s0, 255
     adds.l s0, t8, t6
     ldu.b t6, 0[s0]
     and t6, t6, t0
     and t8, t6, t0
-    movei t1, 24
-    lsl t6, t8, t1
+    lsl t6, t8, 24
     or t8, t7, t6
     ldu.l t6, 0[s4]
     ldu.l t0, 180[sp]
@@ -2543,8 +2339,7 @@ _nettle_aes_decrypt:
     mulu t0, t7
     getmd P, s0
     add.l t7, s0, 3
-    movei t0, 2
-    lsl t1, t7, t0
+    lsl t1, t7, 2
     adds.l s0, t6, t1
     ldu.l t6, 0[s0]
     xor t7, t8, t6
@@ -2552,8 +2347,7 @@ _nettle_aes_decrypt:
     st.l t7, 0[t1]
     ldu.l t0, 148[sp]
     ldu.l t6, 0[t0]
-    movei t1, 24
-    lsr t7, t6, t1
+    lsr t7, t6, 24
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -2561,8 +2355,7 @@ _nettle_aes_decrypt:
     st.b t7, 3[t6]
     ldu.l t0, 148[sp]
     ldu.l t6, 0[t0]
-    movei t1, 16
-    lsr t7, t6, t1
+    lsr t7, t6, 16
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -2570,8 +2363,7 @@ _nettle_aes_decrypt:
     st.b t7, 2[t6]
     ldu.l t0, 148[sp]
     ldu.l t6, 0[t0]
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -2587,8 +2379,7 @@ _nettle_aes_decrypt:
     st.b t6, 0[t7]
     ldu.l t0, 156[sp]
     ldu.l t6, 0[t0]
-    movei t1, 24
-    lsr t7, t6, t1
+    lsr t7, t6, 24
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -2598,8 +2389,7 @@ _nettle_aes_decrypt:
     st.b t7, 0[t6]
     ldu.l t0, 156[sp]
     ldu.l t6, 0[t0]
-    movei t1, 16
-    lsr t7, t6, t1
+    lsr t7, t6, 16
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -2609,8 +2399,7 @@ _nettle_aes_decrypt:
     st.b t7, 0[t6]
     ldu.l t0, 156[sp]
     ldu.l t6, 0[t0]
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -2629,8 +2418,7 @@ _nettle_aes_decrypt:
     st.b t6, 0[t8]
     ldu.l t0, 164[sp]
     ldu.l t6, 0[t0]
-    movei t1, 24
-    lsr t7, t6, t1
+    lsr t7, t6, 24
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -2640,8 +2428,7 @@ _nettle_aes_decrypt:
     st.b t7, 0[t6]
     ldu.l t0, 164[sp]
     ldu.l t6, 0[t0]
-    movei t1, 16
-    lsr t7, t6, t1
+    lsr t7, t6, 16
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -2651,8 +2438,7 @@ _nettle_aes_decrypt:
     st.b t7, 0[t6]
     ldu.l t0, 164[sp]
     ldu.l t6, 0[t0]
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -2671,8 +2457,7 @@ _nettle_aes_decrypt:
     st.b t6, 0[t8]
     ldu.l t0, 172[sp]
     ldu.l t6, 0[t0]
-    movei t1, 24
-    lsr t7, t6, t1
+    lsr t7, t6, 24
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -2682,8 +2467,7 @@ _nettle_aes_decrypt:
     st.b t7, 0[t6]
     ldu.l t0, 172[sp]
     ldu.l t6, 0[t0]
-    movei t1, 16
-    lsr t7, t6, t1
+    lsr t7, t6, 16
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -2693,8 +2477,7 @@ _nettle_aes_decrypt:
     st.b t7, 0[t6]
     ldu.l t0, 172[sp]
     ldu.l t6, 0[t0]
-    movei t1, 8
-    lsr t7, t6, t1
+    lsr t7, t6, 8
     and t6, t7, 255
     movei t0, 255
     and t7, t6, t0
@@ -2780,10 +2563,9 @@ aes_encrypt:
     smove a1, t7
     # _aes_encrypt_table -> a2
     movei a2, (_aes_encrypt_table) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (_aes_encrypt_table) & 0xFFFF
-    adds.l a2, a2, t5
+    lsl a2, a2, 16
+    movei t4, (_aes_encrypt_table) & 0xFFFF
+    adds.l a2, a2, t4
     smove a3, t8
     smove a4, s0
     smove a5, s1
@@ -2846,10 +2628,9 @@ aes_decrypt:
     smove a1, t7
     # _aes_decrypt_table -> a2
     movei a2, (_aes_decrypt_table) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (_aes_decrypt_table) & 0xFFFF
-    adds.l a2, a2, t5
+    lsl a2, a2, 16
+    movei t4, (_aes_decrypt_table) & 0xFFFF
+    adds.l a2, a2, t4
     smove a3, t8
     smove a4, s0
     smove a5, s1
@@ -2890,10 +2671,9 @@ verify_benchmark:
     ldu.l t6, 0[s0]
     # encrypted -> t7
     movei t7, (encrypted) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (encrypted) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (encrypted) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t6
     ldu.b t6, 0[t7]
     movei t0, 255
@@ -2902,10 +2682,9 @@ verify_benchmark:
     ldu.l t6, 0[s0]
     # expected -> s1
     movei s1, (expected) >> 16
-    movei t4, 16
-    lsl s1, s1, t4
-    movei t5, (expected) & 0xFFFF
-    adds.l s1, s1, t5
+    lsl s1, s1, 16
+    movei t4, (expected) & 0xFFFF
+    adds.l s1, s1, t4
     smove t1, t6
     adds.l s1, s1, t6
     ldu.b t6, 0[s1]
@@ -2921,10 +2700,9 @@ verify_benchmark:
     ldu.l t6, 0[s0]
     # plaintext -> t7
     movei t7, (plaintext) >> 16
-    movei t4, 16
-    lsl t7, t7, t4
-    movei t5, (plaintext) & 0xFFFF
-    adds.l t7, t7, t5
+    lsl t7, t7, 16
+    movei t4, (plaintext) & 0xFFFF
+    adds.l t7, t7, t4
     adds.l t7, t7, t6
     ldu.b t6, 0[t7]
     movei t0, 255
@@ -2933,10 +2711,9 @@ verify_benchmark:
     ldu.l t6, 0[s0]
     # decrypted -> s1
     movei s1, (decrypted) >> 16
-    movei t4, 16
-    lsl s1, s1, t4
-    movei t5, (decrypted) & 0xFFFF
-    adds.l s1, s1, t5
+    lsl s1, s1, 16
+    movei t4, (decrypted) & 0xFFFF
+    adds.l s1, s1, t4
     smove t1, t6
     adds.l s1, s1, t6
     ldu.b t6, 0[s1]
@@ -3021,71 +2798,61 @@ benchmark_body:
 .L183:
     # encctx -> a0
     movei a0, (encctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (encctx) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (encctx) & 0xFFFF
+    adds.l a0, a0, t4
     movei a1, 32
     # key -> a2
     movei a2, (key) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (key) & 0xFFFF
-    adds.l a2, a2, t5
+    lsl a2, a2, 16
+    movei t4, (key) & 0xFFFF
+    adds.l a2, a2, t4
     call lr, aes_set_encrypt_key
     # encctx -> a0
     movei a0, (encctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (encctx) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (encctx) & 0xFFFF
+    adds.l a0, a0, t4
     movei a1, 256
     # encrypted -> a2
     movei a2, (encrypted) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (encrypted) & 0xFFFF
-    adds.l a2, a2, t5
+    lsl a2, a2, 16
+    movei t4, (encrypted) & 0xFFFF
+    adds.l a2, a2, t4
     # plaintext -> a3
     movei a3, (plaintext) >> 16
-    movei t4, 16
-    lsl a3, a3, t4
-    movei t5, (plaintext) & 0xFFFF
-    adds.l a3, a3, t5
+    lsl a3, a3, 16
+    movei t4, (plaintext) & 0xFFFF
+    adds.l a3, a3, t4
     call lr, aes_encrypt
     # decctx -> a0
     movei a0, (decctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (decctx) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (decctx) & 0xFFFF
+    adds.l a0, a0, t4
     movei a1, 32
     # key -> a2
     movei a2, (key) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (key) & 0xFFFF
-    adds.l a2, a2, t5
+    lsl a2, a2, 16
+    movei t4, (key) & 0xFFFF
+    adds.l a2, a2, t4
     call lr, aes_set_decrypt_key
     # decctx -> a0
     movei a0, (decctx) >> 16
-    movei t4, 16
-    lsl a0, a0, t4
-    movei t5, (decctx) & 0xFFFF
-    adds.l a0, a0, t5
+    lsl a0, a0, 16
+    movei t4, (decctx) & 0xFFFF
+    adds.l a0, a0, t4
     movei a1, 256
     # decrypted -> a2
     movei a2, (decrypted) >> 16
-    movei t4, 16
-    lsl a2, a2, t4
-    movei t5, (decrypted) & 0xFFFF
-    adds.l a2, a2, t5
+    lsl a2, a2, 16
+    movei t4, (decrypted) & 0xFFFF
+    adds.l a2, a2, t4
     # encrypted -> a3
     movei a3, (encrypted) >> 16
-    movei t4, 16
-    lsl a3, a3, t4
-    movei t5, (encrypted) & 0xFFFF
-    adds.l a3, a3, t5
+    lsl a3, a3, 16
+    movei t4, (encrypted) & 0xFFFF
+    adds.l a3, a3, t4
     call lr, aes_decrypt
     ldu.l t6, 0[s3]
     add.l t7, t6, 1
@@ -3117,7 +2884,7 @@ benchmark:
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-_aes_encrypt_table:    # 0x5dd0
+_aes_encrypt_table:    # 0x5688
     .data.b 0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5, 0x30, 0x01, 0x67, 0x2b, 0xfe, 0xd7, 0xab, 0x76
     .data.b 0xca, 0x82, 0xc9, 0x7d, 0xfa, 0x59, 0x47, 0xf0, 0xad, 0xd4, 0xa2, 0xaf, 0x9c, 0xa4, 0x72, 0xc0
     .data.b 0xb7, 0xfd, 0x93, 0x26, 0x36, 0x3f, 0xf7, 0xcc, 0x34, 0xa5, 0xe5, 0xf1, 0x71, 0xd8, 0x31, 0x15
@@ -3390,9 +3157,9 @@ _aes_encrypt_table:    # 0x5dd0
     .data.b 0xbf, 0xbf, 0xda, 0x65, 0xe6, 0xe6, 0x31, 0xd7, 0x42, 0x42, 0xc6, 0x84, 0x68, 0x68, 0xb8, 0xd0
     .data.b 0x41, 0x41, 0xc3, 0x82, 0x99, 0x99, 0xb0, 0x29, 0x2d, 0x2d, 0x77, 0x5a, 0x0f, 0x0f, 0x11, 0x1e
     .data.b 0xb0, 0xb0, 0xcb, 0x7b, 0x54, 0x54, 0xfc, 0xa8, 0xbb, 0xbb, 0xd6, 0x6d, 0x16, 0x16, 0x3a, 0x2c
-_aes_set_key.rcon:    # 0x6ed0
+_aes_set_key.rcon:    # 0x6788
     .data.b 0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1b, 0x36
-mtable:    # 0x6edc
+mtable:    # 0x6794
     .data.b 0x00, 0x00, 0x00, 0x00, 0x0e, 0x09, 0x0d, 0x0b, 0x1c, 0x12, 0x1a, 0x16, 0x12, 0x1b, 0x17, 0x1d
     .data.b 0x38, 0x24, 0x34, 0x2c, 0x36, 0x2d, 0x39, 0x27, 0x24, 0x36, 0x2e, 0x3a, 0x2a, 0x3f, 0x23, 0x31
     .data.b 0x70, 0x48, 0x68, 0x58, 0x7e, 0x41, 0x65, 0x53, 0x6c, 0x5a, 0x72, 0x4e, 0x62, 0x53, 0x7f, 0x45
@@ -3457,7 +3224,7 @@ mtable:    # 0x6edc
     .data.b 0xef, 0x15, 0xe8, 0xe6, 0xe1, 0x1c, 0xe5, 0xed, 0xf3, 0x07, 0xf2, 0xf0, 0xfd, 0x0e, 0xff, 0xfb
     .data.b 0xa7, 0x79, 0xb4, 0x92, 0xa9, 0x70, 0xb9, 0x99, 0xbb, 0x6b, 0xae, 0x84, 0xb5, 0x62, 0xa3, 0x8f
     .data.b 0x9f, 0x5d, 0x80, 0xbe, 0x91, 0x54, 0x8d, 0xb5, 0x83, 0x4f, 0x9a, 0xa8, 0x8d, 0x46, 0x97, 0xa3
-_aes_decrypt_table:    # 0x72dc
+_aes_decrypt_table:    # 0x6b94
     .data.b 0x52, 0x09, 0x6a, 0xd5, 0x30, 0x36, 0xa5, 0x38, 0xbf, 0x40, 0xa3, 0x9e, 0x81, 0xf3, 0xd7, 0xfb
     .data.b 0x7c, 0xe3, 0x39, 0x82, 0x9b, 0x2f, 0xff, 0x87, 0x34, 0x8e, 0x43, 0x44, 0xc4, 0xde, 0xe9, 0xcb
     .data.b 0x54, 0x7b, 0x94, 0x32, 0xa6, 0xc2, 0x23, 0x3d, 0xee, 0x4c, 0x95, 0x0b, 0x42, 0xfa, 0xc3, 0x4e
@@ -3730,10 +3497,10 @@ _aes_decrypt_table:    # 0x72dc
     .data.b 0x1d, 0xc3, 0x72, 0x16, 0xe2, 0x25, 0x0c, 0xbc, 0x3c, 0x49, 0x8b, 0x28, 0x0d, 0x95, 0x41, 0xff
     .data.b 0xa8, 0x01, 0x71, 0x39, 0x0c, 0xb3, 0xde, 0x08, 0xb4, 0xe4, 0x9c, 0xd8, 0x56, 0xc1, 0x90, 0x64
     .data.b 0xcb, 0x84, 0x61, 0x7b, 0x32, 0xb6, 0x70, 0xd5, 0x6c, 0x5c, 0x74, 0x48, 0xb8, 0x57, 0x42, 0xd0
-key:    # 0x83dc
+key:    # 0x7c94
     .data.b 0xc9, 0x95, 0x55, 0x31, 0xa6, 0x50, 0xd1, 0x54, 0x7b, 0xd8, 0xc5, 0xaa, 0xa4, 0xa4, 0xbd, 0xac
     .data.b 0x5c, 0xea, 0x12, 0xc7, 0xf8, 0x83, 0xd6, 0xb8, 0x5d, 0xd6, 0xcf, 0x2d, 0x60, 0xc8, 0xa5, 0xf0
-plaintext:    # 0x83fc
+plaintext:    # 0x7cb4
     .data.b 0xd7, 0x7f, 0xb3, 0x8c, 0x22, 0x25, 0xc4, 0x6f, 0xb9, 0xd5, 0xc9, 0x18, 0xc0, 0x92, 0xd0, 0x08
     .data.b 0x85, 0x2a, 0xf3, 0x68, 0xbd, 0x84, 0xaf, 0xf2, 0x0c, 0x8b, 0xf5, 0x1e, 0x51, 0x70, 0x46, 0x70
     .data.b 0x9e, 0x8b, 0xde, 0xe1, 0x86, 0xa1, 0xf8, 0xcd, 0x71, 0x02, 0x9f, 0xa1, 0x7b, 0x44, 0xb0, 0x82
@@ -3750,7 +3517,7 @@ plaintext:    # 0x83fc
     .data.b 0x65, 0x27, 0xee, 0xa6, 0xb0, 0x5f, 0x9c, 0x70, 0x71, 0xa5, 0x2b, 0xec, 0x93, 0x67, 0x16, 0xc1
     .data.b 0xc4, 0xb3, 0x43, 0x70, 0xb5, 0x6d, 0xad, 0x95, 0x41, 0xf0, 0x02, 0xfc, 0x8d, 0x58, 0x8e, 0xa1
     .data.b 0x46, 0x32, 0x34, 0x68, 0x11, 0x8c, 0xb3, 0x3a, 0xdb, 0x54, 0xbe, 0x3a, 0xb3, 0x38, 0x2e, 0x7c
-expected:    # 0x84fc
+expected:    # 0x7db4
     .data.b 0x0f, 0x17, 0x00, 0x10, 0x07, 0x82, 0x7f, 0xf9, 0x45, 0xda, 0x15, 0x0e, 0x54, 0x94, 0x8f, 0x22
     .data.b 0x74, 0x9f, 0x03, 0xcd, 0x58, 0x1a, 0xb2, 0x6b, 0x9a, 0x68, 0x05, 0xe7, 0xcb, 0x1f, 0x75, 0xad
     .data.b 0x51, 0x85, 0x56, 0xa1, 0xf6, 0xd8, 0xb7, 0xec, 0x9e, 0x0d, 0xc3, 0x48, 0x7d, 0xaa, 0xf7, 0x99
@@ -3767,7 +3534,7 @@ expected:    # 0x84fc
     .data.b 0xff, 0xc0, 0x50, 0xad, 0xb8, 0x92, 0x68, 0x19, 0x30, 0x9c, 0x7e, 0xe5, 0x4c, 0x57, 0x5e, 0xa6
     .data.b 0x58, 0x3a, 0x87, 0x70, 0x80, 0x1a, 0xcf, 0x1e, 0xe8, 0x3b, 0x43, 0xc6, 0xe9, 0x27, 0x47, 0xba
     .data.b 0x9e, 0x58, 0x52, 0x14, 0xc0, 0xb7, 0xf1, 0x77, 0x77, 0x8f, 0x23, 0x43, 0x49, 0x0e, 0x24, 0xce
-encrypted:    # 0x85fc
+encrypted:    # 0x7eb4
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -3784,7 +3551,7 @@ encrypted:    # 0x85fc
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-decrypted:    # 0x86fc
+decrypted:    # 0x7fb4
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -3801,7 +3568,7 @@ decrypted:    # 0x86fc
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-encctx:    # 0x87fc
+encctx:    # 0x80b4
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -3818,7 +3585,7 @@ encctx:    # 0x87fc
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00
-decctx:    # 0x88f0
+decctx:    # 0x81a8
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

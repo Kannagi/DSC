@@ -4,7 +4,11 @@ set -e
 cd "$(dirname "$0")/.."
 
 CXX=${CXX:-g++}
-VM=AXCPU/AX_VM
+# AX_VM est le plus souvent un lien symbolique vers le depot de la VM.
+VM=${AX_VM_DIR:-AX_VM}
+if [ ! -d "$VM" ]; then
+    VM=AXCPU/AX_VM
+fi
 
 $CXX -O2 -std=c++17 -I"$VM/include" \
     tools/ax_runner.cpp \

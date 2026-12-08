@@ -4,11 +4,13 @@ DSC - OPTIMISATIONS RESTANTES
 Etat courant (deja fait)
 ------------------------
 - allocation de registres : s0..s10 (callee-saved) pour les valeurs qui
-  traversent un appel, t6..t8 (caller-saved) pour les temporaires ;
+  traversent un appel, t6..t8 + r0 + fp (caller-saved) pour les
+  temporaires locaux ;
 - sauvegarde/restauration uniquement des sX reellement utilises ;
+- scheduling local : loads remontes, stores descendus dans chaque bloc ;
 - peephole : propagation de copies, store->load sur la frame, CSE des
-  adresses/constantes, suppression des moves morts, des stores de staging phi,
-  des calculs d'adresse morts et des branches vers l'instruction suivante ;
+  adresses/constantes, suppression des moves morts, des calculs d'adresse
+  morts et des branches vers l'instruction suivante ;
 - DCE local des instructions pures (add/sub/and/or/xor/shift, movei,
   getmd, Li32Sym) dont la destination n'est pas relue dans le bloc ;
 - DCE/DSE itere jusqu'au point fixe, avec vivacite de sortie exacte des
@@ -19,7 +21,9 @@ Etat courant (deja fait)
 - frame pointer supprime : slots adresses en SP-relatif ;
 - fonctions feuilles : pas de sauvegarde LR/prologue si inutile ;
 - deplacement memoire : `ldu a0, disp[sp]` / `st s0, disp[sp]` ;
-- immediats add/sub : `add.l t6, s0, -1` (VM sign-etend r47) ;
+- immediats add/sub : `add.l t6, s0, -1`, et jusqu'a 32 bits via eimm +
+  extension word1 (`add.l a0, t6, 1234567`) ; un `add` constant suivi d'un
+  `ldu/st 0[d]` est replie en deplacement (`ldu.l a0, 4464[t6]`) ;
 - immediats and/or/xor : `and.l d, src, 255` (eimm 10 bits) ;
 - simplifications algebriques dans le peephole (x+0, x|0, x^0, and x,0,
   x^x, x&x, x|x, x-x, x-0, decalage par 0) ;
@@ -39,7 +43,8 @@ Etat courant (deja fait)
 - optimisation inter-modules : `opt <niveau> -internalize -globaldce
   -internalize-public-api-list=main` est relance apres `llvm-link` (et aussi
   en mono-fichier) ; les fonctions/globales mortes sont supprimees ;
-- copies de phi directes quand il n'y a pas de cycle ;
+- copies de phi en copie parallele de registres, cycles casses par un
+  temporaire reserve ;
 - alias de registres dans le listing (a0, s0, t0, lr, fp, sp) ;
 - alias de copie dans le listing : `smove` (= `adds rA, rB, zero`, signe)
   et `move` (= `or rA, rB, zero`, copie brute) ; acceptes par asm_ax.py ;
@@ -62,25 +67,47 @@ PRIORITE 1 - GROS GAINS
 =======================
 
 1. Modes d'adressage indexes et fusion add/shift
-   [A FAIRE] Pour un acces tableau `p[i]`, utiliser directement
-             `ldu rA, idx<<2[base]` au lieu de :
-                add.l addr, base, idx<<2
-                ldu.l rA, 0[addr]
-   [A FAIRE] Fusionner `a + (b << n)` dans le champ imm3 de add/sub.
+   [FAIT] Pour un acces tableau `p[i]`, replier le GEP en
+          `add.l addr, base, idx<<shift` + `ldu.l rA, disp[addr]`
+          (le `lsl` separe est fusionne dans imm3, cf. ci-dessous).
+          Les offsets constants avant/apres l'index vont dans le
+          deplacement.
+   [FAIT] Reutiliser l'adresse `base + (idx << shift)` entre les champs
+          d'un meme struct/tableau (cache local au lowering) :
+          un seul lsl/adds, puis un ldu par champ.
+          (La forme VM `ldu rA, idx<<imm3[base]` n'est pas utilisee :
+          la VM calcule l'adresse en 64 bits sans troncature, donc un
+          index negatif zero-etendu produirait une adresse enorme.)
+   [FAIT] Fusionner `a + (b << n)` dans le champ imm3 de add/sub :
+          `lsl t, b, n` + `add/sub d, a, t` devient `add/sub d, a, b<<n`
+          (une instruction). Si le decalage est dans rB, add echange les
+          operandes (commutatif) ; sub n'est fusible que si le decalage est
+          deja dans rC. Le lsl en place et les shifts reutilises sont
+          conserves. S'applique aussi aux adresses indexees :
+          `add.l addr, base, idx<<shift` remplace `lsl`+`adds.l`.
    [FAIT] Utiliser le deplacement de store pour les GEP a offset constant
           (fusion `add d, base, k` + `ldu/st ..., 0[d]`, cf. #16).
+   [FAIT] Pliage d'un index constant : `add t, idx, C` +
+          `add addr, base, t<<n` + `ldu/st ..., 0[addr]` devient
+          `add addr, base, idx<<n` + `ldu/st ..., C<<n[addr]` ; le premier
+          add disparait s'il devient mort (`p[i+1]`, `tests/cases/
+          indexed_load.c`).
    Impact : gros gain sur tableaux, structs, pointeurs.
 
 2. Immediats ALU complets
-   [FAIT] add/sub avec petit immediat.
+   [FAIT] add/sub avec immediat 32 bits (eimm + extension word1) ; les
+          offsets constants de GEP sont replies dans le deplacement
+          load/store, sans `movei` intermediaire.
    [FAIT] and/or/xor avec immediat (eimm 10 bits) : `and.l d, src, 255`.
    [A FAIRE] utiliser immediat pour les comparaisons quand l'ISA le permet
              (sinon garder r0 pour zero).
-   [A FAIRE] utiliser le champ imm3 de add/sub pour les petits shifts.
+   [FAIT] utiliser le champ imm3 de add/sub pour les petits shifts
+          (0..7) : `add.l d, a, b<<n` / `sub.l d, a, b<<n` au lieu de
+          materialiser le decalage dans un registre temporaire.
    Impact : moins de movei, moins de registres temporaires.
 
 3. Coalescing de registres
-   [PARTIEL] propagation de copies et suppression des moves morts.
+   [FAIT] propagation de copies et suppression des moves morts.
    [FAIT] coalescing retour : valeur/phi utilise uniquement par `ret` ->
           a0, avec fusion du producteur a usage unique
           (supprime `adds t7, t6, 0` / `adds a0, t7, 0`).
@@ -91,16 +118,32 @@ PRIORITE 1 - GROS GAINS
           avant elle que phi/icmp.
    [FAIT] parametre vivant a travers un appel -> callee-saved (intervalle
           demarrant a -1 pour inclure un appel en position 0).
-   [A FAIRE] fusion des copies de phi avec la destination hors retour.
-   [A FAIRE] preferer a0..a7 pour les valeurs definies par un appel et
-             utilisees juste apres.
-   Impact : supprime les `adds t6, a0, 0` / `adds a0, t7, 0`.
+   [FAIT] propagation des copies de parametres a travers l'etiquette du
+          bloc d'entree (pas de predecesseur) : `smove t6, a0` disparait
+          quand le parametre n'est utilise que dans ce bloc
+          (ex. `int f(int i) { return g[i]; }`).
+   [FAIT] fusion des copies de phi avec la destination hors retour : un
+          phi qui partage le registre d'une valeur entrante dont
+          l'intervalle se termine exactement sur l'entree du phi supprime
+          la copie sur l'arete (verifie par `tests/cases/phi_merge.c`).
+   [FAIT] preferer a0..a7 pour les valeurs definies par un appel et
+          utilisees juste apres (resultat entier non traversant d'appel).
+   Impact : supprime les `adds t6, a0, 0` / `adds a0, t7, 0`, les copies
+   de parametres/resultats d'appel et les copies de phi.
 
 4. DCE/DSE globaux
-   [PARTIEL] suppression des moves morts locaux et du staging phi.
+   [PARTIEL] suppression des moves morts locaux et du staging phi
+             (fait) ; reste la vivacite inter-blocs et le DSE global.
    [FAIT] DCE local des instructions pures (add/sub/and/or/xor/shift,
           movei, Li32Sym, getmd) dont la destination n'est pas relue dans
-          le bloc.
+          le bloc, y compris les moves `adds d, s, zero` / `addi d, s, 0`
+          et les `fmove` morts ou automatiques (passe FPU dediee).
+   [FAIT] copies de phi en copie parallele de registres : plus de staging
+          memoire (`st.l ... / ldu.l ...` dans la boucle de phi) ni de
+          slots temporaires `phiTmp_`. Les cycles sont casses par un
+          registre reserve (t1 / v48) et les copies d'une valeur vers
+          elle-meme sont supprimees (`phi_swap` : frame 40 -> 24 octets,
+          code 0x2e0 -> 0x2c8).
    [FAIT] passes DCE/DSE iterees jusqu'au point fixe (nettoyage des
           constantes devenues mortes apres simplification).
    [FAIT] liveness par bloc avec vivacite de sortie connue pour les blocs
@@ -117,9 +160,14 @@ PRIORITE 1 - GROS GAINS
 5. CSE inter-blocs et pool de constantes
    [FAIT] CSE local dans un bloc des sequences Li32Sym : une adresse de
           globale (symbole + addend) deja materialisee est reutilisee via
-          un simple move au lieu de 5 instructions.
+          un simple move.
+   [FAIT] materialisation d'une adresse de globale en UNE instruction :
+          `add.l dst, zero, <adresse 32 bits>` (eimm + extension word1).
+          Une adresse de fonction/globale ne coute plus 5 instructions.
    [A FAIRE] garder l'adresse d'une globale dans un registre callee-saved
              quand elle est utilisee plusieurs fois (hors d'un meme bloc).
+             Moins critique maintenant : la rematerialisation coute 1
+             instruction.
    [A FAIRE] pool de constantes / rematerialisation intelligente des grosses
              constantes (eviter de recreer 0x12345678 a chaque usage).
    [A FAIRE] CSE des calculs d'adresse (_GEP_) entre blocs.
@@ -142,7 +190,7 @@ PRIORITE 1 - GROS GAINS
            direct (ou `ret phi` propageant la valeur d'appel) est reconnu.
            Les fonctions sans appel non-terminal n'ont ni frame ni sauvegarde LR.
    [A FAIRE] tail call vers un intrinsics transformable (memcpy/memset).
-   [A FAIRE] supprimer les slots de staging phi inutiles dans ces fonctions.
+   [FAIT] plus de slots de staging phi (copie parallele en registres).
    Impact : recursion terminale, dispatch.
 
 9. Selection d'instructions specifique AX
@@ -186,12 +234,17 @@ PRIORITE 2 - GAINS MOYENS
              les garder en registre ou en pile.
 
 13. Agrandir/optimiser le pool caller-saved
-   [PARTIEL] t6..t8 seulement (3 registres).
-   [A FAIRE] reduire les scratch internes ou les rendre dynamiques pour
-             disposer de plus de registres caller-saved, reduisant les
-             sauvegardes de sX.
+   [FAIT] pool elargi a t6..t8 + r0 + fp (5 registres) : r0 et fp ne sont
+          pas utilises par le lowering (pas de frame pointer). Les valeurs
+          locales peuvent y rester, ce qui supprime des sauvegardes sX et
+          des frames dans les fonctions feuilles (`arr_sum`, `sum_rect`).
+   [A FAIRE] reduire encore les scratch internes (t0..t5) ou les rendre
+             dynamiques pour liberer d'autres caller-saved.
 
 14. Coloration/reutilisation des slots de spill
+   [FAIT] le slot temporaire de constantes (float/i64) n'est alloue que si
+          la fonction manipule reellement un float ou un type > 32 bits.
+          Une feuille entiere n'a donc plus de frame de 8 octets.
    [A FAIRE] reutiliser une meme case de frame pour des valeurs dont les
              durees de vie sont disjointes.
    [A FAIRE] packer les slots par taille/alignement, reduire frameSize.
@@ -199,7 +252,9 @@ PRIORITE 2 - GAINS MOYENS
              chevauchent pas.
 
 15. Shrink-wrapping / prologue encore plus fin
-   [PARTIEL] feuilles sans prologue, pas de frame pointer.
+   [FAIT] feuilles sans prologue, pas de frame pointer. La frame n'est
+          emise que si elle contient reellement quelque chose (slot de
+          constante, spill, sauvegarde LR/callee-saved).
    [A FAIRE] sauvegarder LR/sX seulement sur les chemins qui en ont besoin.
    [FAIT] pas de sauvegarde LR si tous les appels sont des tail calls
           (`hasCalls_` ne compte que les appels non-tail) ; reconnaissance
@@ -229,12 +284,14 @@ PRIORITE 2 - GAINS MOYENS
    [A FAIRE] CSE local des calculs (pas seulement movei/addi).
 
 18. Copies de phi : aller plus loin
-   [PARTIEL] copies directes si pas de cycle, staging sinon.
+   [FAIT] copie parallele en registres (plus de staging memoire), cycles
+          casses par un temporaire reserve et copies automatiques
+          supprimees.
    [FAIT] coalescing phi <-> valeur entrante pour les phi utilises seulement
           par `ret` (valeur et producteur a usage unique affectes a a0).
-   [A FAIRE] etendre le coalescing phi <-> valeur entrante aux autres cas
-             quand les intervalles le permettent.
-   [A FAIRE] staging uniquement pour les cycles/recouvrements reels.
+   [FAIT] etendre le coalescing phi <-> valeur entrante aux destinations
+          hors `ret`, quand les intervalles se touchent.
+   [A FAIRE] coalescing inter-blocs plus agressif (live-range splitting).
 
 19. Appels : arguments et retour
    [FAIT] coalescing retour (valeur/phi renvoyee -> a0).
@@ -279,11 +336,18 @@ PRIORITE 3 - SECONDAIRE
 =======================
 
 25. Scheduling d'instructions
-   [A FAIRE] ordonnancer pour reduire les dependances, sans appairage VLIW.
-   [A FAIRE] planifier les loads tot et les stores tard.
+   [FAIT] scheduling local par bloc : les loads remontent (stable) et les
+          stores descendent, sans franchir les barrieres de controle, les
+          operations a etat implicite (MDU/EFU) ni un acces memoire
+          incompatible (alias conservateur).
+   [A FAIRE] ordonnancement par liste/critical path plus global.
+   [A FAIRE] planifier les loads tot et les stores tard a travers les
+             blocs (pas seulement localement).
 
 26. Optimisations de taille (-Os)
-   [A FAIRE] choisir les sequences courtes (li32, prologue, branches).
+   [FAIT] Li32Sym en une instruction (`add.l dst, zero, imm32`) et
+          prologue/epilogue supprimes quand la frame est vide.
+   [A FAIRE] choisir les sequences courtes pour les branches.
    [A FAIRE] partager les constantes/sequences identiques.
 
 27. PGO / probabilites
