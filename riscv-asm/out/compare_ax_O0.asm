@@ -1,5 +1,5 @@
 # Listing assembleur AX genere par DSC
-# Disposition : code a 0x100, fin du code 0x8d8, fin des donnees 0x9fc
+# Disposition : code a 0x100, fin du code 0x878, fin des donnees 0x99c
 
 _start:
     movei zero, 0
@@ -32,16 +32,14 @@ sum_rect:
     st.l lr, 0[sp]
     st.q s0, 8[sp]
     add.l s0, sp, 20
-    smove t7, a0
     # rects -> t6
-    add.l t6, zero, 0x800008dc
+    add.l t6, zero, 0x8000087c
     add.l t6, t6, a0<<4
-    st.l a0, 16[sp]
-    smove a0, s0
     smove a1, t6
     smove t0, s0
     smove t1, t6
     movei t2, 16
+    st.l a0, 16[sp]
 .L6:
     beq t2, zero, .L7
     ldu.b t3, 0[t1]
@@ -68,7 +66,7 @@ field_y:
     st.l a0, 0[sp]
     ldu.l t7, 0[sp]
     # rects -> t6
-    add.l t6, zero, 0x800008dc
+    add.l t6, zero, 0x8000087c
     add.l t6, t6, t7<<4
     ldu.l a0, 4[t6]
     add.l sp, sp, 8
@@ -96,7 +94,7 @@ load_idx:
     st.l a0, 0[sp]
     ldu.l t7, 0[sp]
     # gidx -> t0
-    add.l t0, zero, 0x800008d8
+    add.l t0, zero, 0x80000878
     ldu.l t6, 0[t0]
     add.l t0, t7, t6<<2
     ldu.l a0, 0[t0]
@@ -110,13 +108,9 @@ fib:
     st.q s2, 24[sp]
     add.l s0, sp, 32
     add.l s1, sp, 36
-    smove t6, a0
     movei t1, 2
     st.l a0, 36[sp]
-    bge a0, t1, .L23
-    bra .L20
-.L23:
-    bra .L21
+    bge a0, t1, .L21
 .L20:
     ldu.l t6, 0[s1]
     st.l t6, 0[s0]
@@ -155,10 +149,7 @@ copy_ints:
 .L27:
     ldu.l s0, 0[t8]
     ldu.l fp, 0[r0]
-    bge fp, s0, .L31
-    bra .L28
-.L31:
-    bra .L25
+    bge fp, s0, .L25
 .L28:
     ldu.l s1, 0[r0]
     ldu.l s0, 0[r0]
@@ -166,7 +157,6 @@ copy_ints:
     add.l t0, fp, s0<<2
     ldu.l s0, 0[t6]
     ldu.l fp, 0[t0]
-    lsl t1, s1, 2
     add.l s2, s0, s1<<2
     st.l fp, 0[s2]
     ldu.l fp, 0[r0]
@@ -195,10 +185,7 @@ checksum:
 .L35:
     ldu.l s0, 0[t7]
     ldu.l fp, 0[r0]
-    bge fp, s0, .L39
-    bra .L36
-.L39:
-    bra .L38
+    bge fp, s0, .L38
 .L36:
     ldu.l fp, 0[t8]
     lsl s0, fp, 5
@@ -206,7 +193,6 @@ checksum:
     subs.l s1, s0, fp
     ldu.l s0, 0[r0]
     ldu.l fp, 0[t6]
-    smove t1, s0
     adds.l t0, fp, s0
     ldu.b fp, 0[t0]
     movei t0, 255
@@ -234,10 +220,9 @@ main:
     st.q s3, 32[sp]
     add.l s0, sp, 40
     add.l s1, sp, 72
-    smove a0, s0
     smove t0, s0
     # __const.main.a -> t1
-    add.l t1, zero, 0x800009dc
+    add.l t1, zero, 0x8000097c
     movei t2, 32
 .L43:
     beq t2, zero, .L44
@@ -287,9 +272,9 @@ main:
 # ------------------------------------------------------------------
 # Donnees globales
 # ------------------------------------------------------------------
-gidx:    # 0x8d8
+gidx:    # 0x878
     .data.b 0xfe, 0xff, 0xff, 0xff
-rects:    # 0x8dc
+rects:    # 0x87c
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -306,6 +291,6 @@ rects:    # 0x8dc
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .data.b 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-__const.main.a:    # 0x9dc
+__const.main.a:    # 0x97c
     .data.b 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00
     .data.b 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00

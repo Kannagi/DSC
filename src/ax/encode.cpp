@@ -263,7 +263,11 @@ uint64_t encodeInsn(const Insn &i, uint32_t addr,
             throw std::runtime_error(
                 "dsc: branchement conditionnel sans operandes");
         // rC (bits 14-18) = operande gauche, rB (bits 20-24) = droite.
-        uint32_t w0 = encW0(opcode, i.size, (int)(v & 0xF), i.rb, i.rc, 0, 0);
+        // Le deplacement est decompose en 4 bits bas (imm3 + bit 13) et le
+        // reste dans word1 ; encW0 ne place que 3 bits de imm3, donc on
+        // ajoute explicitement le 4e bit (bit 13, libre car rC commence a 14).
+        uint32_t w0 = encW0(opcode, i.size, (int)(v & 0x7), i.rb, i.rc, 0, 0);
+        w0 |= ((uint32_t)(v & 0x8) >> 3) << 13;
         uint32_t w1 = ((uint32_t)(v >> 4) & 0x1FFFFFF) << 7;
         return pack(w0, w1);
     }

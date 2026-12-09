@@ -549,6 +549,553 @@ void scheduleLoadsStores(std::vector<Item> &items)
 
 } // namespace
 
+// ---------------------------------------------------------------------------
+// Layout de blocs : les aretes de fallthrough (bloc sans transfert, ou arete
+// "non prise" d'une branche conditionnelle) restent collees et forment des
+// chaines. On ordonne ensuite les chaines de facon qu'un `bra` forward tombe
+// sur sa cible : le `bra` devient inutile et est supprime. Aucune branche
+// n'est inseree (une chaine se termine toujours par un transfert), donc le
+// layout ne peut pas degrader le code, seulement retirer des sauts.
+// ---------------------------------------------------------------------------
+void layoutSegment(std::vector<Item> &items)
+{
+    if (items.empty())
+        return;
+
+    auto isCond = [](Op op) {
+        return op == Op::Beq || op == Op::Bne || op == Op::Blt ||
+               op == Op::Bge || op == Op::Bltu || op == Op::Bgeu;
+    };
+    auto isTerm = [&](Op op) {
+        return op == Op::Bra || op == Op::Jump || op == Op::JumpR ||
+               op == Op::Halt || isCond(op);
+    };
+
+    struct LB
+    {
+        std::vector<int> labels;
+        std::vector<Item> insns;
+        Op term = Op::Nop;
+        int target = -1;
+        int fall = -1;
+    };
+
+    std::vector<LB> bl;
+    {
+        LB cur;
+        auto close = [&]() {
+            if (!cur.insns.empty())
+                bl.push_back(std::move(cur));
+            cur = LB();
+        };
+        for (const Item &it : items)
+        {
+            if (it.isLabel)
+            {
+                if (!cur.insns.empty())
+                    close();
+                cur.labels.push_back(it.label);
+            }
+            else
+            {
+                cur.insns.push_back(it);
+                if (isTerm(it.insn.op))
+                    close();
+            }
+        }
+        close();
+    }
+    int n = (int)bl.size();
+    if (n < 2)
+        return;
+
+    std::map<int, int> labBlock;
+    for (int b = 0; b < n; ++b)
+        for (int lb : bl[b].labels)
+            labBlock[lb] = b;
+
+    for (int b = 0; b < n; ++b)
+    {
+        Op op = bl[b].insns.back().insn.op;
+        bl[b].term = op;
+        int lab = bl[b].insns.back().insn.label;
+        if (op == Op::Bra)
+        {
+            auto it = labBlock.find(lab);
+            if (it != labBlock.end())
+                bl[b].target = it->second;
+            else
+                return; // cible inconnue : on garde l'ordre d'origine
+        }
+        else if (isCond(op))
+        {
+            auto it = labBlock.find(lab);
+            if (it != labBlock.end())
+                bl[b].target = it->second;
+            else
+                return;
+            bl[b].fall = (b + 1 < n) ? b + 1 : -1;
+        }
+        else if (op == Op::Jump || op == Op::JumpR || op == Op::Halt)
+        {
+            bl[b].fall = -1;
+        }
+        else
+        {
+            bl[b].fall = (b + 1 < n) ? b + 1 : -1;
+        }
+    }
+
+    // Chaines de fallthrough (les aretes fall vont strictement vers b+1).
+    std::vector<int> fallPrev(n, -1);
+    for (int b = 0; b < n; ++b)
+        if (bl[b].fall >= 0)
+            fallPrev[bl[b].fall] = b;
+
+    // Fusion des blocs-trampolines : un bloc reduit a `label: bra C` et sans
+    // chute dans ce bloc est inutile. On retargette ses predecesseurs vers C
+    // puis on le supprime. Repete pour les chaines de trampolines (C peut
+    // etre lui-meme un trampoline). On ne supprime jamais le bloc 0 (etiquette
+    // de fonction/runtime) ni une boucle (`bra` vers soi-meme).
+    std::vector<char> deleted(n, 0);
+    for (bool changed = true; changed;)
+    {
+        changed = false;
+        for (int t = 1; t < n; ++t)
+        {
+            if (deleted[t] || fallPrev[t] != -1)
+                continue;
+            if (bl[t].term != Op::Bra || bl[t].target < 0 ||
+                bl[t].insns.size() != 1)
+                continue; // uniquement `label: bra C`
+            int c = bl[t].target;
+            if (c == t || deleted[c])
+                continue;
+
+            bool ok = true;
+            for (int b = 0; ok && b < n; ++b)
+            {
+                if (deleted[b] || b == t || bl[b].target != t)
+                    continue;
+                // Une branche conditionnelle ne peut aller que vers l'avant :
+                // la cible finale doit rester devant le bloc qui branche.
+                if (isCond(bl[b].term) && c <= b)
+                    ok = false;
+            }
+            if (!ok)
+                continue;
+
+            if (bl[c].labels.empty())
+                continue; // pas d'etiquette de chute : on ne peut pas viser c
+            int labC = bl[c].labels.front();
+            for (int b = 0; b < n; ++b)
+                if (!deleted[b] && b != t && bl[b].target == t)
+                {
+                    bl[b].target = c;
+                    // L'Item emis garde son `insn.label` : il faut le reecrire.
+                    if (!bl[b].insns.empty())
+                        bl[b].insns.back().insn.label = labC;
+                }
+            deleted[t] = 1;
+            changed = true;
+        }
+    }
+    int nLive = 0;
+    for (int b = 0; b < n; ++b)
+        if (!deleted[b])
+            ++nLive;
+
+    std::vector<std::vector<int>> chains;
+    std::vector<int> chainOf(n, -1);
+    for (int b = 0; b < n; ++b)
+    {
+        if (deleted[b] || fallPrev[b] != -1)
+            continue;
+        chains.push_back({});
+        int c = (int)chains.size() - 1;
+        for (int x = b; x >= 0 && !deleted[x]; x = bl[x].fall)
+        {
+            chainOf[x] = c;
+            chains[c].push_back(x);
+        }
+    }
+    for (int b = 0; b < n; ++b)
+    {
+        if (deleted[b] || chainOf[b] >= 0)
+            continue;
+        chains.push_back({});
+        int c = (int)chains.size() - 1;
+        for (int x = b; x >= 0 && !deleted[x] && chainOf[x] < 0;
+             x = bl[x].fall)
+        {
+            chainOf[x] = c;
+            chains[c].push_back(x);
+        }
+    }
+
+    // Ordonnancement glouton des chaines. La priorite d'une chaine est la
+    // probabilite de l'arete conditionnelle qui y mene : les successeurs
+    // chauds sont places avant les froids. Une arete de `bra` reste suivie
+    // en premier (fallthrough gratuit). Sans `branch_weights`, toutes les
+    // priorites valent -1 et l'ordre historique (premiere chaine libre) est
+    // conserve.
+    std::vector<char> used(chains.size(), 0);
+    std::vector<int> prio(chains.size(), -1);
+    std::vector<int> blockOrder;
+    blockOrder.reserve((size_t)n);
+    int cur = chainOf[0];
+    if (cur >= 0)
+        prio[cur] = 100;
+    while (cur >= 0)
+    {
+        used[cur] = 1;
+        for (int b : chains[cur])
+        {
+            blockOrder.push_back(b);
+            if (isCond(bl[b].term) && bl[b].target >= 0 && !deleted[b])
+            {
+                int tc = chainOf[bl[b].target];
+                if (tc >= 0 && !used[tc])
+                {
+                    int p = bl[b].insns.back().insn.prob;
+                    if (p < 0)
+                        p = 50;
+                    if (p > prio[tc])
+                        prio[tc] = p;
+                }
+            }
+        }
+
+        int last = chains[cur].back();
+        int nxt = -1;
+        if (bl[last].term == Op::Bra && bl[last].target >= 0)
+        {
+            int c = chainOf[bl[last].target];
+            if (c >= 0 && !used[c])
+                nxt = c;
+        }
+        if (nxt < 0)
+        {
+            for (size_t c = 0; c < chains.size(); ++c)
+                if (!used[c] && (nxt < 0 || prio[c] > prio[nxt]))
+                    nxt = (int)c;
+        }
+        cur = nxt;
+    }
+
+    // Les branches conditionnelles de l'ISA ne peuvent aller que vers
+    // l'avant. Si l'ordonnancement place une cible avant sa branche, on
+    // revient a l'ordre d'origine (sur) plutot que d'echouer a l'encodage.
+    {
+        std::vector<int> pos(n, -1);
+        for (size_t p = 0; p < blockOrder.size(); ++p)
+            pos[blockOrder[p]] = (int)p;
+        bool ok = blockOrder.size() == (size_t)nLive;
+        for (int b = 0; ok && b < n; ++b)
+            if (!deleted[b] && isCond(bl[b].term) && bl[b].target >= 0 &&
+                pos[bl[b].target] <= pos[b])
+                ok = false;
+        if (!ok)
+        {
+            blockOrder.clear();
+            for (int b = 0; b < n; ++b)
+                if (!deleted[b])
+                    blockOrder.push_back(b);
+        }
+    }
+
+    // Emission ; un `bra` dont la cible est le bloc physiquement suivant est
+    // retire (le label de la cible sert alors de point de chute).
+    std::vector<Item> out;
+    out.reserve(items.size());
+    for (size_t p = 0; p < blockOrder.size(); ++p)
+    {
+        int b = blockOrder[p];
+        for (int lb : bl[b].labels)
+        {
+            Item li;
+            li.isLabel = true;
+            li.label = lb;
+            out.push_back(li);
+        }
+        int nxt = (p + 1 < blockOrder.size()) ? blockOrder[p + 1] : -1;
+        size_t before = out.size();
+        for (const Item &it : bl[b].insns)
+            out.push_back(it);
+        if (bl[b].term == Op::Bra && bl[b].target == nxt &&
+            out.size() > before)
+            out.pop_back();
+    }
+    items.swap(out);
+}
+
+// Le layout est applique fonction par fonction : les blocs d'une fonction
+// restent contigus (l'ordre des fonctions ne bouge pas) et aucune etiquette
+// de nom de fonction ne se retrouve detachee de son corps.
+void layoutBlocks(std::vector<Item> &items,
+                  const std::map<std::string, int> &named)
+{
+    std::set<int> nameIds;
+    for (const auto &kv : named)
+        nameIds.insert(kv.second);
+
+    // Chaque symbole nomme (fonction, _start, routines runtime) commence un
+    // nouveau segment. Les etiquettes de bloc internes, elles, ne doivent
+    // jamais couper une fonction.
+    std::vector<size_t> starts;
+    for (size_t i = 0; i < items.size(); ++i)
+        if (items[i].isLabel && nameIds.count(items[i].label) &&
+            (starts.empty() || i > starts.back()))
+            starts.push_back(i);
+    if (starts.empty() || starts.front() != 0)
+        starts.insert(starts.begin(), 0);
+
+    std::vector<Item> result;
+    result.reserve(items.size());
+    for (size_t k = 0; k < starts.size(); ++k)
+    {
+        size_t lo = starts[k];
+        size_t hi = (k + 1 < starts.size()) ? starts[k + 1] : items.size();
+        std::vector<Item> seg(items.begin() + (long)lo,
+                              items.begin() + (long)hi);
+        layoutSegment(seg);
+        result.insert(result.end(), seg.begin(), seg.end());
+    }
+    items.swap(result);
+}
+
+// ---------------------------------------------------------------------------
+// Tail merging / cross-jumping.
+//
+// Deux blocs qui se terminent par une meme sequence d'instructions (suffixe
+// commun, terminateur inclus) peuvent partager ce suffixe : on coupe chaque
+// bloc juste avant le suffixe, on branche vers un bloc commun, et on n'emet
+// le suffixe qu'une fois. Le suffixe est du code droit et branches comprises :
+// deplacer ces instructions vers un bloc commun ne change pas l'etat des
+// registres au point de branchement, donc c'est sur.
+//
+// Cout : m branches + L instructions partagees, au lieu de m*L. On ne fusionne
+// que si L + m < m*L (gain strict). Le suffixe ne doit pas se terminer par une
+// branche conditionnelle : le bloc commun est place en fin de fonction et une
+// conditionnelle doit rester dirigee vers l'avant.
+// ---------------------------------------------------------------------------
+namespace
+{
+
+bool cjIsCond(Op op)
+{
+    return op == Op::Beq || op == Op::Bne || op == Op::Blt ||
+           op == Op::Bge || op == Op::Bltu || op == Op::Bgeu;
+}
+
+bool cjIsTerm(Op op)
+{
+    return op == Op::Bra || op == Op::Jump || op == Op::JumpR ||
+           op == Op::Halt || cjIsCond(op);
+}
+
+std::string cjKey(const Insn &i)
+{
+    auto num = [](std::string &s, long long v) {
+        s += std::to_string(v);
+        s += '|';
+    };
+    std::string s;
+    num(s, (long long)i.op);
+    num(s, i.size);
+    num(s, i.ra);
+    num(s, i.rb);
+    num(s, i.rc);
+    num(s, i.imm);
+    num(s, i.imm3);
+    num(s, i.label);
+    num(s, i.addend);
+    num(s, i.frameOff);
+    s += i.sym;
+    s += '|';
+    return s;
+}
+
+} // namespace
+
+void crossJumpSegment(std::vector<Item> &items, Program &prog)
+{
+    struct CJB
+    {
+        std::vector<int> labels;
+        std::vector<Item> insns;
+    };
+
+    for (int iter = 0; iter < 64; ++iter)
+    {
+        std::vector<CJB> blocks;
+        std::vector<int> trailing;
+        {
+            CJB cur;
+            auto close = [&]() {
+                if (!cur.insns.empty())
+                    blocks.push_back(std::move(cur));
+                cur = CJB();
+            };
+            for (const Item &it : items)
+            {
+                if (it.isLabel)
+                {
+                    if (!cur.insns.empty())
+                        close();
+                    cur.labels.push_back(it.label);
+                }
+                else
+                {
+                    cur.insns.push_back(it);
+                    if (cjIsTerm(it.insn.op))
+                        close();
+                }
+            }
+            if (!cur.insns.empty())
+                blocks.push_back(std::move(cur));
+            else
+                trailing = cur.labels;
+        }
+        if (blocks.size() < 2)
+            break;
+
+        // Tous les suffixes de longueur >= 3, terminateur inclus.
+        std::map<std::string, std::vector<std::pair<int, int>>> sfx;
+        for (int b = 0; b < (int)blocks.size(); ++b)
+        {
+            const auto &v = blocks[b].insns;
+            int N = (int)v.size();
+            if (N < 3 || cjIsCond(v.back().insn.op))
+                continue; // pas de conditionnelle deplacee vers l'arriere
+            for (int k = 0; k + 3 <= N; ++k)
+            {
+                std::string key;
+                for (int j = k; j < N; ++j)
+                    key += cjKey(v[j].insn);
+                sfx[key].push_back({b, k});
+            }
+        }
+
+        struct Cand
+        {
+            int len = 0;
+            std::vector<std::pair<int, int>> occ;
+        };
+        std::vector<Cand> cands;
+        for (auto &kv : sfx)
+        {
+            std::set<int> seen;
+            std::vector<std::pair<int, int>> occ;
+            for (const auto &o : kv.second)
+                if (seen.insert(o.first).second)
+                    occ.push_back(o);
+            if (occ.size() < 2)
+                continue;
+            Cand c;
+            c.len = (int)blocks[occ[0].first].insns.size() - occ[0].second;
+            c.occ = std::move(occ);
+            cands.push_back(std::move(c));
+        }
+        std::sort(cands.begin(), cands.end(), [](const Cand &a, const Cand &b) {
+            if (a.len != b.len)
+                return a.len > b.len;
+            return a.occ.size() > b.occ.size();
+        });
+
+        std::vector<char> used(blocks.size(), 0);
+        std::vector<CJB> added;
+        for (const Cand &c : cands)
+        {
+            std::vector<std::pair<int, int>> sel;
+            for (const auto &o : c.occ)
+                if (!used[o.first])
+                    sel.push_back(o);
+            int m = (int)sel.size();
+            int L = c.len;
+            if (m < 2 || (long long)L + m >= (long long)m * L)
+                continue;
+
+            int nl = prog.newLabel();
+
+            // Copie du suffixe avant de tronquer les blocs.
+            const auto &f = blocks[sel[0].first].insns;
+            CJB nb;
+            nb.labels.push_back(nl);
+            nb.insns.assign(f.begin() + sel[0].second, f.end());
+
+            for (const auto &o : sel)
+            {
+                used[o.first] = 1;
+                blocks[o.first].insns.resize((size_t)o.second);
+                Item bi;
+                bi.insn.op = Op::Bra;
+                bi.insn.size = 2;
+                bi.insn.label = nl;
+                blocks[o.first].insns.push_back(bi);
+            }
+            added.push_back(std::move(nb));
+        }
+        if (added.empty())
+            break;
+
+        std::vector<Item> out;
+        out.reserve(items.size());
+        auto emit = [&](const CJB &b) {
+            for (int l : b.labels)
+            {
+                Item li;
+                li.isLabel = true;
+                li.label = l;
+                out.push_back(li);
+            }
+            for (const Item &it : b.insns)
+                out.push_back(it);
+        };
+        for (const CJB &b : blocks)
+            emit(b);
+        for (const CJB &b : added)
+            emit(b);
+        for (int l : trailing)
+        {
+            Item li;
+            li.isLabel = true;
+            li.label = l;
+            out.push_back(li);
+        }
+        items.swap(out);
+    }
+}
+
+// Applique le cross-jumping fonction par fonction, comme le layout.
+void crossJumpBlocks(std::vector<Item> &items, Program &prog,
+                     const std::map<std::string, int> &named)
+{
+    std::set<int> nameIds;
+    for (const auto &kv : named)
+        nameIds.insert(kv.second);
+    std::vector<size_t> starts;
+    for (size_t i = 0; i < items.size(); ++i)
+        if (items[i].isLabel && nameIds.count(items[i].label) &&
+            (starts.empty() || i > starts.back()))
+            starts.push_back(i);
+    if (starts.empty() || starts.front() != 0)
+        starts.insert(starts.begin(), 0);
+
+    std::vector<Item> result;
+    result.reserve(items.size());
+    for (size_t k = 0; k < starts.size(); ++k)
+    {
+        size_t lo = starts[k];
+        size_t hi = (k + 1 < starts.size()) ? starts[k + 1] : items.size();
+        std::vector<Item> seg(items.begin() + (long)lo,
+                              items.begin() + (long)hi);
+        crossJumpSegment(seg, prog);
+        result.insert(result.end(), seg.begin(), seg.end());
+    }
+    items.swap(result);
+}
+
 void peephole(Program &prog)
 {
     bool copyValid[32] = {false};
@@ -1079,10 +1626,11 @@ void peephole(Program &prog)
             for (int r = REG_CALLEE_FIRST; r <= REG_ARG7; ++r)
                 used[r] = true;
         };
-        auto markSources = [&](const Insn &i) {
+        // Sources entieres d'une instruction (vivacite).
+        auto addSources = [](const Insn &i, bool (&arr)[32]) {
             auto use = [&](int r) {
                 if (r >= 0 && r < 32)
-                    used[r] = true;
+                    arr[r] = true;
             };
             switch (i.op)
             {
@@ -1115,64 +1663,370 @@ void peephole(Program &prog)
             case Op::JumpR:
                 use(i.rb);
                 break;
+            // FPU : seuls les registres entiers (adresses, conversions) sont
+            // pertinents pour la vivacite entiere.
+            case Op::Fld:
+                use(i.rb); use(i.rc);
+                break;
+            case Op::Fst:
+                use(i.rc);
+                break;
+            case Op::FItoF: case Op::FUtF:
+                use(i.rb);
+                break;
             default:
                 break;
             }
         };
 
-        // Traitement bloc par bloc (entre etiquettes). La vivacite en
-        // sortie d'un bloc terminal est connue par l'ABI, ce qui permet de
-        // supprimer les definitions caller-saved mortes en fin de fonction
-        // sans etre pollue par les blocs suivants.
-        // Les blocs sont parcourus de la fin vers le debut. Pour un bloc qui
-        // se termine sans transfert de controle (fallthrough), la vivacite en
-        // sortie est exactement la vivacite en entree du bloc suivant, deja
-        // calculee. Cela evite un `markAll()` qui garderait des definitions
-        // mortes dans le bloc (ex. l'adresse constante repliee dans un ldu).
-        bool nextLive[32] = {false};
-        bool haveNext = false;
-
-        size_t blockEnd = src.size();
-        while (blockEnd > 0)
+        // -- vivacite inter-blocs par CFG -------------------------------
+        // Un bloc est une suite d'instructions entre etiquettes. On calcule
+        // la vivacite en entree/sortie de chaque bloc par point fixe sur les
+        // successeurs, puis le DCE local utilise cette vivacite de sortie
+        // (au lieu d'un `markAll` conservateur aux frontieres de blocs).
+        struct Blk
         {
-            if (src[blockEnd - 1].isLabel)
+            size_t begin = 0;
+            size_t end = 0;
+            std::vector<int> labels;
+            std::vector<int> succ;
+            bool liveIn[32] = {false};
+            bool liveOut[32] = {false};
+            std::vector<char> slotIn;
+            std::vector<char> slotOut;
+            bool unknown = false;
+            bool terminal = false;
+            bool returns = false;
+        };
+
+        auto isCondBr = [](Op op) {
+            return op == Op::Beq || op == Op::Bne || op == Op::Blt ||
+                   op == Op::Bge || op == Op::Bltu || op == Op::Bgeu;
+        };
+        // Un bloc se termine aussi sur un transfert de controle : apres le
+        // nettoyage CFG, un `bra` vers le bloc suivant peut avoir ete
+        // supprime, laissant une branche conditionnelle au milieu d'une
+        // region delimitee par des etiquettes.
+        auto terminates = [&](Op op) {
+            return op == Op::Bra || op == Op::Jump || op == Op::JumpR ||
+                   op == Op::Halt || isCondBr(op);
+        };
+
+        std::vector<Blk> blocks;
+        {
+            Blk cur;
+            bool hasInsn = false;
+            auto close = [&](size_t end) {
+                cur.end = end;
+                blocks.push_back(cur);
+                Blk nb;
+                nb.begin = end;
+                cur = nb;
+                hasInsn = false;
+            };
+            for (size_t k = 0; k < src.size(); ++k)
             {
-                --blockEnd;
+                if (src[k].isLabel)
+                {
+                    if (hasInsn)
+                        close(k);
+                    cur.labels.push_back(src[k].label);
+                    continue;
+                }
+                if (!hasInsn)
+                {
+                    cur.begin = k;
+                    hasInsn = true;
+                }
+                if (terminates(src[k].insn.op))
+                    close(k + 1);
+            }
+            if (hasInsn || !cur.labels.empty())
+            {
+                cur.end = hasInsn ? src.size() : cur.begin;
+                blocks.push_back(cur);
+            }
+        }
+
+        std::map<int, int> labelBlock;
+        for (size_t b = 0; b < blocks.size(); ++b)
+            for (int lb : blocks[b].labels)
+                labelBlock[lb] = (int)b;
+
+        for (size_t b = 0; b < blocks.size(); ++b)
+        {
+            Blk &blk = blocks[b];
+            if (blk.begin == blk.end)
+            {
+                if (b + 1 < blocks.size())
+                    blk.succ.push_back((int)b + 1);
                 continue;
             }
-            size_t blockStart = blockEnd;
-            while (blockStart > 0 && !src[blockStart - 1].isLabel)
-                --blockStart;
-            if (blockStart == blockEnd)
-                break;
-
-            for (int r = 0; r < 32; ++r)
-                used[r] = false;
-
-            // Vivacite en sortie de bloc.
-            Op term = src[blockEnd - 1].insn.op;
-            bool transfer =
-                term == Op::Jump || term == Op::JumpR || term == Op::Halt ||
-                term == Op::Bra || term == Op::Beq || term == Op::Bne ||
-                term == Op::Blt || term == Op::Bge || term == Op::Bltu ||
-                term == Op::Bgeu || term == Op::Call || term == Op::CallR;
-            if (term == Op::Jump || term == Op::JumpR)
-                markArgsAndCallee();
-            else if (term != Op::Halt)
+            const Insn &last = src[blk.end - 1].insn;
+            Op op = last.op;
+            auto addTarget = [&](int lab) {
+                auto it = labelBlock.find(lab);
+                if (it == labelBlock.end())
+                    blk.unknown = true;
+                else
+                    blk.succ.push_back(it->second);
+            };
+            if (op == Op::Bra)
+                addTarget(last.label);
+            else if (isCondBr(op))
             {
-                if (!transfer && haveNext)
+                addTarget(last.label);
+                if (b + 1 < blocks.size())
+                    blk.succ.push_back((int)b + 1);
+            }
+            else if (op == Op::Jump || op == Op::JumpR)
+            {
+                blk.terminal = true;
+                blk.returns = (op == Op::JumpR && last.rb == REG_LR);
+            }
+            else if (op == Op::Halt)
+            {
+                blk.terminal = true;
+            }
+            else
+            {
+                if (b + 1 < blocks.size())
+                    blk.succ.push_back((int)b + 1);
+                else
+                    blk.unknown = true; // fin de code sans transfert
+            }
+        }
+
+        // Transfert intra-bloc : liveIn = (liveOut U uses) \ defs.
+        auto blockLiveIn = [&](const Blk &blk, bool (&out)[32]) {
+            bool cur[32];
+            for (int r = 0; r < 32; ++r)
+                cur[r] = blk.liveOut[r];
+            for (size_t k = blk.end; k-- > blk.begin;)
+            {
+                const Insn &in = src[k].insn;
+                if (in.op == Op::Call || in.op == Op::CallR)
+                {
+                    for (int r = REG_ARG0; r <= REG_ARG7; ++r)
+                        cur[r] = true;
+                    if (in.op == Op::CallR && in.rb >= 0 && in.rb < 32)
+                        cur[in.rb] = true;
+                    continue;
+                }
+                if (in.op == Op::Jump || in.op == Op::JumpR)
+                {
+                    if (in.rb >= 0 && in.rb < 32)
+                        cur[in.rb] = true;
+                    continue;
+                }
+                if (in.op == Op::Halt)
+                    continue;
+                // liveIn = (liveOut \ defs) U uses : tuer la destination
+                // avant d'ajouter les sources (une instruction peut lire et
+                // ecrire le meme registre, ex. `ldu t, 0[t]`).
+                if (!peepBarrier(in.op))
+                {
+                    int d = peepDest(in);
+                    if (d >= 0 && d < 32)
+                        cur[d] = false;
+                }
+                addSources(in, cur);
+            }
+            for (int r = 0; r < 32; ++r)
+                out[r] = cur[r];
+        };
+
+        bool changed = true;
+        for (int iter = 0; changed && iter < 128; ++iter)
+        {
+            changed = false;
+            for (Blk &blk : blocks)
+            {
+                bool out[32] = {false};
+                if (blk.unknown)
                 {
                     for (int r = 0; r < 32; ++r)
-                        used[r] = nextLive[r];
+                        out[r] = true;
                 }
-                else
-                    markAll(); // branche / continuation : conservateur
+                else if (!blk.terminal)
+                {
+                    for (int s : blk.succ)
+                        for (int r = 0; r < 32; ++r)
+                            if (blocks[s].liveIn[r])
+                                out[r] = true;
+                }
+                // Sortie terminale : valeur de retour et callee-saved
+                // attendus par l'appelant.
+                if (blk.terminal && blk.returns)
+                {
+                    for (int r = REG_CALLEE_FIRST; r <= REG_ARG7; ++r)
+                        out[r] = true;
+                }
+                for (int r = 0; r < 32; ++r)
+                    if (out[r] != blk.liveOut[r])
+                    {
+                        blk.liveOut[r] = out[r];
+                        changed = true;
+                    }
+                bool in[32];
+                blockLiveIn(blk, in);
+                for (int r = 0; r < 32; ++r)
+                    if (in[r] != blk.liveIn[r])
+                    {
+                        blk.liveIn[r] = in[r];
+                        changed = true;
+                    }
             }
+        }
+
+        // -- vivacite des emplacements de frame (slots de spill) --------
+        // Les slots compilateur (frameOff >= 0, acces SP-relatif) ne sont
+        // jamais adresses par le code utilisateur : un store est mort si
+        // aucun load du slot n'est atteignable avant le prochain store ou la
+        // sortie de fonction.
+        std::map<int, int> slotIdx;
+        for (const Item &it : src)
+        {
+            if (it.isLabel)
+                continue;
+            const Insn &in = it.insn;
+            if (in.frameOff < 0 || in.rc != REG_SP)
+                continue;
+            bool load = (in.op == Op::Ldu || in.op == Op::Fld);
+            bool store = (in.op == Op::St || in.op == Op::Fst);
+            if (!load && !store)
+                continue;
+            if (load && in.rb != REG_ZERO)
+                continue;
+            if (!slotIdx.count(in.frameOff))
+            {
+                int id = (int)slotIdx.size();
+                slotIdx[in.frameOff] = id;
+            }
+        }
+        int nslots = (int)slotIdx.size();
+
+        auto slotOf = [&](const Insn &in) -> int {
+            if (in.frameOff < 0 || in.rc != REG_SP)
+                return -1;
+            bool load = (in.op == Op::Ldu || in.op == Op::Fld);
+            bool store = (in.op == Op::St || in.op == Op::Fst);
+            if (!load && !store)
+                return -1;
+            if (load && in.rb != REG_ZERO)
+                return -1;
+            auto it = slotIdx.find(in.frameOff);
+            return it == slotIdx.end() ? -1 : it->second;
+        };
+        // Tout acces memoire qui n'est pas un slot suivi (adresse calculee,
+        // acces indexe...) force tous les slots vivants : alias potentiel
+        // conservateur. Les slots int et float sont suivis de la meme facon
+        // (le scratch constant partage `St` -> `Fld` reste donc vivant).
+        auto unknownMem = [&](const Insn &in) {
+            if (in.op != Op::Ldu && in.op != Op::St &&
+                in.op != Op::Fld && in.op != Op::Fst)
+                return false;
+            return slotOf(in) < 0;
+        };
+
+        auto blockSlotIn = [&](const Blk &blk, std::vector<char> &out) {
+            std::vector<char> cur = blk.slotOut;
+            for (size_t k = blk.end; k-- > blk.begin;)
+            {
+                const Insn &in = src[k].insn;
+                int s = slotOf(in);
+                if (s >= 0)
+                {
+                    if (in.op == Op::Ldu || in.op == Op::Fld)
+                        cur[s] = 1; // lecture
+                    else
+                        cur[s] = 0; // ecriture (definition)
+                    continue;
+                }
+                if (unknownMem(in))
+                    for (char &c : cur)
+                        c = 1;
+            }
+            out.swap(cur);
+        };
+
+        for (Blk &blk : blocks)
+        {
+            blk.slotIn.assign((size_t)nslots, 0);
+            blk.slotOut.assign((size_t)nslots, 0);
+        }
+        bool schanged = true;
+        for (int iter = 0; schanged && iter < 128; ++iter)
+        {
+            schanged = false;
+            for (Blk &blk : blocks)
+            {
+                std::vector<char> out((size_t)nslots, 0);
+                if (blk.unknown)
+                {
+                    for (char &c : out)
+                        c = 1;
+                }
+                else if (!blk.terminal)
+                {
+                    for (int s : blk.succ)
+                        for (int j = 0; j < nslots; ++j)
+                            if (blocks[s].slotIn[j])
+                                out[j] = 1;
+                }
+                if (out != blk.slotOut)
+                {
+                    blk.slotOut = out;
+                    schanged = true;
+                }
+                std::vector<char> in;
+                blockSlotIn(blk, in);
+                if (in != blk.slotIn)
+                {
+                    blk.slotIn = in;
+                    schanged = true;
+                }
+            }
+        }
+
+        // DCE local, bloc par bloc (de la fin vers le debut), en partant de
+        // la vivacite de sortie calculee par le CFG.
+        for (size_t bi = blocks.size(); bi-- > 0;)
+        {
+            Blk &blk = blocks[bi];
+            if (blk.begin == blk.end)
+                continue;
+            size_t blockStart = blk.begin;
+            size_t blockEnd = blk.end;
+            for (int r = 0; r < 32; ++r)
+                used[r] = blk.liveOut[r];
+            std::vector<char> slotLive = blk.slotOut;
 
             for (size_t k = blockEnd; k-- > blockStart;)
             {
                 Insn &in = work[k].insn;
                 Op op = in.op;
+
+                // Elimination des stores de slot morts.
+                int sl = slotOf(in);
+                if (sl >= 0)
+                {
+                    if (in.op == Op::Ldu || in.op == Op::Fld)
+                        slotLive[sl] = 1;
+                    else if (!slotLive[sl])
+                    {
+                        keepItem[k] = false; // store jamais relu
+                        continue;
+                    }
+                    else
+                        slotLive[sl] = 0;
+                }
+                else if (unknownMem(in))
+                {
+                    for (char &c : slotLive)
+                        c = 1;
+                }
+
                 if (op == Op::Call)
                 {
                     markArgs();
@@ -1196,6 +2050,13 @@ void peephole(Program &prog)
                 }
                 if (op == Op::Halt)
                     continue; // rien n'est vivant apres l'arret
+                if (isCondBr(op) || op == Op::Bra)
+                {
+                    // La vivacite de sortie vient deja du CFG : il suffit
+                    // d'ajouter les operandes de la branche.
+                    addSources(in, used);
+                    continue;
+                }
                 if (peepBarrier(op))
                 {
                     markAll();
@@ -1256,12 +2117,8 @@ void peephole(Program &prog)
                 }
                 if (dst >= 0 && dst < 32)
                     used[dst] = false;
-                markSources(in);
+                addSources(in, used);
             }
-            for (int r = 0; r < 32; ++r)
-                nextLive[r] = used[r];
-            haveNext = true;
-            blockEnd = blockStart; // l'etiquette sera sautee au tour suivant
         }
 
         std::vector<Item> dced;
@@ -1536,6 +2393,74 @@ void peephole(Program &prog)
             it.insn.label = resolveEmpty(it.insn.label);
     }
 
+    // -- suppression des blocs inaccessibles ---------------------------
+    // Parcours d'accessibilite depuis le point d'entree et les etiquettes
+    // nommees (symboles de fonctions). Les blocs coupes par un transfert
+    // inconditionnel sans etiquette sont ainsi supprimes.
+    {
+        std::map<int, size_t> labPos;
+        for (size_t k = 0; k < cleaned.size(); ++k)
+            if (cleaned[k].isLabel && !labPos.count(cleaned[k].label))
+                labPos[cleaned[k].label] = k;
+
+        std::vector<char> reach(cleaned.size(), 0);
+        std::vector<size_t> work;
+        auto seed = [&](size_t i) {
+            if (i < cleaned.size())
+                work.push_back(i);
+        };
+        seed(0);
+        for (const auto &kv : prog.namedLabels)
+        {
+            auto it = labPos.find(kv.second);
+            if (it != labPos.end())
+                seed(it->second);
+        }
+
+        while (!work.empty())
+        {
+            size_t i = work.back();
+            work.pop_back();
+            while (i < cleaned.size())
+            {
+                if (reach[i])
+                    break;
+                reach[i] = 1;
+                if (cleaned[i].isLabel)
+                {
+                    ++i;
+                    continue;
+                }
+                Op op = cleaned[i].insn.op;
+                if (op == Op::Bra)
+                {
+                    auto it = labPos.find(cleaned[i].insn.label);
+                    if (it != labPos.end())
+                        seed(it->second);
+                    break;
+                }
+                if (op == Op::Jump || op == Op::JumpR || op == Op::Halt)
+                    break;
+                if (isCond(op))
+                {
+                    auto it = labPos.find(cleaned[i].insn.label);
+                    if (it != labPos.end())
+                        seed(it->second);
+                    ++i; // chute vers le bloc suivant
+                    continue;
+                }
+                ++i;
+            }
+        }
+
+        std::vector<Item> reachable;
+        reachable.reserve(cleaned.size());
+        for (size_t k = 0; k < cleaned.size(); ++k)
+            if (reach[k])
+                reachable.push_back(cleaned[k]);
+        cleaned.swap(reachable);
+    }
+
     // Supprime les labels non references (symboles nommes proteges).
     std::set<int> protectedLabels;
     for (const auto &kv : prog.namedLabels)
@@ -1574,6 +2499,13 @@ void peephole(Program &prog)
         }
         cfn2.push_back(cfn[k]);
     }
+
+    // -- layout de CFG : maximiser le fallthrough et retirer les `bra` ------
+    layoutBlocks(cfn2, prog.namedLabels);
+
+    // -- tail merging / cross-jumping, puis nettoyage du layout -------------
+    crossJumpBlocks(cfn2, prog, prog.namedLabels);
+    layoutBlocks(cfn2, prog.namedLabels);
 
     prog.items.swap(cfn2);
 }

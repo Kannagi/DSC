@@ -5,6 +5,66 @@
 namespace dsc
 {
 
+namespace
+{
+
+// Inverse une condition de branchement (prise <-> non prise).
+Op invertCond(Op op)
+{
+    switch (op)
+    {
+    case Op::Beq: return Op::Bne;
+    case Op::Bne: return Op::Beq;
+    case Op::Blt: return Op::Bge;
+    case Op::Bge: return Op::Blt;
+    case Op::Bltu: return Op::Bgeu;
+    case Op::Bgeu: return Op::Bltu;
+    default: return op;
+    }
+}
+
+// Lit `!prof !{!"branch_weights", wTrue, wFalse}` sur un `br` conditionnel.
+bool readBranchWeights(LLVMModuleRef mod, LLVMValueRef br,
+                       unsigned long long &wTrue,
+                       unsigned long long &wFalse)
+{
+    if (LLVMGetNumOperands(br) != 3)
+        return false; // `br label` inconditionnel
+    LLVMContextRef ctx = LLVMGetModuleContext(mod);
+    unsigned profKind = LLVMGetMDKindIDInContext(ctx, "prof", 4);
+    size_t n = 0;
+    LLVMValueMetadataEntry *entries =
+        LLVMInstructionGetAllMetadataOtherThanDebugLoc(br, &n);
+    LLVMMetadataRef md = nullptr;
+    for (unsigned i = 0; i < n; ++i)
+        if (LLVMValueMetadataEntriesGetKind(entries, i) == profKind)
+        {
+            md = LLVMValueMetadataEntriesGetMetadata(entries, i);
+            break;
+        }
+    LLVMDisposeValueMetadataEntries(entries);
+    if (!md)
+        return false;
+
+    LLVMValueRef node = LLVMMetadataAsValue(ctx, md);
+    if (!node || LLVMGetMDNodeNumOperands(node) < 3)
+        return false;
+    std::vector<LLVMValueRef> ops(LLVMGetMDNodeNumOperands(node));
+    LLVMGetMDNodeOperands(node, ops.data());
+    unsigned len = 0;
+    const char *s = LLVMGetMDString(ops[0], &len);
+    if (!s || std::string(s, len) != "branch_weights")
+        return false;
+    if (LLVMGetValueKind(ops[1]) != LLVMConstantIntValueKind ||
+        LLVMGetValueKind(ops[2]) != LLVMConstantIntValueKind)
+        return false;
+    wTrue = LLVMConstIntGetZExtValue(ops[1]);
+    wFalse = LLVMConstIntGetZExtValue(ops[2]);
+    return wTrue + wFalse > 0;
+}
+
+} // namespace
+
 void Lowerer::emitPhiCopies(LLVMBasicBlockRef from, LLVMBasicBlockRef to)
 {
     std::vector<LLVMValueRef> phis;
@@ -382,31 +442,76 @@ void Lowerer::emitCondBr(LLVMValueRef br, LLVMBasicBlockRef bb,
         branchOp = Op::Beq;
     }
 
-    // Une seule branche conditionnelle : si la condition est fausse,
-    // sauter vers l'arete false (label local, donc forward) ; sinon on
-    // tombe directement sur l'arete true. Le branchement compare
+    // Layout base sur les probabilites : si LLVM fournit
+    // `branch_weights`, on place l'arete la plus probable en fallthrough.
+    // Sans metadonnees, on conserve le choix historique (arete true en
+    // fallthrough).
+    unsigned long long wTrue = 0, wFalse = 0;
+    bool hasW = readBranchWeights(mod_, br, wTrue, wFalse);
+    bool fallFalse = hasW && wFalse > wTrue;
+    int probTarget = -1;
+    if (hasW)
+    {
+        unsigned long long tot = wTrue + wFalse;
+        unsigned long long wTarget = fallFalse ? wTrue : wFalse;
+        probTarget = (int)((wTarget * 100 + tot / 2) / tot);
+    }
+
+    // Une seule branche conditionnelle. Le saut vise l'arete froide (label
+    // local, donc forward) et l'arete chaude tombe directement dans les
+    // copies de phi puis le `bra` vers le bloc reel. Le branchement compare
     // directement ses deux registres (pas de se/setfr).
-    int lf = prog_.newLabel();
-    Insn jf;
-    jf.op = branchOp;
-    jf.size = wideCmp ? 3 : 2;
-    jf.rb = a;
-    jf.rc = b;
-    jf.label = lf;
-    prog_.emit(jf);
+    if (!fallFalse)
+    {
+        int lf = prog_.newLabel();
+        Insn jf;
+        jf.op = branchOp;
+        jf.size = wideCmp ? 3 : 2;
+        jf.rb = a;
+        jf.rc = b;
+        jf.label = lf;
+        jf.prob = probTarget;
+        prog_.emit(jf);
 
-    emitPhiCopies(bb, t);
-    Insn bt;
-    bt.op = Op::Bra;
-    bt.label = bbLabel_[t];
-    prog_.emit(bt);
+        emitPhiCopies(bb, t);
+        Insn bt;
+        bt.op = Op::Bra;
+        bt.label = bbLabel_[t];
+        prog_.emit(bt);
 
-    prog_.mark(lf);
-    emitPhiCopies(bb, f);
-    Insn bf;
-    bf.op = Op::Bra;
-    bf.label = bbLabel_[f];
-    prog_.emit(bf);
+        prog_.mark(lf);
+        emitPhiCopies(bb, f);
+        Insn bf;
+        bf.op = Op::Bra;
+        bf.label = bbLabel_[f];
+        prog_.emit(bf);
+    }
+    else
+    {
+        // Arete false chaude : on saute quand la condition est vraie.
+        int lt = prog_.newLabel();
+        Insn jt;
+        jt.op = invertCond(branchOp);
+        jt.size = wideCmp ? 3 : 2;
+        jt.rb = a;
+        jt.rc = b;
+        jt.label = lt;
+        jt.prob = probTarget;
+        prog_.emit(jt);
+
+        emitPhiCopies(bb, f);
+        Insn bf;
+        bf.op = Op::Bra;
+        bf.label = bbLabel_[f];
+        prog_.emit(bf);
+
+        prog_.mark(lt);
+        emitPhiCopies(bb, t);
+        Insn bt;
+        bt.op = Op::Bra;
+        bt.label = bbLabel_[t];
+        prog_.emit(bt);
+    }
 }
 
 void Lowerer::emitSwitch(LLVMValueRef sw, LLVMBasicBlockRef bb)

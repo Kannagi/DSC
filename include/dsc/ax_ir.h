@@ -157,6 +157,10 @@ struct Insn
     int64_t imm = 0;
     int imm3 = 0;          // decalage d'index (Ldu/Fld : rB << imm3)
     int label = -1;        // cible des branches internes
+    // Probabilite (0..100) que l'arete "prise" d'une branche conditionnelle
+    // soit executee, d'apres les metadonnees `branch_weights` de LLVM.
+    // -1 = inconnue. Sert au layout, pas a l'encodage.
+    int prob = -1;
     std::string sym;       // symbole pour Call/Jump/Li32Sym
     int64_t addend = 0;
     // Acces memoire a un emplacement temporaire de frame. frameLocal indique

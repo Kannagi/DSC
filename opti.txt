@@ -18,6 +18,14 @@ Etat courant (deja fait)
 - CSE local des adresses de globales (Li32Sym) dans un meme bloc ;
 - branches : une seule branche conditionnelle par `br` (bne vers l'arete
   false), threading des labels vides, suppression des labels non references ;
+- layout de CFG par fonction : chaines de fallthrough, ordonnancement
+  glouton suivant les `bra` forward, suppression des `bra` vers le bloc
+  suivant, fusion des blocs-trampolines (`label: bra C`) par retargettage
+  des branches entrantes, tail merging / cross-jumping des suffixes
+  communs (>= 3 instructions) dans un bloc partage ; layout guide par les
+  probabilites `branch_weights` de LLVM (arete chaude en fallthrough,
+  chaines froides rejetees en fin de fonction) ; encodage corrige du
+  4e bit des branches conditionnelles ;
 - frame pointer supprime : slots adresses en SP-relatif ;
 - fonctions feuilles : pas de sauvegarde LR/prologue si inutile ;
 - deplacement memoire : `ldu a0, disp[sp]` / `st s0, disp[sp]` ;
@@ -132,8 +140,19 @@ PRIORITE 1 - GROS GAINS
    de parametres/resultats d'appel et les copies de phi.
 
 4. DCE/DSE globaux
-   [PARTIEL] suppression des moves morts locaux et du staging phi
-             (fait) ; reste la vivacite inter-blocs et le DSE global.
+   [FAIT] vivacite de registres inter-blocs par CFG : les blocs sont
+          decoupes aussi sur les transferts de controle (un `bra` vers le
+          bloc suivant peut avoir ete supprime), puis live-in/live-out sont
+          propages par point fixe sur les successeurs. Le DCE local part de
+          la vivacite de sortie reelle au lieu d'un `markAll` conservateur.
+   [FAIT] DSE des slots de spill compilateur (`frameOff >= 0`) par une
+          vivacite de slots inter-blocs : un store jamais relu avant le
+          prochain store ou la sortie de fonction est supprime. Les acces
+          memoire non suivis (adresse calculee, scratch constant partage,
+          slots float) rendent tous les slots vivants (alias conservateur).
+   [FAIT] suppression des blocs inaccessibles par parcours depuis le point
+          d'entree et les etiquettes nommees (codes morts apres un
+          transfert inconditionnel sans etiquette).
    [FAIT] DCE local des instructions pures (add/sub/and/or/xor/shift,
           movei, Li32Sym, getmd) dont la destination n'est pas relue dans
           le bloc, y compris les moves `adds d, s, zero` / `addi d, s, 0`
@@ -150,12 +169,9 @@ PRIORITE 1 - GROS GAINS
           terminaux (retour/tail jump : a0..a7 + s0..s10 ; halt : rien),
           ce qui supprime les definitions caller-saved mortes en fin de
           fonction (ex. `movei t5, 0` residuel).
-   [A FAIRE] liveness de registres par CFG (pas seulement par bloc) :
-             - DCE inter-blocs sur tous les chemins ;
-             - propager la vivacite entre blocs successeurs.
-   [A FAIRE] DSE sur tous les slots temporaires (pas uniquement les phi).
-   [A FAIRE] supprimer les blocs/instructions inaccessibles.
-   Impact : moins de moves/definitions mortes en fin de bloc.
+   Impact : moins de moves/definitions mortes en fin de bloc et entre
+   blocs (le DSE couvre maintenant les slots de spill, pas seulement le
+   staging phi).
 
 5. CSE inter-blocs et pool de constantes
    [FAIT] CSE local dans un bloc des sequences Li32Sym : une adresse de
@@ -206,13 +222,52 @@ PRIORITE 1 - GROS GAINS
    Impact : moins d'instructions sur les motifs courants.
 
 10. Layout de CFG / fallthrough
-   [PARTIEL] branche conditionnelle unique + threading des labels vides.
-   [A FAIRE] reordonner les blocs pour maximiser le fallthrough
-             (eviter `bra` apres chaque arete).
-   [A FAIRE] fusion de blocs, suppression complete des trampolines,
-             tail merging / cross-jumping des epilogues.
-   [A FAIRE] layout base sur les probabilites de branche.
-   Impact : moins de sauts, meilleure densite de code.
+   [FAIT] branche conditionnelle unique + threading des labels vides.
+   [FAIT] reordonner les blocs (par fonction) pour maximiser le
+          fallthrough : les aretes de chute (bloc sans transfert ou arete
+          non prise d'une branche conditionnelle) forment des chaines,
+          les chaines sont ordonnees gloutonnement en suivant les `bra`
+          forward, et un `bra` dont la cible est le bloc physiquement
+          suivant est supprime. Aucune branche n'est inseree, donc le
+          layout ne peut pas rallonger le code.
+   [FAIT] encodage des branches conditionnelles : le 4e bit bas du
+          deplacement (bit 13, libre) etait perdu, limitant la portee a
+          7 instructions en avant. Corrige ; la portee forward complete
+          est desormais disponible, ce qui est necessaire pour deplacer
+          des blocs loin de leur branche.
+   [FAIT] fusion des blocs-trampolines : un bloc reduit a
+          `label: bra C` et sans chute dans ce bloc est supprime ; toutes
+          les branches entrantes sont retargettees vers C (en veillant a
+          ce qu'une conditionnelle vise toujours l'avant). Les chaines de
+          trampolines sont repliees jusqu'au point fixe. Seules les boucles
+          infinies `L: bra L` et les etiquettes de fonction sont conservees.
+          Sur microui -O0, 185 trampolines -> 2 (les 2 boucles volontaires).
+   [FAIT] tail merging / cross-jumping : detection des suffixes communs
+          de longueur >= 3 (terminateur inclus) entre blocs d'une meme
+          fonction ; chaque bloc est coupe avant le suffixe, branche vers
+          un bloc partage, et le suffixe n'est emis qu'une fois. Le gain
+          strict (m*L instructions remplacees par L + m) est verifie avant
+          fusion, et les suffixes se terminant par une conditionnelle sont
+          laisses en place (le bloc partage est place en fin de fonction).
+          Un second passage de layout nettoie les branches devenues
+          inutiles. Exemple : microui -O0 61400 -> 60968 octets,
+          -O1 64080 -> 63392.
+   [FAIT] layout base sur les probabilites de branche : lecture des
+          metadonnees LLVM `!prof !{!"branch_weights", wTrue, wFalse}`
+          sur les `br` conditionnels (produites par `__builtin_expect`
+          ou un profil). A la descente, le successeur le plus probable
+          devient l'arete de fallthrough (inversion de la condition si
+          c'est l'arete false qui est chaude), et la probabilite de
+          l'arete prise est stockee dans l'instruction. Le layout s'en
+          sert pour prioriser les chaines : une cible conditionnelle
+          chaude est placee avant les chaines froides, tandis qu'un
+          `bra` reste suivi en premier (fallthrough gratuit). Sans
+          metadonnees, le comportement precedent est conserve.
+          microui -O1 gagne encore 16 octets (63392 -> 63376).
+   Impact : moins de sauts, moins de code duplique et chemins chauds
+            contigus (microui -O0 64776 -> 60968 octets, -O1
+            67328 -> 63376 ; compare.c -O0 2216 -> 2168, -O1
+            1688 -> 1648).
 
 11. Optimisation inter-modules
    [FAIT] le driver relance `opt <niveau>` apres `llvm-link` (si `opt`
@@ -327,9 +382,13 @@ PRIORITE 2 - GAINS MOYENS
            disparaissent aussi avec le code mort.
 
 24. Support 64 bits / types larges
-   [LIMITE] les operations > 32 bits (i33, i64) forcent un repli en -O1.
-   [A FAIRE] supporter i64 (add/sub/and/or/xor/shift/mul/div/compare, ABI)
-             pour eviter la perte d'optimisation et elargir le C supporte.
+   [PARTIEL] i64 est pris en charge sur les motifs courants : acces .q,
+             add/sub/and/or/xor/shift, mul/div, comparaisons, ABI
+             (arguments/retour). Certains motifs restent fragiles.
+   [LIMITE] les types entiers non standards (i33, etc.) peuvent encore
+             forcer un repli en -O1.
+   [A FAIRE] couvrir les motifs i64 restants (notamment les operations
+             mixtes avec constantes/globaux et les comparaisons larges).
 
 
 PRIORITE 3 - SECONDAIRE
@@ -374,7 +433,11 @@ PRIORITE 3 - SECONDAIRE
 ORDRE CONSEILLE (hors VLIW)
 ===========================
 DEJA FAIT : #2 (and/or/xor imm), #8 (tail calls), #11 (opt inter-modules),
-            #17 partiel (simplifications algebriques).
+            #17 partiel (simplifications algebriques),
+            #4 (DCE/DSE globaux + blocs inaccessibles),
+            #1 (adressage indexe), #13 (pool caller-saved),
+            #18 (copies de phi), #25 (scheduling local),
+            #10 (layout de CFG / fallthrough).
 
 1. Modes d'adressage indexes.
 2. Coalescing reel (appels, retours, phi).
